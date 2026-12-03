@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { V1SwapApprovePost200ResponseSignIntent } from './V1SwapApprovePost200ResponseSignIntent';
+import {
+    V1SwapApprovePost200ResponseSignIntentFromJSON,
+    V1SwapApprovePost200ResponseSignIntentFromJSONTyped,
+    V1SwapApprovePost200ResponseSignIntentToJSON,
+    V1SwapApprovePost200ResponseSignIntentToJSONTyped,
+} from './V1SwapApprovePost200ResponseSignIntent';
+
 /**
  * 
  * @export
@@ -59,6 +67,10 @@ export interface V1LendingPrepareSupplyPost200ResponseStepsInner {
      * 
      */
     maxPriorityFeePerGas: string | null;
+    /**
+     * 
+     */
+    signIntent?: V1SwapApprovePost200ResponseSignIntent;
 }
 
 /**
@@ -98,6 +110,7 @@ export function V1LendingPrepareSupplyPost200ResponseStepsInnerFromJSONTyped(jso
         'gasLimit': json['gasLimit'],
         'maxFeePerGas': json['maxFeePerGas'],
         'maxPriorityFeePerGas': json['maxPriorityFeePerGas'],
+        'signIntent': json['signIntent'] == null ? undefined : V1SwapApprovePost200ResponseSignIntentFromJSON(json['signIntent']),
     };
 }
 
@@ -122,6 +135,7 @@ export function V1LendingPrepareSupplyPost200ResponseStepsInnerToJSONTyped(value
         'gasLimit': value['gasLimit'],
         'maxFeePerGas': value['maxFeePerGas'],
         'maxPriorityFeePerGas': value['maxPriorityFeePerGas'],
+        'signIntent': V1SwapApprovePost200ResponseSignIntentToJSON(value['signIntent']),
     };
 }
 

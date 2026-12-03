@@ -131,6 +131,10 @@ export interface V1AddressBookEntriesGet200ResponseEntriesInner {
      */
     rejectedAt: Date | null;
     /**
+     * Why the entry was rejected, as whoever rejected it wrote it (3 to 500 characters); null when none was given or the entry is not rejected.
+     */
+    rejectionReason: string | null;
+    /**
      * 
      */
     removedBy: string | null;
@@ -227,6 +231,7 @@ export function instanceOfV1AddressBookEntriesGet200ResponseEntriesInner(value: 
     if (!('proof' in value) || value['proof'] === undefined) return false;
     if (!('rejectedBy' in value) || value['rejectedBy'] === undefined) return false;
     if (!('rejectedAt' in value) || value['rejectedAt'] === undefined) return false;
+    if (!('rejectionReason' in value) || value['rejectionReason'] === undefined) return false;
     if (!('removedBy' in value) || value['removedBy'] === undefined) return false;
     if (!('removedAt' in value) || value['removedAt'] === undefined) return false;
     if (!('createdAt' in value) || value['createdAt'] === undefined) return false;
@@ -268,6 +273,7 @@ export function V1AddressBookEntriesGet200ResponseEntriesInnerFromJSONTyped(json
         'proof': V1AddressBookEntriesGet200ResponseEntriesInnerProofFromJSON(json['proof']),
         'rejectedBy': json['rejectedBy'],
         'rejectedAt': (json['rejectedAt'] == null ? null : parseDateTime(json['rejectedAt'])),
+        'rejectionReason': json['rejectionReason'],
         'removedBy': json['removedBy'],
         'removedAt': (json['removedAt'] == null ? null : parseDateTime(json['removedAt'])),
         'createdAt': (json['createdAt'] == null ? json['createdAt'] : parseDateTime(json['createdAt'])),
@@ -310,6 +316,7 @@ export function V1AddressBookEntriesGet200ResponseEntriesInnerToJSONTyped(value?
         'proof': V1AddressBookEntriesGet200ResponseEntriesInnerProofToJSON(value['proof']),
         'rejectedBy': value['rejectedBy'],
         'rejectedAt': value['rejectedAt'] == null ? value['rejectedAt'] : serializeDateTime(value['rejectedAt']),
+        'rejectionReason': value['rejectionReason'],
         'removedBy': value['removedBy'],
         'removedAt': value['removedAt'] == null ? value['removedAt'] : serializeDateTime(value['removedAt']),
         'createdAt': value['createdAt'] == null ? value['createdAt'] : serializeDateTime(value['createdAt']),

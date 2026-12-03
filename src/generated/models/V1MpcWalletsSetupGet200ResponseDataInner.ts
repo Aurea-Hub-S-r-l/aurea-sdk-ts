@@ -13,6 +13,13 @@
  */
 
 import { mapValues, parseDate, parseDateTime, serializeDate, serializeDateTime } from '../runtime';
+import type { V1MpcWalletsSetupGet200ResponseDataInnerLastError } from './V1MpcWalletsSetupGet200ResponseDataInnerLastError';
+import {
+    V1MpcWalletsSetupGet200ResponseDataInnerLastErrorFromJSON,
+    V1MpcWalletsSetupGet200ResponseDataInnerLastErrorFromJSONTyped,
+    V1MpcWalletsSetupGet200ResponseDataInnerLastErrorToJSON,
+    V1MpcWalletsSetupGet200ResponseDataInnerLastErrorToJSONTyped,
+} from './V1MpcWalletsSetupGet200ResponseDataInnerLastError';
 import type { V1MpcWalletsSetupGet200ResponseDataInnerSteps } from './V1MpcWalletsSetupGet200ResponseDataInnerSteps';
 import {
     V1MpcWalletsSetupGet200ResponseDataInnerStepsFromJSON,
@@ -88,6 +95,10 @@ export interface V1MpcWalletsSetupGet200ResponseDataInner {
      * 
      */
     sharesKeptUntil?: Date | null;
+    /**
+     * 
+     */
+    lastError?: V1MpcWalletsSetupGet200ResponseDataInnerLastError | null;
 }
 
 
@@ -187,6 +198,7 @@ export function V1MpcWalletsSetupGet200ResponseDataInnerFromJSONTyped(json: any,
         'steps': json['steps'] == null ? undefined : V1MpcWalletsSetupGet200ResponseDataInnerStepsFromJSON(json['steps']),
         'retiredReason': json['retiredReason'] === undefined ? undefined : json['retiredReason'] === null ? null : json['retiredReason'],
         'sharesKeptUntil': json['sharesKeptUntil'] === undefined ? undefined : json['sharesKeptUntil'] === null ? null : (parseDateTime(json['sharesKeptUntil'])),
+        'lastError': json['lastError'] === undefined ? undefined : json['lastError'] === null ? null : V1MpcWalletsSetupGet200ResponseDataInnerLastErrorFromJSON(json['lastError']),
     };
 }
 
@@ -217,6 +229,7 @@ export function V1MpcWalletsSetupGet200ResponseDataInnerToJSONTyped(value?: V1Mp
         'steps': V1MpcWalletsSetupGet200ResponseDataInnerStepsToJSON(value['steps']),
         'retiredReason': value['retiredReason'],
         'sharesKeptUntil': value['sharesKeptUntil'] == null ? value['sharesKeptUntil'] : serializeDateTime(value['sharesKeptUntil']),
+        'lastError': V1MpcWalletsSetupGet200ResponseDataInnerLastErrorToJSON(value['lastError']),
     };
 }
 

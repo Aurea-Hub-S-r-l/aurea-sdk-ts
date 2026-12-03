@@ -41,7 +41,7 @@ export interface V1MpcWalletsPost201Response {
      */
     curve?: string;
     /**
-     * The MPC engine: gg18 or cggmp
+     * The MPC engine: gg18 or cggmp (secp256k1, EVM), or frost (FROST(Ed25519) 2-of-3 device/backup/Aurea, a Solana wallet: curve ed25519)
      */
     scheme?: string;
     /**

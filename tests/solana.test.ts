@@ -117,6 +117,26 @@ describe("Solana clients", () => {
     expect(seen[2].body).toEqual({ signature: "ab".repeat(64) });
   });
 
+  it("lists the assets and quotes a sale in display units or a refunded sale's retry", async () => {
+    const asset = { symbol: "AAPLx", name: "Apple", category: "stock", mint: vectors.messages[0].intent.order!.asset, decimals: 8, multiplier: "1.0004", read: true };
+    const retry = { side: "sell" as const, asset: "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", amountIn: "1250000" };
+    const { seen, fetch } = recorder({ assets: [asset], id: "o2", state: "refunded", nextStep: "retry_sale", retry, refund: { chain: "solana", address: "x", provider: "route" } });
+    const user = new Aurea({ accessToken: "EXAMPLE", fetch, maxRetries: 0 });
+    expect(await user.solanaOrders.assets({ isTestnet: false })).toEqual([asset]);
+    const refunded = await user.solanaOrders.get("o2");
+    expect(refunded.refund?.provider).toBe("route");
+    await user.solanaOrders.quote(refunded.retry!);
+    await user.solanaOrders.quote({ side: "sell", asset: asset.mint, amountInDisplay: "0.5" });
+    expect(seen.map((s) => `${s.method} ${s.path}${s.search}`)).toEqual([
+      "GET /v1/trading/solana/assets?isTestnet=false",
+      "GET /v1/trading/solana/orders/o2",
+      "POST /v1/trading/solana/orders/quote",
+      "POST /v1/trading/solana/orders/quote",
+    ]);
+    expect(seen[2].body).toEqual(retry);
+    expect(seen[3].body).toEqual({ side: "sell", asset: asset.mint, amountInDisplay: "0.5" });
+  });
+
   it("types the refusals", async () => {
     const { fetch } = recorder(
       { error: "ForbiddenError", message: "This transaction cannot be signed.", details: { code: "SOLANA_POLICY_REFUSED", reason: "solana_fee_payer", reasons: ["solana_fee_payer", "solana_token_cap"] } },
@@ -128,6 +148,9 @@ describe("Solana clients", () => {
     expect(isSolanaError(error)).toBe(true);
     expect(solanaPolicyReasons(error)).toEqual(["solana_fee_payer", "solana_token_cap"]);
     expect(SOLANA_ERROR_STATUS.SOLANA_POLICY_REFUSED).toBe(403);
+    expect(SOLANA_ERROR_STATUS.SOLANA_MPC_COMMITTEE).toBe(422);
+    expect(SOLANA_ERROR_STATUS.XDAI_TOPUP_REFUSED).toBe(409);
+    expect(isSolanaError(createApiError(409, { message: "x", details: { code: "XDAI_TOPUP_REFUSED" } }))).toBe(true);
     const other = createApiError(404, { message: "not found", details: { code: "WALLET_NOT_FOUND" } });
     expect(isSolanaError(other)).toBe(false);
     expect(solanaPolicyReasons(other)).toEqual([]);

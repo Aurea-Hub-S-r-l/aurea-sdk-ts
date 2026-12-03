@@ -55,9 +55,17 @@ export interface V1RampBankPayinOnboardSessionPost201ResponseVerification {
      */
     agreements: Array<V1RampBankPayinOnboardSessionPost201ResponseVerificationAgreementsInner>;
     /**
-     * start_onboarding: no profile, or the bank ramp has said nothing yet; continue_onboarding: the bank ramp asks for something, a region may retry, or an agreement is not accepted — open a new onboarding session; wait_for_review: the bank ramp is reviewing; approved: nothing to do; rejected: the bank ramp declined the customer for good.
+     * start_onboarding: no profile, or the bank ramp has said nothing yet; continue_onboarding: the bank ramp asks for something, a region may retry, an agreement is not accepted, or the bank ramp refused an account for details only the customer gives (`fields` names them) — open a new onboarding session; wait_for_review: the bank ramp is reviewing; approved: nothing to do; rejected: the bank ramp declined the customer for good.
      */
     nextStep: V1RampBankPayinOnboardSessionPost201ResponseVerificationNextStepEnum;
+    /**
+     * Present only while the bank ramp refuses an account for details only the customer gives: their names, never values — `company.registeredAddress` (the company's registered address is missing), `terms.usd` (the US bank's terms are not accepted). Open a new onboarding session with fiatOptions for `currencies`; the customer gives them on the hosted page.
+     */
+    fields?: Array<string>;
+    /**
+     * With `fields`: the currencies to ask the onboarding session for (fiatOptions), EUR and USD together.
+     */
+    currencies?: Array<string>;
 }
 
 
@@ -113,6 +121,8 @@ export function V1RampBankPayinOnboardSessionPost201ResponseVerificationFromJSON
         'actionsRequired': json['actionsRequired'],
         'agreements': ((json['agreements'] as Array<any>).map(V1RampBankPayinOnboardSessionPost201ResponseVerificationAgreementsInnerFromJSON)),
         'nextStep': json['nextStep'],
+        'fields': json['fields'] == null ? undefined : json['fields'],
+        'currencies': json['currencies'] == null ? undefined : json['currencies'],
     };
 }
 
@@ -133,6 +143,8 @@ export function V1RampBankPayinOnboardSessionPost201ResponseVerificationToJSONTy
         'actionsRequired': value['actionsRequired'],
         'agreements': ((value['agreements'] as Array<any>).map(V1RampBankPayinOnboardSessionPost201ResponseVerificationAgreementsInnerToJSON)),
         'nextStep': value['nextStep'],
+        'fields': value['fields'],
+        'currencies': value['currencies'],
     };
 }
 

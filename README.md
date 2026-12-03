@@ -101,9 +101,11 @@ const { intent, msgHashHex } = buildSolanaIntent({ message, cluster: 'devnet' })
 const challenge = await solanaApprovalChallenge(walletId, message); // what the user's passkey signs
 const { sessionId } = await user.solanaMpc.startSign(walletId, { intent, msgHashHex, approval, wireVersion: 2, rosterStatement: true });
 
-const order = await user.solanaOrders.quote({ side: 'sell', asset: mint, amountIn: '1000000', isTestnet: true });
+const [stock] = await user.solanaOrders.assets(); // symbol, mint, decimals, multiplier (mainnet)
+const order = await user.solanaOrders.quote({ side: 'sell', asset: stock.mint, amountInDisplay: '0.5' }); // or amountIn (raw units)
 const { sign } = await user.solanaOrders.prepare(order.id); // a sale: sign.intent and sign.msgHashHex for startSign
 await user.solanaOrders.submit(order.id, { signature }); // then follow order.nextStep with get()
+// A refunded sale (nextStep retry_sale) answers `retry`: quote(order.retry) sells the refunded USDC back to EURe.
 ```
 
 A refusal is an `AureaApiError` with one of `SOLANA_ERROR_STATUS`' codes (`isSolanaError()`); a 403

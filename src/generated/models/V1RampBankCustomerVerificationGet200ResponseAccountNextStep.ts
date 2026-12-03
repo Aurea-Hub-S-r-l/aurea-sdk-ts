@@ -28,7 +28,7 @@ export interface V1RampBankCustomerVerificationGet200ResponseAccountNextStep {
      */
     custodyOptions?: Array<V1RampBankCustomerVerificationGet200ResponseAccountNextStepCustodyOptionsEnum>;
     /**
-     * complete_profile / update_profile after the account's opening refused the profile: the financial profile's fields to give or correct (names, never values; e.g. `confirmations.address` when the verified identity document carries no address). Send the whole profile again (PUT /v1/ramp/bank/customer/profile); the opening carries on by itself.
+     * complete_profile / update_profile after the account's opening refused the profile: the financial profile's fields to give or correct (names, never values; e.g. `confirmations.address` when the verified identity document carries no address). Send the whole profile again (PUT /v1/ramp/bank/customer/profile); the opening carries on by itself. With another step (a verification to complete again, a review): what the opening was refused on, as names (e.g. `dateOfBirth`, `parties.0`).
      */
     fields?: Array<string | null>;
 }

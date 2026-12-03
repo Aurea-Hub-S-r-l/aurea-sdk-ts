@@ -24,9 +24,13 @@ export interface V1RampBankCustomerGet200ResponseVerification {
      */
     state: V1RampBankCustomerGet200ResponseVerificationStateEnum | null;
     /**
-     * start_onboarding: no customer yet (or one the bank ramp has not confirmed) — create it; continue_onboarding: send what `missing` names; wait_for_review: the bank ramp is reviewing; approved: nothing to do; rejected: declined for good; closed: the bank ramp closed the profile.
+     * start_onboarding: no customer yet (or one the bank ramp has not confirmed) — create it; update_profile: the bank ramp refused the fields `fields` names in the data sent — correct them and send that section again (PATCH /v1/ramp/bank/customer/details, /form or /verifications); continue_onboarding: send what `missing` names; wait_for_review: the bank ramp is reviewing; approved: nothing to do; rejected: declined for good; closed: the bank ramp closed the profile.
      */
     nextStep: V1RampBankCustomerGet200ResponseVerificationNextStepEnum;
+    /**
+     * update_profile only: the names of the fields the bank ramp refused (never their values).
+     */
+    fields?: Array<string | null>;
     /**
      * The sections that still need data while the customer can send them: details, form, verifications.
      */
@@ -62,6 +66,7 @@ export type V1RampBankCustomerGet200ResponseVerificationStateEnum = typeof V1Ram
 export const V1RampBankCustomerGet200ResponseVerificationNextStepEnum = {
     StartOnboarding: 'start_onboarding',
     ContinueOnboarding: 'continue_onboarding',
+    UpdateProfile: 'update_profile',
     WaitForReview: 'wait_for_review',
     Approved: 'approved',
     Rejected: 'rejected',
@@ -120,6 +125,7 @@ export function V1RampBankCustomerGet200ResponseVerificationFromJSONTyped(json: 
         
         'state': json['state'],
         'nextStep': json['nextStep'],
+        'fields': json['fields'] == null ? undefined : json['fields'],
         'missing': json['missing'],
         'kycStrategy': json['kycStrategy'],
         'kycStrategyNeutral': json['kycStrategyNeutral'] == null ? undefined : json['kycStrategyNeutral'],
@@ -139,6 +145,7 @@ export function V1RampBankCustomerGet200ResponseVerificationToJSONTyped(value?: 
         
         'state': value['state'],
         'nextStep': value['nextStep'],
+        'fields': value['fields'],
         'missing': value['missing'],
         'kycStrategy': value['kycStrategy'],
         'kycStrategyNeutral': value['kycStrategyNeutral'],

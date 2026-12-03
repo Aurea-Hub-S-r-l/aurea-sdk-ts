@@ -160,7 +160,7 @@ export class Aurea extends Services {
     return (this.#solanaMpc ??= new SolanaMpcClient(this));
   }
 
-  /** The user's stock orders on Solana: quote, prepare, submit, cancel, get, list (typed; see src/solana.ts). */
+  /** The user's stock orders on Solana: assets, quote, prepare, submit, cancel, get, list (typed; see src/solana.ts). */
   get solanaOrders(): SolanaOrdersClient {
     return (this.#solanaOrders ??= new SolanaOrdersClient(this));
   }

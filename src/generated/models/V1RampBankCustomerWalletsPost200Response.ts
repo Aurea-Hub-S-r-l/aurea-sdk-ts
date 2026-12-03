@@ -13,6 +13,14 @@
  */
 
 import { mapValues, parseDate, parseDateTime, serializeDate, serializeDateTime } from '../runtime';
+import type { V1RampBankCustomerWalletsPost200ResponseSignIntent } from './V1RampBankCustomerWalletsPost200ResponseSignIntent';
+import {
+    V1RampBankCustomerWalletsPost200ResponseSignIntentFromJSON,
+    V1RampBankCustomerWalletsPost200ResponseSignIntentFromJSONTyped,
+    V1RampBankCustomerWalletsPost200ResponseSignIntentToJSON,
+    V1RampBankCustomerWalletsPost200ResponseSignIntentToJSONTyped,
+} from './V1RampBankCustomerWalletsPost200ResponseSignIntent';
+
 /**
  * 
  * @export
@@ -55,6 +63,10 @@ export interface V1RampBankCustomerWalletsPost200Response {
      * While awaiting the signature: the message's EIP-191 digest, what an MPC ceremony signs.
      */
     digest: string | null;
+    /**
+     * 
+     */
+    signIntent?: V1RampBankCustomerWalletsPost200ResponseSignIntent;
     /**
      * 
      */
@@ -156,6 +168,7 @@ export function V1RampBankCustomerWalletsPost200ResponseFromJSONTyped(json: any,
         'status': json['status'],
         'message': json['message'],
         'digest': json['digest'],
+        'signIntent': json['signIntent'] == null ? undefined : V1RampBankCustomerWalletsPost200ResponseSignIntentFromJSON(json['signIntent']),
         'expiresAt': (json['expiresAt'] == null ? null : parseDateTime(json['expiresAt'])),
         'failureCode': json['failureCode'],
         'linkedAt': (json['linkedAt'] == null ? null : parseDateTime(json['linkedAt'])),
@@ -183,6 +196,7 @@ export function V1RampBankCustomerWalletsPost200ResponseToJSONTyped(value?: V1Ra
         'status': value['status'],
         'message': value['message'],
         'digest': value['digest'],
+        'signIntent': V1RampBankCustomerWalletsPost200ResponseSignIntentToJSON(value['signIntent']),
         'expiresAt': value['expiresAt'] == null ? value['expiresAt'] : serializeDateTime(value['expiresAt']),
         'failureCode': value['failureCode'],
         'linkedAt': value['linkedAt'] == null ? value['linkedAt'] : serializeDateTime(value['linkedAt']),

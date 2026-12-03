@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { V1EarnDepositsPost201ResponseSigningStepsInnerSignIntent } from './V1EarnDepositsPost201ResponseSigningStepsInnerSignIntent';
+import {
+    V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentFromJSON,
+    V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentFromJSONTyped,
+    V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentToJSON,
+    V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentToJSONTyped,
+} from './V1EarnDepositsPost201ResponseSigningStepsInnerSignIntent';
+
 /**
  * 
  * @export
@@ -75,6 +83,10 @@ export interface V1TokenizedAssetsSecondaryQuotesQuoteIdApprovePost200Response {
      * 
      */
     expiresAt?: string | null;
+    /**
+     * 
+     */
+    signIntent?: V1EarnDepositsPost201ResponseSigningStepsInnerSignIntent;
     /**
      * Tokens bought on the secondary market cannot be redeemed from their issuer.
      */
@@ -141,6 +153,7 @@ export function V1TokenizedAssetsSecondaryQuotesQuoteIdApprovePost200ResponseFro
         'maxFeePerGas': json['maxFeePerGas'] === undefined ? undefined : json['maxFeePerGas'] === null ? null : json['maxFeePerGas'],
         'maxPriorityFeePerGas': json['maxPriorityFeePerGas'] === undefined ? undefined : json['maxPriorityFeePerGas'] === null ? null : json['maxPriorityFeePerGas'],
         'expiresAt': json['expiresAt'] === undefined ? undefined : json['expiresAt'] === null ? null : json['expiresAt'],
+        'signIntent': json['signIntent'] == null ? undefined : V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentFromJSON(json['signIntent']),
         'redeemableFromIssuer': json['redeemableFromIssuer'],
         'disclosure': json['disclosure'],
     };
@@ -171,6 +184,7 @@ export function V1TokenizedAssetsSecondaryQuotesQuoteIdApprovePost200ResponseToJ
         'maxFeePerGas': value['maxFeePerGas'],
         'maxPriorityFeePerGas': value['maxPriorityFeePerGas'],
         'expiresAt': value['expiresAt'],
+        'signIntent': V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentToJSON(value['signIntent']),
         'redeemableFromIssuer': value['redeemableFromIssuer'],
         'disclosure': value['disclosure'],
     };

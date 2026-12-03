@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { V1EarnDepositsPost201ResponseSigningStepsInnerSignIntent } from './V1EarnDepositsPost201ResponseSigningStepsInnerSignIntent';
+import {
+    V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentFromJSON,
+    V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentFromJSONTyped,
+    V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentToJSON,
+    V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentToJSONTyped,
+} from './V1EarnDepositsPost201ResponseSigningStepsInnerSignIntent';
+
 /**
  * 
  * @export
@@ -71,6 +79,10 @@ export interface V1EarnDepositsPost201ResponseSigningStepsInner {
      * 
      */
     maxPriorityFeePerGas: string | null;
+    /**
+     * 
+     */
+    signIntent?: V1EarnDepositsPost201ResponseSigningStepsInnerSignIntent;
 }
 
 
@@ -128,6 +140,7 @@ export function V1EarnDepositsPost201ResponseSigningStepsInnerFromJSONTyped(json
         'gasLimit': json['gasLimit'],
         'maxFeePerGas': json['maxFeePerGas'],
         'maxPriorityFeePerGas': json['maxPriorityFeePerGas'],
+        'signIntent': json['signIntent'] == null ? undefined : V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentFromJSON(json['signIntent']),
     };
 }
 
@@ -155,6 +168,7 @@ export function V1EarnDepositsPost201ResponseSigningStepsInnerToJSONTyped(value?
         'gasLimit': value['gasLimit'],
         'maxFeePerGas': value['maxFeePerGas'],
         'maxPriorityFeePerGas': value['maxPriorityFeePerGas'],
+        'signIntent': V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentToJSON(value['signIntent']),
     };
 }
 

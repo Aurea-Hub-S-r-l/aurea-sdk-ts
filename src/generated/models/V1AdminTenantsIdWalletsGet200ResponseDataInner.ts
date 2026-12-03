@@ -76,6 +76,14 @@ export interface V1AdminTenantsIdWalletsGet200ResponseDataInner {
      */
     kind: V1AdminTenantsIdWalletsGet200ResponseDataInnerKindEnum;
     /**
+     * An MPC wallet's key curve: `secp256k1` (EVM chains) or `ed25519` (Solana); null for any other wallet
+     */
+    curve: string | null;
+    /**
+     * An MPC wallet's signing engine: `cggmp` (or the older `gg18`) on secp256k1, `frost` — FROST(Ed25519) 2-of-3 device, backup and Aurea — on a Solana wallet; null for any other wallet
+     */
+    mpcScheme: string | null;
+    /**
      * 
      */
     status: V1AdminTenantsIdWalletsGet200ResponseDataInnerStatusEnum;
@@ -131,6 +139,8 @@ export function instanceOfV1AdminTenantsIdWalletsGet200ResponseDataInner(value: 
     if (!('walletType' in value) || value['walletType'] === undefined) return false;
     if (!('scheme' in value) || value['scheme'] === undefined) return false;
     if (!('kind' in value) || value['kind'] === undefined) return false;
+    if (!('curve' in value) || value['curve'] === undefined) return false;
+    if (!('mpcScheme' in value) || value['mpcScheme'] === undefined) return false;
     if (!('status' in value) || value['status'] === undefined) return false;
     if (!('deactivatedAt' in value) || value['deactivatedAt'] === undefined) return false;
     if (!('createdAt' in value) || value['createdAt'] === undefined) return false;
@@ -160,6 +170,8 @@ export function V1AdminTenantsIdWalletsGet200ResponseDataInnerFromJSONTyped(json
         'walletType': json['walletType'],
         'scheme': json['scheme'],
         'kind': json['kind'],
+        'curve': json['curve'],
+        'mpcScheme': json['mpcScheme'],
         'status': json['status'],
         'deactivatedAt': (json['deactivatedAt'] == null ? null : parseDateTime(json['deactivatedAt'])),
         'createdAt': (json['createdAt'] == null ? json['createdAt'] : parseDateTime(json['createdAt'])),
@@ -190,6 +202,8 @@ export function V1AdminTenantsIdWalletsGet200ResponseDataInnerToJSONTyped(value?
         'walletType': value['walletType'],
         'scheme': value['scheme'],
         'kind': value['kind'],
+        'curve': value['curve'],
+        'mpcScheme': value['mpcScheme'],
         'status': value['status'],
         'deactivatedAt': value['deactivatedAt'] == null ? value['deactivatedAt'] : serializeDateTime(value['deactivatedAt']),
         'createdAt': value['createdAt'] == null ? value['createdAt'] : serializeDateTime(value['createdAt']),

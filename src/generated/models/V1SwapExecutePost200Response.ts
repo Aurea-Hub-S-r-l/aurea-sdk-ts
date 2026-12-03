@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { V1SwapApprovePost200ResponseSignIntent } from './V1SwapApprovePost200ResponseSignIntent';
+import {
+    V1SwapApprovePost200ResponseSignIntentFromJSON,
+    V1SwapApprovePost200ResponseSignIntentFromJSONTyped,
+    V1SwapApprovePost200ResponseSignIntentToJSON,
+    V1SwapApprovePost200ResponseSignIntentToJSONTyped,
+} from './V1SwapApprovePost200ResponseSignIntent';
+
 /**
  * 
  * @export
@@ -80,6 +88,10 @@ export interface V1SwapExecutePost200Response {
      */
     expiresAt?: string | null;
     /**
+     * 
+     */
+    signIntent?: V1SwapApprovePost200ResponseSignIntent;
+    /**
      * A client-side wallet's Solana swap, where the tenant offers it: the bytes of the transaction's message, base64, for the wallet to sign (ed25519) and send to POST /v1/swap/broadcast-solana before expiresAt.
      */
     messageToSign?: string | null;
@@ -130,6 +142,7 @@ export function V1SwapExecutePost200ResponseFromJSONTyped(json: any, ignoreDiscr
         'maxPriorityFeePerGas': json['maxPriorityFeePerGas'] === undefined ? undefined : json['maxPriorityFeePerGas'] === null ? null : json['maxPriorityFeePerGas'],
         'chainId': json['chainId'] === undefined ? undefined : json['chainId'] === null ? null : json['chainId'],
         'expiresAt': json['expiresAt'] === undefined ? undefined : json['expiresAt'] === null ? null : json['expiresAt'],
+        'signIntent': json['signIntent'] == null ? undefined : V1SwapApprovePost200ResponseSignIntentFromJSON(json['signIntent']),
         'messageToSign': json['messageToSign'] === undefined ? undefined : json['messageToSign'] === null ? null : json['messageToSign'],
     };
 }
@@ -160,6 +173,7 @@ export function V1SwapExecutePost200ResponseToJSONTyped(value?: V1SwapExecutePos
         'maxPriorityFeePerGas': value['maxPriorityFeePerGas'],
         'chainId': value['chainId'],
         'expiresAt': value['expiresAt'],
+        'signIntent': V1SwapApprovePost200ResponseSignIntentToJSON(value['signIntent']),
         'messageToSign': value['messageToSign'],
     };
 }

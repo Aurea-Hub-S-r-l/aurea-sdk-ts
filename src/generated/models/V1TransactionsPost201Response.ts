@@ -20,6 +20,13 @@ import {
     V1TransactionsPost201ResponsePermitIntentToJSON,
     V1TransactionsPost201ResponsePermitIntentToJSONTyped,
 } from './V1TransactionsPost201ResponsePermitIntent';
+import type { V1TransactionsPost201ResponseSignIntent } from './V1TransactionsPost201ResponseSignIntent';
+import {
+    V1TransactionsPost201ResponseSignIntentFromJSON,
+    V1TransactionsPost201ResponseSignIntentFromJSONTyped,
+    V1TransactionsPost201ResponseSignIntentToJSON,
+    V1TransactionsPost201ResponseSignIntentToJSONTyped,
+} from './V1TransactionsPost201ResponseSignIntent';
 import type { V1TransactionsGet200ResponseDataInnerToken } from './V1TransactionsGet200ResponseDataInnerToken';
 import {
     V1TransactionsGet200ResponseDataInnerTokenFromJSON,
@@ -190,6 +197,10 @@ export interface V1TransactionsPost201Response {
     /**
      * 
      */
+    signIntent?: V1TransactionsPost201ResponseSignIntent;
+    /**
+     * 
+     */
     travelRule?: V1TransactionsPost201ResponseTravelRule;
 }
 
@@ -243,6 +254,7 @@ export function V1TransactionsPost201ResponseFromJSONTyped(json: any, ignoreDisc
         'permitIntent': json['permitIntent'] === undefined ? undefined : json['permitIntent'] === null ? null : V1TransactionsPost201ResponsePermitIntentFromJSON(json['permitIntent']),
         'authorizationIntent': json['authorizationIntent'] === undefined ? undefined : json['authorizationIntent'] === null ? null : V1TransactionsPost201ResponsePermitIntentFromJSON(json['authorizationIntent']),
         'authorizationHashToSign': json['authorizationHashToSign'] === undefined ? undefined : json['authorizationHashToSign'] === null ? null : json['authorizationHashToSign'],
+        'signIntent': json['signIntent'] == null ? undefined : V1TransactionsPost201ResponseSignIntentFromJSON(json['signIntent']),
         'travelRule': json['travelRule'] == null ? undefined : V1TransactionsPost201ResponseTravelRuleFromJSON(json['travelRule']),
     };
 }
@@ -291,6 +303,7 @@ export function V1TransactionsPost201ResponseToJSONTyped(value?: V1TransactionsP
         'permitIntent': V1TransactionsPost201ResponsePermitIntentToJSON(value['permitIntent']),
         'authorizationIntent': V1TransactionsPost201ResponsePermitIntentToJSON(value['authorizationIntent']),
         'authorizationHashToSign': value['authorizationHashToSign'],
+        'signIntent': V1TransactionsPost201ResponseSignIntentToJSON(value['signIntent']),
         'travelRule': V1TransactionsPost201ResponseTravelRuleToJSON(value['travelRule']),
     };
 }

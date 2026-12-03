@@ -414,7 +414,7 @@ export class TransactionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Broadcast a client-signed transaction for non-custodial wallets. For standard sends: accepts {v,r,s} with v=0|1 for the txHashToSign returned by POST /v1/transactions. For gasless sends: accepts {v,r,s} with v=27|28 for the permitHashToSign (EIP-712 permit digest). A preparation replaced by a newer preparation of the same wallet, while it was unsigned, answers 409 PREPARED_TX_SUPERSEDED. One whose operation was cancelled (POST /v1/operations/{id}/cancel) answers 409 OPERATION_CANCELLED, or PREPARED_TX_CANCELLED.
+     * Broadcast a client-signed transaction for non-custodial wallets. For standard sends: accepts {v,r,s} with v=0|1 for the txHashToSign returned by POST /v1/transactions. For gasless sends: accepts {v,r,s} with v=27|28 for the permitHashToSign (EIP-712 permit digest), and, when the answer carried authorizationHashToSign, its signature as authorization {v,r,s}. A preparation replaced by a newer preparation of the same wallet, while it was unsigned, answers 409 PREPARED_TX_SUPERSEDED. One whose operation was cancelled (POST /v1/operations/{id}/cancel) answers 409 OPERATION_CANCELLED, or PREPARED_TX_CANCELLED.
      */
     async v1TransactionsIdBroadcastPostRaw(requestParameters: V1TransactionsIdBroadcastPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1TransactionsIdBroadcastPost200Response>> {
         const requestOptions = await this.v1TransactionsIdBroadcastPostRequestOpts(requestParameters);
@@ -424,7 +424,7 @@ export class TransactionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Broadcast a client-signed transaction for non-custodial wallets. For standard sends: accepts {v,r,s} with v=0|1 for the txHashToSign returned by POST /v1/transactions. For gasless sends: accepts {v,r,s} with v=27|28 for the permitHashToSign (EIP-712 permit digest). A preparation replaced by a newer preparation of the same wallet, while it was unsigned, answers 409 PREPARED_TX_SUPERSEDED. One whose operation was cancelled (POST /v1/operations/{id}/cancel) answers 409 OPERATION_CANCELLED, or PREPARED_TX_CANCELLED.
+     * Broadcast a client-signed transaction for non-custodial wallets. For standard sends: accepts {v,r,s} with v=0|1 for the txHashToSign returned by POST /v1/transactions. For gasless sends: accepts {v,r,s} with v=27|28 for the permitHashToSign (EIP-712 permit digest), and, when the answer carried authorizationHashToSign, its signature as authorization {v,r,s}. A preparation replaced by a newer preparation of the same wallet, while it was unsigned, answers 409 PREPARED_TX_SUPERSEDED. One whose operation was cancelled (POST /v1/operations/{id}/cancel) answers 409 OPERATION_CANCELLED, or PREPARED_TX_CANCELLED.
      */
     async v1TransactionsIdBroadcastPost(requestParameters: V1TransactionsIdBroadcastPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1TransactionsIdBroadcastPost200Response> {
         const response = await this.v1TransactionsIdBroadcastPostRaw(requestParameters, initOverrides);

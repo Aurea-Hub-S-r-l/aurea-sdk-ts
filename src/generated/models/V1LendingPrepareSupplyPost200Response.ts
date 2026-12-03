@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { V1LendingPrepareSupplyPost200ResponseNetworkFee } from './V1LendingPrepareSupplyPost200ResponseNetworkFee';
+import {
+    V1LendingPrepareSupplyPost200ResponseNetworkFeeFromJSON,
+    V1LendingPrepareSupplyPost200ResponseNetworkFeeFromJSONTyped,
+    V1LendingPrepareSupplyPost200ResponseNetworkFeeToJSON,
+    V1LendingPrepareSupplyPost200ResponseNetworkFeeToJSONTyped,
+} from './V1LendingPrepareSupplyPost200ResponseNetworkFee';
 import type { V1LendingPrepareSupplyPost200ResponseStepsInner } from './V1LendingPrepareSupplyPost200ResponseStepsInner';
 import {
     V1LendingPrepareSupplyPost200ResponseStepsInnerFromJSON,
@@ -35,6 +42,10 @@ export interface V1LendingPrepareSupplyPost200Response {
      * 
      */
     walletAddress: string | null;
+    /**
+     * 
+     */
+    networkFee?: V1LendingPrepareSupplyPost200ResponseNetworkFee;
 }
 
 /**
@@ -58,6 +69,7 @@ export function V1LendingPrepareSupplyPost200ResponseFromJSONTyped(json: any, ig
         
         'steps': ((json['steps'] as Array<any>).map(V1LendingPrepareSupplyPost200ResponseStepsInnerFromJSON)),
         'walletAddress': json['walletAddress'],
+        'networkFee': json['networkFee'] == null ? undefined : V1LendingPrepareSupplyPost200ResponseNetworkFeeFromJSON(json['networkFee']),
     };
 }
 
@@ -74,6 +86,7 @@ export function V1LendingPrepareSupplyPost200ResponseToJSONTyped(value?: V1Lendi
         
         'steps': ((value['steps'] as Array<any>).map(V1LendingPrepareSupplyPost200ResponseStepsInnerToJSON)),
         'walletAddress': value['walletAddress'],
+        'networkFee': V1LendingPrepareSupplyPost200ResponseNetworkFeeToJSON(value['networkFee']),
     };
 }
 

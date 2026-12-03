@@ -13,6 +13,58 @@
  */
 
 import * as runtime from '../runtime';
+import {
+    type V1TradingSolanaAssetsGet200Response,
+    V1TradingSolanaAssetsGet200ResponseFromJSON,
+    V1TradingSolanaAssetsGet200ResponseToJSON,
+} from '../models/V1TradingSolanaAssetsGet200Response';
+import {
+    type V1TradingSolanaOrdersGet200Response,
+    V1TradingSolanaOrdersGet200ResponseFromJSON,
+    V1TradingSolanaOrdersGet200ResponseToJSON,
+} from '../models/V1TradingSolanaOrdersGet200Response';
+import {
+    type V1TradingSolanaOrdersIdCancelPost200Response,
+    V1TradingSolanaOrdersIdCancelPost200ResponseFromJSON,
+    V1TradingSolanaOrdersIdCancelPost200ResponseToJSON,
+} from '../models/V1TradingSolanaOrdersIdCancelPost200Response';
+import {
+    type V1TradingSolanaOrdersIdGet200Response,
+    V1TradingSolanaOrdersIdGet200ResponseFromJSON,
+    V1TradingSolanaOrdersIdGet200ResponseToJSON,
+} from '../models/V1TradingSolanaOrdersIdGet200Response';
+import {
+    type V1TradingSolanaOrdersIdPreparePost200Response,
+    V1TradingSolanaOrdersIdPreparePost200ResponseFromJSON,
+    V1TradingSolanaOrdersIdPreparePost200ResponseToJSON,
+} from '../models/V1TradingSolanaOrdersIdPreparePost200Response';
+import {
+    type V1TradingSolanaOrdersIdSubmitPost200Response,
+    V1TradingSolanaOrdersIdSubmitPost200ResponseFromJSON,
+    V1TradingSolanaOrdersIdSubmitPost200ResponseToJSON,
+} from '../models/V1TradingSolanaOrdersIdSubmitPost200Response';
+import {
+    type V1TradingSolanaOrdersIdSubmitPostRequest,
+    V1TradingSolanaOrdersIdSubmitPostRequestFromJSON,
+    V1TradingSolanaOrdersIdSubmitPostRequestToJSON,
+} from '../models/V1TradingSolanaOrdersIdSubmitPostRequest';
+import {
+    type V1TradingSolanaOrdersQuotePost200Response,
+    V1TradingSolanaOrdersQuotePost200ResponseFromJSON,
+    V1TradingSolanaOrdersQuotePost200ResponseToJSON,
+} from '../models/V1TradingSolanaOrdersQuotePost200Response';
+import {
+    type V1TradingSolanaOrdersQuotePostRequest,
+    V1TradingSolanaOrdersQuotePostRequestFromJSON,
+    V1TradingSolanaOrdersQuotePostRequestToJSON,
+} from '../models/V1TradingSolanaOrdersQuotePostRequest';
+
+export interface V1TradingSolanaAssetsGetRequest {
+    /**
+     * 
+     */
+    isTestnet?: V1TradingSolanaAssetsGetIsTestnetEnum;
+}
 
 export interface V1TradingSolanaOrdersIdCancelPostRequest {
     /**
@@ -35,17 +87,77 @@ export interface V1TradingSolanaOrdersIdPreparePostRequest {
     id: string;
 }
 
-export interface V1TradingSolanaOrdersIdSubmitPostRequest {
+export interface V1TradingSolanaOrdersIdSubmitPostOperationRequest {
     /**
      * 
      */
     id: string;
+    /**
+     * 
+     */
+    v1TradingSolanaOrdersIdSubmitPostRequest?: V1TradingSolanaOrdersIdSubmitPostRequest;
+}
+
+export interface V1TradingSolanaOrdersQuotePostOperationRequest {
+    /**
+     * 
+     */
+    v1TradingSolanaOrdersQuotePostRequest: V1TradingSolanaOrdersQuotePostRequest;
 }
 
 /**
  * 
  */
 export class TradingApi extends runtime.BaseAPI {
+
+    /**
+     * Creates request options for v1TradingSolanaAssetsGet without sending the request
+     */
+    async v1TradingSolanaAssetsGetRequestOpts(requestParameters: V1TradingSolanaAssetsGetRequest): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        if (requestParameters['isTestnet'] != null) {
+            queryParameters['isTestnet'] = requestParameters['isTestnet'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/trading/solana/assets`;
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * The stocks an order may trade
+     */
+    async v1TradingSolanaAssetsGetRaw(requestParameters: V1TradingSolanaAssetsGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1TradingSolanaAssetsGet200Response>> {
+        const requestOptions = await this.v1TradingSolanaAssetsGetRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1TradingSolanaAssetsGet200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * The stocks an order may trade
+     */
+    async v1TradingSolanaAssetsGet(requestParameters: V1TradingSolanaAssetsGetRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1TradingSolanaAssetsGet200Response> {
+        const response = await this.v1TradingSolanaAssetsGetRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
 
     /**
      * Creates request options for v1TradingSolanaOrdersGet without sending the request
@@ -77,17 +189,17 @@ export class TradingApi extends runtime.BaseAPI {
     /**
      * The user\'s orders, newest first
      */
-    async v1TradingSolanaOrdersGetRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any | null; }>> {
+    async v1TradingSolanaOrdersGetRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1TradingSolanaOrdersGet200Response>> {
         const requestOptions = await this.v1TradingSolanaOrdersGetRequestOpts();
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse<any>(response);
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1TradingSolanaOrdersGet200ResponseFromJSON(jsonValue));
     }
 
     /**
      * The user\'s orders, newest first
      */
-    async v1TradingSolanaOrdersGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any | null; }> {
+    async v1TradingSolanaOrdersGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1TradingSolanaOrdersGet200Response> {
         const response = await this.v1TradingSolanaOrdersGetRaw(initOverrides);
         return await response.value();
     }
@@ -130,17 +242,17 @@ export class TradingApi extends runtime.BaseAPI {
     /**
      * Cancel a quoted order
      */
-    async v1TradingSolanaOrdersIdCancelPostRaw(requestParameters: V1TradingSolanaOrdersIdCancelPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any | null; }>> {
+    async v1TradingSolanaOrdersIdCancelPostRaw(requestParameters: V1TradingSolanaOrdersIdCancelPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1TradingSolanaOrdersIdCancelPost200Response>> {
         const requestOptions = await this.v1TradingSolanaOrdersIdCancelPostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse<any>(response);
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1TradingSolanaOrdersIdCancelPost200ResponseFromJSON(jsonValue));
     }
 
     /**
      * Cancel a quoted order
      */
-    async v1TradingSolanaOrdersIdCancelPost(requestParameters: V1TradingSolanaOrdersIdCancelPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any | null; }> {
+    async v1TradingSolanaOrdersIdCancelPost(requestParameters: V1TradingSolanaOrdersIdCancelPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1TradingSolanaOrdersIdCancelPost200Response> {
         const response = await this.v1TradingSolanaOrdersIdCancelPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -183,17 +295,17 @@ export class TradingApi extends runtime.BaseAPI {
     /**
      * An order
      */
-    async v1TradingSolanaOrdersIdGetRaw(requestParameters: V1TradingSolanaOrdersIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any | null; }>> {
+    async v1TradingSolanaOrdersIdGetRaw(requestParameters: V1TradingSolanaOrdersIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1TradingSolanaOrdersIdGet200Response>> {
         const requestOptions = await this.v1TradingSolanaOrdersIdGetRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse<any>(response);
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1TradingSolanaOrdersIdGet200ResponseFromJSON(jsonValue));
     }
 
     /**
      * An order
      */
-    async v1TradingSolanaOrdersIdGet(requestParameters: V1TradingSolanaOrdersIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any | null; }> {
+    async v1TradingSolanaOrdersIdGet(requestParameters: V1TradingSolanaOrdersIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1TradingSolanaOrdersIdGet200Response> {
         const response = await this.v1TradingSolanaOrdersIdGetRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -236,17 +348,17 @@ export class TradingApi extends runtime.BaseAPI {
     /**
      * What the wallet signs for an order
      */
-    async v1TradingSolanaOrdersIdPreparePostRaw(requestParameters: V1TradingSolanaOrdersIdPreparePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any | null; }>> {
+    async v1TradingSolanaOrdersIdPreparePostRaw(requestParameters: V1TradingSolanaOrdersIdPreparePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1TradingSolanaOrdersIdPreparePost200Response>> {
         const requestOptions = await this.v1TradingSolanaOrdersIdPreparePostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse<any>(response);
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1TradingSolanaOrdersIdPreparePost200ResponseFromJSON(jsonValue));
     }
 
     /**
      * What the wallet signs for an order
      */
-    async v1TradingSolanaOrdersIdPreparePost(requestParameters: V1TradingSolanaOrdersIdPreparePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any | null; }> {
+    async v1TradingSolanaOrdersIdPreparePost(requestParameters: V1TradingSolanaOrdersIdPreparePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1TradingSolanaOrdersIdPreparePost200Response> {
         const response = await this.v1TradingSolanaOrdersIdPreparePostRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -254,7 +366,7 @@ export class TradingApi extends runtime.BaseAPI {
     /**
      * Creates request options for v1TradingSolanaOrdersIdSubmitPost without sending the request
      */
-    async v1TradingSolanaOrdersIdSubmitPostRequestOpts(requestParameters: V1TradingSolanaOrdersIdSubmitPostRequest): Promise<runtime.RequestOpts> {
+    async v1TradingSolanaOrdersIdSubmitPostRequestOpts(requestParameters: V1TradingSolanaOrdersIdSubmitPostOperationRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['id'] == null) {
             throw new runtime.RequiredError(
                 'id',
@@ -265,6 +377,8 @@ export class TradingApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
@@ -283,23 +397,24 @@ export class TradingApi extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
+            body: V1TradingSolanaOrdersIdSubmitPostRequestToJSON(requestParameters['v1TradingSolanaOrdersIdSubmitPostRequest']),
         };
     }
 
     /**
      * Submit an order\'s signature(s)
      */
-    async v1TradingSolanaOrdersIdSubmitPostRaw(requestParameters: V1TradingSolanaOrdersIdSubmitPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any | null; }>> {
+    async v1TradingSolanaOrdersIdSubmitPostRaw(requestParameters: V1TradingSolanaOrdersIdSubmitPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1TradingSolanaOrdersIdSubmitPost200Response>> {
         const requestOptions = await this.v1TradingSolanaOrdersIdSubmitPostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse<any>(response);
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1TradingSolanaOrdersIdSubmitPost200ResponseFromJSON(jsonValue));
     }
 
     /**
      * Submit an order\'s signature(s)
      */
-    async v1TradingSolanaOrdersIdSubmitPost(requestParameters: V1TradingSolanaOrdersIdSubmitPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any | null; }> {
+    async v1TradingSolanaOrdersIdSubmitPost(requestParameters: V1TradingSolanaOrdersIdSubmitPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1TradingSolanaOrdersIdSubmitPost200Response> {
         const response = await this.v1TradingSolanaOrdersIdSubmitPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -307,10 +422,19 @@ export class TradingApi extends runtime.BaseAPI {
     /**
      * Creates request options for v1TradingSolanaOrdersQuotePost without sending the request
      */
-    async v1TradingSolanaOrdersQuotePostRequestOpts(): Promise<runtime.RequestOpts> {
+    async v1TradingSolanaOrdersQuotePostRequestOpts(requestParameters: V1TradingSolanaOrdersQuotePostOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['v1TradingSolanaOrdersQuotePostRequest'] == null) {
+            throw new runtime.RequiredError(
+                'v1TradingSolanaOrdersQuotePostRequest',
+                'Required parameter "v1TradingSolanaOrdersQuotePostRequest" was null or undefined when calling v1TradingSolanaOrdersQuotePost().'
+            );
+        }
+
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
@@ -328,25 +452,35 @@ export class TradingApi extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
+            body: V1TradingSolanaOrdersQuotePostRequestToJSON(requestParameters['v1TradingSolanaOrdersQuotePostRequest']),
         };
     }
 
     /**
      * Quote an EURe ↔ Solana stock order
      */
-    async v1TradingSolanaOrdersQuotePostRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any | null; }>> {
-        const requestOptions = await this.v1TradingSolanaOrdersQuotePostRequestOpts();
+    async v1TradingSolanaOrdersQuotePostRaw(requestParameters: V1TradingSolanaOrdersQuotePostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1TradingSolanaOrdersQuotePost200Response>> {
+        const requestOptions = await this.v1TradingSolanaOrdersQuotePostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse<any>(response);
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1TradingSolanaOrdersQuotePost200ResponseFromJSON(jsonValue));
     }
 
     /**
      * Quote an EURe ↔ Solana stock order
      */
-    async v1TradingSolanaOrdersQuotePost(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any | null; }> {
-        const response = await this.v1TradingSolanaOrdersQuotePostRaw(initOverrides);
+    async v1TradingSolanaOrdersQuotePost(requestParameters: V1TradingSolanaOrdersQuotePostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1TradingSolanaOrdersQuotePost200Response> {
+        const response = await this.v1TradingSolanaOrdersQuotePostRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
 }
+
+/**
+ * @export
+ */
+export const V1TradingSolanaAssetsGetIsTestnetEnum = {
+    True: 'true',
+    False: 'false',
+} as const;
+export type V1TradingSolanaAssetsGetIsTestnetEnum = typeof V1TradingSolanaAssetsGetIsTestnetEnum[keyof typeof V1TradingSolanaAssetsGetIsTestnetEnum];

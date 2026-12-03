@@ -2,8 +2,9 @@
  * Solana MPC wallets and stock orders, typed (docs.aureahub.com › Solana MPC Wallets).
  *
  * A Solana MPC wallet is an Ed25519 key split 2-of-3 between the user's device, the user's backup and the platform
- * (FROST, RFC 9591): the device and the platform sign together, the key is never whole. The OpenAPI document gives
- * these routes no request bodies and untyped answers, so this module types them by hand:
+ * (FROST, RFC 9591): the device and the platform sign together, the key is never whole. The OpenAPI document types
+ * these routes (aurea.mpc / aurea.trading are generated from it); this module adds friendlier names, the intent
+ * helper and the typed refusals:
  *
  *   const user = aurea.withAccessToken(accessToken);
  *   const status = await user.solanaMpc.status({ isTestnet: true });          // nextStep: create_wallet | back_up | ready
@@ -85,6 +86,8 @@ export interface SolanaMpcStatus {
   /** The user's EVM MPC wallet, whose approval key the Solana wallet shares. */
   evmWalletId: string | null;
   upgrade: { state: SolanaUpgradeState; attempts: number; updatedAt: string } | null;
+  /** The recovery window of a BACKUP+AUREA signature, when one is open: from when the platform serves it. */
+  recovery?: { opensAt: string; open: boolean } | null;
   nextStep: "create_wallet" | "back_up" | "ready" | "unavailable";
 }
 
@@ -187,12 +190,33 @@ export interface SolanaOrderFee {
   [key: string]: unknown;
 }
 
+/** Where the money went back. `provider` is always "route" (the order's route), never a provider's name. */
 export interface SolanaOrderRefund {
   chain: "gnosis" | "solana";
   address: string;
   token?: string;
   amount?: DecimalString;
+  txHash?: string;
+  provider?: "route";
   [key: string]: unknown;
+}
+
+/** What an order's amounts are in: a buy pays EURe wei and gets the stock's raw units, a sell the reverse. */
+export interface SolanaOrderUnits {
+  /** The stock: display units = raw × multiplier ÷ 10^decimals (null when unknown). */
+  asset: { decimals: number; multiplier: string } | null;
+  eure: { decimals: number };
+  amountIn: "eure" | "asset";
+  out: "eure" | "asset";
+}
+
+/** A refunded sell only: the body of quote() that sells the refunded USDC back to EURe. */
+export interface SolanaOrderRetry {
+  side: "sell";
+  /** The USDC mint. */
+  asset: SolanaAddress;
+  amountIn: DecimalString;
+  isTestnet?: boolean;
 }
 
 /** An order as every order route answers it. */
@@ -218,17 +242,40 @@ export interface SolanaOrder {
   updatedAt: string;
   deliveredAt: string | null;
   nextStep: SolanaOrderNextStep;
+  units?: SolanaOrderUnits;
+  /** A refunded sell (nextStep retry_sale): pass it to quote() to sell the refunded USDC back to EURe. */
+  retry?: SolanaOrderRetry;
 }
 
-/** POST /v1/trading/solana/orders/quote */
-export interface SolanaOrderQuoteRequest {
+interface SolanaOrderQuoteBase {
   side: "buy" | "sell";
+  /** The stock's mint (assets()); on a sell, the USDC mint sells USDC back to EURe (a refunded sell's `retry`). */
   asset: SolanaAddress;
-  /** Base units, a decimal string without leading zeros. */
-  amountIn: DecimalString;
   isTestnet?: boolean;
   /** 8 to 128 characters: a repeat with the same key answers the same order. */
   idempotencyKey?: string;
+}
+
+/**
+ * POST /v1/trading/solana/orders/quote: exactly one of amountIn (smallest units: EURe wei on a buy, stock or USDC
+ * units on a sell) and amountInDisplay (a sell only, in the units the wallet shows: raw × multiplier ÷ 10^decimals).
+ */
+export type SolanaOrderQuoteRequest =
+  | (SolanaOrderQuoteBase & { amountIn: DecimalString; amountInDisplay?: never })
+  | (SolanaOrderQuoteBase & { side: "sell"; amountInDisplay: string; amountIn?: never });
+
+/** GET /v1/trading/solana/assets: a stock an order may trade (mainnet only: empty on a test network). */
+export interface SolanaAsset {
+  symbol: string;
+  /** The underlying: the company, the index, the metal. */
+  name: string;
+  category: "stock" | "index_fund" | "commodity";
+  mint: SolanaAddress;
+  decimals: number;
+  /** The scaled amount multiplier in force (a holder owns raw × multiplier); null when the chain could not be read. */
+  multiplier: string | null;
+  /** Whether decimals and multiplier come from the chain. */
+  read: boolean;
 }
 
 /** A buy: the EVM transactions the user's EVM MPC wallet signs, in order (POST /v1/mpc/wallets/{walletId}/sign/start). */
@@ -273,6 +320,15 @@ export const SOLANA_ERROR_STATUS = {
   SOLANA_MPC_NEEDS_EVM_WALLET: 400,
   SOLANA_MPC_NOT_FROST: 409,
   SOLANA_CLUSTER_MISMATCH: 400,
+  /** committee is neither ["DEVICE","AUREA"] nor ["BACKUP","AUREA"]. */
+  SOLANA_MPC_COMMITTEE: 422,
+  /** wireVersion must be 2 (422 on the Solana routes; 409 on a Solana wallet's backup proof). */
+  SOLANA_MPC_WIRE_V2_REQUIRED: 422,
+  /** A Solana MPC wallet signs with the platform's co-signer, not a tenant's own. */
+  SOLANA_MPC_TENANT_COSIGNER: 409,
+  /** POST /v1/mpc/wallets/{walletId}/sign/start was called for a Solana MPC wallet: use startSign(). Coded only
+   *  once stable error codes are on for the tenant (Errors & Codes); before, the same 409 without details.code. */
+  SOLANA_MPC_USE_SOLANA_ROUTE: 409,
   /** The signing policy refused the message: details.reason and details.reasons. */
   SOLANA_POLICY_REFUSED: 403,
   SOLANA_FEE_PAYER_UNAVAILABLE: 503,
@@ -292,6 +348,8 @@ export const SOLANA_ERROR_STATUS = {
   SOLANA_ORDER_EXPIRED: 409,
   SOLANA_ORDER_TX_MISMATCH: 422,
   SOLANA_ORDER_SIGNATURE_INVALID: 422,
+  /** A buy: the EVM wallet's gas could not be topped up; try again later. */
+  XDAI_TOPUP_REFUSED: 409,
 } as const;
 export type SolanaErrorCode = keyof typeof SOLANA_ERROR_STATUS;
 
@@ -498,6 +556,15 @@ export class SolanaOrdersClient {
 
   get(orderId: string, options: CallOptions = {}): Promise<SolanaOrder> {
     return this.api.request("GET", `/v1/trading/solana/orders/${encodeURIComponent(orderId)}`, options);
+  }
+
+  /** The stocks an order may trade, with their mint, decimals and multiplier (mainnet only: empty on a test network). */
+  async assets(query: { isTestnet?: boolean } = {}, options: CallOptions = {}): Promise<SolanaAsset[]> {
+    const answer = await this.api.request<{ assets: SolanaAsset[] }>("GET", "/v1/trading/solana/assets", {
+      ...options,
+      query: query.isTestnet === undefined ? undefined : { isTestnet: String(query.isTestnet) },
+    });
+    return answer?.assets ?? [];
   }
 
   /** The user's latest 50 orders, newest first. */

@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { V1SwapApprovePost200ResponseSignIntent } from './V1SwapApprovePost200ResponseSignIntent';
+import {
+    V1SwapApprovePost200ResponseSignIntentFromJSON,
+    V1SwapApprovePost200ResponseSignIntentFromJSONTyped,
+    V1SwapApprovePost200ResponseSignIntentToJSON,
+    V1SwapApprovePost200ResponseSignIntentToJSONTyped,
+} from './V1SwapApprovePost200ResponseSignIntent';
+
 /**
  * 
  * @export
@@ -115,6 +123,10 @@ export interface V1SwapExecuteGaslessPost200Response {
      * 
      */
     expiresAt?: string | null;
+    /**
+     * 
+     */
+    signIntent?: V1SwapApprovePost200ResponseSignIntent;
 }
 
 
@@ -186,6 +198,7 @@ export function V1SwapExecuteGaslessPost200ResponseFromJSONTyped(json: any, igno
         'maxPriorityFeePerGas': json['maxPriorityFeePerGas'] === undefined ? undefined : json['maxPriorityFeePerGas'] === null ? null : json['maxPriorityFeePerGas'],
         'gasLimit': json['gasLimit'] === undefined ? undefined : json['gasLimit'] === null ? null : json['gasLimit'],
         'expiresAt': json['expiresAt'] === undefined ? undefined : json['expiresAt'] === null ? null : json['expiresAt'],
+        'signIntent': json['signIntent'] == null ? undefined : V1SwapApprovePost200ResponseSignIntentFromJSON(json['signIntent']),
     };
 }
 
@@ -224,6 +237,7 @@ export function V1SwapExecuteGaslessPost200ResponseToJSONTyped(value?: V1SwapExe
         'maxPriorityFeePerGas': value['maxPriorityFeePerGas'],
         'gasLimit': value['gasLimit'],
         'expiresAt': value['expiresAt'],
+        'signIntent': V1SwapApprovePost200ResponseSignIntentToJSON(value['signIntent']),
     };
 }
 

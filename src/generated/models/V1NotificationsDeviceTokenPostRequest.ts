@@ -32,6 +32,10 @@ export interface V1NotificationsDeviceTokenPostRequest {
      * Device platform
      */
     platform: V1NotificationsDeviceTokenPostRequestPlatformEnum;
+    /**
+     * The language of this device's pushes. Omitted: the one it had; English for a new device.
+     */
+    locale?: V1NotificationsDeviceTokenPostRequestLocaleEnum;
 }
 
 
@@ -44,6 +48,15 @@ export const V1NotificationsDeviceTokenPostRequestPlatformEnum = {
     Web: 'web',
 } as const;
 export type V1NotificationsDeviceTokenPostRequestPlatformEnum = typeof V1NotificationsDeviceTokenPostRequestPlatformEnum[keyof typeof V1NotificationsDeviceTokenPostRequestPlatformEnum];
+
+/**
+ * @export
+ */
+export const V1NotificationsDeviceTokenPostRequestLocaleEnum = {
+    En: 'en',
+    It: 'it',
+} as const;
+export type V1NotificationsDeviceTokenPostRequestLocaleEnum = typeof V1NotificationsDeviceTokenPostRequestLocaleEnum[keyof typeof V1NotificationsDeviceTokenPostRequestLocaleEnum];
 
 
 /**
@@ -67,6 +80,7 @@ export function V1NotificationsDeviceTokenPostRequestFromJSONTyped(json: any, ig
         'pushToken': json['pushToken'] == null ? undefined : json['pushToken'],
         'fcmToken': json['fcmToken'] == null ? undefined : json['fcmToken'],
         'platform': json['platform'],
+        'locale': json['locale'] == null ? undefined : json['locale'],
     };
 }
 
@@ -84,6 +98,7 @@ export function V1NotificationsDeviceTokenPostRequestToJSONTyped(value?: V1Notif
         'pushToken': value['pushToken'],
         'fcmToken': value['fcmToken'],
         'platform': value['platform'],
+        'locale': value['locale'],
     };
 }
 

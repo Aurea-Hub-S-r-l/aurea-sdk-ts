@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { V1RampBankCustomerWalletsPost200ResponseSignIntent } from './V1RampBankCustomerWalletsPost200ResponseSignIntent';
+import {
+    V1RampBankCustomerWalletsPost200ResponseSignIntentFromJSON,
+    V1RampBankCustomerWalletsPost200ResponseSignIntentFromJSONTyped,
+    V1RampBankCustomerWalletsPost200ResponseSignIntentToJSON,
+    V1RampBankCustomerWalletsPost200ResponseSignIntentToJSONTyped,
+} from './V1RampBankCustomerWalletsPost200ResponseSignIntent';
+
 /**
  * 
  * @export
@@ -35,6 +43,10 @@ export interface V1DappsSignPersonalMessagePost200Response {
      * Echo of the input message
      */
     message?: string;
+    /**
+     * 
+     */
+    signIntent?: V1RampBankCustomerWalletsPost200ResponseSignIntent;
 }
 
 /**
@@ -58,6 +70,7 @@ export function V1DappsSignPersonalMessagePost200ResponseFromJSONTyped(json: any
         'requiresClientSigning': json['requiresClientSigning'] == null ? undefined : json['requiresClientSigning'],
         'messageHash': json['messageHash'] == null ? undefined : json['messageHash'],
         'message': json['message'] == null ? undefined : json['message'],
+        'signIntent': json['signIntent'] == null ? undefined : V1RampBankCustomerWalletsPost200ResponseSignIntentFromJSON(json['signIntent']),
     };
 }
 
@@ -76,6 +89,7 @@ export function V1DappsSignPersonalMessagePost200ResponseToJSONTyped(value?: V1D
         'requiresClientSigning': value['requiresClientSigning'],
         'messageHash': value['messageHash'],
         'message': value['message'],
+        'signIntent': V1RampBankCustomerWalletsPost200ResponseSignIntentToJSON(value['signIntent']),
     };
 }
 

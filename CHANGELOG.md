@@ -2,26 +2,50 @@
 
 ## 0.5.0 — unreleased — Solana MPC wallets and stock orders
 
-Generated from the 0.4.1 document plus the nine routes of Solana MPC wallets and stock orders, as the API's next
-release documents them (594 routes, was 585). Nothing is removed and no call changes shape. These routes answer 404
-`SOLANA_MPC_OFF` / `SOLANA_TRADING_OFF` until they are turned on for your tenant (on request: help@aureahub.com).
+Generated from the production OpenAPI document of 3 December 2026 (sha256 `77a50129…09e0`), which now types the Solana
+routes' bodies and answers. 595 routes (was 585): the ten routes of Solana MPC wallets and stock orders are new.
+Nothing is removed. The Solana routes answer 404 `SOLANA_MPC_OFF` / `SOLANA_TRADING_OFF` until they are turned on for
+your tenant (on request: help@aureahub.com).
 
 ### Added
 - `aurea.solanaMpc` (typed): `status()` (`GET /v1/mpc/solana/status`), `startDkg()` (`POST
   /v1/mpc/solana/wallets/dkg/start`: a 2-of-3 Ed25519 key, device, backup and platform), `startSign()` (`POST
-  /v1/mpc/solana/wallets/{walletId}/sign/start`, intent kind `solana`). Types `SolanaMpcStatus`, `SolanaMpcWallet`
-  (`curve: "ed25519"`, `scheme: "frost"`), `SolanaDkgStartRequest`/`Response`, `SolanaSignStartRequest`/`Response`,
-  `SolanaIntent`, `SolanaApproval`, `SolanaApprovalKey`, `SolanaCommittee`.
+  /v1/mpc/solana/wallets/{walletId}/sign/start`, intent kind `solana`). Types `SolanaMpcStatus` (with the open
+  recovery window, `recovery`), `SolanaMpcWallet` (`curve: "ed25519"`, `scheme: "frost"`),
+  `SolanaDkgStartRequest`/`Response`, `SolanaSignStartRequest`/`Response`, `SolanaIntent`, `SolanaApproval`,
+  `SolanaApprovalKey`, `SolanaCommittee`.
 - The intent helper: `buildSolanaIntent({ message, cluster, lookupTables?, order? })` answers the intent and
   `msgHashHex`, checked as the API checks them; `solanaMessageDigest()` (SHA-256 of the message, the `digest`
   `startSign` answers) and `solanaApprovalChallenge(walletId, message)` (what the user's approval key signs), tested
   against the signing service's golden vectors.
-- `aurea.solanaOrders` (typed): `quote()`, `prepare()`, `submit()`, `cancel()`, `get()`, `list()` on
-  `/v1/trading/solana/orders`. Types `SolanaOrder` (state, `nextStep`, legs, fee, refund), `SolanaOrderPrepared` (a
-  sale's Solana message or a purchase's EVM transactions), `SolanaOrderQuoteRequest`, `SolanaOrderSubmitRequest`.
-- Error codes: `SOLANA_ERROR_STATUS`, `SolanaErrorCode`, `isSolanaError()`, `solanaPolicyReasons()`.
-- The generated `aurea.trading` class and five `aurea.mpc` methods for the same routes (untyped answers: prefer the
-  typed clients above).
+- `aurea.solanaOrders` (typed): `assets()` (`GET /v1/trading/solana/assets`: the stocks an order may trade, with mint,
+  decimals and multiplier; empty on a test network), `quote()`, `prepare()`, `submit()`, `cancel()`, `get()`, `list()`
+  on `/v1/trading/solana/orders`. Types `SolanaAsset`, `SolanaOrder` (state, `nextStep`, legs, fee, refund, `units`,
+  and on a refunded sale `retry`: the `quote()` body that sells the refunded USDC back to EURe), `SolanaOrderRefund`
+  (`provider` is always `"route"`), `SolanaOrderUnits`, `SolanaOrderRetry`, `SolanaOrderPrepared` (a sale's Solana
+  message or a purchase's EVM transactions), `SolanaOrderQuoteRequest` (exactly one of `amountIn` and, on a sale,
+  `amountInDisplay` in the units the wallet shows), `SolanaOrderSubmitRequest`.
+- Error codes: `SOLANA_ERROR_STATUS` (with `SOLANA_MPC_COMMITTEE`, `SOLANA_MPC_WIRE_V2_REQUIRED`,
+  `SOLANA_MPC_TENANT_COSIGNER`, `SOLANA_MPC_USE_SOLANA_ROUTE` — coded once stable error codes are on for your tenant —
+  and `XDAI_TOPUP_REFUSED`), `SolanaErrorCode`, `isSolanaError()`, `solanaPolicyReasons()`.
+- The generated `aurea.trading` class and five `aurea.mpc` methods for the same routes, now with typed models
+  (`V1MpcSolana*`, `V1TradingSolana*`).
+- From the same document, on routes the SDK already had: `signIntent` (the transaction to sign, as an intent) on the
+  answers that prepare one (swaps, Earn, Lending, tokenized assets, transactions, bank ramp wallet links,
+  personal-message signing, agent mandates); `networkFee` on Lending's supply preparation and the swap approval;
+  `fromAmountUSD`, `toAmountUSD`, `priceImpact` on a swap quote; `chain` on a wallet's maximum spendable amount;
+  the webhook event type `remittance.payout.action_required`; `rejectionReason` on address book entries and an optional `reason` when rejecting one; `curve` and `mpcScheme` on a
+  tenant's wallets; `locale` on a device's push token; `kind` and `data` on inbox notifications; the quorum action
+  `solana.order.resolve` (a new value: an exhaustive `switch` on the action needs a case for it); the descriptions of
+  the generated calls and models, as the API documents them today.
+
+### Changed
+- The generated Solana methods take typed bodies: `v1MpcSolanaWalletsDkgStartPost({ v1MpcSolanaWalletsDkgStartPostRequest })`
+  and the sign/start and order request types are now `…PostOperationRequest` (the body's model keeps the `…PostRequest`
+  name). The typed clients above are unchanged.
+- Rejecting an address book entry takes a body: its request type is now
+  `V1AddressBookEntriesEntryIdRejectPostOperationRequest` (`{ entryId, v1AddressBookEntriesEntryIdRejectPostRequest? }`);
+  `V1AddressBookEntriesEntryIdRejectPostRequest` is the body's model. A call that passed `{ entryId }` is unchanged.
 
 ## 0.4.1 — 21 November 2026 — the profile's fields
 

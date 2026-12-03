@@ -24,9 +24,13 @@ export interface V1NotificationsInboxGet200ResponseNotificationsInner {
      */
     id?: string | null;
     /**
-     * Aurea's id of the deposit that paid for it: the deposit the transaction names by the bank ramp's deposit id or, for an on-ramp's on-chain delivery, which names none, the deposit of another transaction of the same rule execution. null when Aurea has none.
+     * 
      */
     campaignId?: string | null;
+    /**
+     * What the item is: a campaign, or a money movement.
+     */
+    kind?: V1NotificationsInboxGet200ResponseNotificationsInnerKindEnum;
     /**
      * 
      */
@@ -40,6 +44,10 @@ export interface V1NotificationsInboxGet200ResponseNotificationsInner {
      */
     deepLinkScreen?: string | null;
     /**
+     * A transaction item's details, as its push carries them (all strings): type, category, kind, status, transactionId (when there is a transaction row), reference, amount, tokenSymbol, toAmount and toTokenSymbol (a swap's or a trade's other leg), screen. null for a campaign.
+     */
+    data?: { [key: string]: string | null; } | null;
+    /**
      * 
      */
     isRead?: boolean;
@@ -48,6 +56,17 @@ export interface V1NotificationsInboxGet200ResponseNotificationsInner {
      */
     createdAt?: Date;
 }
+
+
+/**
+ * @export
+ */
+export const V1NotificationsInboxGet200ResponseNotificationsInnerKindEnum = {
+    Campaign: 'campaign',
+    Transaction: 'transaction',
+} as const;
+export type V1NotificationsInboxGet200ResponseNotificationsInnerKindEnum = typeof V1NotificationsInboxGet200ResponseNotificationsInnerKindEnum[keyof typeof V1NotificationsInboxGet200ResponseNotificationsInnerKindEnum];
+
 
 /**
  * Check if a given object implements the V1NotificationsInboxGet200ResponseNotificationsInner interface.
@@ -68,9 +87,11 @@ export function V1NotificationsInboxGet200ResponseNotificationsInnerFromJSONType
         
         'id': json['id'] === undefined ? undefined : json['id'] === null ? null : json['id'],
         'campaignId': json['campaign_id'] === undefined ? undefined : json['campaign_id'] === null ? null : json['campaign_id'],
+        'kind': json['kind'] == null ? undefined : json['kind'],
         'title': json['title'] === undefined ? undefined : json['title'] === null ? null : json['title'],
         'body': json['body'] === undefined ? undefined : json['body'] === null ? null : json['body'],
         'deepLinkScreen': json['deep_link_screen'] === undefined ? undefined : json['deep_link_screen'] === null ? null : json['deep_link_screen'],
+        'data': json['data'] === undefined ? undefined : json['data'] === null ? null : json['data'],
         'isRead': json['is_read'] == null ? undefined : json['is_read'],
         'createdAt': json['created_at'] == null ? undefined : (parseDateTime(json['created_at'])),
     };
@@ -89,9 +110,11 @@ export function V1NotificationsInboxGet200ResponseNotificationsInnerToJSONTyped(
         
         'id': value['id'],
         'campaign_id': value['campaignId'],
+        'kind': value['kind'],
         'title': value['title'],
         'body': value['body'],
         'deep_link_screen': value['deepLinkScreen'],
+        'data': value['data'],
         'is_read': value['isRead'],
         'created_at': value['createdAt'] == null ? value['createdAt'] : serializeDateTime(value['createdAt']),
     };

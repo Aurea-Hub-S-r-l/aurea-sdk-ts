@@ -34,6 +34,11 @@ import {
     V1AddressBookEntriesEntryIdProofVerifyPostRequestToJSON,
 } from '../models/V1AddressBookEntriesEntryIdProofVerifyPostRequest';
 import {
+    type V1AddressBookEntriesEntryIdRejectPostRequest,
+    V1AddressBookEntriesEntryIdRejectPostRequestFromJSON,
+    V1AddressBookEntriesEntryIdRejectPostRequestToJSON,
+} from '../models/V1AddressBookEntriesEntryIdRejectPostRequest';
+import {
     type V1AddressBookEntriesGet200Response,
     V1AddressBookEntriesGet200ResponseFromJSON,
     V1AddressBookEntriesGet200ResponseToJSON,
@@ -129,11 +134,15 @@ export interface V1AddressBookEntriesEntryIdProofVerifyPostOperationRequest {
     v1AddressBookEntriesEntryIdProofVerifyPostRequest: V1AddressBookEntriesEntryIdProofVerifyPostRequest;
 }
 
-export interface V1AddressBookEntriesEntryIdRejectPostRequest {
+export interface V1AddressBookEntriesEntryIdRejectPostOperationRequest {
     /**
      * 
      */
     entryId: string;
+    /**
+     * 
+     */
+    v1AddressBookEntriesEntryIdRejectPostRequest?: V1AddressBookEntriesEntryIdRejectPostRequest;
 }
 
 export interface V1AddressBookEntriesGetRequest {
@@ -573,7 +582,7 @@ export class AddressBookApi extends runtime.BaseAPI {
     /**
      * Creates request options for v1AddressBookEntriesEntryIdRejectPost without sending the request
      */
-    async v1AddressBookEntriesEntryIdRejectPostRequestOpts(requestParameters: V1AddressBookEntriesEntryIdRejectPostRequest): Promise<runtime.RequestOpts> {
+    async v1AddressBookEntriesEntryIdRejectPostRequestOpts(requestParameters: V1AddressBookEntriesEntryIdRejectPostOperationRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['entryId'] == null) {
             throw new runtime.RequiredError(
                 'entryId',
@@ -584,6 +593,8 @@ export class AddressBookApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
@@ -602,6 +613,7 @@ export class AddressBookApi extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
+            body: V1AddressBookEntriesEntryIdRejectPostRequestToJSON(requestParameters['v1AddressBookEntriesEntryIdRejectPostRequest']),
         };
     }
 
@@ -609,7 +621,7 @@ export class AddressBookApi extends runtime.BaseAPI {
      * pending_approval → rejected (final); cooling → removed (final): the entry is withdrawn before it is active, as DELETE removes it. An active entry is removed with DELETE (409 ADDRESS_BOOK_ENTRY_NOT_PENDING). On the caller\'s own tenant.
      * Reject an address book entry
      */
-    async v1AddressBookEntriesEntryIdRejectPostRaw(requestParameters: V1AddressBookEntriesEntryIdRejectPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AddressBookEntriesPost201Response>> {
+    async v1AddressBookEntriesEntryIdRejectPostRaw(requestParameters: V1AddressBookEntriesEntryIdRejectPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AddressBookEntriesPost201Response>> {
         const requestOptions = await this.v1AddressBookEntriesEntryIdRejectPostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
@@ -620,7 +632,7 @@ export class AddressBookApi extends runtime.BaseAPI {
      * pending_approval → rejected (final); cooling → removed (final): the entry is withdrawn before it is active, as DELETE removes it. An active entry is removed with DELETE (409 ADDRESS_BOOK_ENTRY_NOT_PENDING). On the caller\'s own tenant.
      * Reject an address book entry
      */
-    async v1AddressBookEntriesEntryIdRejectPost(requestParameters: V1AddressBookEntriesEntryIdRejectPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AddressBookEntriesPost201Response> {
+    async v1AddressBookEntriesEntryIdRejectPost(requestParameters: V1AddressBookEntriesEntryIdRejectPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AddressBookEntriesPost201Response> {
         const response = await this.v1AddressBookEntriesEntryIdRejectPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
