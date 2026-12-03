@@ -5,8 +5,8 @@
 Generated from the production OpenAPI document of 3 December 2026 (sha256 `77a50129…09e0`), which now types the Solana
 routes' bodies and answers, with the operations docs.aureahub.com documents on 3 December 2026. 642 routes (was 585):
 the ten routes of Solana MPC wallets and stock orders and the routes the docs added since 0.4.1 are new (below). The
-card program's calls move to the neutral paths the docs document (Changed, below); nothing else is removed. The Solana
-routes answer 404 `SOLANA_MPC_OFF` / `SOLANA_TRADING_OFF` until they are turned on for your tenant (on request:
+card program's calls move to the neutral paths the docs document, its 0.4.x names kept as deprecated (below); nothing
+is removed. The Solana routes answer 404 `SOLANA_MPC_OFF` / `SOLANA_TRADING_OFF` until they are turned on for your tenant (on request:
 help@aureahub.com).
 
 ### Added
@@ -67,11 +67,14 @@ help@aureahub.com).
 - Rejecting an address book entry takes a body: its request type is now
   `V1AddressBookEntriesEntryIdRejectPostOperationRequest` (`{ entryId, v1AddressBookEntriesEntryIdRejectPostRequest? }`);
   `V1AddressBookEntriesEntryIdRejectPostRequest` is the body's model. A call that passed `{ entryId }` is unchanged.
-- The card program (`aurea.cardProgram`) calls the neutral paths `/v1/card-program/…` the docs document (the older
-  paths still answer). Three calls are renamed and one is gone, with their models:
-  `v1CardProgramEurAccountLinkSafePost` → `v1CardProgramEurAccountLinkWalletPost`, `v1CardProgramSafeConfigGet` →
-  `v1CardProgramSmartAccountGet`, `v1CardProgramSafeDeployPost` → `v1CardProgramSmartAccountDeployPost`;
-  `v1CardProgramAuthNonceGet` is removed: sign in with the message `v1CardProgramAuthSignInMessageGet` builds.
+
+### Deprecated
+- The card program (`aurea.cardProgram`, `CardProgramApi`) calls the neutral paths `/v1/card-program/…` the docs
+  document. The four calls 0.4.x named after the older paths still work, deprecated, with their types and models:
+  `v1CardProgramEurAccountLinkSafePost` (use `v1CardProgramEurAccountLinkWalletPost`), `v1CardProgramSafeConfigGet`
+  (use `v1CardProgramSmartAccountGet`), `v1CardProgramSafeDeployPost` (use `v1CardProgramSmartAccountDeployPost`) call
+  the neutral routes; `v1CardProgramAuthNonceGet` still calls the older path, which the API still answers — sign in
+  with the message `v1CardProgramAuthSignInMessageGet` builds instead. Each has its `…Raw` and `…RequestOpts` twin.
 
 ## 0.4.1 — 21 November 2026 — the profile's fields
 

@@ -11,6 +11,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const index = fs.readFileSync(path.join(ROOT, "src/generated/apis/index.ts"), "utf8");
 const classes = [...index.matchAll(/export \* from '\.\/(\w+Api)';/g)].map((m) => m[1]).sort();
 if (!classes.length) throw new Error("no API class in src/generated/apis/index.ts");
+// Hand-written subclasses that replace a generated class (deprecated calls kept from an earlier version).
+const OVERRIDES = { CardProgramApi: "./card-program" };
 const prop = (cls) => {
   const base = cls.replace(/Api$/, "");
   return base[0].toLowerCase() + base.slice(1);
@@ -18,7 +20,8 @@ const prop = (cls) => {
 const lines = [
   "// Written by scripts/write-services.mjs from src/generated/apis: do not edit.",
   "import type { Configuration } from \"./generated/runtime\";",
-  `import { ${classes.join(", ")} } from "./generated/apis";`,
+  `import { ${classes.filter((c) => !OVERRIDES[c]).join(", ")} } from "./generated/apis";`,
+  ...classes.filter((c) => OVERRIDES[c]).map((c) => `import { ${c} } from "${OVERRIDES[c]}";`),
   "",
   "/** The generated API classes, one property each, created on first use. */",
   "export class Services {",
