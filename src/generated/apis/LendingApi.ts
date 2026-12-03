@@ -83,7 +83,7 @@ export interface V1LendingPositionsGetRequest {
     /**
      * 
      */
-    isTestnet?: string;
+    isTestnet?: string | null;
 }
 
 export interface V1LendingPrepareSupplyPostRequest {

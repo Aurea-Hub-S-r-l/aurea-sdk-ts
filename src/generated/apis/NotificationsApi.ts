@@ -53,6 +53,16 @@ import {
     V1NotificationsInboxUnreadCountGet200ResponseFromJSON,
     V1NotificationsInboxUnreadCountGet200ResponseToJSON,
 } from '../models/V1NotificationsInboxUnreadCountGet200Response';
+import {
+    type V1NotificationsPreferencesGet200Response,
+    V1NotificationsPreferencesGet200ResponseFromJSON,
+    V1NotificationsPreferencesGet200ResponseToJSON,
+} from '../models/V1NotificationsPreferencesGet200Response';
+import {
+    type V1NotificationsPreferencesPutRequest,
+    V1NotificationsPreferencesPutRequestFromJSON,
+    V1NotificationsPreferencesPutRequestToJSON,
+} from '../models/V1NotificationsPreferencesPutRequest';
 
 export interface V1NotificationsDeviceTokenDeleteOperationRequest {
     /**
@@ -84,6 +94,13 @@ export interface V1NotificationsInboxReadPatchOperationRequest {
      * 
      */
     v1NotificationsInboxReadPatchRequest?: V1NotificationsInboxReadPatchRequest;
+}
+
+export interface V1NotificationsPreferencesPutOperationRequest {
+    /**
+     * 
+     */
+    v1NotificationsPreferencesPutRequest?: V1NotificationsPreferencesPutRequest;
 }
 
 /**
@@ -341,6 +358,103 @@ export class NotificationsApi extends runtime.BaseAPI {
      */
     async v1NotificationsInboxUnreadCountGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1NotificationsInboxUnreadCountGet200Response> {
         const response = await this.v1NotificationsInboxUnreadCountGetRaw(initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1NotificationsPreferencesGet without sending the request
+     */
+    async v1NotificationsPreferencesGetRequestOpts(): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/notifications/preferences`;
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Both on until the user changes them. Security pushes are always sent.
+     * The user\'s push switches
+     */
+    async v1NotificationsPreferencesGetRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1NotificationsPreferencesGet200Response>> {
+        const requestOptions = await this.v1NotificationsPreferencesGetRequestOpts();
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1NotificationsPreferencesGet200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Both on until the user changes them. Security pushes are always sent.
+     * The user\'s push switches
+     */
+    async v1NotificationsPreferencesGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1NotificationsPreferencesGet200Response> {
+        const response = await this.v1NotificationsPreferencesGetRaw(initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1NotificationsPreferencesPut without sending the request
+     */
+    async v1NotificationsPreferencesPutRequestOpts(requestParameters: V1NotificationsPreferencesPutOperationRequest): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/notifications/preferences`;
+
+        return {
+            path: urlPath,
+            method: 'PUT',
+            headers: headerParameters,
+            query: queryParameters,
+            body: V1NotificationsPreferencesPutRequestToJSON(requestParameters['v1NotificationsPreferencesPutRequest']),
+        };
+    }
+
+    /**
+     * Name one or both; the other keeps its value. With `transactions` off, a money movement still writes its inbox item, without a push. Security pushes are not switchable.
+     * Change the user\'s push switches
+     */
+    async v1NotificationsPreferencesPutRaw(requestParameters: V1NotificationsPreferencesPutOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1NotificationsPreferencesGet200Response>> {
+        const requestOptions = await this.v1NotificationsPreferencesPutRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1NotificationsPreferencesGet200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Name one or both; the other keeps its value. With `transactions` off, a money movement still writes its inbox item, without a push. Security pushes are not switchable.
+     * Change the user\'s push switches
+     */
+    async v1NotificationsPreferencesPut(requestParameters: V1NotificationsPreferencesPutOperationRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1NotificationsPreferencesGet200Response> {
+        const response = await this.v1NotificationsPreferencesPutRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

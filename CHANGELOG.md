@@ -1,11 +1,13 @@
 # Changelog
 
-## 0.5.0 — unreleased — Solana MPC wallets and stock orders
+## 0.5.0 — 3 December 2026 — Solana MPC wallets and stock orders
 
 Generated from the production OpenAPI document of 3 December 2026 (sha256 `77a50129…09e0`), which now types the Solana
-routes' bodies and answers. 595 routes (was 585): the ten routes of Solana MPC wallets and stock orders are new.
-Nothing is removed. The Solana routes answer 404 `SOLANA_MPC_OFF` / `SOLANA_TRADING_OFF` until they are turned on for
-your tenant (on request: help@aureahub.com).
+routes' bodies and answers, with the operations docs.aureahub.com documents on 3 December 2026. 642 routes (was 585):
+the ten routes of Solana MPC wallets and stock orders and the routes the docs added since 0.4.1 are new (below). The
+card program's calls move to the neutral paths the docs document (Changed, below); nothing else is removed. The Solana
+routes answer 404 `SOLANA_MPC_OFF` / `SOLANA_TRADING_OFF` until they are turned on for your tenant (on request:
+help@aureahub.com).
 
 ### Added
 - `aurea.solanaMpc` (typed): `status()` (`GET /v1/mpc/solana/status`), `startDkg()` (`POST
@@ -38,6 +40,25 @@ your tenant (on request: help@aureahub.com).
   tenant's wallets; `locale` on a device's push token; `kind` and `data` on inbox notifications; the quorum action
   `solana.order.resolve` (a new value: an exhaustive `switch` on the action needs a case for it); the descriptions of
   the generated calls and models, as the API documents them today.
+- The routes docs.aureahub.com documents since 0.4.1, as generated calls:
+  - `aurea.mpc`: confirmations (`v1MpcWalletsWalletIdConfirmationsPost`, `…ConfirmationsIdGet`, `…IdAnswerPost`,
+    `…IdCancelPost`, `…IdEmailCodePost`, `v1MpcSessionsSessionIdConfirmationGet`) and their factors
+    (`v1MpcWalletsWalletIdConfirmFactorsGet`, `…TypePost`, `…TypeBeginPost`, `…TypeVerifyPost`, `…TypeDelete`); the
+    approval key's change (`v1MpcWalletsWalletIdApprovalKeyRebindGet`/`Post`, `…ActivatePost`, `…CancelPost`,
+    `…EmailCodePost`); the recovery window (`v1MpcWalletsWalletIdRecoveryGet`, `…RecoveryCancelPost`), the recovery
+    backup (`v1MpcWalletsWalletIdRecoveryBackupGet`/`Put`) and the successor wallet (`v1MpcWalletsWalletIdSuccessorPost`).
+  - `aurea.operations`: speed up, drop and replace a broadcast transaction (`v1OperationsIdPrepareSpeedUpPost`,
+    `…SpeedUpPost`, `…PrepareDropPost`, `…DropPost`, `…BroadcastReplacementPost`) and its delivery
+    (`v1OperationsIdDeliveryGet`).
+  - `aurea.transactions.v1TransactionsSimulatePost`: what a wallet is about to sign, with its expected effects and risk
+    flags. `aurea.swap`: gasless swaps with executor V3 (`v1SwapGaslessV3PreparePost`, `…BroadcastPost`).
+  - `aurea.notifications`: preferences (`v1NotificationsPreferencesGet`/`Put`). `aurea.wallets`: the move off a
+    custodial wallet (`v1WalletsCustodialMigrationGet`, `…WalletIdRetirePost`). `aurea.users.v1UsersIdReleaseUsernamePost`.
+  - `aurea.quorum`: the approver's passkey step-up (`v1QuorumStepUpPost`, `v1QuorumRequestsIdStepUpOptionsPost`).
+  - `aurea.agentPayments.v1AgentPaymentsAgentsIdConnectedAccountPost`.
+  - Tenant administration: credential rotation (`v1AdminTenantsIdCredentialRotationGet`, `…PreviousDelete`), a user's
+    email change and password reset (`v1AdminTenantsTenantIdUsersUserIdEmailChange*`, `…PasswordResetPost`), and the
+    wallet embed keys (`v1AdminTenantsIdWalletEmbedKeys*`).
 
 ### Changed
 - The generated Solana methods take typed bodies: `v1MpcSolanaWalletsDkgStartPost({ v1MpcSolanaWalletsDkgStartPostRequest })`
@@ -46,6 +67,11 @@ your tenant (on request: help@aureahub.com).
 - Rejecting an address book entry takes a body: its request type is now
   `V1AddressBookEntriesEntryIdRejectPostOperationRequest` (`{ entryId, v1AddressBookEntriesEntryIdRejectPostRequest? }`);
   `V1AddressBookEntriesEntryIdRejectPostRequest` is the body's model. A call that passed `{ entryId }` is unchanged.
+- The card program (`aurea.cardProgram`) calls the neutral paths `/v1/card-program/…` the docs document (the older
+  paths still answer). Three calls are renamed and one is gone, with their models:
+  `v1CardProgramEurAccountLinkSafePost` → `v1CardProgramEurAccountLinkWalletPost`, `v1CardProgramSafeConfigGet` →
+  `v1CardProgramSmartAccountGet`, `v1CardProgramSafeDeployPost` → `v1CardProgramSmartAccountDeployPost`;
+  `v1CardProgramAuthNonceGet` is removed: sign in with the message `v1CardProgramAuthSignInMessageGet` builds.
 
 ## 0.4.1 — 21 November 2026 — the profile's fields
 

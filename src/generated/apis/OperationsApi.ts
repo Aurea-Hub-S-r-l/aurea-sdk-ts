@@ -49,6 +49,16 @@ import {
     V1OperationsIdApprovalGet200ResponseToJSON,
 } from '../models/V1OperationsIdApprovalGet200Response';
 import {
+    type V1OperationsIdBroadcastReplacementPost409Response,
+    V1OperationsIdBroadcastReplacementPost409ResponseFromJSON,
+    V1OperationsIdBroadcastReplacementPost409ResponseToJSON,
+} from '../models/V1OperationsIdBroadcastReplacementPost409Response';
+import {
+    type V1OperationsIdBroadcastReplacementPostRequest,
+    V1OperationsIdBroadcastReplacementPostRequestFromJSON,
+    V1OperationsIdBroadcastReplacementPostRequestToJSON,
+} from '../models/V1OperationsIdBroadcastReplacementPostRequest';
+import {
     type V1OperationsIdCallbackGet200Response,
     V1OperationsIdCallbackGet200ResponseFromJSON,
     V1OperationsIdCallbackGet200ResponseToJSON,
@@ -69,10 +79,50 @@ import {
     V1OperationsIdCancelPost409ResponseToJSON,
 } from '../models/V1OperationsIdCancelPost409Response';
 import {
+    type V1OperationsIdDeliveryGet200Response,
+    V1OperationsIdDeliveryGet200ResponseFromJSON,
+    V1OperationsIdDeliveryGet200ResponseToJSON,
+} from '../models/V1OperationsIdDeliveryGet200Response';
+import {
+    type V1OperationsIdDropPost200Response,
+    V1OperationsIdDropPost200ResponseFromJSON,
+    V1OperationsIdDropPost200ResponseToJSON,
+} from '../models/V1OperationsIdDropPost200Response';
+import {
     type V1OperationsIdGet200Response,
     V1OperationsIdGet200ResponseFromJSON,
     V1OperationsIdGet200ResponseToJSON,
 } from '../models/V1OperationsIdGet200Response';
+import {
+    type V1OperationsIdPrepareDropPost200Response,
+    V1OperationsIdPrepareDropPost200ResponseFromJSON,
+    V1OperationsIdPrepareDropPost200ResponseToJSON,
+} from '../models/V1OperationsIdPrepareDropPost200Response';
+import {
+    type V1OperationsIdPrepareSpeedUpPost200Response,
+    V1OperationsIdPrepareSpeedUpPost200ResponseFromJSON,
+    V1OperationsIdPrepareSpeedUpPost200ResponseToJSON,
+} from '../models/V1OperationsIdPrepareSpeedUpPost200Response';
+import {
+    type V1OperationsIdPrepareSpeedUpPost409Response,
+    V1OperationsIdPrepareSpeedUpPost409ResponseFromJSON,
+    V1OperationsIdPrepareSpeedUpPost409ResponseToJSON,
+} from '../models/V1OperationsIdPrepareSpeedUpPost409Response';
+import {
+    type V1OperationsIdSpeedUpPost200Response,
+    V1OperationsIdSpeedUpPost200ResponseFromJSON,
+    V1OperationsIdSpeedUpPost200ResponseToJSON,
+} from '../models/V1OperationsIdSpeedUpPost200Response';
+import {
+    type V1OperationsIdSpeedUpPost403Response,
+    V1OperationsIdSpeedUpPost403ResponseFromJSON,
+    V1OperationsIdSpeedUpPost403ResponseToJSON,
+} from '../models/V1OperationsIdSpeedUpPost403Response';
+import {
+    type V1OperationsIdSpeedUpPost409Response,
+    V1OperationsIdSpeedUpPost409ResponseFromJSON,
+    V1OperationsIdSpeedUpPost409ResponseToJSON,
+} from '../models/V1OperationsIdSpeedUpPost409Response';
 import {
     type V1OperationsSigningChecksCheckIdGet200Response,
     V1OperationsSigningChecksCheckIdGet200ResponseFromJSON,
@@ -168,6 +218,21 @@ export interface V1OperationsIdApprovalGetRequest {
     id: string;
 }
 
+export interface V1OperationsIdBroadcastReplacementPostOperationRequest {
+    /**
+     * 
+     */
+    id: string;
+    /**
+     * 
+     */
+    v1OperationsIdBroadcastReplacementPostRequest: V1OperationsIdBroadcastReplacementPostRequest;
+    /**
+     * Optional (required for institutional tenants). Up to 255 letters, digits, - or _. Sending the same key again with the same request answers with the first answer instead of running it again, and the response carries idempotency-replayed: true. The same key with a different request, or while the first call is still running, answers 409 with details.code IDEMPOTENCY_KEY_REUSED or IDEMPOTENCY_IN_PROGRESS; after a first call that may have taken effect without answering, 409 IDEMPOTENCY_OUTCOME_UNKNOWN (it is never run again: check the operation, then use a new key). A key that is not one answers 400 IDEMPOTENCY_KEY_INVALID. A request without the header behaves as it always has. Keys last 24 hours.
+     */
+    idempotencyKey?: string;
+}
+
 export interface V1OperationsIdCallbackGetRequest {
     /**
      * 
@@ -182,11 +247,62 @@ export interface V1OperationsIdCancelPostRequest {
     id: string;
 }
 
+export interface V1OperationsIdDeliveryGetRequest {
+    /**
+     * 
+     */
+    id: string;
+}
+
+export interface V1OperationsIdDropPostRequest {
+    /**
+     * 
+     */
+    id: string;
+    /**
+     * Optional (required for institutional tenants). Up to 255 letters, digits, - or _. Sending the same key again with the same request answers with the first answer instead of running it again, and the response carries idempotency-replayed: true. The same key with a different request, or while the first call is still running, answers 409 with details.code IDEMPOTENCY_KEY_REUSED or IDEMPOTENCY_IN_PROGRESS; after a first call that may have taken effect without answering, 409 IDEMPOTENCY_OUTCOME_UNKNOWN (it is never run again: check the operation, then use a new key). A key that is not one answers 400 IDEMPOTENCY_KEY_INVALID. A request without the header behaves as it always has. Keys last 24 hours.
+     */
+    idempotencyKey?: string;
+}
+
 export interface V1OperationsIdGetRequest {
     /**
      * 
      */
     id: string;
+}
+
+export interface V1OperationsIdPrepareDropPostRequest {
+    /**
+     * 
+     */
+    id: string;
+    /**
+     * Optional (required for institutional tenants). Up to 255 letters, digits, - or _. Sending the same key again with the same request answers with the first answer instead of running it again, and the response carries idempotency-replayed: true. The same key with a different request, or while the first call is still running, answers 409 with details.code IDEMPOTENCY_KEY_REUSED or IDEMPOTENCY_IN_PROGRESS; after a first call that may have taken effect without answering, 409 IDEMPOTENCY_OUTCOME_UNKNOWN (it is never run again: check the operation, then use a new key). A key that is not one answers 400 IDEMPOTENCY_KEY_INVALID. A request without the header behaves as it always has. Keys last 24 hours.
+     */
+    idempotencyKey?: string;
+}
+
+export interface V1OperationsIdPrepareSpeedUpPostRequest {
+    /**
+     * 
+     */
+    id: string;
+    /**
+     * Optional (required for institutional tenants). Up to 255 letters, digits, - or _. Sending the same key again with the same request answers with the first answer instead of running it again, and the response carries idempotency-replayed: true. The same key with a different request, or while the first call is still running, answers 409 with details.code IDEMPOTENCY_KEY_REUSED or IDEMPOTENCY_IN_PROGRESS; after a first call that may have taken effect without answering, 409 IDEMPOTENCY_OUTCOME_UNKNOWN (it is never run again: check the operation, then use a new key). A key that is not one answers 400 IDEMPOTENCY_KEY_INVALID. A request without the header behaves as it always has. Keys last 24 hours.
+     */
+    idempotencyKey?: string;
+}
+
+export interface V1OperationsIdSpeedUpPostRequest {
+    /**
+     * 
+     */
+    id: string;
+    /**
+     * Optional (required for institutional tenants). Up to 255 letters, digits, - or _. Sending the same key again with the same request answers with the first answer instead of running it again, and the response carries idempotency-replayed: true. The same key with a different request, or while the first call is still running, answers 409 with details.code IDEMPOTENCY_KEY_REUSED or IDEMPOTENCY_IN_PROGRESS; after a first call that may have taken effect without answering, 409 IDEMPOTENCY_OUTCOME_UNKNOWN (it is never run again: check the operation, then use a new key). A key that is not one answers 400 IDEMPOTENCY_KEY_INVALID. A request without the header behaves as it always has. Keys last 24 hours.
+     */
+    idempotencyKey?: string;
 }
 
 export interface V1OperationsSigningChecksCheckIdGetRequest {
@@ -470,6 +586,75 @@ export class OperationsApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for v1OperationsIdBroadcastReplacementPost without sending the request
+     */
+    async v1OperationsIdBroadcastReplacementPostRequestOpts(requestParameters: V1OperationsIdBroadcastReplacementPostOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling v1OperationsIdBroadcastReplacementPost().'
+            );
+        }
+
+        if (requestParameters['v1OperationsIdBroadcastReplacementPostRequest'] == null) {
+            throw new runtime.RequiredError(
+                'v1OperationsIdBroadcastReplacementPostRequest',
+                'Required parameter "v1OperationsIdBroadcastReplacementPostRequest" was null or undefined when calling v1OperationsIdBroadcastReplacementPost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['idempotency-key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/operations/{id}/broadcast-replacement`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: V1OperationsIdBroadcastReplacementPostRequestToJSON(requestParameters['v1OperationsIdBroadcastReplacementPostRequest']),
+        };
+    }
+
+    /**
+     * Sends the replacement prepared by /prepare-speed-up or /prepare-drop, with the wallet\'s signature over its txHashToSign (v 0 or 1). The operation goes CONFIRMING `sped_up` or CANCELLING `drop_sent`, and ends with whichever of its transactions is mined, as a custodial replacement. A signature of another key answers 422 WRONG_SIGNER and the preparation can still be used; one already sent 409 PREPARED_TX_ALREADY_USED; past its expiry 410 PREPARED_TX_EXPIRED; a preparation of another operation 404 REPLACEMENT_NOT_FOUND; a transaction of the operation mined meanwhile 409 OPERATION_ALREADY_MINED (nothing sent). Only the operation\'s initiator, with the permission that starts it.
+     * Send a replacement its wallet signed
+     */
+    async v1OperationsIdBroadcastReplacementPostRaw(requestParameters: V1OperationsIdBroadcastReplacementPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1OperationsIdDropPost200Response>> {
+        const requestOptions = await this.v1OperationsIdBroadcastReplacementPostRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1OperationsIdDropPost200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Sends the replacement prepared by /prepare-speed-up or /prepare-drop, with the wallet\'s signature over its txHashToSign (v 0 or 1). The operation goes CONFIRMING `sped_up` or CANCELLING `drop_sent`, and ends with whichever of its transactions is mined, as a custodial replacement. A signature of another key answers 422 WRONG_SIGNER and the preparation can still be used; one already sent 409 PREPARED_TX_ALREADY_USED; past its expiry 410 PREPARED_TX_EXPIRED; a preparation of another operation 404 REPLACEMENT_NOT_FOUND; a transaction of the operation mined meanwhile 409 OPERATION_ALREADY_MINED (nothing sent). Only the operation\'s initiator, with the permission that starts it.
+     * Send a replacement its wallet signed
+     */
+    async v1OperationsIdBroadcastReplacementPost(requestParameters: V1OperationsIdBroadcastReplacementPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1OperationsIdDropPost200Response> {
+        const response = await this.v1OperationsIdBroadcastReplacementPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for v1OperationsIdCallbackGet without sending the request
      */
     async v1OperationsIdCallbackGetRequestOpts(requestParameters: V1OperationsIdCallbackGetRequest): Promise<runtime.RequestOpts> {
@@ -580,6 +765,120 @@ export class OperationsApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for v1OperationsIdDeliveryGet without sending the request
+     */
+    async v1OperationsIdDeliveryGetRequestOpts(requestParameters: V1OperationsIdDeliveryGetRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling v1OperationsIdDeliveryGet().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/operations/{id}/delivery`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * What the swap router last said of a swap the platform follows until delivered: its status (PENDING, DONE, FAILED, NOT_FOUND…) and sub-status (COMPLETED, PARTIAL, REFUNDED…), and the receiving side — chain id, transaction, token, amount in the token\'s smallest unit — once it gives them. Kept only while Aurea has the delivery tracking switched on. A user reads their own operations\'; a tenant administrator any of the tenant.
+     * Get a swap\'s destination leg
+     */
+    async v1OperationsIdDeliveryGetRaw(requestParameters: V1OperationsIdDeliveryGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1OperationsIdDeliveryGet200Response>> {
+        const requestOptions = await this.v1OperationsIdDeliveryGetRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1OperationsIdDeliveryGet200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * What the swap router last said of a swap the platform follows until delivered: its status (PENDING, DONE, FAILED, NOT_FOUND…) and sub-status (COMPLETED, PARTIAL, REFUNDED…), and the receiving side — chain id, transaction, token, amount in the token\'s smallest unit — once it gives them. Kept only while Aurea has the delivery tracking switched on. A user reads their own operations\'; a tenant administrator any of the tenant.
+     * Get a swap\'s destination leg
+     */
+    async v1OperationsIdDeliveryGet(requestParameters: V1OperationsIdDeliveryGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1OperationsIdDeliveryGet200Response> {
+        const response = await this.v1OperationsIdDeliveryGetRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1OperationsIdDropPost without sending the request
+     */
+    async v1OperationsIdDropPostRequestOpts(requestParameters: V1OperationsIdDropPostRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling v1OperationsIdDropPost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['idempotency-key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/operations/{id}/drop`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Replaces one\'s own operation\'s broadcast but unmined transaction with a 0-value transaction to the wallet itself at the same nonce and a higher fee. The operation goes CANCELLING `drop_sent`: CANCELLED if the drop is mined, COMPLETED or FAILED if the original is. Custodial EVM wallets only (a key the platform holds signs the replacement): a client-side wallet\'s key is on the user\'s device, so the server cannot sign its replacement (409 OPERATION_RBF_CLIENT_SIDE); an MPC wallet\'s is not available (409 OPERATION_RBF_MPC). The fee is at least 12.5% above the replaced transaction\'s on every field, or the network\'s current fee when higher, never above the platform\'s cap (422 GAS_CAP_EXCEEDED when the minimum is above it). Only the operation\'s initiator, with the permission that starts it. Once one of its transactions is mined, the transaction\'s own record (GET /v1/transactions/{id}) follows it: confirmed under the mined hash, or cancelled for a mined drop. Available when the platform has replacement by fee switched on (else 403 OPERATIONS_RBF_OFF).
+     * Drop an operation\'s transaction
+     */
+    async v1OperationsIdDropPostRaw(requestParameters: V1OperationsIdDropPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1OperationsIdDropPost200Response>> {
+        const requestOptions = await this.v1OperationsIdDropPostRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1OperationsIdDropPost200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Replaces one\'s own operation\'s broadcast but unmined transaction with a 0-value transaction to the wallet itself at the same nonce and a higher fee. The operation goes CANCELLING `drop_sent`: CANCELLED if the drop is mined, COMPLETED or FAILED if the original is. Custodial EVM wallets only (a key the platform holds signs the replacement): a client-side wallet\'s key is on the user\'s device, so the server cannot sign its replacement (409 OPERATION_RBF_CLIENT_SIDE); an MPC wallet\'s is not available (409 OPERATION_RBF_MPC). The fee is at least 12.5% above the replaced transaction\'s on every field, or the network\'s current fee when higher, never above the platform\'s cap (422 GAS_CAP_EXCEEDED when the minimum is above it). Only the operation\'s initiator, with the permission that starts it. Once one of its transactions is mined, the transaction\'s own record (GET /v1/transactions/{id}) follows it: confirmed under the mined hash, or cancelled for a mined drop. Available when the platform has replacement by fee switched on (else 403 OPERATIONS_RBF_OFF).
+     * Drop an operation\'s transaction
+     */
+    async v1OperationsIdDropPost(requestParameters: V1OperationsIdDropPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1OperationsIdDropPost200Response> {
+        const response = await this.v1OperationsIdDropPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for v1OperationsIdGet without sending the request
      */
     async v1OperationsIdGetRequestOpts(requestParameters: V1OperationsIdGetRequest): Promise<runtime.RequestOpts> {
@@ -631,6 +930,183 @@ export class OperationsApi extends runtime.BaseAPI {
      */
     async v1OperationsIdGet(requestParameters: V1OperationsIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1OperationsIdGet200Response> {
         const response = await this.v1OperationsIdGetRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1OperationsIdPrepareDropPost without sending the request
+     */
+    async v1OperationsIdPrepareDropPostRequestOpts(requestParameters: V1OperationsIdPrepareDropPostRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling v1OperationsIdPrepareDropPost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['idempotency-key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/operations/{id}/prepare-drop`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Prepares, for one\'s own operation\'s broadcast but unmined transaction, a 0-value transaction to the wallet itself at the same nonce with a higher fee. For a client-side wallet (its key on the device) or an MPC wallet (the MPC ceremony signs): the wallet signs txHashToSign and sends the signature to POST /v1/operations/{id}/broadcast-replacement before expiresAt; nothing is sent until then and the operation stays where it is. A custodial wallet\'s transaction is replaced with /speed-up or /drop (409 OPERATION_RBF_CUSTODIAL). The fee is at least 12.5% above the replaced transaction\'s on every field, or the network\'s current fee when higher, never above the platform\'s cap (422 GAS_CAP_EXCEEDED); always an EIP-1559 transaction. Only the operation\'s initiator, with the permission that starts it. Available when the platform has replacement by fee switched on for client-side and MPC wallets (else 403 OPERATIONS_RBF_OFF).
+     * Prepare a drop for a client-side or MPC wallet to sign
+     */
+    async v1OperationsIdPrepareDropPostRaw(requestParameters: V1OperationsIdPrepareDropPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1OperationsIdPrepareDropPost200Response>> {
+        const requestOptions = await this.v1OperationsIdPrepareDropPostRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1OperationsIdPrepareDropPost200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Prepares, for one\'s own operation\'s broadcast but unmined transaction, a 0-value transaction to the wallet itself at the same nonce with a higher fee. For a client-side wallet (its key on the device) or an MPC wallet (the MPC ceremony signs): the wallet signs txHashToSign and sends the signature to POST /v1/operations/{id}/broadcast-replacement before expiresAt; nothing is sent until then and the operation stays where it is. A custodial wallet\'s transaction is replaced with /speed-up or /drop (409 OPERATION_RBF_CUSTODIAL). The fee is at least 12.5% above the replaced transaction\'s on every field, or the network\'s current fee when higher, never above the platform\'s cap (422 GAS_CAP_EXCEEDED); always an EIP-1559 transaction. Only the operation\'s initiator, with the permission that starts it. Available when the platform has replacement by fee switched on for client-side and MPC wallets (else 403 OPERATIONS_RBF_OFF).
+     * Prepare a drop for a client-side or MPC wallet to sign
+     */
+    async v1OperationsIdPrepareDropPost(requestParameters: V1OperationsIdPrepareDropPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1OperationsIdPrepareDropPost200Response> {
+        const response = await this.v1OperationsIdPrepareDropPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1OperationsIdPrepareSpeedUpPost without sending the request
+     */
+    async v1OperationsIdPrepareSpeedUpPostRequestOpts(requestParameters: V1OperationsIdPrepareSpeedUpPostRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling v1OperationsIdPrepareSpeedUpPost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['idempotency-key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/operations/{id}/prepare-speed-up`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Prepares, for one\'s own operation\'s broadcast but unmined transaction, the same transaction at the same nonce with a higher fee. For a client-side wallet (its key on the device) or an MPC wallet (the MPC ceremony signs): the wallet signs txHashToSign and sends the signature to POST /v1/operations/{id}/broadcast-replacement before expiresAt; nothing is sent until then and the operation stays where it is. A custodial wallet\'s transaction is replaced with /speed-up or /drop (409 OPERATION_RBF_CUSTODIAL). The fee is at least 12.5% above the replaced transaction\'s on every field, or the network\'s current fee when higher, never above the platform\'s cap (422 GAS_CAP_EXCEEDED); always an EIP-1559 transaction. Only the operation\'s initiator, with the permission that starts it. Available when the platform has replacement by fee switched on for client-side and MPC wallets (else 403 OPERATIONS_RBF_OFF).
+     * Prepare a speed-up for a client-side or MPC wallet to sign
+     */
+    async v1OperationsIdPrepareSpeedUpPostRaw(requestParameters: V1OperationsIdPrepareSpeedUpPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1OperationsIdPrepareSpeedUpPost200Response>> {
+        const requestOptions = await this.v1OperationsIdPrepareSpeedUpPostRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1OperationsIdPrepareSpeedUpPost200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Prepares, for one\'s own operation\'s broadcast but unmined transaction, the same transaction at the same nonce with a higher fee. For a client-side wallet (its key on the device) or an MPC wallet (the MPC ceremony signs): the wallet signs txHashToSign and sends the signature to POST /v1/operations/{id}/broadcast-replacement before expiresAt; nothing is sent until then and the operation stays where it is. A custodial wallet\'s transaction is replaced with /speed-up or /drop (409 OPERATION_RBF_CUSTODIAL). The fee is at least 12.5% above the replaced transaction\'s on every field, or the network\'s current fee when higher, never above the platform\'s cap (422 GAS_CAP_EXCEEDED); always an EIP-1559 transaction. Only the operation\'s initiator, with the permission that starts it. Available when the platform has replacement by fee switched on for client-side and MPC wallets (else 403 OPERATIONS_RBF_OFF).
+     * Prepare a speed-up for a client-side or MPC wallet to sign
+     */
+    async v1OperationsIdPrepareSpeedUpPost(requestParameters: V1OperationsIdPrepareSpeedUpPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1OperationsIdPrepareSpeedUpPost200Response> {
+        const response = await this.v1OperationsIdPrepareSpeedUpPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1OperationsIdSpeedUpPost without sending the request
+     */
+    async v1OperationsIdSpeedUpPostRequestOpts(requestParameters: V1OperationsIdSpeedUpPostRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling v1OperationsIdSpeedUpPost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['idempotency-key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/operations/{id}/speed-up`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Replaces one\'s own operation\'s broadcast but unmined transaction with the same transaction at the same nonce and a higher fee. The operation goes CONFIRMING `sped_up` and ends with whichever of its transactions is mined. Custodial EVM wallets only (a key the platform holds signs the replacement): a client-side wallet\'s key is on the user\'s device, so the server cannot sign its replacement (409 OPERATION_RBF_CLIENT_SIDE); an MPC wallet\'s is not available (409 OPERATION_RBF_MPC). The fee is at least 12.5% above the replaced transaction\'s on every field, or the network\'s current fee when higher, never above the platform\'s cap (422 GAS_CAP_EXCEEDED when the minimum is above it). Only the operation\'s initiator, with the permission that starts it. Once one of its transactions is mined, the transaction\'s own record (GET /v1/transactions/{id}) follows it: confirmed under the mined hash, or cancelled for a mined drop. Available when the platform has replacement by fee switched on (else 403 OPERATIONS_RBF_OFF).
+     * Speed up an operation\'s transaction
+     */
+    async v1OperationsIdSpeedUpPostRaw(requestParameters: V1OperationsIdSpeedUpPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1OperationsIdSpeedUpPost200Response>> {
+        const requestOptions = await this.v1OperationsIdSpeedUpPostRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1OperationsIdSpeedUpPost200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Replaces one\'s own operation\'s broadcast but unmined transaction with the same transaction at the same nonce and a higher fee. The operation goes CONFIRMING `sped_up` and ends with whichever of its transactions is mined. Custodial EVM wallets only (a key the platform holds signs the replacement): a client-side wallet\'s key is on the user\'s device, so the server cannot sign its replacement (409 OPERATION_RBF_CLIENT_SIDE); an MPC wallet\'s is not available (409 OPERATION_RBF_MPC). The fee is at least 12.5% above the replaced transaction\'s on every field, or the network\'s current fee when higher, never above the platform\'s cap (422 GAS_CAP_EXCEEDED when the minimum is above it). Only the operation\'s initiator, with the permission that starts it. Once one of its transactions is mined, the transaction\'s own record (GET /v1/transactions/{id}) follows it: confirmed under the mined hash, or cancelled for a mined drop. Available when the platform has replacement by fee switched on (else 403 OPERATIONS_RBF_OFF).
+     * Speed up an operation\'s transaction
+     */
+    async v1OperationsIdSpeedUpPost(requestParameters: V1OperationsIdSpeedUpPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1OperationsIdSpeedUpPost200Response> {
+        const response = await this.v1OperationsIdSpeedUpPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

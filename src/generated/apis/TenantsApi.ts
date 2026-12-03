@@ -39,6 +39,26 @@ import {
     V1AdminTenantsIdApiSecretGet200ResponseToJSON,
 } from '../models/V1AdminTenantsIdApiSecretGet200Response';
 import {
+    type V1AdminTenantsIdCredentialRotationGet200Response,
+    V1AdminTenantsIdCredentialRotationGet200ResponseFromJSON,
+    V1AdminTenantsIdCredentialRotationGet200ResponseToJSON,
+} from '../models/V1AdminTenantsIdCredentialRotationGet200Response';
+import {
+    type V1AdminTenantsIdCredentialRotationGet403Response,
+    V1AdminTenantsIdCredentialRotationGet403ResponseFromJSON,
+    V1AdminTenantsIdCredentialRotationGet403ResponseToJSON,
+} from '../models/V1AdminTenantsIdCredentialRotationGet403Response';
+import {
+    type V1AdminTenantsIdCredentialRotationPreviousDelete200Response,
+    V1AdminTenantsIdCredentialRotationPreviousDelete200ResponseFromJSON,
+    V1AdminTenantsIdCredentialRotationPreviousDelete200ResponseToJSON,
+} from '../models/V1AdminTenantsIdCredentialRotationPreviousDelete200Response';
+import {
+    type V1AdminTenantsIdCredentialRotationPreviousDelete401Response,
+    V1AdminTenantsIdCredentialRotationPreviousDelete401ResponseFromJSON,
+    V1AdminTenantsIdCredentialRotationPreviousDelete401ResponseToJSON,
+} from '../models/V1AdminTenantsIdCredentialRotationPreviousDelete401Response';
+import {
     type V1AdminTenantsIdFreezesFreezeIdLiftPostRequest,
     V1AdminTenantsIdFreezesFreezeIdLiftPostRequestFromJSON,
     V1AdminTenantsIdFreezesFreezeIdLiftPostRequestToJSON,
@@ -234,6 +254,76 @@ import {
     V1AdminTenantsTenantIdTokensTokenIdPatchRequestToJSON,
 } from '../models/V1AdminTenantsTenantIdTokensTokenIdPatchRequest';
 import {
+    type V1AdminTenantsTenantIdUsersUserIdEmailChangeDelete409Response,
+    V1AdminTenantsTenantIdUsersUserIdEmailChangeDelete409ResponseFromJSON,
+    V1AdminTenantsTenantIdUsersUserIdEmailChangeDelete409ResponseToJSON,
+} from '../models/V1AdminTenantsTenantIdUsersUserIdEmailChangeDelete409Response';
+import {
+    type V1AdminTenantsTenantIdUsersUserIdEmailChangeGet200Response,
+    V1AdminTenantsTenantIdUsersUserIdEmailChangeGet200ResponseFromJSON,
+    V1AdminTenantsTenantIdUsersUserIdEmailChangeGet200ResponseToJSON,
+} from '../models/V1AdminTenantsTenantIdUsersUserIdEmailChangeGet200Response';
+import {
+    type V1AdminTenantsTenantIdUsersUserIdEmailChangeGet403Response,
+    V1AdminTenantsTenantIdUsersUserIdEmailChangeGet403ResponseFromJSON,
+    V1AdminTenantsTenantIdUsersUserIdEmailChangeGet403ResponseToJSON,
+} from '../models/V1AdminTenantsTenantIdUsersUserIdEmailChangeGet403Response';
+import {
+    type V1AdminTenantsTenantIdUsersUserIdEmailChangeGet404Response,
+    V1AdminTenantsTenantIdUsersUserIdEmailChangeGet404ResponseFromJSON,
+    V1AdminTenantsTenantIdUsersUserIdEmailChangeGet404ResponseToJSON,
+} from '../models/V1AdminTenantsTenantIdUsersUserIdEmailChangeGet404Response';
+import {
+    type V1AdminTenantsTenantIdUsersUserIdEmailChangePost202Response,
+    V1AdminTenantsTenantIdUsersUserIdEmailChangePost202ResponseFromJSON,
+    V1AdminTenantsTenantIdUsersUserIdEmailChangePost202ResponseToJSON,
+} from '../models/V1AdminTenantsTenantIdUsersUserIdEmailChangePost202Response';
+import {
+    type V1AdminTenantsTenantIdUsersUserIdEmailChangePost403Response,
+    V1AdminTenantsTenantIdUsersUserIdEmailChangePost403ResponseFromJSON,
+    V1AdminTenantsTenantIdUsersUserIdEmailChangePost403ResponseToJSON,
+} from '../models/V1AdminTenantsTenantIdUsersUserIdEmailChangePost403Response';
+import {
+    type V1AdminTenantsTenantIdUsersUserIdEmailChangePost404Response,
+    V1AdminTenantsTenantIdUsersUserIdEmailChangePost404ResponseFromJSON,
+    V1AdminTenantsTenantIdUsersUserIdEmailChangePost404ResponseToJSON,
+} from '../models/V1AdminTenantsTenantIdUsersUserIdEmailChangePost404Response';
+import {
+    type V1AdminTenantsTenantIdUsersUserIdEmailChangePost409Response,
+    V1AdminTenantsTenantIdUsersUserIdEmailChangePost409ResponseFromJSON,
+    V1AdminTenantsTenantIdUsersUserIdEmailChangePost409ResponseToJSON,
+} from '../models/V1AdminTenantsTenantIdUsersUserIdEmailChangePost409Response';
+import {
+    type V1AdminTenantsTenantIdUsersUserIdEmailChangePost422Response,
+    V1AdminTenantsTenantIdUsersUserIdEmailChangePost422ResponseFromJSON,
+    V1AdminTenantsTenantIdUsersUserIdEmailChangePost422ResponseToJSON,
+} from '../models/V1AdminTenantsTenantIdUsersUserIdEmailChangePost422Response';
+import {
+    type V1AdminTenantsTenantIdUsersUserIdEmailChangePostRequest,
+    V1AdminTenantsTenantIdUsersUserIdEmailChangePostRequestFromJSON,
+    V1AdminTenantsTenantIdUsersUserIdEmailChangePostRequestToJSON,
+} from '../models/V1AdminTenantsTenantIdUsersUserIdEmailChangePostRequest';
+import {
+    type V1AdminTenantsTenantIdUsersUserIdPasswordResetPost200Response,
+    V1AdminTenantsTenantIdUsersUserIdPasswordResetPost200ResponseFromJSON,
+    V1AdminTenantsTenantIdUsersUserIdPasswordResetPost200ResponseToJSON,
+} from '../models/V1AdminTenantsTenantIdUsersUserIdPasswordResetPost200Response';
+import {
+    type V1AdminTenantsTenantIdUsersUserIdPasswordResetPost403Response,
+    V1AdminTenantsTenantIdUsersUserIdPasswordResetPost403ResponseFromJSON,
+    V1AdminTenantsTenantIdUsersUserIdPasswordResetPost403ResponseToJSON,
+} from '../models/V1AdminTenantsTenantIdUsersUserIdPasswordResetPost403Response';
+import {
+    type V1AdminTenantsTenantIdUsersUserIdPasswordResetPost404Response,
+    V1AdminTenantsTenantIdUsersUserIdPasswordResetPost404ResponseFromJSON,
+    V1AdminTenantsTenantIdUsersUserIdPasswordResetPost404ResponseToJSON,
+} from '../models/V1AdminTenantsTenantIdUsersUserIdPasswordResetPost404Response';
+import {
+    type V1AdminTenantsTenantIdUsersUserIdPasswordResetPost409Response,
+    V1AdminTenantsTenantIdUsersUserIdPasswordResetPost409ResponseFromJSON,
+    V1AdminTenantsTenantIdUsersUserIdPasswordResetPost409ResponseToJSON,
+} from '../models/V1AdminTenantsTenantIdUsersUserIdPasswordResetPost409Response';
+import {
     type V1AuthPasskeysGet401Response,
     V1AuthPasskeysGet401ResponseFromJSON,
     V1AuthPasskeysGet401ResponseToJSON,
@@ -307,6 +397,20 @@ export interface V1AdminTenantsIdApiKeyGetRequest {
 }
 
 export interface V1AdminTenantsIdApiSecretGetRequest {
+    /**
+     * 
+     */
+    id: string;
+}
+
+export interface V1AdminTenantsIdCredentialRotationGetRequest {
+    /**
+     * 
+     */
+    id: string;
+}
+
+export interface V1AdminTenantsIdCredentialRotationPreviousDeleteRequest {
     /**
      * 
      */
@@ -674,6 +778,58 @@ export interface V1AdminTenantsTenantIdTokensTokenIdPatchOperationRequest {
     v1AdminTenantsTenantIdTokensTokenIdPatchRequest?: V1AdminTenantsTenantIdTokensTokenIdPatchRequest;
 }
 
+export interface V1AdminTenantsTenantIdUsersUserIdEmailChangeDeleteRequest {
+    /**
+     * Tenant ID
+     */
+    tenantId: string;
+    /**
+     * User ID
+     */
+    userId: string;
+}
+
+export interface V1AdminTenantsTenantIdUsersUserIdEmailChangeGetRequest {
+    /**
+     * Tenant ID
+     */
+    tenantId: string;
+    /**
+     * User ID
+     */
+    userId: string;
+}
+
+export interface V1AdminTenantsTenantIdUsersUserIdEmailChangePostOperationRequest {
+    /**
+     * Tenant ID
+     */
+    tenantId: string;
+    /**
+     * User ID
+     */
+    userId: string;
+    /**
+     * 
+     */
+    v1AdminTenantsTenantIdUsersUserIdEmailChangePostRequest: V1AdminTenantsTenantIdUsersUserIdEmailChangePostRequest;
+}
+
+export interface V1AdminTenantsTenantIdUsersUserIdPasswordResetPostRequest {
+    /**
+     * Tenant ID
+     */
+    tenantId: string;
+    /**
+     * User ID
+     */
+    userId: string | null;
+    /**
+     * Language of the emails (default en)
+     */
+    locale?: V1AdminTenantsTenantIdUsersUserIdPasswordResetPostLocaleEnum;
+}
+
 /**
  * 
  */
@@ -782,6 +938,112 @@ export class TenantsApi extends runtime.BaseAPI {
      */
     async v1AdminTenantsIdApiSecretGet(requestParameters: V1AdminTenantsIdApiSecretGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AdminTenantsIdApiSecretGet200Response> {
         const response = await this.v1AdminTenantsIdApiSecretGetRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1AdminTenantsIdCredentialRotationGet without sending the request
+     */
+    async v1AdminTenantsIdCredentialRotationGetRequestOpts(requestParameters: V1AdminTenantsIdCredentialRotationGetRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling v1AdminTenantsIdCredentialRotationGet().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/admin/tenants/{id}/credential-rotation`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Where the tenant\'s last API key and secret rotations stand: whether Aurea keeps a replaced key or secret working for a while (the overlap, and how long), the replaced key\'s prefix and until when it is accepted, and until when the replaced secret is. Nulls where none is open. Never a key or a secret.
+     */
+    async v1AdminTenantsIdCredentialRotationGetRaw(requestParameters: V1AdminTenantsIdCredentialRotationGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AdminTenantsIdCredentialRotationGet200Response>> {
+        const requestOptions = await this.v1AdminTenantsIdCredentialRotationGetRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1AdminTenantsIdCredentialRotationGet200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Where the tenant\'s last API key and secret rotations stand: whether Aurea keeps a replaced key or secret working for a while (the overlap, and how long), the replaced key\'s prefix and until when it is accepted, and until when the replaced secret is. Nulls where none is open. Never a key or a secret.
+     */
+    async v1AdminTenantsIdCredentialRotationGet(requestParameters: V1AdminTenantsIdCredentialRotationGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AdminTenantsIdCredentialRotationGet200Response> {
+        const response = await this.v1AdminTenantsIdCredentialRotationGetRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1AdminTenantsIdCredentialRotationPreviousDelete without sending the request
+     */
+    async v1AdminTenantsIdCredentialRotationPreviousDeleteRequestOpts(requestParameters: V1AdminTenantsIdCredentialRotationPreviousDeleteRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling v1AdminTenantsIdCredentialRotationPreviousDelete().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/admin/tenants/{id}/credential-rotation/previous`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'DELETE',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Ends the tenant\'s rotation overlap now: the replaced API key and secret are refused from the next request (a key that leaked, a server already moved). Answers where the overlap then stands. Lowers access only; audited.
+     */
+    async v1AdminTenantsIdCredentialRotationPreviousDeleteRaw(requestParameters: V1AdminTenantsIdCredentialRotationPreviousDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AdminTenantsIdCredentialRotationPreviousDelete200Response>> {
+        const requestOptions = await this.v1AdminTenantsIdCredentialRotationPreviousDeleteRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1AdminTenantsIdCredentialRotationPreviousDelete200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Ends the tenant\'s rotation overlap now: the replaced API key and secret are refused from the next request (a key that leaked, a server already moved). Answers where the overlap then stands. Lowers access only; audited.
+     */
+    async v1AdminTenantsIdCredentialRotationPreviousDelete(requestParameters: V1AdminTenantsIdCredentialRotationPreviousDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AdminTenantsIdCredentialRotationPreviousDelete200Response> {
+        const response = await this.v1AdminTenantsIdCredentialRotationPreviousDeleteRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -2525,6 +2787,264 @@ export class TenantsApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for v1AdminTenantsTenantIdUsersUserIdEmailChangeDelete without sending the request
+     */
+    async v1AdminTenantsTenantIdUsersUserIdEmailChangeDeleteRequestOpts(requestParameters: V1AdminTenantsTenantIdUsersUserIdEmailChangeDeleteRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['tenantId'] == null) {
+            throw new runtime.RequiredError(
+                'tenantId',
+                'Required parameter "tenantId" was null or undefined when calling v1AdminTenantsTenantIdUsersUserIdEmailChangeDelete().'
+            );
+        }
+
+        if (requestParameters['userId'] == null) {
+            throw new runtime.RequiredError(
+                'userId',
+                'Required parameter "userId" was null or undefined when calling v1AdminTenantsTenantIdUsersUserIdEmailChangeDelete().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/admin/tenants/{tenantId}/users/{userId}/email-change`;
+        urlPath = urlPath.replace('{tenantId}', encodeURIComponent(String(requestParameters['tenantId'])));
+        urlPath = urlPath.replace('{userId}', encodeURIComponent(String(requestParameters['userId'])));
+
+        return {
+            path: urlPath,
+            method: 'DELETE',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Withdraw the user\'s pending email change: its confirmation link stops working.
+     */
+    async v1AdminTenantsTenantIdUsersUserIdEmailChangeDeleteRaw(requestParameters: V1AdminTenantsTenantIdUsersUserIdEmailChangeDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AdminTenantsIdRotateSecretPost202Response>> {
+        const requestOptions = await this.v1AdminTenantsTenantIdUsersUserIdEmailChangeDeleteRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1AdminTenantsIdRotateSecretPost202ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Withdraw the user\'s pending email change: its confirmation link stops working.
+     */
+    async v1AdminTenantsTenantIdUsersUserIdEmailChangeDelete(requestParameters: V1AdminTenantsTenantIdUsersUserIdEmailChangeDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AdminTenantsIdRotateSecretPost202Response> {
+        const response = await this.v1AdminTenantsTenantIdUsersUserIdEmailChangeDeleteRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1AdminTenantsTenantIdUsersUserIdEmailChangeGet without sending the request
+     */
+    async v1AdminTenantsTenantIdUsersUserIdEmailChangeGetRequestOpts(requestParameters: V1AdminTenantsTenantIdUsersUserIdEmailChangeGetRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['tenantId'] == null) {
+            throw new runtime.RequiredError(
+                'tenantId',
+                'Required parameter "tenantId" was null or undefined when calling v1AdminTenantsTenantIdUsersUserIdEmailChangeGet().'
+            );
+        }
+
+        if (requestParameters['userId'] == null) {
+            throw new runtime.RequiredError(
+                'userId',
+                'Required parameter "userId" was null or undefined when calling v1AdminTenantsTenantIdUsersUserIdEmailChangeGet().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/admin/tenants/{tenantId}/users/{userId}/email-change`;
+        urlPath = urlPath.replace('{tenantId}', encodeURIComponent(String(requestParameters['tenantId'])));
+        urlPath = urlPath.replace('{userId}', encodeURIComponent(String(requestParameters['userId'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * The user\'s email change waiting for confirmation, if any (pending: null when none).
+     */
+    async v1AdminTenantsTenantIdUsersUserIdEmailChangeGetRaw(requestParameters: V1AdminTenantsTenantIdUsersUserIdEmailChangeGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AdminTenantsTenantIdUsersUserIdEmailChangeGet200Response>> {
+        const requestOptions = await this.v1AdminTenantsTenantIdUsersUserIdEmailChangeGetRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1AdminTenantsTenantIdUsersUserIdEmailChangeGet200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * The user\'s email change waiting for confirmation, if any (pending: null when none).
+     */
+    async v1AdminTenantsTenantIdUsersUserIdEmailChangeGet(requestParameters: V1AdminTenantsTenantIdUsersUserIdEmailChangeGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AdminTenantsTenantIdUsersUserIdEmailChangeGet200Response> {
+        const response = await this.v1AdminTenantsTenantIdUsersUserIdEmailChangeGetRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1AdminTenantsTenantIdUsersUserIdEmailChangePost without sending the request
+     */
+    async v1AdminTenantsTenantIdUsersUserIdEmailChangePostRequestOpts(requestParameters: V1AdminTenantsTenantIdUsersUserIdEmailChangePostOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['tenantId'] == null) {
+            throw new runtime.RequiredError(
+                'tenantId',
+                'Required parameter "tenantId" was null or undefined when calling v1AdminTenantsTenantIdUsersUserIdEmailChangePost().'
+            );
+        }
+
+        if (requestParameters['userId'] == null) {
+            throw new runtime.RequiredError(
+                'userId',
+                'Required parameter "userId" was null or undefined when calling v1AdminTenantsTenantIdUsersUserIdEmailChangePost().'
+            );
+        }
+
+        if (requestParameters['v1AdminTenantsTenantIdUsersUserIdEmailChangePostRequest'] == null) {
+            throw new runtime.RequiredError(
+                'v1AdminTenantsTenantIdUsersUserIdEmailChangePostRequest',
+                'Required parameter "v1AdminTenantsTenantIdUsersUserIdEmailChangePostRequest" was null or undefined when calling v1AdminTenantsTenantIdUsersUserIdEmailChangePost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/admin/tenants/{tenantId}/users/{userId}/email-change`;
+        urlPath = urlPath.replace('{tenantId}', encodeURIComponent(String(requestParameters['tenantId'])));
+        urlPath = urlPath.replace('{userId}', encodeURIComponent(String(requestParameters['userId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: V1AdminTenantsTenantIdUsersUserIdEmailChangePostRequestToJSON(requestParameters['v1AdminTenantsTenantIdUsersUserIdEmailChangePostRequest']),
+        };
+    }
+
+    /**
+     * Ask to change the user\'s email address. The new address gets a single-use confirmation link (24 hours) and the current address a notice; users.email changes only when the link is used, and then the user\'s sessions and outstanding reset links end and the old address is told. A new request replaces the pending one. An administrator never sets an email directly (where Aurea enables this rule for your tenant, PUT /v1/users/:id with an email is refused). A tenant admin cannot ask for another tenant admin; an Aurea admin can for anyone.
+     */
+    async v1AdminTenantsTenantIdUsersUserIdEmailChangePostRaw(requestParameters: V1AdminTenantsTenantIdUsersUserIdEmailChangePostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AdminTenantsTenantIdUsersUserIdEmailChangePost202Response>> {
+        const requestOptions = await this.v1AdminTenantsTenantIdUsersUserIdEmailChangePostRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1AdminTenantsTenantIdUsersUserIdEmailChangePost202ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Ask to change the user\'s email address. The new address gets a single-use confirmation link (24 hours) and the current address a notice; users.email changes only when the link is used, and then the user\'s sessions and outstanding reset links end and the old address is told. A new request replaces the pending one. An administrator never sets an email directly (where Aurea enables this rule for your tenant, PUT /v1/users/:id with an email is refused). A tenant admin cannot ask for another tenant admin; an Aurea admin can for anyone.
+     */
+    async v1AdminTenantsTenantIdUsersUserIdEmailChangePost(requestParameters: V1AdminTenantsTenantIdUsersUserIdEmailChangePostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AdminTenantsTenantIdUsersUserIdEmailChangePost202Response> {
+        const response = await this.v1AdminTenantsTenantIdUsersUserIdEmailChangePostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1AdminTenantsTenantIdUsersUserIdPasswordResetPost without sending the request
+     */
+    async v1AdminTenantsTenantIdUsersUserIdPasswordResetPostRequestOpts(requestParameters: V1AdminTenantsTenantIdUsersUserIdPasswordResetPostRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['tenantId'] == null) {
+            throw new runtime.RequiredError(
+                'tenantId',
+                'Required parameter "tenantId" was null or undefined when calling v1AdminTenantsTenantIdUsersUserIdPasswordResetPost().'
+            );
+        }
+
+        if (requestParameters['userId'] == null) {
+            throw new runtime.RequiredError(
+                'userId',
+                'Required parameter "userId" was null or undefined when calling v1AdminTenantsTenantIdUsersUserIdPasswordResetPost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['locale'] != null) {
+            queryParameters['locale'] = requestParameters['locale'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/admin/tenants/{tenantId}/users/{userId}/password-reset`;
+        urlPath = urlPath.replace('{tenantId}', encodeURIComponent(String(requestParameters['tenantId'])));
+        urlPath = urlPath.replace('{userId}', encodeURIComponent(String(requestParameters['userId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Email the user a single-use link to choose a new password, and close the user\'s sessions. This is how an administrator gets a user a new password: an administrator never sets one (where Aurea enables this rule for your tenant, PUT /v1/users/:id with a password is refused). The link works whether or not the tenant has turned on self-service forgot-password, and lasts the tenant\'s reset-link lifetime (60 minutes unless configured); it replaces any link the user had. The user\'s current password keeps working until a new one is chosen; choosing it closes the sessions again and emails a notice. A tenant admin cannot send it to another tenant admin; an Aurea admin can send it to anyone.
+     */
+    async v1AdminTenantsTenantIdUsersUserIdPasswordResetPostRaw(requestParameters: V1AdminTenantsTenantIdUsersUserIdPasswordResetPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AdminTenantsTenantIdUsersUserIdPasswordResetPost200Response>> {
+        const requestOptions = await this.v1AdminTenantsTenantIdUsersUserIdPasswordResetPostRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1AdminTenantsTenantIdUsersUserIdPasswordResetPost200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Email the user a single-use link to choose a new password, and close the user\'s sessions. This is how an administrator gets a user a new password: an administrator never sets one (where Aurea enables this rule for your tenant, PUT /v1/users/:id with a password is refused). The link works whether or not the tenant has turned on self-service forgot-password, and lasts the tenant\'s reset-link lifetime (60 minutes unless configured); it replaces any link the user had. The user\'s current password keeps working until a new one is chosen; choosing it closes the sessions again and emails a notice. A tenant admin cannot send it to another tenant admin; an Aurea admin can send it to anyone.
+     */
+    async v1AdminTenantsTenantIdUsersUserIdPasswordResetPost(requestParameters: V1AdminTenantsTenantIdUsersUserIdPasswordResetPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AdminTenantsTenantIdUsersUserIdPasswordResetPost200Response> {
+        const response = await this.v1AdminTenantsTenantIdUsersUserIdPasswordResetPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for v1TenantAvailableFeaturesGet without sending the request
      */
     async v1TenantAvailableFeaturesGetRequestOpts(): Promise<runtime.RequestOpts> {
@@ -2785,3 +3305,11 @@ export const V1AdminTenantsTenantIdTokensGetIsActiveEnum = {
     False: 'false',
 } as const;
 export type V1AdminTenantsTenantIdTokensGetIsActiveEnum = typeof V1AdminTenantsTenantIdTokensGetIsActiveEnum[keyof typeof V1AdminTenantsTenantIdTokensGetIsActiveEnum];
+/**
+ * @export
+ */
+export const V1AdminTenantsTenantIdUsersUserIdPasswordResetPostLocaleEnum = {
+    En: 'en',
+    It: 'it',
+} as const;
+export type V1AdminTenantsTenantIdUsersUserIdPasswordResetPostLocaleEnum = typeof V1AdminTenantsTenantIdUsersUserIdPasswordResetPostLocaleEnum[keyof typeof V1AdminTenantsTenantIdUsersUserIdPasswordResetPostLocaleEnum];
