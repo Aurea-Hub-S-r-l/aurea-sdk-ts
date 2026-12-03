@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.5.0 — unreleased — Solana MPC wallets and stock orders
+
+Generated from the 0.4.1 document plus the nine routes of Solana MPC wallets and stock orders, as the API's next
+release documents them (594 routes, was 585). Nothing is removed and no call changes shape. These routes answer 404
+`SOLANA_MPC_OFF` / `SOLANA_TRADING_OFF` until they are turned on for your tenant (on request: help@aureahub.com).
+
+### Added
+- `aurea.solanaMpc` (typed): `status()` (`GET /v1/mpc/solana/status`), `startDkg()` (`POST
+  /v1/mpc/solana/wallets/dkg/start`: a 2-of-3 Ed25519 key, device, backup and platform), `startSign()` (`POST
+  /v1/mpc/solana/wallets/{walletId}/sign/start`, intent kind `solana`). Types `SolanaMpcStatus`, `SolanaMpcWallet`
+  (`curve: "ed25519"`, `scheme: "frost"`), `SolanaDkgStartRequest`/`Response`, `SolanaSignStartRequest`/`Response`,
+  `SolanaIntent`, `SolanaApproval`, `SolanaApprovalKey`, `SolanaCommittee`.
+- The intent helper: `buildSolanaIntent({ message, cluster, lookupTables?, order? })` answers the intent and
+  `msgHashHex`, checked as the API checks them; `solanaMessageDigest()` (SHA-256 of the message, the `digest`
+  `startSign` answers) and `solanaApprovalChallenge(walletId, message)` (what the user's approval key signs), tested
+  against the signing service's golden vectors.
+- `aurea.solanaOrders` (typed): `quote()`, `prepare()`, `submit()`, `cancel()`, `get()`, `list()` on
+  `/v1/trading/solana/orders`. Types `SolanaOrder` (state, `nextStep`, legs, fee, refund), `SolanaOrderPrepared` (a
+  sale's Solana message or a purchase's EVM transactions), `SolanaOrderQuoteRequest`, `SolanaOrderSubmitRequest`.
+- Error codes: `SOLANA_ERROR_STATUS`, `SolanaErrorCode`, `isSolanaError()`, `solanaPolicyReasons()`.
+- The generated `aurea.trading` class and five `aurea.mpc` methods for the same routes (untyped answers: prefer the
+  typed clients above).
+
 ## 0.4.1 — 21 November 2026 — the profile's fields
 
 Generated from the production OpenAPI document of 21 November 2026 (sha256 `8adc3a1b…dd76`). 585 routes, as in 0.4.0.

@@ -690,6 +690,20 @@ export interface V1MpcRelaySessionIdResultsGetRequest {
     id: string;
 }
 
+export interface V1MpcSolanaStatusGetRequest {
+    /**
+     * 
+     */
+    isTestnet?: V1MpcSolanaStatusGetIsTestnetEnum;
+}
+
+export interface V1MpcSolanaWalletsWalletIdSignStartPostRequest {
+    /**
+     * 
+     */
+    walletId: string;
+}
+
 export interface V1MpcWalletsDkgStartPostOperationRequest {
     /**
      * 
@@ -1605,6 +1619,153 @@ export class MpcApi extends runtime.BaseAPI {
      */
     async v1MpcServiceTokenPost(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcServiceTokenPost200Response> {
         const response = await this.v1MpcServiceTokenPostRaw(initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1MpcSolanaStatusGet without sending the request
+     */
+    async v1MpcSolanaStatusGetRequestOpts(requestParameters: V1MpcSolanaStatusGetRequest): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        if (requestParameters['isTestnet'] != null) {
+            queryParameters['isTestnet'] = requestParameters['isTestnet'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/mpc/solana/status`;
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * The user\'s Solana MPC wallet, its backup, the upgrade and the next step
+     */
+    async v1MpcSolanaStatusGetRaw(requestParameters: V1MpcSolanaStatusGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any | null; }>> {
+        const requestOptions = await this.v1MpcSolanaStatusGetRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse<any>(response);
+    }
+
+    /**
+     * The user\'s Solana MPC wallet, its backup, the upgrade and the next step
+     */
+    async v1MpcSolanaStatusGet(requestParameters: V1MpcSolanaStatusGetRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any | null; }> {
+        const response = await this.v1MpcSolanaStatusGetRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1MpcSolanaWalletsDkgStartPost without sending the request
+     */
+    async v1MpcSolanaWalletsDkgStartPostRequestOpts(): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/mpc/solana/wallets/dkg/start`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Start a FROST(Ed25519) 2-of-3 DKG for the user\'s Solana MPC wallet
+     */
+    async v1MpcSolanaWalletsDkgStartPostRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any | null; }>> {
+        const requestOptions = await this.v1MpcSolanaWalletsDkgStartPostRequestOpts();
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse<any>(response);
+    }
+
+    /**
+     * Start a FROST(Ed25519) 2-of-3 DKG for the user\'s Solana MPC wallet
+     */
+    async v1MpcSolanaWalletsDkgStartPost(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any | null; }> {
+        const response = await this.v1MpcSolanaWalletsDkgStartPostRaw(initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1MpcSolanaWalletsWalletIdSignStartPost without sending the request
+     */
+    async v1MpcSolanaWalletsWalletIdSignStartPostRequestOpts(requestParameters: V1MpcSolanaWalletsWalletIdSignStartPostRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['walletId'] == null) {
+            throw new runtime.RequiredError(
+                'walletId',
+                'Required parameter "walletId" was null or undefined when calling v1MpcSolanaWalletsWalletIdSignStartPost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/mpc/solana/wallets/{walletId}/sign/start`;
+        urlPath = urlPath.replace('{walletId}', encodeURIComponent(String(requestParameters['walletId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Start a FROST signature of a Solana message (intent kind solana)
+     */
+    async v1MpcSolanaWalletsWalletIdSignStartPostRaw(requestParameters: V1MpcSolanaWalletsWalletIdSignStartPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any | null; }>> {
+        const requestOptions = await this.v1MpcSolanaWalletsWalletIdSignStartPostRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse<any>(response);
+    }
+
+    /**
+     * Start a FROST signature of a Solana message (intent kind solana)
+     */
+    async v1MpcSolanaWalletsWalletIdSignStartPost(requestParameters: V1MpcSolanaWalletsWalletIdSignStartPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any | null; }> {
+        const response = await this.v1MpcSolanaWalletsWalletIdSignStartPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -2567,3 +2728,11 @@ export const V1MpcRelaySessionIdInboxGetMonikerEnum = {
     Aurea: 'AUREA',
 } as const;
 export type V1MpcRelaySessionIdInboxGetMonikerEnum = typeof V1MpcRelaySessionIdInboxGetMonikerEnum[keyof typeof V1MpcRelaySessionIdInboxGetMonikerEnum];
+/**
+ * @export
+ */
+export const V1MpcSolanaStatusGetIsTestnetEnum = {
+    True: 'true',
+    False: 'false',
+} as const;
+export type V1MpcSolanaStatusGetIsTestnetEnum = typeof V1MpcSolanaStatusGetIsTestnetEnum[keyof typeof V1MpcSolanaStatusGetIsTestnetEnum];

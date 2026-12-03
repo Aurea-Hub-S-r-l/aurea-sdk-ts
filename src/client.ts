@@ -4,6 +4,7 @@ import { AureaConfigurationError, AureaConnectionError, AureaError, apiErrorFrom
 import { Services } from "./services";
 import { createTransport, type FetchLike } from "./transport";
 import { pathWithQuery, takesNoAccessToken } from "./signing";
+import { SolanaMpcClient, SolanaOrdersClient } from "./solana";
 import { createServerTokenSigner, type ServerTokenSigner, type ServerTokenSignerOptions } from "./server-token";
 
 export const DEFAULT_BASE_URL = "https://api.aureahub.com";
@@ -149,6 +150,19 @@ export class Aurea extends Services {
     // withAccessToken() keeps the same signer (and so its record of the nonces it signed).
     this.#options = serverToken === undefined ? options : { ...options, serverToken };
     this.#fetch = transport;
+  }
+
+  #solanaMpc?: SolanaMpcClient;
+  #solanaOrders?: SolanaOrdersClient;
+
+  /** The user's Solana MPC wallet: status, key generation, signatures (typed; see src/solana.ts). */
+  get solanaMpc(): SolanaMpcClient {
+    return (this.#solanaMpc ??= new SolanaMpcClient(this));
+  }
+
+  /** The user's stock orders on Solana: quote, prepare, submit, cancel, get, list (typed; see src/solana.ts). */
+  get solanaOrders(): SolanaOrdersClient {
+    return (this.#solanaOrders ??= new SolanaOrdersClient(this));
   }
 
   /** The same client, calling as a signed-in user. */

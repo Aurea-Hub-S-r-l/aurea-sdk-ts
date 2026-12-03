@@ -44,6 +44,7 @@ export * from './SwapRoutesApi';
 export * from './TenantsApi';
 export * from './TokenizedAssetsApi';
 export * from './TokensApi';
+export * from './TradingApi';
 export * from './TransactionsApi';
 export * from './UsersApi';
 export * from './WalletsApi';

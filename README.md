@@ -87,6 +87,28 @@ const opening = await user.bankRampAccountOpenings.v1RampBankCustomerAccountOpen
 // Show opening.nextStep as a button; follow the state with the ramp.accounts.updated event.
 ```
 
+### Solana MPC wallets and stock orders
+
+A user's Solana MPC wallet (an Ed25519 key split 2-of-3 between the device, the user's backup and the platform) and
+their stock orders on Solana have typed clients, `aurea.solanaMpc` and `aurea.solanaOrders`, with the intent helper
+for a signature (docs.aureahub.com › Solana MPC Wallets). The device runs the signing ceremony with the native SDK:
+
+```ts
+import { buildSolanaIntent, solanaApprovalChallenge } from '@aureahub/sdk';
+
+const status = await user.solanaMpc.status({ isTestnet: true }); // nextStep: create_wallet | back_up | ready
+const { intent, msgHashHex } = buildSolanaIntent({ message, cluster: 'devnet' }); // the serialized message's bytes
+const challenge = await solanaApprovalChallenge(walletId, message); // what the user's passkey signs
+const { sessionId } = await user.solanaMpc.startSign(walletId, { intent, msgHashHex, approval, wireVersion: 2, rosterStatement: true });
+
+const order = await user.solanaOrders.quote({ side: 'sell', asset: mint, amountIn: '1000000', isTestnet: true });
+const { sign } = await user.solanaOrders.prepare(order.id); // a sale: sign.intent and sign.msgHashHex for startSign
+await user.solanaOrders.submit(order.id, { signature }); // then follow order.nextStep with get()
+```
+
+A refusal is an `AureaApiError` with one of `SOLANA_ERROR_STATUS`' codes (`isSolanaError()`); a 403
+`SOLANA_POLICY_REFUSED` names its reasons (`solanaPolicyReasons()`).
+
 A route newer than this SDK, or one you prefer to call by its path:
 
 ```ts

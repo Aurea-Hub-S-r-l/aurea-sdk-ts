@@ -1,6 +1,6 @@
 // Written by scripts/write-services.mjs from src/generated/apis: do not edit.
 import type { Configuration } from "./generated/runtime";
-import { AccountsApi, AddressBookApi, AdminApi, AgentPaymentsApi, AggregatedTransactionsApi, AmlCasesApi, ApprovalsApi, AssetsApi, AuditApi, AuthApi, BankRampAccountOpeningsApi, BankRampAddressesApi, BankRampCurrenciesApi, BankRampCustomersApi, BankRampDeskApi, BankRampLocalApi, BankRampPayinApi, BankRampPayoutApi, BankRampUsdAccountsApi, CardOnrampApi, CardOnrampCustomersApi, CardProgramApi, CardsApi, DappsApi, EarnApi, FeesApi, GasStationApi, GroupsApi, HealthApi, IdentityApi, LendingApi, MpcApi, NotificationsApi, OperationsApi, PoliciesApi, PortfolioApi, QuorumApi, ReportsApi, StructuresApi, SwapApi, SwapRoutesApi, TenantsApi, TokenizedAssetsApi, TokensApi, TransactionsApi, UsersApi, WalletsApi, WebhooksApi } from "./generated/apis";
+import { AccountsApi, AddressBookApi, AdminApi, AgentPaymentsApi, AggregatedTransactionsApi, AmlCasesApi, ApprovalsApi, AssetsApi, AuditApi, AuthApi, BankRampAccountOpeningsApi, BankRampAddressesApi, BankRampCurrenciesApi, BankRampCustomersApi, BankRampDeskApi, BankRampLocalApi, BankRampPayinApi, BankRampPayoutApi, BankRampUsdAccountsApi, CardOnrampApi, CardOnrampCustomersApi, CardProgramApi, CardsApi, DappsApi, EarnApi, FeesApi, GasStationApi, GroupsApi, HealthApi, IdentityApi, LendingApi, MpcApi, NotificationsApi, OperationsApi, PoliciesApi, PortfolioApi, QuorumApi, ReportsApi, StructuresApi, SwapApi, SwapRoutesApi, TenantsApi, TokenizedAssetsApi, TokensApi, TradingApi, TransactionsApi, UsersApi, WalletsApi, WebhooksApi } from "./generated/apis";
 
 /** The generated API classes, one property each, created on first use. */
 export class Services {
@@ -145,6 +145,9 @@ export class Services {
   }
   get tokens(): TokensApi {
     return this.#get(TokensApi);
+  }
+  get trading(): TradingApi {
+    return this.#get(TradingApi);
   }
   get transactions(): TransactionsApi {
     return this.#get(TransactionsApi);

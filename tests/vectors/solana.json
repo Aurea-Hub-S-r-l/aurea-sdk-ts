@@ -1,0 +1,58 @@
+{
+  "source": "aurea-mpc mpcnet/testdata/solana_user_vectors.json (the cosigner's golden vectors, CONTRACT.md \u00a78): approval and two messages",
+  "approval": {
+    "challenge": "32287dfb83d69aed4760089cbafd98da629d9da2c3045988aaf03812f0fa84cc",
+    "digest": "269d1ea019d69964b68ec72a35343e979f9abe47d18e9883f9ab8099173c6275",
+    "message": "0201050ca09aa5f47a6759802ff955f8dc2d2a14a5c99d23be97f864127ff9383455a4f0d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737f853f716ac2d10d745f3e36a6f1fe440a1567f3ab009ed0f208ef2af593bd5dfb85e0cbc52560b10d2aa80e4d5e2f699dae197d350bd06a677797bd76d528ee80479d55bf231c06eee74c56ece681507fdb1b2dea3f48e5102b1cda256bc138f23ed52cb07ad5f8b33534e9f4ec49b7ad994887871443446d857802e547e90a869517ed3907ec37e7f69d793cdd50649ae6da651c5ab58bc9b005cb9d74482c60306466fe5211732ffecadba72c39be7bc8ce5bbc5f7126b2c439b3a4000000006ddf6e1d765a193d9cbe146ceeb79ac1cb485ed5f5b37913a8cf5857eff00a9c6fa7af3bedbad3a3d65f36aabc97431b1bbe4c2d2f6e0e47ca60203452f5d61c853ad0f0cd2b619aea92ceec4fd56a24d6499d584ce79257e45cfd8139b60a706ddf6e1ee758fde18425dbce46ccddab61afc4d83b90d27febdf928d8a18bfce332daf92fabece8b63ff7a44005e5fdfd9afa158756b61c5a95f904b3b8d0810607000502400d030007000903e8030000000000000409080102030409040a040ce517cb977ae3ad2a000000000804030905010a0c50c3000000000000060804030906010a0c4054890000000000060b030200010109",
+    "walletId": "11111111-2222-4333-8444-555555555555"
+  },
+  "messages": [
+    {
+      "name": "ok_sponsored_sell",
+      "message": "0201050ca09aa5f47a6759802ff955f8dc2d2a14a5c99d23be97f864127ff9383455a4f0d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737f853f716ac2d10d745f3e36a6f1fe440a1567f3ab009ed0f208ef2af593bd5dfb85e0cbc52560b10d2aa80e4d5e2f699dae197d350bd06a677797bd76d528ee80479d55bf231c06eee74c56ece681507fdb1b2dea3f48e5102b1cda256bc138f23ed52cb07ad5f8b33534e9f4ec49b7ad994887871443446d857802e547e90a869517ed3907ec37e7f69d793cdd50649ae6da651c5ab58bc9b005cb9d74482c60306466fe5211732ffecadba72c39be7bc8ce5bbc5f7126b2c439b3a4000000006ddf6e1d765a193d9cbe146ceeb79ac1cb485ed5f5b37913a8cf5857eff00a9c6fa7af3bedbad3a3d65f36aabc97431b1bbe4c2d2f6e0e47ca60203452f5d61c853ad0f0cd2b619aea92ceec4fd56a24d6499d584ce79257e45cfd8139b60a706ddf6e1ee758fde18425dbce46ccddab61afc4d83b90d27febdf928d8a18bfce332daf92fabece8b63ff7a44005e5fdfd9afa158756b61c5a95f904b3b8d0810607000502400d030007000903e8030000000000000409080102030409040a040ce517cb977ae3ad2a000000000804030905010a0c50c3000000000000060804030906010a0c4054890000000000060b030200010109",
+      "intent": {
+        "cluster": "mainnet-beta",
+        "kind": "solana",
+        "message": "AgEFDKCapfR6Z1mAL/lV+NwtKhSlyZ0jvpf4ZBJ/+Tg0VaTw0EqyMnQrtKs6E2i9RhXk5tAiSrcaAWuvhSCjMsl3hzf4U/cWrC0Q10Xz42pvH+RAoVZ/OrAJ7Q8gjvKvWTvV37heDLxSVgsQ0qqA5NXi9pna4ZfTUL0Gpnd5e9dtUo7oBHnVW/IxwG7udMVuzmgVB/2xst6j9I5RArHNola8E48j7VLLB61fizNTTp9OxJt62ZSIeHFENEbYV4AuVH6QqGlRftOQfsN+f2nXk83VBkmubaZRxatYvJsAXLnXRILGAwZGb+UhFzL/7K26csOb57yM5bvF9xJrLEObOkAAAAAG3fbh12Whk9nL4UbO63msHLSF7V9bN5E6jPWFfv8Aqcb6evO+2606PWXzaqvJdDGxu+TC0vbg5HymAgNFL11hyFOtDwzSthmuqSzuxP1Wok1kmdWEznklfkXP2BObYKcG3fbh7nWP3hhCXbzkbM3athr8TYO5DSf+vfko2KGL/OMy2vkvq+zotj/3pEAF5f39mvoVh1a2HFqV+QSzuNCBBgcABQJADQMABwAJA+gDAAAAAAAABAkIAQIDBAkECgQM5RfLl3rjrSoAAAAACAQDCQUBCgxQwwAAAAAAAAYIBAMJBgEKDEBUiQAAAAAABgsDAgABAQk=",
+        "order": {
+          "amountIn": "1000000",
+          "asset": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+          "depositAddress": "2btLJAAb1S3x6hZYdVyAePjqtQYi2ZBSRGy4569RZu8h",
+          "minOut": "9000000",
+          "orderId": "ord-1",
+          "quoteAmount": "10000000",
+          "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "side": "sell"
+        },
+        "v": 1
+      }
+    },
+    {
+      "name": "ok_v0_lookup_table",
+      "message": "8002010205a09aa5f47a6759802ff955f8dc2d2a14a5c99d23be97f864127ff9383455a4f0d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737b85e0cbc52560b10d2aa80e4d5e2f699dae197d350bd06a677797bd76d528ee8c6fa7af3bedbad3a3d65f36aabc97431b1bbe4c2d2f6e0e47ca60203452f5d6106ddf6e1d765a193d9cbe146ceeb79ac1cb485ed5f5b37913a8cf5857eff00a9e332daf92fabece8b63ff7a44005e5fdfd9afa158756b61c5a95f904b3b8d081010404020305010a0ce8030000000000000601c6822637c7d310ec57627be00ba259d253749f4aaf644470cffbe53a35f73242010100",
+      "intent": {
+        "cluster": "mainnet-beta",
+        "kind": "solana",
+        "lookupTables": {
+          "EMtq5F54UxgEwYx1bmZpRJXNodBPPqjFekwQZNjpzH3w": [
+            "FVdnakemjhcemfWUgNR2AERbk5Pog7zJ1UF2LjbocBUj",
+            "867tEAYiu9Q5JWAMEpqGAzgFARZ48udPQjhunrxESHMf",
+            "3RFAFPQaRKXQaoXiPxEciUViHe6MLxfh6ERj6kX3eBs5"
+          ]
+        },
+        "message": "gAIBAgWgmqX0emdZgC/5VfjcLSoUpcmdI76X+GQSf/k4NFWk8NBKsjJ0K7SrOhNovUYV5ObQIkq3GgFrr4UgozLJd4c3uF4MvFJWCxDSqoDk1eL2mdrhl9NQvQamd3l7121SjujG+nrzvtutOj1l82qryXQxsbvkwtL24OR8pgIDRS9dYQbd9uHXZaGT2cvhRs7reawctIXtX1s3kTqM9YV+/wCp4zLa+S+r7Oi2P/ekQAXl/f2a+hWHVrYcWpX5BLO40IEBBAQCAwUBCgzoAwAAAAAAAAYBxoImN8fTEOxXYnvgC6JZ0lN0n0qvZERwz/vlOjX3MkIBAQA=",
+        "order": {
+          "amountIn": "1000000",
+          "asset": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+          "depositAddress": "2btLJAAb1S3x6hZYdVyAePjqtQYi2ZBSRGy4569RZu8h",
+          "minOut": "9000000",
+          "orderId": "ord-1",
+          "quoteAmount": "10000000",
+          "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "side": "sell"
+        },
+        "v": 1
+      }
+    }
+  ]
+}

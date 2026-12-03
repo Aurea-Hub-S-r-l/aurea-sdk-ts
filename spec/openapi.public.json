@@ -169187,6 +169187,318 @@
      }
     }
    }
+  },
+  "/v1/mpc/solana/status": {
+   "get": {
+    "summary": "The user's Solana MPC wallet, its backup, the upgrade and the next step",
+    "tags": [
+     "mpc"
+    ],
+    "parameters": [
+     {
+      "schema": {
+       "type": "string",
+       "enum": [
+        "true",
+        "false"
+       ]
+      },
+      "in": "query",
+      "name": "isTestnet",
+      "required": false
+     }
+    ],
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "{ enabled, trading, sponsoredFees, wallet: { walletId, address, chain, curve, scheme, backupStored, approvalBinding } | null, evmWalletId, upgrade, nextStep }",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "description": "{ enabled, trading, sponsoredFees, wallet: { walletId, address, chain, curve, scheme, backupStored, approvalBinding } | null, evmWalletId, upgrade, nextStep }"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/mpc/solana/wallets/dkg/start": {
+   "post": {
+    "summary": "Start a FROST(Ed25519) 2-of-3 DKG for the user's Solana MPC wallet",
+    "tags": [
+     "mpc"
+    ],
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "{ sessionId, walletId, curve, scheme, wireVersion, approvalBinding, siblingWalletId?, register }",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "description": "{ sessionId, walletId, curve, scheme, wireVersion, approvalBinding, siblingWalletId?, register }"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/mpc/solana/wallets/{walletId}/sign/start": {
+   "post": {
+    "summary": "Start a FROST signature of a Solana message (intent kind solana)",
+    "tags": [
+     "mpc"
+    ],
+    "parameters": [
+     {
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      },
+      "in": "path",
+      "name": "walletId",
+      "required": true
+     }
+    ],
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "{ sessionId, committee, digest }: digest = SHA-256(message), what the approval key signs over",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "description": "{ sessionId, committee, digest }: digest = SHA-256(message), what the approval key signs over"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/trading/solana/orders/quote": {
+   "post": {
+    "summary": "Quote an EURe ↔ Solana stock order",
+    "tags": [
+     "trading"
+    ],
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "An order view: { id, side, asset, state, reason, amountIn, expectedOut, minOut, valueCents, fee, legs, refund, quoteExpiresAt, estimatedSeconds, nextStep, … }; prepare: { order, sign }; list: { orders }",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "description": "An order view: { id, side, asset, state, reason, amountIn, expectedOut, minOut, valueCents, fee, legs, refund, quoteExpiresAt, estimatedSeconds, nextStep, … }; prepare: { order, sign }; list: { orders }"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/trading/solana/orders/{id}/prepare": {
+   "post": {
+    "summary": "What the wallet signs for an order",
+    "tags": [
+     "trading"
+    ],
+    "parameters": [
+     {
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      },
+      "in": "path",
+      "name": "id",
+      "required": true
+     }
+    ],
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "An order view, or { order, sign } for prepare",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "description": "An order view, or { order, sign } for prepare"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/trading/solana/orders/{id}/submit": {
+   "post": {
+    "summary": "Submit an order's signature(s)",
+    "tags": [
+     "trading"
+    ],
+    "parameters": [
+     {
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      },
+      "in": "path",
+      "name": "id",
+      "required": true
+     }
+    ],
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "An order view, or { order, sign } for prepare",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "description": "An order view, or { order, sign } for prepare"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/trading/solana/orders/{id}/cancel": {
+   "post": {
+    "summary": "Cancel a quoted order",
+    "tags": [
+     "trading"
+    ],
+    "parameters": [
+     {
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      },
+      "in": "path",
+      "name": "id",
+      "required": true
+     }
+    ],
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "An order view, or { order, sign } for prepare",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "description": "An order view, or { order, sign } for prepare"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/trading/solana/orders/{id}": {
+   "get": {
+    "summary": "An order",
+    "tags": [
+     "trading"
+    ],
+    "parameters": [
+     {
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      },
+      "in": "path",
+      "name": "id",
+      "required": true
+     }
+    ],
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "An order view: { id, side, asset, state, reason, amountIn, expectedOut, minOut, valueCents, fee, legs, refund, quoteExpiresAt, estimatedSeconds, nextStep, … }; prepare: { order, sign }; list: { orders }",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "description": "An order view: { id, side, asset, state, reason, amountIn, expectedOut, minOut, valueCents, fee, legs, refund, quoteExpiresAt, estimatedSeconds, nextStep, … }; prepare: { order, sign }; list: { orders }"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/trading/solana/orders": {
+   "get": {
+    "summary": "The user's orders, newest first",
+    "tags": [
+     "trading"
+    ],
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "An order view: { id, side, asset, state, reason, amountIn, expectedOut, minOut, valueCents, fee, legs, refund, quoteExpiresAt, estimatedSeconds, nextStep, … }; prepare: { order, sign }; list: { orders }",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "description": "An order view: { id, side, asset, state, reason, amountIn, expectedOut, minOut, valueCents, fee, legs, refund, quoteExpiresAt, estimatedSeconds, nextStep, … }; prepare: { order, sign }; list: { orders }"
+        }
+       }
+      }
+     }
+    }
+   }
   }
  },
  "components": {
