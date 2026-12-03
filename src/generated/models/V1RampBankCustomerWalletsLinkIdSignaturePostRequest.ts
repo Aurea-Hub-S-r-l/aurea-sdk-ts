@@ -23,6 +23,10 @@ export interface V1RampBankCustomerWalletsLinkIdSignaturePostRequest {
      * 
      */
     signature: string;
+    /**
+     * Ignored: the record named in the path fixes the environment.
+     */
+    isTestnet?: boolean;
 }
 
 /**
@@ -44,6 +48,7 @@ export function V1RampBankCustomerWalletsLinkIdSignaturePostRequestFromJSONTyped
     return {
         
         'signature': json['signature'],
+        'isTestnet': json['isTestnet'] == null ? undefined : json['isTestnet'],
     };
 }
 
@@ -59,6 +64,7 @@ export function V1RampBankCustomerWalletsLinkIdSignaturePostRequestToJSONTyped(v
     return {
         
         'signature': value['signature'],
+        'isTestnet': value['isTestnet'],
     };
 }
 

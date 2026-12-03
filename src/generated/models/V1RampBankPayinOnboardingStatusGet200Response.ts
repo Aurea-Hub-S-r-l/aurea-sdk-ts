@@ -48,7 +48,7 @@ export interface V1RampBankPayinOnboardingStatusGet200Response {
      */
     kycTier?: string | null;
     /**
-     * 
+     * Onboarding completed and KYC approved, and no account refused for details the customer still owes (then `verification.nextStep` is continue_onboarding with `fields`).
      */
     canInitiateDeposit: boolean;
     /**

@@ -46,6 +46,54 @@ export type {
   BankRampProfileErrorCode,
   BankRampProfileInvalidDetails,
 } from "./error-codes";
+export {
+  SolanaMpcClient,
+  SolanaOrdersClient,
+  buildSolanaIntent,
+  solanaIntentMessage,
+  solanaMessageDigest,
+  solanaApprovalChallenge,
+  hexToBytes,
+  isSolanaError,
+  solanaPolicyReasons,
+  SOLANA_ERROR_STATUS,
+  SOLANA_MAX_MESSAGE_BYTES,
+  APPROVAL_CHALLENGE_DOMAIN,
+} from "./solana";
+export type {
+  SolanaCluster,
+  SolanaAddress,
+  DecimalString,
+  SolanaIntent,
+  SolanaIntentOrder,
+  SolanaApproval,
+  SolanaApprovalKey,
+  SolanaMpcStatus,
+  SolanaMpcWallet,
+  SolanaUpgradeState,
+  SolanaDkgStartRequest,
+  SolanaDkgStartResponse,
+  SolanaCommittee,
+  SolanaSignStartRequest,
+  SolanaSignStartResponse,
+  SolanaOrder,
+  SolanaOrderState,
+  SolanaOrderNextStep,
+  SolanaOrderLeg,
+  SolanaOrderFee,
+  SolanaOrderRefund,
+  SolanaOrderUnits,
+  SolanaOrderRetry,
+  SolanaAsset,
+  SolanaOrderQuoteRequest,
+  SolanaOrderPrepared,
+  SolanaOrderEvmSign,
+  SolanaOrderSolanaSign,
+  SolanaOrderSubmitRequest,
+  SolanaErrorCode,
+  SolanaRequester,
+  BuildSolanaIntentInput,
+} from "./solana";
 export { idempotencyKey, isValidIdempotencyKey, wasReplayed, withIdempotencyKey } from "./idempotency";
 export { paginateOffset, paginatePages, paginateSkip, collect } from "./pagination";
 export type { PaginateOptions, ItemOf } from "./pagination";
@@ -78,4 +126,4 @@ export * from "./generated/apis/index";
 export * from "./generated/models/index";
 export { Configuration, BASE_PATH, RequiredError } from "./generated/runtime";
 export type { ConfigurationParameters, Middleware, InitOverrideFunction, ApiResponse } from "./generated/runtime";
-export const VERSION = "0.4.1";
+export const VERSION = "0.5.0";

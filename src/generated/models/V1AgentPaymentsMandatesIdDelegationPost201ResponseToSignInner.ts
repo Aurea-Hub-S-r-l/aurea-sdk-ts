@@ -32,6 +32,10 @@ export interface V1AgentPaymentsMandatesIdDelegationPost201ResponseToSignInner {
      * The EIP-712 typed data (domain, types, primaryType, message)
      */
     typedData?: any | null;
+    /**
+     * The typed data as the MPC sign/start `intent`: { v: 1, kind: "eip712", typedData: { types (with EIP712Domain), primaryType, domain, message } }; its digest is `digest`
+     */
+    signIntent?: any | null;
 }
 
 /**
@@ -55,6 +59,7 @@ export function V1AgentPaymentsMandatesIdDelegationPost201ResponseToSignInnerFro
         'purpose': json['purpose'] == null ? undefined : json['purpose'],
         'digest': json['digest'] === undefined ? undefined : json['digest'] === null ? null : json['digest'],
         'typedData': json['typedData'] === undefined ? undefined : json['typedData'] === null ? null : json['typedData'],
+        'signIntent': json['signIntent'] === undefined ? undefined : json['signIntent'] === null ? null : json['signIntent'],
     };
 }
 
@@ -73,6 +78,7 @@ export function V1AgentPaymentsMandatesIdDelegationPost201ResponseToSignInnerToJ
         'purpose': value['purpose'],
         'digest': value['digest'],
         'typedData': value['typedData'],
+        'signIntent': value['signIntent'],
     };
 }
 

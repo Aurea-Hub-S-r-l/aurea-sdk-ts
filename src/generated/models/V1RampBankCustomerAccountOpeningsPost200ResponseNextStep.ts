@@ -40,7 +40,7 @@ export interface V1RampBankCustomerAccountOpeningsPost200ResponseNextStep {
      */
     supportEmail?: V1RampBankCustomerAccountOpeningsPost200ResponseNextStepSupportEmailEnum;
     /**
-     * complete_profile after the account's opening refused the financial profile: its fields to give or correct (names, never values; e.g. `confirmations.address` when the verified identity document carries no address). Send the whole profile again (PUT /v1/ramp/bank/customer/profile); the opening carries on by itself.
+     * complete_profile after the account's opening refused the financial profile: its fields to give or correct (names, never values; e.g. `confirmations.address` when the verified identity document carries no address). Send the whole profile again (PUT /v1/ramp/bank/customer/profile); the opening carries on by itself. continue_verification after the bank ramp refused an approved customer's account for details given on its hosted page: their names (`company.registeredAddress`, `terms.usd`); the next step opens that page.
      */
     fields?: Array<string>;
 }

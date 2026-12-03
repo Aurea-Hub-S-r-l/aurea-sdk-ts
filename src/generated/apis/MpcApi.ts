@@ -199,6 +199,31 @@ import {
     V1MpcServiceTokenPost400ResponseToJSON,
 } from '../models/V1MpcServiceTokenPost400Response';
 import {
+    type V1MpcSolanaStatusGet200Response,
+    V1MpcSolanaStatusGet200ResponseFromJSON,
+    V1MpcSolanaStatusGet200ResponseToJSON,
+} from '../models/V1MpcSolanaStatusGet200Response';
+import {
+    type V1MpcSolanaWalletsDkgStartPost200Response,
+    V1MpcSolanaWalletsDkgStartPost200ResponseFromJSON,
+    V1MpcSolanaWalletsDkgStartPost200ResponseToJSON,
+} from '../models/V1MpcSolanaWalletsDkgStartPost200Response';
+import {
+    type V1MpcSolanaWalletsDkgStartPostRequest,
+    V1MpcSolanaWalletsDkgStartPostRequestFromJSON,
+    V1MpcSolanaWalletsDkgStartPostRequestToJSON,
+} from '../models/V1MpcSolanaWalletsDkgStartPostRequest';
+import {
+    type V1MpcSolanaWalletsWalletIdSignStartPost200Response,
+    V1MpcSolanaWalletsWalletIdSignStartPost200ResponseFromJSON,
+    V1MpcSolanaWalletsWalletIdSignStartPost200ResponseToJSON,
+} from '../models/V1MpcSolanaWalletsWalletIdSignStartPost200Response';
+import {
+    type V1MpcSolanaWalletsWalletIdSignStartPostRequest,
+    V1MpcSolanaWalletsWalletIdSignStartPostRequestFromJSON,
+    V1MpcSolanaWalletsWalletIdSignStartPostRequestToJSON,
+} from '../models/V1MpcSolanaWalletsWalletIdSignStartPostRequest';
+import {
     type V1MpcStepUpPost200Response,
     V1MpcStepUpPost200ResponseFromJSON,
     V1MpcStepUpPost200ResponseToJSON,
@@ -688,6 +713,31 @@ export interface V1MpcRelaySessionIdResultsGetRequest {
      * 
      */
     id: string;
+}
+
+export interface V1MpcSolanaStatusGetRequest {
+    /**
+     * 
+     */
+    isTestnet?: V1MpcSolanaStatusGetIsTestnetEnum;
+}
+
+export interface V1MpcSolanaWalletsDkgStartPostOperationRequest {
+    /**
+     * 
+     */
+    v1MpcSolanaWalletsDkgStartPostRequest: V1MpcSolanaWalletsDkgStartPostRequest;
+}
+
+export interface V1MpcSolanaWalletsWalletIdSignStartPostOperationRequest {
+    /**
+     * 
+     */
+    walletId: string;
+    /**
+     * 
+     */
+    v1MpcSolanaWalletsWalletIdSignStartPostRequest: V1MpcSolanaWalletsWalletIdSignStartPostRequest;
 }
 
 export interface V1MpcWalletsDkgStartPostOperationRequest {
@@ -1609,6 +1659,173 @@ export class MpcApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for v1MpcSolanaStatusGet without sending the request
+     */
+    async v1MpcSolanaStatusGetRequestOpts(requestParameters: V1MpcSolanaStatusGetRequest): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        if (requestParameters['isTestnet'] != null) {
+            queryParameters['isTestnet'] = requestParameters['isTestnet'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/mpc/solana/status`;
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * The user\'s Solana MPC wallet, its backup, the upgrade and the next step
+     */
+    async v1MpcSolanaStatusGetRaw(requestParameters: V1MpcSolanaStatusGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1MpcSolanaStatusGet200Response>> {
+        const requestOptions = await this.v1MpcSolanaStatusGetRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1MpcSolanaStatusGet200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * The user\'s Solana MPC wallet, its backup, the upgrade and the next step
+     */
+    async v1MpcSolanaStatusGet(requestParameters: V1MpcSolanaStatusGetRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcSolanaStatusGet200Response> {
+        const response = await this.v1MpcSolanaStatusGetRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1MpcSolanaWalletsDkgStartPost without sending the request
+     */
+    async v1MpcSolanaWalletsDkgStartPostRequestOpts(requestParameters: V1MpcSolanaWalletsDkgStartPostOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['v1MpcSolanaWalletsDkgStartPostRequest'] == null) {
+            throw new runtime.RequiredError(
+                'v1MpcSolanaWalletsDkgStartPostRequest',
+                'Required parameter "v1MpcSolanaWalletsDkgStartPostRequest" was null or undefined when calling v1MpcSolanaWalletsDkgStartPost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/mpc/solana/wallets/dkg/start`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: V1MpcSolanaWalletsDkgStartPostRequestToJSON(requestParameters['v1MpcSolanaWalletsDkgStartPostRequest']),
+        };
+    }
+
+    /**
+     * Start a FROST(Ed25519) 2-of-3 DKG for the user\'s Solana MPC wallet
+     */
+    async v1MpcSolanaWalletsDkgStartPostRaw(requestParameters: V1MpcSolanaWalletsDkgStartPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1MpcSolanaWalletsDkgStartPost200Response>> {
+        const requestOptions = await this.v1MpcSolanaWalletsDkgStartPostRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1MpcSolanaWalletsDkgStartPost200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Start a FROST(Ed25519) 2-of-3 DKG for the user\'s Solana MPC wallet
+     */
+    async v1MpcSolanaWalletsDkgStartPost(requestParameters: V1MpcSolanaWalletsDkgStartPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcSolanaWalletsDkgStartPost200Response> {
+        const response = await this.v1MpcSolanaWalletsDkgStartPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1MpcSolanaWalletsWalletIdSignStartPost without sending the request
+     */
+    async v1MpcSolanaWalletsWalletIdSignStartPostRequestOpts(requestParameters: V1MpcSolanaWalletsWalletIdSignStartPostOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['walletId'] == null) {
+            throw new runtime.RequiredError(
+                'walletId',
+                'Required parameter "walletId" was null or undefined when calling v1MpcSolanaWalletsWalletIdSignStartPost().'
+            );
+        }
+
+        if (requestParameters['v1MpcSolanaWalletsWalletIdSignStartPostRequest'] == null) {
+            throw new runtime.RequiredError(
+                'v1MpcSolanaWalletsWalletIdSignStartPostRequest',
+                'Required parameter "v1MpcSolanaWalletsWalletIdSignStartPostRequest" was null or undefined when calling v1MpcSolanaWalletsWalletIdSignStartPost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/mpc/solana/wallets/{walletId}/sign/start`;
+        urlPath = urlPath.replace('{walletId}', encodeURIComponent(String(requestParameters['walletId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: V1MpcSolanaWalletsWalletIdSignStartPostRequestToJSON(requestParameters['v1MpcSolanaWalletsWalletIdSignStartPostRequest']),
+        };
+    }
+
+    /**
+     * Start a FROST signature of a Solana message (intent kind solana)
+     */
+    async v1MpcSolanaWalletsWalletIdSignStartPostRaw(requestParameters: V1MpcSolanaWalletsWalletIdSignStartPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1MpcSolanaWalletsWalletIdSignStartPost200Response>> {
+        const requestOptions = await this.v1MpcSolanaWalletsWalletIdSignStartPostRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1MpcSolanaWalletsWalletIdSignStartPost200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Start a FROST signature of a Solana message (intent kind solana)
+     */
+    async v1MpcSolanaWalletsWalletIdSignStartPost(requestParameters: V1MpcSolanaWalletsWalletIdSignStartPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcSolanaWalletsWalletIdSignStartPost200Response> {
+        const response = await this.v1MpcSolanaWalletsWalletIdSignStartPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for v1MpcStepUpPost without sending the request
      */
     async v1MpcStepUpPostRequestOpts(): Promise<runtime.RequestOpts> {
@@ -2433,7 +2650,7 @@ export class MpcApi extends runtime.BaseAPI {
     }
 
     /**
-     * The options for `navigator.credentials.get({ publicKey })` bound to `mpc_wallet.recovery_sign` (a signature with the backup share) or `mpc_wallet.successor` (with its `successorWalletId`) on this wallet; answer them at POST /v1/mpc/step-up. For the roles that hold passkeys; an end user confirms with the current password instead.
+     * The options for `navigator.credentials.get({ publicKey })` bound to `mpc_wallet.recovery_sign` (a signature with the backup share) or `mpc_wallet.successor` (with its `successorWalletId`) on this wallet; answer them at POST /v1/mpc/step-up. For the roles that hold passkeys; an end user confirms with the current password instead. Where the wallet\'s own passkey may confirm a signature with the backup share, the options are that passkey\'s (`via: wallet_passkey`), for this session only.
      * A passkey step-up\'s options for an MPC wallet action
      */
     async v1MpcWalletsWalletIdStepUpOptionsPostRaw(requestParameters: V1MpcWalletsWalletIdStepUpOptionsPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1MpcWalletsWalletIdStepUpOptionsPost200Response>> {
@@ -2444,7 +2661,7 @@ export class MpcApi extends runtime.BaseAPI {
     }
 
     /**
-     * The options for `navigator.credentials.get({ publicKey })` bound to `mpc_wallet.recovery_sign` (a signature with the backup share) or `mpc_wallet.successor` (with its `successorWalletId`) on this wallet; answer them at POST /v1/mpc/step-up. For the roles that hold passkeys; an end user confirms with the current password instead.
+     * The options for `navigator.credentials.get({ publicKey })` bound to `mpc_wallet.recovery_sign` (a signature with the backup share) or `mpc_wallet.successor` (with its `successorWalletId`) on this wallet; answer them at POST /v1/mpc/step-up. For the roles that hold passkeys; an end user confirms with the current password instead. Where the wallet\'s own passkey may confirm a signature with the backup share, the options are that passkey\'s (`via: wallet_passkey`), for this session only.
      * A passkey step-up\'s options for an MPC wallet action
      */
     async v1MpcWalletsWalletIdStepUpOptionsPost(requestParameters: V1MpcWalletsWalletIdStepUpOptionsPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcWalletsWalletIdStepUpOptionsPost200Response> {
@@ -2567,3 +2784,11 @@ export const V1MpcRelaySessionIdInboxGetMonikerEnum = {
     Aurea: 'AUREA',
 } as const;
 export type V1MpcRelaySessionIdInboxGetMonikerEnum = typeof V1MpcRelaySessionIdInboxGetMonikerEnum[keyof typeof V1MpcRelaySessionIdInboxGetMonikerEnum];
+/**
+ * @export
+ */
+export const V1MpcSolanaStatusGetIsTestnetEnum = {
+    True: 'true',
+    False: 'false',
+} as const;
+export type V1MpcSolanaStatusGetIsTestnetEnum = typeof V1MpcSolanaStatusGetIsTestnetEnum[keyof typeof V1MpcSolanaStatusGetIsTestnetEnum];

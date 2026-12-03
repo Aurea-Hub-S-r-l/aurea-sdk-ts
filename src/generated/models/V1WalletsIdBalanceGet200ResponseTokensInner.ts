@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { V1WalletsIdBalanceGet200ResponseTokensInnerScaledUiAmountConfig } from './V1WalletsIdBalanceGet200ResponseTokensInnerScaledUiAmountConfig';
+import {
+    V1WalletsIdBalanceGet200ResponseTokensInnerScaledUiAmountConfigFromJSON,
+    V1WalletsIdBalanceGet200ResponseTokensInnerScaledUiAmountConfigFromJSONTyped,
+    V1WalletsIdBalanceGet200ResponseTokensInnerScaledUiAmountConfigToJSON,
+    V1WalletsIdBalanceGet200ResponseTokensInnerScaledUiAmountConfigToJSONTyped,
+} from './V1WalletsIdBalanceGet200ResponseTokensInnerScaledUiAmountConfig';
+
 /**
  * 
  * @export
@@ -43,6 +51,18 @@ export interface V1WalletsIdBalanceGet200ResponseTokensInner {
      * 
      */
     type?: V1WalletsIdBalanceGet200ResponseTokensInnerTypeEnum;
+    /**
+     * Solana only: the raw amount (smallest units, what transfers move). `balance` is formatted as before.
+     */
+    rawBalance?: string;
+    /**
+     * Solana Token-2022 mint with the scaled UI amount extension: the multiplier in force (display units = rawBalance × multiplier ÷ 10^decimals).
+     */
+    multiplier?: string;
+    /**
+     * 
+     */
+    scaledUiAmountConfig?: V1WalletsIdBalanceGet200ResponseTokensInnerScaledUiAmountConfig;
 }
 
 
@@ -80,6 +100,9 @@ export function V1WalletsIdBalanceGet200ResponseTokensInnerFromJSONTyped(json: a
         'balance': json['balance'] === undefined ? undefined : json['balance'] === null ? null : json['balance'],
         'decimals': json['decimals'] === undefined ? undefined : json['decimals'] === null ? null : json['decimals'],
         'type': json['type'] == null ? undefined : json['type'],
+        'rawBalance': json['rawBalance'] == null ? undefined : json['rawBalance'],
+        'multiplier': json['multiplier'] == null ? undefined : json['multiplier'],
+        'scaledUiAmountConfig': json['scaledUiAmountConfig'] == null ? undefined : V1WalletsIdBalanceGet200ResponseTokensInnerScaledUiAmountConfigFromJSON(json['scaledUiAmountConfig']),
     };
 }
 
@@ -100,6 +123,9 @@ export function V1WalletsIdBalanceGet200ResponseTokensInnerToJSONTyped(value?: V
         'balance': value['balance'],
         'decimals': value['decimals'],
         'type': value['type'],
+        'rawBalance': value['rawBalance'],
+        'multiplier': value['multiplier'],
+        'scaledUiAmountConfig': V1WalletsIdBalanceGet200ResponseTokensInnerScaledUiAmountConfigToJSON(value['scaledUiAmountConfig']),
     };
 }
 

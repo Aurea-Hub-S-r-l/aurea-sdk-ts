@@ -13,6 +13,21 @@
  */
 
 import { mapValues } from '../runtime';
+import type { V1SwapApprovePost200ResponseSignIntent } from './V1SwapApprovePost200ResponseSignIntent';
+import {
+    V1SwapApprovePost200ResponseSignIntentFromJSON,
+    V1SwapApprovePost200ResponseSignIntentFromJSONTyped,
+    V1SwapApprovePost200ResponseSignIntentToJSON,
+    V1SwapApprovePost200ResponseSignIntentToJSONTyped,
+} from './V1SwapApprovePost200ResponseSignIntent';
+import type { V1SwapApprovePost200ResponseNetworkFee } from './V1SwapApprovePost200ResponseNetworkFee';
+import {
+    V1SwapApprovePost200ResponseNetworkFeeFromJSON,
+    V1SwapApprovePost200ResponseNetworkFeeFromJSONTyped,
+    V1SwapApprovePost200ResponseNetworkFeeToJSON,
+    V1SwapApprovePost200ResponseNetworkFeeToJSONTyped,
+} from './V1SwapApprovePost200ResponseNetworkFee';
+
 /**
  * 
  * @export
@@ -67,6 +82,14 @@ export interface V1SwapApprovePost200Response {
      * 
      */
     expiresAt?: string | null;
+    /**
+     * 
+     */
+    signIntent?: V1SwapApprovePost200ResponseSignIntent;
+    /**
+     * 
+     */
+    networkFee?: V1SwapApprovePost200ResponseNetworkFee | null;
 }
 
 
@@ -110,6 +133,8 @@ export function V1SwapApprovePost200ResponseFromJSONTyped(json: any, ignoreDiscr
         'maxFeePerGas': json['maxFeePerGas'] === undefined ? undefined : json['maxFeePerGas'] === null ? null : json['maxFeePerGas'],
         'maxPriorityFeePerGas': json['maxPriorityFeePerGas'] === undefined ? undefined : json['maxPriorityFeePerGas'] === null ? null : json['maxPriorityFeePerGas'],
         'expiresAt': json['expiresAt'] === undefined ? undefined : json['expiresAt'] === null ? null : json['expiresAt'],
+        'signIntent': json['signIntent'] == null ? undefined : V1SwapApprovePost200ResponseSignIntentFromJSON(json['signIntent']),
+        'networkFee': json['networkFee'] === undefined ? undefined : json['networkFee'] === null ? null : V1SwapApprovePost200ResponseNetworkFeeFromJSON(json['networkFee']),
     };
 }
 
@@ -136,6 +161,8 @@ export function V1SwapApprovePost200ResponseToJSONTyped(value?: V1SwapApprovePos
         'maxFeePerGas': value['maxFeePerGas'],
         'maxPriorityFeePerGas': value['maxPriorityFeePerGas'],
         'expiresAt': value['expiresAt'],
+        'signIntent': V1SwapApprovePost200ResponseSignIntentToJSON(value['signIntent']),
+        'networkFee': V1SwapApprovePost200ResponseNetworkFeeToJSON(value['networkFee']),
     };
 }
 

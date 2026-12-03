@@ -6,7 +6,7 @@ import {
 
 /** The webhook endpoints' event types (docs › Webhooks & Events, Remittance › Payout Events). */
 describe("webhook event types", () => {
-  it("name every Remittance payout event, the return included (0.3.1)", () => {
+  it("name every Remittance payout event, the return (0.3.1) and action_required (0.5.0) included", () => {
     const remittance = Object.values(V1AdminTenantsIdWebhookEndpointsPostRequestEventTypesEnum).filter((t) =>
       t.startsWith("remittance.payout."),
     );
@@ -20,6 +20,7 @@ describe("webhook event types", () => {
       "remittance.payout.completed",
       "remittance.payout.failed",
       "remittance.payout.returned",
+      "remittance.payout.action_required",
     ]);
     expect(Object.values(V1AdminTenantsIdWebhookEndpointsGet200ResponseEventTypesInnerTypeEnum)).toContain(
       "remittance.payout.returned",

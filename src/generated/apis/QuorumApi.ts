@@ -506,5 +506,6 @@ export const V1QuorumRequestsGetActionEnum = {
     StructuresStructureChange: 'structures.structure.change',
     StructuresCollectionAccountsAdd: 'structures.collection_accounts.add',
     StructuresCollectionAccountsRemove: 'structures.collection_accounts.remove',
+    SolanaOrderResolve: 'solana.order.resolve',
 } as const;
 export type V1QuorumRequestsGetActionEnum = typeof V1QuorumRequestsGetActionEnum[keyof typeof V1QuorumRequestsGetActionEnum];

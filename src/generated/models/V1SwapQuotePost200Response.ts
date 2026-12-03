@@ -81,9 +81,17 @@ export interface V1SwapQuotePost200Response {
      */
     toAmountMin?: string | null;
     /**
-     * 
+     * Open swap catalogue only (absent otherwise): 1 − toAmountUSD / fromAmountUSD, a fraction (0.012 = 1.2 %); null when the route gives no USD values.
      */
     priceImpact?: number | null;
+    /**
+     * The route's loss against its own USD values, in basis points (absent when the route gives none). A warning, never a refusal.
+     */
+    priceImpactBps?: number;
+    /**
+     * True above 300 basis points: show the estimated cost and ask the user to confirm before executing.
+     */
+    requiresImpactConfirmation?: boolean;
     /**
      * 
      */
@@ -157,6 +165,14 @@ export interface V1SwapQuotePost200Response {
      */
     requiresDestinationSignature?: boolean;
     /**
+     * Open swap catalogue only (absent otherwise): the source amount's value in USD, as the route estimates it.
+     */
+    fromAmountUSD?: string | null;
+    /**
+     * Open swap catalogue only (absent otherwise): the destination amount's value in USD, as the route estimates it.
+     */
+    toAmountUSD?: string | null;
+    /**
      * 
      */
     gasless?: V1SwapQuotePost200ResponseGasless | null;
@@ -199,6 +215,8 @@ export function V1SwapQuotePost200ResponseFromJSONTyped(json: any, ignoreDiscrim
         'toAmount': json['toAmount'] === undefined ? undefined : json['toAmount'] === null ? null : json['toAmount'],
         'toAmountMin': json['toAmountMin'] === undefined ? undefined : json['toAmountMin'] === null ? null : json['toAmountMin'],
         'priceImpact': json['priceImpact'] === undefined ? undefined : json['priceImpact'] === null ? null : json['priceImpact'],
+        'priceImpactBps': json['priceImpactBps'] == null ? undefined : json['priceImpactBps'],
+        'requiresImpactConfirmation': json['requiresImpactConfirmation'] == null ? undefined : json['requiresImpactConfirmation'],
         'tool': json['tool'] === undefined ? undefined : json['tool'] === null ? null : json['tool'],
         'approvalAddress': json['approvalAddress'] === undefined ? undefined : json['approvalAddress'] === null ? null : json['approvalAddress'],
         'needsApproval': json['needsApproval'] == null ? undefined : json['needsApproval'],
@@ -217,6 +235,8 @@ export function V1SwapQuotePost200ResponseFromJSONTyped(json: any, ignoreDiscrim
         'fromChainId': json['fromChainId'] == null ? undefined : json['fromChainId'],
         'toChainId': json['toChainId'] == null ? undefined : json['toChainId'],
         'requiresDestinationSignature': json['requiresDestinationSignature'] == null ? undefined : json['requiresDestinationSignature'],
+        'fromAmountUSD': json['fromAmountUSD'] === undefined ? undefined : json['fromAmountUSD'] === null ? null : json['fromAmountUSD'],
+        'toAmountUSD': json['toAmountUSD'] === undefined ? undefined : json['toAmountUSD'] === null ? null : json['toAmountUSD'],
         'gasless': json['gasless'] === undefined ? undefined : json['gasless'] === null ? null : V1SwapQuotePost200ResponseGaslessFromJSON(json['gasless']),
     };
 }
@@ -241,6 +261,8 @@ export function V1SwapQuotePost200ResponseToJSONTyped(value?: V1SwapQuotePost200
         'toAmount': value['toAmount'],
         'toAmountMin': value['toAmountMin'],
         'priceImpact': value['priceImpact'],
+        'priceImpactBps': value['priceImpactBps'],
+        'requiresImpactConfirmation': value['requiresImpactConfirmation'],
         'tool': value['tool'],
         'approvalAddress': value['approvalAddress'],
         'needsApproval': value['needsApproval'],
@@ -259,6 +281,8 @@ export function V1SwapQuotePost200ResponseToJSONTyped(value?: V1SwapQuotePost200
         'fromChainId': value['fromChainId'],
         'toChainId': value['toChainId'],
         'requiresDestinationSignature': value['requiresDestinationSignature'],
+        'fromAmountUSD': value['fromAmountUSD'],
+        'toAmountUSD': value['toAmountUSD'],
         'gasless': V1SwapQuotePost200ResponseGaslessToJSON(value['gasless']),
     };
 }

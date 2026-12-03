@@ -70,6 +70,10 @@ export interface V1WalletsIdMaxSpendableGetRequest {
      * 
      */
     level?: V1WalletsIdMaxSpendableGetLevelEnum;
+    /**
+     * The chain to read on (an EVM wallet has the same address on every EVM chain); the wallet's own when not given. A chain of the other family answers 400 WALLET_CHAIN_TYPE_MISMATCH.
+     */
+    chain?: string;
 }
 
 /**
@@ -215,6 +219,10 @@ export class FeesApi extends runtime.BaseAPI {
 
         if (requestParameters['level'] != null) {
             queryParameters['level'] = requestParameters['level'];
+        }
+
+        if (requestParameters['chain'] != null) {
+            queryParameters['chain'] = requestParameters['chain'];
         }
 
         const headerParameters: runtime.HTTPHeaders = {};

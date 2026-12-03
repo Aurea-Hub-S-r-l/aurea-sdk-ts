@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { V1RampBankCustomerPost200ResponseVerification } from './V1RampBankCustomerPost200ResponseVerification';
+import {
+    V1RampBankCustomerPost200ResponseVerificationFromJSON,
+    V1RampBankCustomerPost200ResponseVerificationFromJSONTyped,
+    V1RampBankCustomerPost200ResponseVerificationToJSON,
+    V1RampBankCustomerPost200ResponseVerificationToJSONTyped,
+} from './V1RampBankCustomerPost200ResponseVerification';
 import type { V1RampBankCustomerPost200ResponseCustomer } from './V1RampBankCustomerPost200ResponseCustomer';
 import {
     V1RampBankCustomerPost200ResponseCustomerFromJSON,
@@ -20,13 +27,6 @@ import {
     V1RampBankCustomerPost200ResponseCustomerToJSON,
     V1RampBankCustomerPost200ResponseCustomerToJSONTyped,
 } from './V1RampBankCustomerPost200ResponseCustomer';
-import type { V1RampBankCustomerGet200ResponseVerification } from './V1RampBankCustomerGet200ResponseVerification';
-import {
-    V1RampBankCustomerGet200ResponseVerificationFromJSON,
-    V1RampBankCustomerGet200ResponseVerificationFromJSONTyped,
-    V1RampBankCustomerGet200ResponseVerificationToJSON,
-    V1RampBankCustomerGet200ResponseVerificationToJSONTyped,
-} from './V1RampBankCustomerGet200ResponseVerification';
 
 /**
  * 
@@ -45,7 +45,7 @@ export interface V1RampBankCustomerDetailsPatch202Response {
     /**
      * 
      */
-    verification: V1RampBankCustomerGet200ResponseVerification;
+    verification: V1RampBankCustomerPost200ResponseVerification;
     /**
      * The section the bank ramp received for review. The customer's states move with the bank ramp's review: read the customer again, or sync it.
      */
@@ -98,7 +98,7 @@ export function V1RampBankCustomerDetailsPatch202ResponseFromJSONTyped(json: any
         
         'environment': json['environment'],
         'customer': V1RampBankCustomerPost200ResponseCustomerFromJSON(json['customer']),
-        'verification': V1RampBankCustomerGet200ResponseVerificationFromJSON(json['verification']),
+        'verification': V1RampBankCustomerPost200ResponseVerificationFromJSON(json['verification']),
         'accepted': json['accepted'],
     };
 }
@@ -116,7 +116,7 @@ export function V1RampBankCustomerDetailsPatch202ResponseToJSONTyped(value?: V1R
         
         'environment': value['environment'],
         'customer': V1RampBankCustomerPost200ResponseCustomerToJSON(value['customer']),
-        'verification': V1RampBankCustomerGet200ResponseVerificationToJSON(value['verification']),
+        'verification': V1RampBankCustomerPost200ResponseVerificationToJSON(value['verification']),
         'accepted': value['accepted'],
     };
 }

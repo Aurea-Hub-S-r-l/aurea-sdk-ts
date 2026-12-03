@@ -27,6 +27,10 @@ export interface V1RampBankCustomerAuthorizeCompletePostRequest {
      * 
      */
     code: string;
+    /**
+     * Ignored: the state fixes the environment.
+     */
+    isTestnet?: boolean;
 }
 
 /**
@@ -50,6 +54,7 @@ export function V1RampBankCustomerAuthorizeCompletePostRequestFromJSONTyped(json
         
         'state': json['state'],
         'code': json['code'],
+        'isTestnet': json['isTestnet'] == null ? undefined : json['isTestnet'],
     };
 }
 
@@ -66,6 +71,7 @@ export function V1RampBankCustomerAuthorizeCompletePostRequestToJSONTyped(value?
         
         'state': value['state'],
         'code': value['code'],
+        'isTestnet': value['isTestnet'],
     };
 }
 

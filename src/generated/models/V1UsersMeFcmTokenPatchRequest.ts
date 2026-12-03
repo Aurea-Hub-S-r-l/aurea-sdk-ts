@@ -32,6 +32,10 @@ export interface V1UsersMeFcmTokenPatchRequest {
      * Device platform. Defaults to 'ios' when omitted.
      */
     platform?: V1UsersMeFcmTokenPatchRequestPlatformEnum;
+    /**
+     * The language of this device's pushes. Omitted: the one it had; English for a new device.
+     */
+    locale?: V1UsersMeFcmTokenPatchRequestLocaleEnum;
 }
 
 
@@ -44,6 +48,15 @@ export const V1UsersMeFcmTokenPatchRequestPlatformEnum = {
     Web: 'web',
 } as const;
 export type V1UsersMeFcmTokenPatchRequestPlatformEnum = typeof V1UsersMeFcmTokenPatchRequestPlatformEnum[keyof typeof V1UsersMeFcmTokenPatchRequestPlatformEnum];
+
+/**
+ * @export
+ */
+export const V1UsersMeFcmTokenPatchRequestLocaleEnum = {
+    En: 'en',
+    It: 'it',
+} as const;
+export type V1UsersMeFcmTokenPatchRequestLocaleEnum = typeof V1UsersMeFcmTokenPatchRequestLocaleEnum[keyof typeof V1UsersMeFcmTokenPatchRequestLocaleEnum];
 
 
 /**
@@ -66,6 +79,7 @@ export function V1UsersMeFcmTokenPatchRequestFromJSONTyped(json: any, ignoreDisc
         'pushToken': json['pushToken'] == null ? undefined : json['pushToken'],
         'fcmToken': json['fcmToken'] == null ? undefined : json['fcmToken'],
         'platform': json['platform'] == null ? undefined : json['platform'],
+        'locale': json['locale'] == null ? undefined : json['locale'],
     };
 }
 
@@ -83,6 +97,7 @@ export function V1UsersMeFcmTokenPatchRequestToJSONTyped(value?: V1UsersMeFcmTok
         'pushToken': value['pushToken'],
         'fcmToken': value['fcmToken'],
         'platform': value['platform'],
+        'locale': value['locale'],
     };
 }
 

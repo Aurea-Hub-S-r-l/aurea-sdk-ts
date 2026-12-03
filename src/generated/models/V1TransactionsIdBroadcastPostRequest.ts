@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { V1TransactionsIdBroadcastPostRequestAuthorization } from './V1TransactionsIdBroadcastPostRequestAuthorization';
+import {
+    V1TransactionsIdBroadcastPostRequestAuthorizationFromJSON,
+    V1TransactionsIdBroadcastPostRequestAuthorizationFromJSONTyped,
+    V1TransactionsIdBroadcastPostRequestAuthorizationToJSON,
+    V1TransactionsIdBroadcastPostRequestAuthorizationToJSONTyped,
+} from './V1TransactionsIdBroadcastPostRequestAuthorization';
+
 /**
  * 
  * @export
@@ -35,6 +43,10 @@ export interface V1TransactionsIdBroadcastPostRequest {
      * 
      */
     s: string;
+    /**
+     * 
+     */
+    authorization?: V1TransactionsIdBroadcastPostRequestAuthorization;
 }
 
 /**
@@ -62,6 +74,7 @@ export function V1TransactionsIdBroadcastPostRequestFromJSONTyped(json: any, ign
         'v': json['v'],
         'r': json['r'],
         's': json['s'],
+        'authorization': json['authorization'] == null ? undefined : V1TransactionsIdBroadcastPostRequestAuthorizationFromJSON(json['authorization']),
     };
 }
 
@@ -80,6 +93,7 @@ export function V1TransactionsIdBroadcastPostRequestToJSONTyped(value?: V1Transa
         'v': value['v'],
         'r': value['r'],
         's': value['s'],
+        'authorization': V1TransactionsIdBroadcastPostRequestAuthorizationToJSON(value['authorization']),
     };
 }
 

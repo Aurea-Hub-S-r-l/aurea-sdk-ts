@@ -13,6 +13,14 @@
  */
 
 import { mapValues, parseDate, parseDateTime, serializeDate, serializeDateTime } from '../runtime';
+import type { V1RampBankCustomerWalletsGet200ResponseLinksInnerSignIntent } from './V1RampBankCustomerWalletsGet200ResponseLinksInnerSignIntent';
+import {
+    V1RampBankCustomerWalletsGet200ResponseLinksInnerSignIntentFromJSON,
+    V1RampBankCustomerWalletsGet200ResponseLinksInnerSignIntentFromJSONTyped,
+    V1RampBankCustomerWalletsGet200ResponseLinksInnerSignIntentToJSON,
+    V1RampBankCustomerWalletsGet200ResponseLinksInnerSignIntentToJSONTyped,
+} from './V1RampBankCustomerWalletsGet200ResponseLinksInnerSignIntent';
+
 /**
  * 
  * @export
@@ -55,6 +63,10 @@ export interface V1RampBankCustomerWalletsGet200ResponseLinksInner {
      * While awaiting the signature: the message's EIP-191 digest, what an MPC ceremony signs.
      */
     digest: string | null;
+    /**
+     * 
+     */
+    signIntent?: V1RampBankCustomerWalletsGet200ResponseLinksInnerSignIntent;
     /**
      * 
      */
@@ -156,6 +168,7 @@ export function V1RampBankCustomerWalletsGet200ResponseLinksInnerFromJSONTyped(j
         'status': json['status'],
         'message': json['message'],
         'digest': json['digest'],
+        'signIntent': json['signIntent'] == null ? undefined : V1RampBankCustomerWalletsGet200ResponseLinksInnerSignIntentFromJSON(json['signIntent']),
         'expiresAt': (json['expiresAt'] == null ? null : parseDateTime(json['expiresAt'])),
         'failureCode': json['failureCode'],
         'linkedAt': (json['linkedAt'] == null ? null : parseDateTime(json['linkedAt'])),
@@ -183,6 +196,7 @@ export function V1RampBankCustomerWalletsGet200ResponseLinksInnerToJSONTyped(val
         'status': value['status'],
         'message': value['message'],
         'digest': value['digest'],
+        'signIntent': V1RampBankCustomerWalletsGet200ResponseLinksInnerSignIntentToJSON(value['signIntent']),
         'expiresAt': value['expiresAt'] == null ? value['expiresAt'] : serializeDateTime(value['expiresAt']),
         'failureCode': value['failureCode'],
         'linkedAt': value['linkedAt'] == null ? value['linkedAt'] : serializeDateTime(value['linkedAt']),

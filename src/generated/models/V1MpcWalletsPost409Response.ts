@@ -14,7 +14,7 @@
 
 import { mapValues } from '../runtime';
 /**
- * The address is not the one AUREA derived in the DKG (`MPC_WALLET_ADDRESS_MISMATCH`), or AUREA has not posted its DKG result yet (`MPC_WALLET_RESULT_PENDING`, with `Retry-After`: ask again) (`{ error }`)
+ * The address is not the one AUREA derived in the DKG (`MPC_WALLET_ADDRESS_MISMATCH`), or AUREA has not posted its DKG result yet (`MPC_WALLET_RESULT_PENDING`, with `Retry-After`: ask again) (`{ error }`); or the co-signing service refused or failed its part of this DKG, so its result will never come (`MPC_WALLET_COSIGNER_REFUSED`, `{ error, details: { reason, nextStep } }`: do not ask again — `nextStep` contact_support or retry_later, a new wallet then)
  * @export
  * @interface V1MpcWalletsPost409Response
  */
