@@ -124,6 +124,18 @@ export type { TransportOptions, FetchLike } from "./transport";
 // The generated API classes and models (from the production OpenAPI document).
 export * from "./generated/apis/index";
 export * from "./generated/models/index";
+// The card program's class with the calls 0.4.x named after the older paths (deprecated); it replaces the generated one.
+export { CardProgramApi } from "./card-program";
+export type {
+  V1CardProgramAuthNonceGetRequest,
+  V1CardProgramEurAccountLinkSafePostOperationRequest,
+  V1CardProgramSafeDeployPostOperationRequest,
+} from "./card-program";
+export * from "./compat/models/V1CardProgramEurAccountLinkSafePostRequest";
+export * from "./compat/models/V1CardProgramEurAccountLinkSafePost200Response";
+export * from "./compat/models/V1CardProgramSafeDeployPostRequest";
+export * from "./compat/models/V1CardProgramAuthNonceGet400Response";
+export * from "./compat/models/V1CardProgramAuthNonceGet403Response";
 export { Configuration, BASE_PATH, RequiredError } from "./generated/runtime";
 export type { ConfigurationParameters, Middleware, InitOverrideFunction, ApiResponse } from "./generated/runtime";
 export const VERSION = "0.5.0";

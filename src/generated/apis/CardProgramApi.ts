@@ -19,20 +19,20 @@ import {
     V1CardProgramAuthChallengePostRequestToJSON,
 } from '../models/V1CardProgramAuthChallengePostRequest';
 import {
-    type V1CardProgramAuthNonceGet400Response,
-    V1CardProgramAuthNonceGet400ResponseFromJSON,
-    V1CardProgramAuthNonceGet400ResponseToJSON,
-} from '../models/V1CardProgramAuthNonceGet400Response';
-import {
-    type V1CardProgramAuthNonceGet403Response,
-    V1CardProgramAuthNonceGet403ResponseFromJSON,
-    V1CardProgramAuthNonceGet403ResponseToJSON,
-} from '../models/V1CardProgramAuthNonceGet403Response';
-import {
     type V1CardProgramAuthSignInMessageGet200Response,
     V1CardProgramAuthSignInMessageGet200ResponseFromJSON,
     V1CardProgramAuthSignInMessageGet200ResponseToJSON,
 } from '../models/V1CardProgramAuthSignInMessageGet200Response';
+import {
+    type V1CardProgramAuthSignInMessageGet400Response,
+    V1CardProgramAuthSignInMessageGet400ResponseFromJSON,
+    V1CardProgramAuthSignInMessageGet400ResponseToJSON,
+} from '../models/V1CardProgramAuthSignInMessageGet400Response';
+import {
+    type V1CardProgramAuthSignInMessageGet403Response,
+    V1CardProgramAuthSignInMessageGet403ResponseFromJSON,
+    V1CardProgramAuthSignInMessageGet403ResponseToJSON,
+} from '../models/V1CardProgramAuthSignInMessageGet403Response';
 import {
     type V1CardProgramAuthSignupPostRequest,
     V1CardProgramAuthSignupPostRequestFromJSON,
@@ -49,15 +49,15 @@ import {
     V1CardProgramEurAccountLinkMessageGet200ResponseToJSON,
 } from '../models/V1CardProgramEurAccountLinkMessageGet200Response';
 import {
-    type V1CardProgramEurAccountLinkSafePost200Response,
-    V1CardProgramEurAccountLinkSafePost200ResponseFromJSON,
-    V1CardProgramEurAccountLinkSafePost200ResponseToJSON,
-} from '../models/V1CardProgramEurAccountLinkSafePost200Response';
+    type V1CardProgramEurAccountLinkWalletPost200Response,
+    V1CardProgramEurAccountLinkWalletPost200ResponseFromJSON,
+    V1CardProgramEurAccountLinkWalletPost200ResponseToJSON,
+} from '../models/V1CardProgramEurAccountLinkWalletPost200Response';
 import {
-    type V1CardProgramEurAccountLinkSafePostRequest,
-    V1CardProgramEurAccountLinkSafePostRequestFromJSON,
-    V1CardProgramEurAccountLinkSafePostRequestToJSON,
-} from '../models/V1CardProgramEurAccountLinkSafePostRequest';
+    type V1CardProgramEurAccountLinkWalletPostRequest,
+    V1CardProgramEurAccountLinkWalletPostRequestFromJSON,
+    V1CardProgramEurAccountLinkWalletPostRequestToJSON,
+} from '../models/V1CardProgramEurAccountLinkWalletPostRequest';
 import {
     type V1CardProgramIntegrationsEurAccountPostRequest,
     V1CardProgramIntegrationsEurAccountPostRequestFromJSON,
@@ -84,10 +84,10 @@ import {
     V1CardProgramPayoutPostRequestToJSON,
 } from '../models/V1CardProgramPayoutPostRequest';
 import {
-    type V1CardProgramSafeDeployPostRequest,
-    V1CardProgramSafeDeployPostRequestFromJSON,
-    V1CardProgramSafeDeployPostRequestToJSON,
-} from '../models/V1CardProgramSafeDeployPostRequest';
+    type V1CardProgramSmartAccountDeployPostRequest,
+    V1CardProgramSmartAccountDeployPostRequestFromJSON,
+    V1CardProgramSmartAccountDeployPostRequestToJSON,
+} from '../models/V1CardProgramSmartAccountDeployPostRequest';
 import {
     type V1CardProgramSourceOfFundsPostRequest,
     V1CardProgramSourceOfFundsPostRequestFromJSON,
@@ -114,13 +114,6 @@ export interface V1CardProgramAuthChallengePostOperationRequest {
      * 
      */
     v1CardProgramAuthChallengePostRequest: V1CardProgramAuthChallengePostRequest;
-}
-
-export interface V1CardProgramAuthNonceGetRequest {
-    /**
-     * 
-     */
-    address: string;
 }
 
 export interface V1CardProgramAuthSignInMessageGetRequest {
@@ -164,11 +157,11 @@ export interface V1CardProgramEurAccountAuthorizeUrlGetRequest {
     linkMessageTxHash?: string | null;
 }
 
-export interface V1CardProgramEurAccountLinkSafePostOperationRequest {
+export interface V1CardProgramEurAccountLinkWalletPostOperationRequest {
     /**
      * 
      */
-    v1CardProgramEurAccountLinkSafePostRequest: V1CardProgramEurAccountLinkSafePostRequest;
+    v1CardProgramEurAccountLinkWalletPostRequest: V1CardProgramEurAccountLinkWalletPostRequest;
 }
 
 export interface V1CardProgramIntegrationsEurAccountPostOperationRequest {
@@ -190,7 +183,7 @@ export interface V1CardProgramPayoutMessageGetRequest {
     /**
      * 
      */
-    isTestnet?: string | null;
+    isTestnet?: string;
 }
 
 export interface V1CardProgramPayoutPostOperationRequest {
@@ -208,11 +201,11 @@ export interface V1CardProgramPayoutPostOperationRequest {
     xExternalTxId?: string;
 }
 
-export interface V1CardProgramSafeDeployPostOperationRequest {
+export interface V1CardProgramSmartAccountDeployPostOperationRequest {
     /**
      * 
      */
-    v1CardProgramSafeDeployPostRequest?: V1CardProgramSafeDeployPostRequest;
+    v1CardProgramSmartAccountDeployPostRequest?: V1CardProgramSmartAccountDeployPostRequest;
 }
 
 export interface V1CardProgramSourceOfFundsPostOperationRequest {
@@ -266,7 +259,7 @@ export class CardProgramApi extends runtime.BaseAPI {
         headerParameters['Content-Type'] = 'application/json';
 
 
-        let urlPath = `/v1/gnosis/auth/challenge`;
+        let urlPath = `/v1/card-program/auth/challenge`;
 
         return {
             path: urlPath,
@@ -278,6 +271,8 @@ export class CardProgramApi extends runtime.BaseAPI {
     }
 
     /**
+     * Sends the signed sign-in message; the card program\'s session is kept for the user. The same route as before under a neutral name; the older path answers as before.
+     * Sign in to the card program
      */
     async v1CardProgramAuthChallengePostRaw(requestParameters: V1CardProgramAuthChallengePostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any | null; }>> {
         const requestOptions = await this.v1CardProgramAuthChallengePostRequestOpts(requestParameters);
@@ -287,55 +282,11 @@ export class CardProgramApi extends runtime.BaseAPI {
     }
 
     /**
+     * Sends the signed sign-in message; the card program\'s session is kept for the user. The same route as before under a neutral name; the older path answers as before.
+     * Sign in to the card program
      */
     async v1CardProgramAuthChallengePost(requestParameters: V1CardProgramAuthChallengePostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any | null; }> {
         const response = await this.v1CardProgramAuthChallengePostRaw(requestParameters, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for v1CardProgramAuthNonceGet without sending the request
-     */
-    async v1CardProgramAuthNonceGetRequestOpts(requestParameters: V1CardProgramAuthNonceGetRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['address'] == null) {
-            throw new runtime.RequiredError(
-                'address',
-                'Required parameter "address" was null or undefined when calling v1CardProgramAuthNonceGet().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        if (requestParameters['address'] != null) {
-            queryParameters['address'] = requestParameters['address'];
-        }
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/v1/gnosis/auth/nonce`;
-
-        return {
-            path: urlPath,
-            method: 'GET',
-            headers: headerParameters,
-            query: queryParameters,
-        };
-    }
-
-    /**
-     */
-    async v1CardProgramAuthNonceGetRaw(requestParameters: V1CardProgramAuthNonceGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any | null; }>> {
-        const requestOptions = await this.v1CardProgramAuthNonceGetRequestOpts(requestParameters);
-        const response = await this.request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse<any>(response);
-    }
-
-    /**
-     */
-    async v1CardProgramAuthNonceGet(requestParameters: V1CardProgramAuthNonceGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any | null; }> {
-        const response = await this.v1CardProgramAuthNonceGetRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -367,7 +318,7 @@ export class CardProgramApi extends runtime.BaseAPI {
             }
         }
 
-        let urlPath = `/v1/gnosis/auth/sign-in-message`;
+        let urlPath = `/v1/card-program/auth/sign-in-message`;
 
         return {
             path: urlPath,
@@ -378,8 +329,8 @@ export class CardProgramApi extends runtime.BaseAPI {
     }
 
     /**
-     * The sign-in message (Sign-In with Ethereum, EIP-4361) the user\'s wallet signs to open its session with the card program, built by the API with a fresh nonce: the address in lower case, the nonce, the time it is issued at, and the card program\'s fixed texts. Sign `message` (its UTF-8 bytes; `messageHex` is the same bytes as 0x hex, for a custodial wallet\'s signing route) with personal_sign (EIP-191) by the wallet whose address it names, then send `message`, `signature` and `address` to POST /v1/gnosis/auth/challenge within a few minutes. 400: not an EVM address; 403: the card program is not available to the tenant; 503 `CARD_PROGRAM_NONCE_UNAVAILABLE`: the card program gave no nonce (retry).
-     * Get the card program\'s sign-in message, ready to sign
+     * The message the user\'s wallet signs to sign in to the card program, built for you. The same route as before under a neutral name; the older path answers as before.
+     * Get the card program\'s sign-in message
      */
     async v1CardProgramAuthSignInMessageGetRaw(requestParameters: V1CardProgramAuthSignInMessageGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1CardProgramAuthSignInMessageGet200Response>> {
         const requestOptions = await this.v1CardProgramAuthSignInMessageGetRequestOpts(requestParameters);
@@ -389,8 +340,8 @@ export class CardProgramApi extends runtime.BaseAPI {
     }
 
     /**
-     * The sign-in message (Sign-In with Ethereum, EIP-4361) the user\'s wallet signs to open its session with the card program, built by the API with a fresh nonce: the address in lower case, the nonce, the time it is issued at, and the card program\'s fixed texts. Sign `message` (its UTF-8 bytes; `messageHex` is the same bytes as 0x hex, for a custodial wallet\'s signing route) with personal_sign (EIP-191) by the wallet whose address it names, then send `message`, `signature` and `address` to POST /v1/gnosis/auth/challenge within a few minutes. 400: not an EVM address; 403: the card program is not available to the tenant; 503 `CARD_PROGRAM_NONCE_UNAVAILABLE`: the card program gave no nonce (retry).
-     * Get the card program\'s sign-in message, ready to sign
+     * The message the user\'s wallet signs to sign in to the card program, built for you. The same route as before under a neutral name; the older path answers as before.
+     * Get the card program\'s sign-in message
      */
     async v1CardProgramAuthSignInMessageGet(requestParameters: V1CardProgramAuthSignInMessageGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1CardProgramAuthSignInMessageGet200Response> {
         const response = await this.v1CardProgramAuthSignInMessageGetRaw(requestParameters, initOverrides);
@@ -416,7 +367,7 @@ export class CardProgramApi extends runtime.BaseAPI {
             }
         }
 
-        let urlPath = `/v1/gnosis/auth/signup`;
+        let urlPath = `/v1/card-program/auth/signup`;
 
         return {
             path: urlPath,
@@ -428,6 +379,8 @@ export class CardProgramApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates the user\'s account with the card program. The same route as before under a neutral name; the older path answers as before.
+     * Create the user\'s card program account
      */
     async v1CardProgramAuthSignupPostRaw(requestParameters: V1CardProgramAuthSignupPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any | null; }>> {
         const requestOptions = await this.v1CardProgramAuthSignupPostRequestOpts(requestParameters);
@@ -437,6 +390,8 @@ export class CardProgramApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates the user\'s account with the card program. The same route as before under a neutral name; the older path answers as before.
+     * Create the user\'s card program account
      */
     async v1CardProgramAuthSignupPost(requestParameters: V1CardProgramAuthSignupPostOperationRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any | null; }> {
         const response = await this.v1CardProgramAuthSignupPostRaw(requestParameters, initOverrides);
@@ -484,7 +439,7 @@ export class CardProgramApi extends runtime.BaseAPI {
             }
         }
 
-        let urlPath = `/v1/gnosis/eur-account/authorize-url`;
+        let urlPath = `/v1/card-program/eur-account/authorize-url`;
 
         return {
             path: urlPath,
@@ -495,8 +450,8 @@ export class CardProgramApi extends runtime.BaseAPI {
     }
 
     /**
-     * Two phases. Phase 1 (no siweSignature): returns authUrl (a fallback), siweMessage, safeMessageHash, redirectUri and codeVerifier; the app signs siweMessage with the user\'s wallet, and safeMessageHash when present (sent back as safeLinkSignature). Phase 2 (siweSignature present): returns the signed-in authUrl, redirectUri and codeVerifier. Open authUrl in a browser view: after the user\'s consent the browser comes back to <redirectScheme>://eur-account-callback with code and state, or with error.
-     * Get the EUR account authorization URL for the current user
+     * Where the user authorizes their EUR account; the provider sends them back with a code. The same route as before under a neutral name; the older path answers as before.
+     * Get the EUR account\'s authorization link
      */
     async v1CardProgramEurAccountAuthorizeUrlGetRaw(requestParameters: V1CardProgramEurAccountAuthorizeUrlGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1CardProgramEurAccountAuthorizeUrlGet200Response>> {
         const requestOptions = await this.v1CardProgramEurAccountAuthorizeUrlGetRequestOpts(requestParameters);
@@ -506,8 +461,8 @@ export class CardProgramApi extends runtime.BaseAPI {
     }
 
     /**
-     * Two phases. Phase 1 (no siweSignature): returns authUrl (a fallback), siweMessage, safeMessageHash, redirectUri and codeVerifier; the app signs siweMessage with the user\'s wallet, and safeMessageHash when present (sent back as safeLinkSignature). Phase 2 (siweSignature present): returns the signed-in authUrl, redirectUri and codeVerifier. Open authUrl in a browser view: after the user\'s consent the browser comes back to <redirectScheme>://eur-account-callback with code and state, or with error.
-     * Get the EUR account authorization URL for the current user
+     * Where the user authorizes their EUR account; the provider sends them back with a code. The same route as before under a neutral name; the older path answers as before.
+     * Get the EUR account\'s authorization link
      */
     async v1CardProgramEurAccountAuthorizeUrlGet(requestParameters: V1CardProgramEurAccountAuthorizeUrlGetRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1CardProgramEurAccountAuthorizeUrlGet200Response> {
         const response = await this.v1CardProgramEurAccountAuthorizeUrlGetRaw(requestParameters, initOverrides);
@@ -531,7 +486,7 @@ export class CardProgramApi extends runtime.BaseAPI {
             }
         }
 
-        let urlPath = `/v1/gnosis/eur-account/link-message`;
+        let urlPath = `/v1/card-program/eur-account/link-message`;
 
         return {
             path: urlPath,
@@ -542,8 +497,8 @@ export class CardProgramApi extends runtime.BaseAPI {
     }
 
     /**
-     * Returns the constant EIP-191 message the app signs with personal_sign before calling POST /v1/gnosis/eur-account/link-safe.
-     * Get the message that links the user\'s address to the EUR account
+     * The message the user signs before linking the smart account to the EUR account (POST /v1/card-program/eur-account/link-wallet). The same route as before under a neutral name; the older path answers as before.
+     * Get the EUR account\'s link message
      */
     async v1CardProgramEurAccountLinkMessageGetRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1CardProgramEurAccountLinkMessageGet200Response>> {
         const requestOptions = await this.v1CardProgramEurAccountLinkMessageGetRequestOpts();
@@ -553,8 +508,8 @@ export class CardProgramApi extends runtime.BaseAPI {
     }
 
     /**
-     * Returns the constant EIP-191 message the app signs with personal_sign before calling POST /v1/gnosis/eur-account/link-safe.
-     * Get the message that links the user\'s address to the EUR account
+     * The message the user signs before linking the smart account to the EUR account (POST /v1/card-program/eur-account/link-wallet). The same route as before under a neutral name; the older path answers as before.
+     * Get the EUR account\'s link message
      */
     async v1CardProgramEurAccountLinkMessageGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1CardProgramEurAccountLinkMessageGet200Response> {
         const response = await this.v1CardProgramEurAccountLinkMessageGetRaw(initOverrides);
@@ -562,13 +517,13 @@ export class CardProgramApi extends runtime.BaseAPI {
     }
 
     /**
-     * Creates request options for v1CardProgramEurAccountLinkSafePost without sending the request
+     * Creates request options for v1CardProgramEurAccountLinkWalletPost without sending the request
      */
-    async v1CardProgramEurAccountLinkSafePostRequestOpts(requestParameters: V1CardProgramEurAccountLinkSafePostOperationRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['v1CardProgramEurAccountLinkSafePostRequest'] == null) {
+    async v1CardProgramEurAccountLinkWalletPostRequestOpts(requestParameters: V1CardProgramEurAccountLinkWalletPostOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['v1CardProgramEurAccountLinkWalletPostRequest'] == null) {
             throw new runtime.RequiredError(
-                'v1CardProgramEurAccountLinkSafePostRequest',
-                'Required parameter "v1CardProgramEurAccountLinkSafePostRequest" was null or undefined when calling v1CardProgramEurAccountLinkSafePost().'
+                'v1CardProgramEurAccountLinkWalletPostRequest',
+                'Required parameter "v1CardProgramEurAccountLinkWalletPostRequest" was null or undefined when calling v1CardProgramEurAccountLinkWalletPost().'
             );
         }
 
@@ -587,34 +542,34 @@ export class CardProgramApi extends runtime.BaseAPI {
             }
         }
 
-        let urlPath = `/v1/gnosis/eur-account/link-safe`;
+        let urlPath = `/v1/card-program/eur-account/link-wallet`;
 
         return {
             path: urlPath,
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: V1CardProgramEurAccountLinkSafePostRequestToJSON(requestParameters['v1CardProgramEurAccountLinkSafePostRequest']),
+            body: V1CardProgramEurAccountLinkWalletPostRequestToJSON(requestParameters['v1CardProgramEurAccountLinkWalletPostRequest']),
         };
     }
 
     /**
-     * Links the user\'s smart account to the EUR account with an EIP-191 personal_sign signature of the message from GET /v1/gnosis/eur-account/link-message. Needed before a payout when the address was not linked during onboarding.
-     * Link the user\'s smart account to the EUR account
+     * Registers the user\'s card smart account with the EUR account, with the signed link message. The same route as before under a neutral name; the older path answers as before.
+     * Link the smart account to the EUR account
      */
-    async v1CardProgramEurAccountLinkSafePostRaw(requestParameters: V1CardProgramEurAccountLinkSafePostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1CardProgramEurAccountLinkSafePost200Response>> {
-        const requestOptions = await this.v1CardProgramEurAccountLinkSafePostRequestOpts(requestParameters);
+    async v1CardProgramEurAccountLinkWalletPostRaw(requestParameters: V1CardProgramEurAccountLinkWalletPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1CardProgramEurAccountLinkWalletPost200Response>> {
+        const requestOptions = await this.v1CardProgramEurAccountLinkWalletPostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1CardProgramEurAccountLinkSafePost200ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1CardProgramEurAccountLinkWalletPost200ResponseFromJSON(jsonValue));
     }
 
     /**
-     * Links the user\'s smart account to the EUR account with an EIP-191 personal_sign signature of the message from GET /v1/gnosis/eur-account/link-message. Needed before a payout when the address was not linked during onboarding.
-     * Link the user\'s smart account to the EUR account
+     * Registers the user\'s card smart account with the EUR account, with the signed link message. The same route as before under a neutral name; the older path answers as before.
+     * Link the smart account to the EUR account
      */
-    async v1CardProgramEurAccountLinkSafePost(requestParameters: V1CardProgramEurAccountLinkSafePostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1CardProgramEurAccountLinkSafePost200Response> {
-        const response = await this.v1CardProgramEurAccountLinkSafePostRaw(requestParameters, initOverrides);
+    async v1CardProgramEurAccountLinkWalletPost(requestParameters: V1CardProgramEurAccountLinkWalletPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1CardProgramEurAccountLinkWalletPost200Response> {
+        const response = await this.v1CardProgramEurAccountLinkWalletPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -635,7 +590,7 @@ export class CardProgramApi extends runtime.BaseAPI {
             }
         }
 
-        let urlPath = `/v1/gnosis/ibans/signing-message`;
+        let urlPath = `/v1/card-program/ibans/signing-message`;
 
         return {
             path: urlPath,
@@ -646,7 +601,8 @@ export class CardProgramApi extends runtime.BaseAPI {
     }
 
     /**
-     * Get IBAN signing message
+     * The message the user\'s wallet signs to get the account\'s IBAN. The same route as before under a neutral name; the older path answers as before.
+     * Get the IBAN signing message
      */
     async v1CardProgramIbansSigningMessageGetRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any | null; }>> {
         const requestOptions = await this.v1CardProgramIbansSigningMessageGetRequestOpts();
@@ -656,7 +612,8 @@ export class CardProgramApi extends runtime.BaseAPI {
     }
 
     /**
-     * Get IBAN signing message
+     * The message the user\'s wallet signs to get the account\'s IBAN. The same route as before under a neutral name; the older path answers as before.
+     * Get the IBAN signing message
      */
     async v1CardProgramIbansSigningMessageGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any | null; }> {
         const response = await this.v1CardProgramIbansSigningMessageGetRaw(initOverrides);
@@ -682,7 +639,7 @@ export class CardProgramApi extends runtime.BaseAPI {
             }
         }
 
-        let urlPath = `/v1/gnosis/integrations/eur-account`;
+        let urlPath = `/v1/card-program/integrations/eur-account`;
 
         return {
             path: urlPath,
@@ -694,8 +651,8 @@ export class CardProgramApi extends runtime.BaseAPI {
     }
 
     /**
-     * Activates the user\'s EUR account with the consent the user gave (consentId: the code your app received at <redirectScheme>://eur-account-callback, with the codeVerifier of the authorization URL), or with a signature. On success the user\'s status is \'active\'.
-     * Activate the user\'s EUR account
+     * Connects the user\'s EUR account with the code its authorization gave. The same route as before under a neutral name; the older path answers as before.
+     * Connect the EUR account
      */
     async v1CardProgramIntegrationsEurAccountPostRaw(requestParameters: V1CardProgramIntegrationsEurAccountPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any | null; }>> {
         const requestOptions = await this.v1CardProgramIntegrationsEurAccountPostRequestOpts(requestParameters);
@@ -705,8 +662,8 @@ export class CardProgramApi extends runtime.BaseAPI {
     }
 
     /**
-     * Activates the user\'s EUR account with the consent the user gave (consentId: the code your app received at <redirectScheme>://eur-account-callback, with the codeVerifier of the authorization URL), or with a signature. On success the user\'s status is \'active\'.
-     * Activate the user\'s EUR account
+     * Connects the user\'s EUR account with the code its authorization gave. The same route as before under a neutral name; the older path answers as before.
+     * Connect the EUR account
      */
     async v1CardProgramIntegrationsEurAccountPost(requestParameters: V1CardProgramIntegrationsEurAccountPostOperationRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any | null; }> {
         const response = await this.v1CardProgramIntegrationsEurAccountPostRaw(requestParameters, initOverrides);
@@ -730,7 +687,7 @@ export class CardProgramApi extends runtime.BaseAPI {
             }
         }
 
-        let urlPath = `/v1/gnosis/kyc/integration`;
+        let urlPath = `/v1/card-program/kyc/integration`;
 
         return {
             path: urlPath,
@@ -741,8 +698,8 @@ export class CardProgramApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieve KYC integration details (widget URL, session token) for the user.
-     * Get KYC integration details
+     * Where the user verifies their identity for the card program. The same route as before under a neutral name; the older path answers as before.
+     * Get the identity verification link
      */
     async v1CardProgramKycIntegrationGetRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any | null; }>> {
         const requestOptions = await this.v1CardProgramKycIntegrationGetRequestOpts();
@@ -752,8 +709,8 @@ export class CardProgramApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieve KYC integration details (widget URL, session token) for the user.
-     * Get KYC integration details
+     * Where the user verifies their identity for the card program. The same route as before under a neutral name; the older path answers as before.
+     * Get the identity verification link
      */
     async v1CardProgramKycIntegrationGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any | null; }> {
         const response = await this.v1CardProgramKycIntegrationGetRaw(initOverrides);
@@ -777,7 +734,7 @@ export class CardProgramApi extends runtime.BaseAPI {
             }
         }
 
-        let urlPath = `/v1/gnosis/local-status`;
+        let urlPath = `/v1/card-program/local-status`;
 
         return {
             path: urlPath,
@@ -788,6 +745,8 @@ export class CardProgramApi extends runtime.BaseAPI {
     }
 
     /**
+     * What is set up for the user — account, terms, verification, smart account, EUR account — as kept here. The same route as before under a neutral name; the older path answers as before.
+     * Get the user\'s card program status
      */
     async v1CardProgramLocalStatusGetRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1CardProgramLocalStatusGet200Response>> {
         const requestOptions = await this.v1CardProgramLocalStatusGetRequestOpts();
@@ -797,6 +756,8 @@ export class CardProgramApi extends runtime.BaseAPI {
     }
 
     /**
+     * What is set up for the user — account, terms, verification, smart account, EUR account — as kept here. The same route as before under a neutral name; the older path answers as before.
+     * Get the user\'s card program status
      */
     async v1CardProgramLocalStatusGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1CardProgramLocalStatusGet200Response> {
         const response = await this.v1CardProgramLocalStatusGetRaw(initOverrides);
@@ -839,7 +800,7 @@ export class CardProgramApi extends runtime.BaseAPI {
             }
         }
 
-        let urlPath = `/v1/gnosis/payout/message`;
+        let urlPath = `/v1/card-program/payout/message`;
 
         return {
             path: urlPath,
@@ -850,6 +811,8 @@ export class CardProgramApi extends runtime.BaseAPI {
     }
 
     /**
+     * The message the user signs to send a payout to a bank account. The same route as before under a neutral name; the older path answers as before.
+     * Get a payout\'s signing message
      */
     async v1CardProgramPayoutMessageGetRaw(requestParameters: V1CardProgramPayoutMessageGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1CardProgramPayoutMessageGet200Response>> {
         const requestOptions = await this.v1CardProgramPayoutMessageGetRequestOpts(requestParameters);
@@ -859,6 +822,8 @@ export class CardProgramApi extends runtime.BaseAPI {
     }
 
     /**
+     * The message the user signs to send a payout to a bank account. The same route as before under a neutral name; the older path answers as before.
+     * Get a payout\'s signing message
      */
     async v1CardProgramPayoutMessageGet(requestParameters: V1CardProgramPayoutMessageGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1CardProgramPayoutMessageGet200Response> {
         const response = await this.v1CardProgramPayoutMessageGetRaw(requestParameters, initOverrides);
@@ -899,7 +864,7 @@ export class CardProgramApi extends runtime.BaseAPI {
             }
         }
 
-        let urlPath = `/v1/gnosis/payout`;
+        let urlPath = `/v1/card-program/payout`;
 
         return {
             path: urlPath,
@@ -911,6 +876,8 @@ export class CardProgramApi extends runtime.BaseAPI {
     }
 
     /**
+     * Sends the signed payout from the user\'s EUR account. The same route as before under a neutral name; the older path answers as before.
+     * Send a payout to a bank account
      */
     async v1CardProgramPayoutPostRaw(requestParameters: V1CardProgramPayoutPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1CardProgramPayoutPost201Response>> {
         const requestOptions = await this.v1CardProgramPayoutPostRequestOpts(requestParameters);
@@ -920,6 +887,8 @@ export class CardProgramApi extends runtime.BaseAPI {
     }
 
     /**
+     * Sends the signed payout from the user\'s EUR account. The same route as before under a neutral name; the older path answers as before.
+     * Send a payout to a bank account
      */
     async v1CardProgramPayoutPost(requestParameters: V1CardProgramPayoutPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1CardProgramPayoutPost201Response> {
         const response = await this.v1CardProgramPayoutPostRaw(requestParameters, initOverrides);
@@ -927,56 +896,47 @@ export class CardProgramApi extends runtime.BaseAPI {
     }
 
     /**
-     * Creates request options for v1CardProgramSafeConfigGet without sending the request
+     * Creates request options for v1CardProgramSessionDelete without sending the request
      */
-    async v1CardProgramSafeConfigGetRequestOpts(): Promise<runtime.RequestOpts> {
+    async v1CardProgramSessionDeleteRequestOpts(): Promise<runtime.RequestOpts> {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("bearerAuth", []);
 
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-
-        let urlPath = `/v1/gnosis/safe-config`;
+        let urlPath = `/v1/card-program/session`;
 
         return {
             path: urlPath,
-            method: 'GET',
+            method: 'DELETE',
             headers: headerParameters,
             query: queryParameters,
         };
     }
 
     /**
-     * Retrieve the Gnosis Safe configuration for the user\'s account.
-     * Get Gnosis Safe configuration
+     * Forgets the user\'s card program session. The same route as before under a neutral name; the older path answers as before.
+     * End the card program session
      */
-    async v1CardProgramSafeConfigGetRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any | null; }>> {
-        const requestOptions = await this.v1CardProgramSafeConfigGetRequestOpts();
+    async v1CardProgramSessionDeleteRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.v1CardProgramSessionDeleteRequestOpts();
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse<any>(response);
+        return new runtime.VoidApiResponse(response);
     }
 
     /**
-     * Retrieve the Gnosis Safe configuration for the user\'s account.
-     * Get Gnosis Safe configuration
+     * Forgets the user\'s card program session. The same route as before under a neutral name; the older path answers as before.
+     * End the card program session
      */
-    async v1CardProgramSafeConfigGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any | null; }> {
-        const response = await this.v1CardProgramSafeConfigGetRaw(initOverrides);
-        return await response.value();
+    async v1CardProgramSessionDelete(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.v1CardProgramSessionDeleteRaw(initOverrides);
     }
 
     /**
-     * Creates request options for v1CardProgramSafeDeployPost without sending the request
+     * Creates request options for v1CardProgramSmartAccountDeployPost without sending the request
      */
-    async v1CardProgramSafeDeployPostRequestOpts(requestParameters: V1CardProgramSafeDeployPostOperationRequest): Promise<runtime.RequestOpts> {
+    async v1CardProgramSmartAccountDeployPostRequestOpts(requestParameters: V1CardProgramSmartAccountDeployPostOperationRequest): Promise<runtime.RequestOpts> {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
@@ -992,69 +952,82 @@ export class CardProgramApi extends runtime.BaseAPI {
             }
         }
 
-        let urlPath = `/v1/gnosis/safe/deploy`;
+        let urlPath = `/v1/card-program/smart-account/deploy`;
 
         return {
             path: urlPath,
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: V1CardProgramSafeDeployPostRequestToJSON(requestParameters['v1CardProgramSafeDeployPostRequest']),
+            body: V1CardProgramSmartAccountDeployPostRequestToJSON(requestParameters['v1CardProgramSmartAccountDeployPostRequest']),
         };
     }
 
     /**
-     * Deploy the user\'s Gnosis Safe. On success, the deployed safe address is persisted.
-     * Deploy Gnosis Safe
+     * Deploys the smart account the card spends from. The same route as before under a neutral name; the older path answers as before.
+     * Deploy the user\'s card smart account
      */
-    async v1CardProgramSafeDeployPostRaw(requestParameters: V1CardProgramSafeDeployPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any | null; }>> {
-        const requestOptions = await this.v1CardProgramSafeDeployPostRequestOpts(requestParameters);
+    async v1CardProgramSmartAccountDeployPostRaw(requestParameters: V1CardProgramSmartAccountDeployPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any | null; }>> {
+        const requestOptions = await this.v1CardProgramSmartAccountDeployPostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse<any>(response);
     }
 
     /**
-     * Deploy the user\'s Gnosis Safe. On success, the deployed safe address is persisted.
-     * Deploy Gnosis Safe
+     * Deploys the smart account the card spends from. The same route as before under a neutral name; the older path answers as before.
+     * Deploy the user\'s card smart account
      */
-    async v1CardProgramSafeDeployPost(requestParameters: V1CardProgramSafeDeployPostOperationRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any | null; }> {
-        const response = await this.v1CardProgramSafeDeployPostRaw(requestParameters, initOverrides);
+    async v1CardProgramSmartAccountDeployPost(requestParameters: V1CardProgramSmartAccountDeployPostOperationRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any | null; }> {
+        const response = await this.v1CardProgramSmartAccountDeployPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
     /**
-     * Creates request options for v1CardProgramSessionDelete without sending the request
+     * Creates request options for v1CardProgramSmartAccountGet without sending the request
      */
-    async v1CardProgramSessionDeleteRequestOpts(): Promise<runtime.RequestOpts> {
+    async v1CardProgramSmartAccountGetRequestOpts(): Promise<runtime.RequestOpts> {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
 
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
 
-        let urlPath = `/v1/gnosis/session`;
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/card-program/smart-account`;
 
         return {
             path: urlPath,
-            method: 'DELETE',
+            method: 'GET',
             headers: headerParameters,
             query: queryParameters,
         };
     }
 
     /**
+     * The smart account the card spends from: its address, whether it is deployed and its settings. The same route as before under a neutral name; the older path answers as before.
+     * Get the user\'s card smart account
      */
-    async v1CardProgramSessionDeleteRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
-        const requestOptions = await this.v1CardProgramSessionDeleteRequestOpts();
+    async v1CardProgramSmartAccountGetRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any | null; }>> {
+        const requestOptions = await this.v1CardProgramSmartAccountGetRequestOpts();
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.VoidApiResponse(response);
+        return new runtime.JSONApiResponse<any>(response);
     }
 
     /**
+     * The smart account the card spends from: its address, whether it is deployed and its settings. The same route as before under a neutral name; the older path answers as before.
+     * Get the user\'s card smart account
      */
-    async v1CardProgramSessionDelete(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
-        await this.v1CardProgramSessionDeleteRaw(initOverrides);
+    async v1CardProgramSmartAccountGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any | null; }> {
+        const response = await this.v1CardProgramSmartAccountGetRaw(initOverrides);
+        return await response.value();
     }
 
     /**
@@ -1074,7 +1047,7 @@ export class CardProgramApi extends runtime.BaseAPI {
             }
         }
 
-        let urlPath = `/v1/gnosis/source-of-funds`;
+        let urlPath = `/v1/card-program/source-of-funds`;
 
         return {
             path: urlPath,
@@ -1085,8 +1058,8 @@ export class CardProgramApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieve the user\'s source of funds declaration status.
-     * Get source of funds status
+     * The questions the card program asks about the user\'s funds. The same route as before under a neutral name; the older path answers as before.
+     * Get the source-of-funds questions
      */
     async v1CardProgramSourceOfFundsGetRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any | null; }>> {
         const requestOptions = await this.v1CardProgramSourceOfFundsGetRequestOpts();
@@ -1096,8 +1069,8 @@ export class CardProgramApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieve the user\'s source of funds declaration status.
-     * Get source of funds status
+     * The questions the card program asks about the user\'s funds. The same route as before under a neutral name; the older path answers as before.
+     * Get the source-of-funds questions
      */
     async v1CardProgramSourceOfFundsGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any | null; }> {
         const response = await this.v1CardProgramSourceOfFundsGetRaw(initOverrides);
@@ -1130,7 +1103,7 @@ export class CardProgramApi extends runtime.BaseAPI {
             }
         }
 
-        let urlPath = `/v1/gnosis/source-of-funds`;
+        let urlPath = `/v1/card-program/source-of-funds`;
 
         return {
             path: urlPath,
@@ -1142,7 +1115,8 @@ export class CardProgramApi extends runtime.BaseAPI {
     }
 
     /**
-     * Submit source of funds declaration
+     * Sends the user\'s answers. The same route as before under a neutral name; the older path answers as before.
+     * Answer the source-of-funds questions
      */
     async v1CardProgramSourceOfFundsPostRaw(requestParameters: V1CardProgramSourceOfFundsPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any | null; }>> {
         const requestOptions = await this.v1CardProgramSourceOfFundsPostRequestOpts(requestParameters);
@@ -1152,7 +1126,8 @@ export class CardProgramApi extends runtime.BaseAPI {
     }
 
     /**
-     * Submit source of funds declaration
+     * Sends the user\'s answers. The same route as before under a neutral name; the older path answers as before.
+     * Answer the source-of-funds questions
      */
     async v1CardProgramSourceOfFundsPost(requestParameters: V1CardProgramSourceOfFundsPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any | null; }> {
         const response = await this.v1CardProgramSourceOfFundsPostRaw(requestParameters, initOverrides);
@@ -1176,7 +1151,7 @@ export class CardProgramApi extends runtime.BaseAPI {
             }
         }
 
-        let urlPath = `/v1/gnosis/user`;
+        let urlPath = `/v1/card-program/user`;
 
         return {
             path: urlPath,
@@ -1187,6 +1162,8 @@ export class CardProgramApi extends runtime.BaseAPI {
     }
 
     /**
+     * The user\'s account as the card program answers it. The same route as before under a neutral name; the older path answers as before.
+     * Get the user\'s card program account
      */
     async v1CardProgramUserGetRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any | null; }>> {
         const requestOptions = await this.v1CardProgramUserGetRequestOpts();
@@ -1196,6 +1173,8 @@ export class CardProgramApi extends runtime.BaseAPI {
     }
 
     /**
+     * The user\'s account as the card program answers it. The same route as before under a neutral name; the older path answers as before.
+     * Get the user\'s card program account
      */
     async v1CardProgramUserGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any | null; }> {
         const response = await this.v1CardProgramUserGetRaw(initOverrides);
@@ -1219,7 +1198,7 @@ export class CardProgramApi extends runtime.BaseAPI {
             }
         }
 
-        let urlPath = `/v1/gnosis/user/terms`;
+        let urlPath = `/v1/card-program/user/terms`;
 
         return {
             path: urlPath,
@@ -1230,7 +1209,8 @@ export class CardProgramApi extends runtime.BaseAPI {
     }
 
     /**
-     * Get terms acceptance status
+     * The terms the user has accepted and those still to accept. The same route as before under a neutral name; the older path answers as before.
+     * List the card program\'s terms
      */
     async v1CardProgramUserTermsGetRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any | null; }>> {
         const requestOptions = await this.v1CardProgramUserTermsGetRequestOpts();
@@ -1240,7 +1220,8 @@ export class CardProgramApi extends runtime.BaseAPI {
     }
 
     /**
-     * Get terms acceptance status
+     * The terms the user has accepted and those still to accept. The same route as before under a neutral name; the older path answers as before.
+     * List the card program\'s terms
      */
     async v1CardProgramUserTermsGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any | null; }> {
         const response = await this.v1CardProgramUserTermsGetRaw(initOverrides);
@@ -1273,7 +1254,7 @@ export class CardProgramApi extends runtime.BaseAPI {
             }
         }
 
-        let urlPath = `/v1/gnosis/user/terms`;
+        let urlPath = `/v1/card-program/user/terms`;
 
         return {
             path: urlPath,
@@ -1285,6 +1266,8 @@ export class CardProgramApi extends runtime.BaseAPI {
     }
 
     /**
+     * Accepts one of the terms (the neutral `type` values are taken). The same route as before under a neutral name; the older path answers as before.
+     * Accept the card program\'s terms
      */
     async v1CardProgramUserTermsPostRaw(requestParameters: V1CardProgramUserTermsPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any | null; }>> {
         const requestOptions = await this.v1CardProgramUserTermsPostRequestOpts(requestParameters);
@@ -1294,6 +1277,8 @@ export class CardProgramApi extends runtime.BaseAPI {
     }
 
     /**
+     * Accepts one of the terms (the neutral `type` values are taken). The same route as before under a neutral name; the older path answers as before.
+     * Accept the card program\'s terms
      */
     async v1CardProgramUserTermsPost(requestParameters: V1CardProgramUserTermsPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any | null; }> {
         const response = await this.v1CardProgramUserTermsPostRaw(requestParameters, initOverrides);
@@ -1319,7 +1304,7 @@ export class CardProgramApi extends runtime.BaseAPI {
             }
         }
 
-        let urlPath = `/v1/gnosis/verification/check`;
+        let urlPath = `/v1/card-program/verification/check`;
 
         return {
             path: urlPath,
@@ -1331,8 +1316,8 @@ export class CardProgramApi extends runtime.BaseAPI {
     }
 
     /**
-     * Submit the OTP or verification code to complete the verification step.
-     * Submit verification code
+     * Checks the code the user received. The same route as before under a neutral name; the older path answers as before.
+     * Check the phone verification code
      */
     async v1CardProgramVerificationCheckPostRaw(requestParameters: V1CardProgramVerificationCheckPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any | null; }>> {
         const requestOptions = await this.v1CardProgramVerificationCheckPostRequestOpts(requestParameters);
@@ -1342,8 +1327,8 @@ export class CardProgramApi extends runtime.BaseAPI {
     }
 
     /**
-     * Submit the OTP or verification code to complete the verification step.
-     * Submit verification code
+     * Checks the code the user received. The same route as before under a neutral name; the older path answers as before.
+     * Check the phone verification code
      */
     async v1CardProgramVerificationCheckPost(requestParameters: V1CardProgramVerificationCheckPostOperationRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any | null; }> {
         const response = await this.v1CardProgramVerificationCheckPostRaw(requestParameters, initOverrides);
@@ -1369,7 +1354,7 @@ export class CardProgramApi extends runtime.BaseAPI {
             }
         }
 
-        let urlPath = `/v1/gnosis/verification`;
+        let urlPath = `/v1/card-program/verification`;
 
         return {
             path: urlPath,
@@ -1381,8 +1366,8 @@ export class CardProgramApi extends runtime.BaseAPI {
     }
 
     /**
-     * Initiate mobile phone or document verification.
-     * Initiate verification
+     * Sends a code to the user\'s phone. The same route as before under a neutral name; the older path answers as before.
+     * Send the phone verification code
      */
     async v1CardProgramVerificationPostRaw(requestParameters: V1CardProgramVerificationPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any | null; }>> {
         const requestOptions = await this.v1CardProgramVerificationPostRequestOpts(requestParameters);
@@ -1392,8 +1377,8 @@ export class CardProgramApi extends runtime.BaseAPI {
     }
 
     /**
-     * Initiate mobile phone or document verification.
-     * Initiate verification
+     * Sends a code to the user\'s phone. The same route as before under a neutral name; the older path answers as before.
+     * Send the phone verification code
      */
     async v1CardProgramVerificationPost(requestParameters: V1CardProgramVerificationPostOperationRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any | null; }> {
         const response = await this.v1CardProgramVerificationPostRaw(requestParameters, initOverrides);

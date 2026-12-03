@@ -54,6 +54,21 @@ import {
     V1WalletsConfirmClientCustodyPostRequestToJSON,
 } from '../models/V1WalletsConfirmClientCustodyPostRequest';
 import {
+    type V1WalletsCustodialMigrationGet200Response,
+    V1WalletsCustodialMigrationGet200ResponseFromJSON,
+    V1WalletsCustodialMigrationGet200ResponseToJSON,
+} from '../models/V1WalletsCustodialMigrationGet200Response';
+import {
+    type V1WalletsCustodialMigrationWalletIdRetirePost200Response,
+    V1WalletsCustodialMigrationWalletIdRetirePost200ResponseFromJSON,
+    V1WalletsCustodialMigrationWalletIdRetirePost200ResponseToJSON,
+} from '../models/V1WalletsCustodialMigrationWalletIdRetirePost200Response';
+import {
+    type V1WalletsCustodialMigrationWalletIdRetirePostRequest,
+    V1WalletsCustodialMigrationWalletIdRetirePostRequestFromJSON,
+    V1WalletsCustodialMigrationWalletIdRetirePostRequestToJSON,
+} from '../models/V1WalletsCustodialMigrationWalletIdRetirePostRequest';
+import {
     type V1WalletsExportKeyPost200Response,
     V1WalletsExportKeyPost200ResponseFromJSON,
     V1WalletsExportKeyPost200ResponseToJSON,
@@ -239,6 +254,17 @@ export interface V1WalletsConfirmClientCustodyPostOperationRequest {
      * 
      */
     v1WalletsConfirmClientCustodyPostRequest: V1WalletsConfirmClientCustodyPostRequest;
+}
+
+export interface V1WalletsCustodialMigrationWalletIdRetirePostOperationRequest {
+    /**
+     * 
+     */
+    walletId: string | null;
+    /**
+     * 
+     */
+    v1WalletsCustodialMigrationWalletIdRetirePostRequest: V1WalletsCustodialMigrationWalletIdRetirePostRequest;
 }
 
 export interface V1WalletsExportKeyPostOperationRequest {
@@ -735,6 +761,116 @@ export class WalletsApi extends runtime.BaseAPI {
      */
     async v1WalletsConfirmClientCustodyPost(requestParameters: V1WalletsConfirmClientCustodyPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1WalletsConfirmClientCustodyPost200Response> {
         const response = await this.v1WalletsConfirmClientCustodyPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1WalletsCustodialMigrationGet without sending the request
+     */
+    async v1WalletsCustodialMigrationGetRequestOpts(): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/wallets/custodial-migration`;
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * The custodial wallets the caller moves to a wallet the tenant\'s mode allows
+     */
+    async v1WalletsCustodialMigrationGetRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1WalletsCustodialMigrationGet200Response>> {
+        const requestOptions = await this.v1WalletsCustodialMigrationGetRequestOpts();
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1WalletsCustodialMigrationGet200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * The custodial wallets the caller moves to a wallet the tenant\'s mode allows
+     */
+    async v1WalletsCustodialMigrationGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1WalletsCustodialMigrationGet200Response> {
+        const response = await this.v1WalletsCustodialMigrationGetRaw(initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1WalletsCustodialMigrationWalletIdRetirePost without sending the request
+     */
+    async v1WalletsCustodialMigrationWalletIdRetirePostRequestOpts(requestParameters: V1WalletsCustodialMigrationWalletIdRetirePostOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['walletId'] == null) {
+            throw new runtime.RequiredError(
+                'walletId',
+                'Required parameter "walletId" was null or undefined when calling v1WalletsCustodialMigrationWalletIdRetirePost().'
+            );
+        }
+
+        if (requestParameters['v1WalletsCustodialMigrationWalletIdRetirePostRequest'] == null) {
+            throw new runtime.RequiredError(
+                'v1WalletsCustodialMigrationWalletIdRetirePostRequest',
+                'Required parameter "v1WalletsCustodialMigrationWalletIdRetirePostRequest" was null or undefined when calling v1WalletsCustodialMigrationWalletIdRetirePost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/wallets/custodial-migration/{walletId}/retire`;
+        urlPath = urlPath.replace('{walletId}', encodeURIComponent(String(requestParameters['walletId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: V1WalletsCustodialMigrationWalletIdRetirePostRequestToJSON(requestParameters['v1WalletsCustodialMigrationWalletIdRetirePostRequest']),
+        };
+    }
+
+    /**
+     * Checks the current password and that every chain\'s balance of the wallet is zero, then deactivates it (its key kept, its signing refused) and records the MPC wallet that took its place. Where the platform runs this step in log, answers what it would do and changes nothing.
+     * Retire a custodial wallet whose funds moved to the caller\'s MPC wallet
+     */
+    async v1WalletsCustodialMigrationWalletIdRetirePostRaw(requestParameters: V1WalletsCustodialMigrationWalletIdRetirePostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1WalletsCustodialMigrationWalletIdRetirePost200Response>> {
+        const requestOptions = await this.v1WalletsCustodialMigrationWalletIdRetirePostRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1WalletsCustodialMigrationWalletIdRetirePost200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Checks the current password and that every chain\'s balance of the wallet is zero, then deactivates it (its key kept, its signing refused) and records the MPC wallet that took its place. Where the platform runs this step in log, answers what it would do and changes nothing.
+     * Retire a custodial wallet whose funds moved to the caller\'s MPC wallet
+     */
+    async v1WalletsCustodialMigrationWalletIdRetirePost(requestParameters: V1WalletsCustodialMigrationWalletIdRetirePostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1WalletsCustodialMigrationWalletIdRetirePost200Response> {
+        const response = await this.v1WalletsCustodialMigrationWalletIdRetirePostRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

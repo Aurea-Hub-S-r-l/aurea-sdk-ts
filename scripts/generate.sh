@@ -25,8 +25,15 @@ fi
 node "$ROOT/scripts/filter-spec.mjs" "$WORK/openapi.json" "$ROOT/spec/operations.json" "$ROOT/spec/openapi.public.json"
 shasum -a 256 "$WORK/openapi.json" | cut -d' ' -f1 > "$ROOT/spec/source.sha256"
 
+# Stable names: the generator names an inline schema after the first operation that has it and reuses that model for
+# every identical one, so a new route earlier in the document renames a model existing callers already use. Each
+# mapping keeps a name a released version exported (0.5.0: the freeze/quarantine lift body, two error answers).
+INLINE_NAMES=_v1_admin_tenants__id__wallet_embed_keys__keyId__revoke_post_request=V1AdminTenantsIdFreezesFreezeIdLiftPostRequest
+INLINE_NAMES=$INLINE_NAMES,_v1_mpc_wallets__walletId__recovery_get_403_response=V1MpcWalletsWalletIdStepUpOptionsPost403Response
+INLINE_NAMES=$INLINE_NAMES,_v1_admin_tenants__id__credential_rotation_get_401_response=V1TenantBlockchainConfigsGet401Response
+
 java -jar "$GENERATOR_JAR" generate -i "$ROOT/spec/openapi.public.json" --skip-validate-spec \
-  --openapi-normalizer KEEP_ONLY_FIRST_TAG_IN_OPERATION=true \
+  --openapi-normalizer KEEP_ONLY_FIRST_TAG_IN_OPERATION=true --inline-schema-name-mappings "$INLINE_NAMES" \
   -g typescript-fetch -o "$WORK/typescript" \
   --additional-properties="npmName=@aureahub/sdk,supportsES6=true" > "$WORK/generate.log" 2>&1 || {
     tail -n 50 "$WORK/generate.log"

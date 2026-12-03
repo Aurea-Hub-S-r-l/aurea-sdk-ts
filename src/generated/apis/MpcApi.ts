@@ -199,6 +199,11 @@ import {
     V1MpcServiceTokenPost400ResponseToJSON,
 } from '../models/V1MpcServiceTokenPost400Response';
 import {
+    type V1MpcSessionsSessionIdConfirmationGet404Response,
+    V1MpcSessionsSessionIdConfirmationGet404ResponseFromJSON,
+    V1MpcSessionsSessionIdConfirmationGet404ResponseToJSON,
+} from '../models/V1MpcSessionsSessionIdConfirmationGet404Response';
+import {
     type V1MpcSolanaStatusGet200Response,
     V1MpcSolanaStatusGet200ResponseFromJSON,
     V1MpcSolanaStatusGet200ResponseToJSON,
@@ -303,6 +308,101 @@ import {
     V1MpcWalletsSetupGet403ResponseFromJSON,
     V1MpcWalletsSetupGet403ResponseToJSON,
 } from '../models/V1MpcWalletsSetupGet403Response';
+import {
+    type V1MpcWalletsWalletIdApprovalKeyRebindActivatePost404Response,
+    V1MpcWalletsWalletIdApprovalKeyRebindActivatePost404ResponseFromJSON,
+    V1MpcWalletsWalletIdApprovalKeyRebindActivatePost404ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdApprovalKeyRebindActivatePost404Response';
+import {
+    type V1MpcWalletsWalletIdApprovalKeyRebindActivatePost409Response,
+    V1MpcWalletsWalletIdApprovalKeyRebindActivatePost409ResponseFromJSON,
+    V1MpcWalletsWalletIdApprovalKeyRebindActivatePost409ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdApprovalKeyRebindActivatePost409Response';
+import {
+    type V1MpcWalletsWalletIdApprovalKeyRebindActivatePost423Response,
+    V1MpcWalletsWalletIdApprovalKeyRebindActivatePost423ResponseFromJSON,
+    V1MpcWalletsWalletIdApprovalKeyRebindActivatePost423ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdApprovalKeyRebindActivatePost423Response';
+import {
+    type V1MpcWalletsWalletIdApprovalKeyRebindActivatePost503Response,
+    V1MpcWalletsWalletIdApprovalKeyRebindActivatePost503ResponseFromJSON,
+    V1MpcWalletsWalletIdApprovalKeyRebindActivatePost503ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdApprovalKeyRebindActivatePost503Response';
+import {
+    type V1MpcWalletsWalletIdApprovalKeyRebindActivatePostRequest,
+    V1MpcWalletsWalletIdApprovalKeyRebindActivatePostRequestFromJSON,
+    V1MpcWalletsWalletIdApprovalKeyRebindActivatePostRequestToJSON,
+} from '../models/V1MpcWalletsWalletIdApprovalKeyRebindActivatePostRequest';
+import {
+    type V1MpcWalletsWalletIdApprovalKeyRebindCancelPost403Response,
+    V1MpcWalletsWalletIdApprovalKeyRebindCancelPost403ResponseFromJSON,
+    V1MpcWalletsWalletIdApprovalKeyRebindCancelPost403ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdApprovalKeyRebindCancelPost403Response';
+import {
+    type V1MpcWalletsWalletIdApprovalKeyRebindCancelPost404Response,
+    V1MpcWalletsWalletIdApprovalKeyRebindCancelPost404ResponseFromJSON,
+    V1MpcWalletsWalletIdApprovalKeyRebindCancelPost404ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdApprovalKeyRebindCancelPost404Response';
+import {
+    type V1MpcWalletsWalletIdApprovalKeyRebindEmailCodePost200Response,
+    V1MpcWalletsWalletIdApprovalKeyRebindEmailCodePost200ResponseFromJSON,
+    V1MpcWalletsWalletIdApprovalKeyRebindEmailCodePost200ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdApprovalKeyRebindEmailCodePost200Response';
+import {
+    type V1MpcWalletsWalletIdApprovalKeyRebindEmailCodePost409Response,
+    V1MpcWalletsWalletIdApprovalKeyRebindEmailCodePost409ResponseFromJSON,
+    V1MpcWalletsWalletIdApprovalKeyRebindEmailCodePost409ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdApprovalKeyRebindEmailCodePost409Response';
+import {
+    type V1MpcWalletsWalletIdApprovalKeyRebindEmailCodePost429Response,
+    V1MpcWalletsWalletIdApprovalKeyRebindEmailCodePost429ResponseFromJSON,
+    V1MpcWalletsWalletIdApprovalKeyRebindEmailCodePost429ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdApprovalKeyRebindEmailCodePost429Response';
+import {
+    type V1MpcWalletsWalletIdApprovalKeyRebindEmailCodePostRequest,
+    V1MpcWalletsWalletIdApprovalKeyRebindEmailCodePostRequestFromJSON,
+    V1MpcWalletsWalletIdApprovalKeyRebindEmailCodePostRequestToJSON,
+} from '../models/V1MpcWalletsWalletIdApprovalKeyRebindEmailCodePostRequest';
+import {
+    type V1MpcWalletsWalletIdApprovalKeyRebindGet200Response,
+    V1MpcWalletsWalletIdApprovalKeyRebindGet200ResponseFromJSON,
+    V1MpcWalletsWalletIdApprovalKeyRebindGet200ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdApprovalKeyRebindGet200Response';
+import {
+    type V1MpcWalletsWalletIdApprovalKeyRebindGet404Response,
+    V1MpcWalletsWalletIdApprovalKeyRebindGet404ResponseFromJSON,
+    V1MpcWalletsWalletIdApprovalKeyRebindGet404ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdApprovalKeyRebindGet404Response';
+import {
+    type V1MpcWalletsWalletIdApprovalKeyRebindPost202Response,
+    V1MpcWalletsWalletIdApprovalKeyRebindPost202ResponseFromJSON,
+    V1MpcWalletsWalletIdApprovalKeyRebindPost202ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdApprovalKeyRebindPost202Response';
+import {
+    type V1MpcWalletsWalletIdApprovalKeyRebindPost400Response,
+    V1MpcWalletsWalletIdApprovalKeyRebindPost400ResponseFromJSON,
+    V1MpcWalletsWalletIdApprovalKeyRebindPost400ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdApprovalKeyRebindPost400Response';
+import {
+    type V1MpcWalletsWalletIdApprovalKeyRebindPost409Response,
+    V1MpcWalletsWalletIdApprovalKeyRebindPost409ResponseFromJSON,
+    V1MpcWalletsWalletIdApprovalKeyRebindPost409ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdApprovalKeyRebindPost409Response';
+import {
+    type V1MpcWalletsWalletIdApprovalKeyRebindPost422Response,
+    V1MpcWalletsWalletIdApprovalKeyRebindPost422ResponseFromJSON,
+    V1MpcWalletsWalletIdApprovalKeyRebindPost422ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdApprovalKeyRebindPost422Response';
+import {
+    type V1MpcWalletsWalletIdApprovalKeyRebindPost429Response,
+    V1MpcWalletsWalletIdApprovalKeyRebindPost429ResponseFromJSON,
+    V1MpcWalletsWalletIdApprovalKeyRebindPost429ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdApprovalKeyRebindPost429Response';
+import {
+    type V1MpcWalletsWalletIdApprovalKeyRebindPostRequest,
+    V1MpcWalletsWalletIdApprovalKeyRebindPostRequestFromJSON,
+    V1MpcWalletsWalletIdApprovalKeyRebindPostRequestToJSON,
+} from '../models/V1MpcWalletsWalletIdApprovalKeyRebindPostRequest';
 import {
     type V1MpcWalletsWalletIdAuxStartPost200Response,
     V1MpcWalletsWalletIdAuxStartPost200ResponseFromJSON,
@@ -439,6 +539,196 @@ import {
     V1MpcWalletsWalletIdBackupProofStartPostRequestToJSON,
 } from '../models/V1MpcWalletsWalletIdBackupProofStartPostRequest';
 import {
+    type V1MpcWalletsWalletIdConfirmFactorsGet200Response,
+    V1MpcWalletsWalletIdConfirmFactorsGet200ResponseFromJSON,
+    V1MpcWalletsWalletIdConfirmFactorsGet200ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmFactorsGet200Response';
+import {
+    type V1MpcWalletsWalletIdConfirmFactorsGet400Response,
+    V1MpcWalletsWalletIdConfirmFactorsGet400ResponseFromJSON,
+    V1MpcWalletsWalletIdConfirmFactorsGet400ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmFactorsGet400Response';
+import {
+    type V1MpcWalletsWalletIdConfirmFactorsGet404Response,
+    V1MpcWalletsWalletIdConfirmFactorsGet404ResponseFromJSON,
+    V1MpcWalletsWalletIdConfirmFactorsGet404ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmFactorsGet404Response';
+import {
+    type V1MpcWalletsWalletIdConfirmFactorsGet422Response,
+    V1MpcWalletsWalletIdConfirmFactorsGet422ResponseFromJSON,
+    V1MpcWalletsWalletIdConfirmFactorsGet422ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmFactorsGet422Response';
+import {
+    type V1MpcWalletsWalletIdConfirmFactorsGet429Response,
+    V1MpcWalletsWalletIdConfirmFactorsGet429ResponseFromJSON,
+    V1MpcWalletsWalletIdConfirmFactorsGet429ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmFactorsGet429Response';
+import {
+    type V1MpcWalletsWalletIdConfirmFactorsGet503Response,
+    V1MpcWalletsWalletIdConfirmFactorsGet503ResponseFromJSON,
+    V1MpcWalletsWalletIdConfirmFactorsGet503ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmFactorsGet503Response';
+import {
+    type V1MpcWalletsWalletIdConfirmFactorsTypeBeginPost200Response,
+    V1MpcWalletsWalletIdConfirmFactorsTypeBeginPost200ResponseFromJSON,
+    V1MpcWalletsWalletIdConfirmFactorsTypeBeginPost200ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmFactorsTypeBeginPost200Response';
+import {
+    type V1MpcWalletsWalletIdConfirmFactorsTypeBeginPost409Response,
+    V1MpcWalletsWalletIdConfirmFactorsTypeBeginPost409ResponseFromJSON,
+    V1MpcWalletsWalletIdConfirmFactorsTypeBeginPost409ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmFactorsTypeBeginPost409Response';
+import {
+    type V1MpcWalletsWalletIdConfirmFactorsTypeBeginPost422Response,
+    V1MpcWalletsWalletIdConfirmFactorsTypeBeginPost422ResponseFromJSON,
+    V1MpcWalletsWalletIdConfirmFactorsTypeBeginPost422ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmFactorsTypeBeginPost422Response';
+import {
+    type V1MpcWalletsWalletIdConfirmFactorsTypeBeginPostRequest,
+    V1MpcWalletsWalletIdConfirmFactorsTypeBeginPostRequestFromJSON,
+    V1MpcWalletsWalletIdConfirmFactorsTypeBeginPostRequestToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmFactorsTypeBeginPostRequest';
+import {
+    type V1MpcWalletsWalletIdConfirmFactorsTypeDeleteRequest,
+    V1MpcWalletsWalletIdConfirmFactorsTypeDeleteRequestFromJSON,
+    V1MpcWalletsWalletIdConfirmFactorsTypeDeleteRequestToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmFactorsTypeDeleteRequest';
+import {
+    type V1MpcWalletsWalletIdConfirmFactorsTypePost200Response,
+    V1MpcWalletsWalletIdConfirmFactorsTypePost200ResponseFromJSON,
+    V1MpcWalletsWalletIdConfirmFactorsTypePost200ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmFactorsTypePost200Response';
+import {
+    type V1MpcWalletsWalletIdConfirmFactorsTypePost403Response,
+    V1MpcWalletsWalletIdConfirmFactorsTypePost403ResponseFromJSON,
+    V1MpcWalletsWalletIdConfirmFactorsTypePost403ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmFactorsTypePost403Response';
+import {
+    type V1MpcWalletsWalletIdConfirmFactorsTypePost410Response,
+    V1MpcWalletsWalletIdConfirmFactorsTypePost410ResponseFromJSON,
+    V1MpcWalletsWalletIdConfirmFactorsTypePost410ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmFactorsTypePost410Response';
+import {
+    type V1MpcWalletsWalletIdConfirmFactorsTypePost422Response,
+    V1MpcWalletsWalletIdConfirmFactorsTypePost422ResponseFromJSON,
+    V1MpcWalletsWalletIdConfirmFactorsTypePost422ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmFactorsTypePost422Response';
+import {
+    type V1MpcWalletsWalletIdConfirmFactorsTypePost503Response,
+    V1MpcWalletsWalletIdConfirmFactorsTypePost503ResponseFromJSON,
+    V1MpcWalletsWalletIdConfirmFactorsTypePost503ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmFactorsTypePost503Response';
+import {
+    type V1MpcWalletsWalletIdConfirmFactorsTypePostRequest,
+    V1MpcWalletsWalletIdConfirmFactorsTypePostRequestFromJSON,
+    V1MpcWalletsWalletIdConfirmFactorsTypePostRequestToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmFactorsTypePostRequest';
+import {
+    type V1MpcWalletsWalletIdConfirmFactorsTypeVerifyPost200Response,
+    V1MpcWalletsWalletIdConfirmFactorsTypeVerifyPost200ResponseFromJSON,
+    V1MpcWalletsWalletIdConfirmFactorsTypeVerifyPost200ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmFactorsTypeVerifyPost200Response';
+import {
+    type V1MpcWalletsWalletIdConfirmFactorsTypeVerifyPost403Response,
+    V1MpcWalletsWalletIdConfirmFactorsTypeVerifyPost403ResponseFromJSON,
+    V1MpcWalletsWalletIdConfirmFactorsTypeVerifyPost403ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmFactorsTypeVerifyPost403Response';
+import {
+    type V1MpcWalletsWalletIdConfirmFactorsTypeVerifyPost410Response,
+    V1MpcWalletsWalletIdConfirmFactorsTypeVerifyPost410ResponseFromJSON,
+    V1MpcWalletsWalletIdConfirmFactorsTypeVerifyPost410ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmFactorsTypeVerifyPost410Response';
+import {
+    type V1MpcWalletsWalletIdConfirmFactorsTypeVerifyPostRequest,
+    V1MpcWalletsWalletIdConfirmFactorsTypeVerifyPostRequestFromJSON,
+    V1MpcWalletsWalletIdConfirmFactorsTypeVerifyPostRequestToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmFactorsTypeVerifyPostRequest';
+import {
+    type V1MpcWalletsWalletIdConfirmationsIdAnswerPost200Response,
+    V1MpcWalletsWalletIdConfirmationsIdAnswerPost200ResponseFromJSON,
+    V1MpcWalletsWalletIdConfirmationsIdAnswerPost200ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmationsIdAnswerPost200Response';
+import {
+    type V1MpcWalletsWalletIdConfirmationsIdAnswerPost429Response,
+    V1MpcWalletsWalletIdConfirmationsIdAnswerPost429ResponseFromJSON,
+    V1MpcWalletsWalletIdConfirmationsIdAnswerPost429ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmationsIdAnswerPost429Response';
+import {
+    type V1MpcWalletsWalletIdConfirmationsIdAnswerPostRequest,
+    V1MpcWalletsWalletIdConfirmationsIdAnswerPostRequestFromJSON,
+    V1MpcWalletsWalletIdConfirmationsIdAnswerPostRequestToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmationsIdAnswerPostRequest';
+import {
+    type V1MpcWalletsWalletIdConfirmationsIdCancelPost200Response,
+    V1MpcWalletsWalletIdConfirmationsIdCancelPost200ResponseFromJSON,
+    V1MpcWalletsWalletIdConfirmationsIdCancelPost200ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmationsIdCancelPost200Response';
+import {
+    type V1MpcWalletsWalletIdConfirmationsIdEmailCodePost200Response,
+    V1MpcWalletsWalletIdConfirmationsIdEmailCodePost200ResponseFromJSON,
+    V1MpcWalletsWalletIdConfirmationsIdEmailCodePost200ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmationsIdEmailCodePost200Response';
+import {
+    type V1MpcWalletsWalletIdConfirmationsIdEmailCodePost403Response,
+    V1MpcWalletsWalletIdConfirmationsIdEmailCodePost403ResponseFromJSON,
+    V1MpcWalletsWalletIdConfirmationsIdEmailCodePost403ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmationsIdEmailCodePost403Response';
+import {
+    type V1MpcWalletsWalletIdConfirmationsIdEmailCodePost404Response,
+    V1MpcWalletsWalletIdConfirmationsIdEmailCodePost404ResponseFromJSON,
+    V1MpcWalletsWalletIdConfirmationsIdEmailCodePost404ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmationsIdEmailCodePost404Response';
+import {
+    type V1MpcWalletsWalletIdConfirmationsIdEmailCodePost409Response,
+    V1MpcWalletsWalletIdConfirmationsIdEmailCodePost409ResponseFromJSON,
+    V1MpcWalletsWalletIdConfirmationsIdEmailCodePost409ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmationsIdEmailCodePost409Response';
+import {
+    type V1MpcWalletsWalletIdConfirmationsIdEmailCodePost410Response,
+    V1MpcWalletsWalletIdConfirmationsIdEmailCodePost410ResponseFromJSON,
+    V1MpcWalletsWalletIdConfirmationsIdEmailCodePost410ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmationsIdEmailCodePost410Response';
+import {
+    type V1MpcWalletsWalletIdConfirmationsIdEmailCodePost422Response,
+    V1MpcWalletsWalletIdConfirmationsIdEmailCodePost422ResponseFromJSON,
+    V1MpcWalletsWalletIdConfirmationsIdEmailCodePost422ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmationsIdEmailCodePost422Response';
+import {
+    type V1MpcWalletsWalletIdConfirmationsIdEmailCodePost429Response,
+    V1MpcWalletsWalletIdConfirmationsIdEmailCodePost429ResponseFromJSON,
+    V1MpcWalletsWalletIdConfirmationsIdEmailCodePost429ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmationsIdEmailCodePost429Response';
+import {
+    type V1MpcWalletsWalletIdConfirmationsIdEmailCodePost503Response,
+    V1MpcWalletsWalletIdConfirmationsIdEmailCodePost503ResponseFromJSON,
+    V1MpcWalletsWalletIdConfirmationsIdEmailCodePost503ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmationsIdEmailCodePost503Response';
+import {
+    type V1MpcWalletsWalletIdConfirmationsIdGet404Response,
+    V1MpcWalletsWalletIdConfirmationsIdGet404ResponseFromJSON,
+    V1MpcWalletsWalletIdConfirmationsIdGet404ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmationsIdGet404Response';
+import {
+    type V1MpcWalletsWalletIdConfirmationsPost200Response,
+    V1MpcWalletsWalletIdConfirmationsPost200ResponseFromJSON,
+    V1MpcWalletsWalletIdConfirmationsPost200ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmationsPost200Response';
+import {
+    type V1MpcWalletsWalletIdConfirmationsPost403Response,
+    V1MpcWalletsWalletIdConfirmationsPost403ResponseFromJSON,
+    V1MpcWalletsWalletIdConfirmationsPost403ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmationsPost403Response';
+import {
+    type V1MpcWalletsWalletIdConfirmationsPost429Response,
+    V1MpcWalletsWalletIdConfirmationsPost429ResponseFromJSON,
+    V1MpcWalletsWalletIdConfirmationsPost429ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmationsPost429Response';
+import {
+    type V1MpcWalletsWalletIdConfirmationsPostRequest,
+    V1MpcWalletsWalletIdConfirmationsPostRequestFromJSON,
+    V1MpcWalletsWalletIdConfirmationsPostRequestToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmationsPostRequest';
+import {
     type V1MpcWalletsWalletIdPreparationPost200Response,
     V1MpcWalletsWalletIdPreparationPost200ResponseFromJSON,
     V1MpcWalletsWalletIdPreparationPost200ResponseToJSON,
@@ -463,6 +753,51 @@ import {
     V1MpcWalletsWalletIdPreparationPostRequestFromJSON,
     V1MpcWalletsWalletIdPreparationPostRequestToJSON,
 } from '../models/V1MpcWalletsWalletIdPreparationPostRequest';
+import {
+    type V1MpcWalletsWalletIdRecoveryBackupGet200Response,
+    V1MpcWalletsWalletIdRecoveryBackupGet200ResponseFromJSON,
+    V1MpcWalletsWalletIdRecoveryBackupGet200ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdRecoveryBackupGet200Response';
+import {
+    type V1MpcWalletsWalletIdRecoveryBackupPut200Response,
+    V1MpcWalletsWalletIdRecoveryBackupPut200ResponseFromJSON,
+    V1MpcWalletsWalletIdRecoveryBackupPut200ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdRecoveryBackupPut200Response';
+import {
+    type V1MpcWalletsWalletIdRecoveryBackupPutRequest,
+    V1MpcWalletsWalletIdRecoveryBackupPutRequestFromJSON,
+    V1MpcWalletsWalletIdRecoveryBackupPutRequestToJSON,
+} from '../models/V1MpcWalletsWalletIdRecoveryBackupPutRequest';
+import {
+    type V1MpcWalletsWalletIdRecoveryCancelPost403Response,
+    V1MpcWalletsWalletIdRecoveryCancelPost403ResponseFromJSON,
+    V1MpcWalletsWalletIdRecoveryCancelPost403ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdRecoveryCancelPost403Response';
+import {
+    type V1MpcWalletsWalletIdRecoveryCancelPost404Response,
+    V1MpcWalletsWalletIdRecoveryCancelPost404ResponseFromJSON,
+    V1MpcWalletsWalletIdRecoveryCancelPost404ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdRecoveryCancelPost404Response';
+import {
+    type V1MpcWalletsWalletIdRecoveryCancelPost429Response,
+    V1MpcWalletsWalletIdRecoveryCancelPost429ResponseFromJSON,
+    V1MpcWalletsWalletIdRecoveryCancelPost429ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdRecoveryCancelPost429Response';
+import {
+    type V1MpcWalletsWalletIdRecoveryCancelPost503Response,
+    V1MpcWalletsWalletIdRecoveryCancelPost503ResponseFromJSON,
+    V1MpcWalletsWalletIdRecoveryCancelPost503ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdRecoveryCancelPost503Response';
+import {
+    type V1MpcWalletsWalletIdRecoveryCancelPostRequest,
+    V1MpcWalletsWalletIdRecoveryCancelPostRequestFromJSON,
+    V1MpcWalletsWalletIdRecoveryCancelPostRequestToJSON,
+} from '../models/V1MpcWalletsWalletIdRecoveryCancelPostRequest';
+import {
+    type V1MpcWalletsWalletIdRecoveryGet200Response,
+    V1MpcWalletsWalletIdRecoveryGet200ResponseFromJSON,
+    V1MpcWalletsWalletIdRecoveryGet200ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdRecoveryGet200Response';
 import {
     type V1MpcWalletsWalletIdRestartPost200Response,
     V1MpcWalletsWalletIdRestartPost200ResponseFromJSON,
@@ -573,6 +908,36 @@ import {
     V1MpcWalletsWalletIdStepUpOptionsPost409ResponseFromJSON,
     V1MpcWalletsWalletIdStepUpOptionsPost409ResponseToJSON,
 } from '../models/V1MpcWalletsWalletIdStepUpOptionsPost409Response';
+import {
+    type V1MpcWalletsWalletIdSuccessorPost200Response,
+    V1MpcWalletsWalletIdSuccessorPost200ResponseFromJSON,
+    V1MpcWalletsWalletIdSuccessorPost200ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdSuccessorPost200Response';
+import {
+    type V1MpcWalletsWalletIdSuccessorPost403Response,
+    V1MpcWalletsWalletIdSuccessorPost403ResponseFromJSON,
+    V1MpcWalletsWalletIdSuccessorPost403ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdSuccessorPost403Response';
+import {
+    type V1MpcWalletsWalletIdSuccessorPost409Response,
+    V1MpcWalletsWalletIdSuccessorPost409ResponseFromJSON,
+    V1MpcWalletsWalletIdSuccessorPost409ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdSuccessorPost409Response';
+import {
+    type V1MpcWalletsWalletIdSuccessorPost422Response,
+    V1MpcWalletsWalletIdSuccessorPost422ResponseFromJSON,
+    V1MpcWalletsWalletIdSuccessorPost422ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdSuccessorPost422Response';
+import {
+    type V1MpcWalletsWalletIdSuccessorPost429Response,
+    V1MpcWalletsWalletIdSuccessorPost429ResponseFromJSON,
+    V1MpcWalletsWalletIdSuccessorPost429ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdSuccessorPost429Response';
+import {
+    type V1MpcWalletsWalletIdSuccessorPostRequest,
+    V1MpcWalletsWalletIdSuccessorPostRequestFromJSON,
+    V1MpcWalletsWalletIdSuccessorPostRequestToJSON,
+} from '../models/V1MpcWalletsWalletIdSuccessorPostRequest';
 import {
     type V1TenantMpcRecoveryKeyGet200Response,
     V1TenantMpcRecoveryKeyGet200ResponseFromJSON,
@@ -715,6 +1080,13 @@ export interface V1MpcRelaySessionIdResultsGetRequest {
     id: string;
 }
 
+export interface V1MpcSessionsSessionIdConfirmationGetRequest {
+    /**
+     * 
+     */
+    sessionId: string | null;
+}
+
 export interface V1MpcSolanaStatusGetRequest {
     /**
      * 
@@ -745,6 +1117,57 @@ export interface V1MpcWalletsDkgStartPostOperationRequest {
      * 
      */
     v1MpcWalletsDkgStartPostRequest: V1MpcWalletsDkgStartPostRequest;
+}
+
+export interface V1MpcWalletsWalletIdApprovalKeyRebindActivatePostOperationRequest {
+    /**
+     * 
+     */
+    walletId: string;
+    /**
+     * 
+     */
+    v1MpcWalletsWalletIdApprovalKeyRebindActivatePostRequest?: V1MpcWalletsWalletIdApprovalKeyRebindActivatePostRequest;
+}
+
+export interface V1MpcWalletsWalletIdApprovalKeyRebindCancelPostRequest {
+    /**
+     * 
+     */
+    walletId: string;
+    /**
+     * 
+     */
+    v1MpcWalletsWalletIdRecoveryCancelPostRequest?: V1MpcWalletsWalletIdRecoveryCancelPostRequest;
+}
+
+export interface V1MpcWalletsWalletIdApprovalKeyRebindEmailCodePostOperationRequest {
+    /**
+     * 
+     */
+    walletId: string;
+    /**
+     * 
+     */
+    v1MpcWalletsWalletIdApprovalKeyRebindEmailCodePostRequest: V1MpcWalletsWalletIdApprovalKeyRebindEmailCodePostRequest;
+}
+
+export interface V1MpcWalletsWalletIdApprovalKeyRebindGetRequest {
+    /**
+     * 
+     */
+    walletId: string;
+}
+
+export interface V1MpcWalletsWalletIdApprovalKeyRebindPostOperationRequest {
+    /**
+     * 
+     */
+    walletId: string;
+    /**
+     * 
+     */
+    v1MpcWalletsWalletIdApprovalKeyRebindPostRequest: V1MpcWalletsWalletIdApprovalKeyRebindPostRequest;
 }
 
 export interface V1MpcWalletsWalletIdAuxStartPostOperationRequest {
@@ -780,7 +1203,7 @@ export interface V1MpcWalletsWalletIdBackupProofPreparePostOperationRequest {
     /**
      * 
      */
-    walletId: string | null;
+    walletId: string;
     /**
      * 
      */
@@ -798,6 +1221,132 @@ export interface V1MpcWalletsWalletIdBackupProofStartPostOperationRequest {
     v1MpcWalletsWalletIdBackupProofStartPostRequest?: V1MpcWalletsWalletIdBackupProofStartPostRequest;
 }
 
+export interface V1MpcWalletsWalletIdConfirmFactorsGetRequest {
+    /**
+     * 
+     */
+    walletId: string;
+}
+
+export interface V1MpcWalletsWalletIdConfirmFactorsTypeBeginPostOperationRequest {
+    /**
+     * 
+     */
+    walletId: string;
+    /**
+     * 
+     */
+    type: string | null;
+    /**
+     * 
+     */
+    v1MpcWalletsWalletIdConfirmFactorsTypeBeginPostRequest: V1MpcWalletsWalletIdConfirmFactorsTypeBeginPostRequest;
+}
+
+export interface V1MpcWalletsWalletIdConfirmFactorsTypeDeleteOperationRequest {
+    /**
+     * 
+     */
+    walletId: string;
+    /**
+     * 
+     */
+    type: string;
+    /**
+     * 
+     */
+    v1MpcWalletsWalletIdConfirmFactorsTypeDeleteRequest: V1MpcWalletsWalletIdConfirmFactorsTypeDeleteRequest;
+}
+
+export interface V1MpcWalletsWalletIdConfirmFactorsTypePostOperationRequest {
+    /**
+     * 
+     */
+    walletId: string;
+    /**
+     * 
+     */
+    type: string;
+    /**
+     * 
+     */
+    v1MpcWalletsWalletIdConfirmFactorsTypePostRequest: V1MpcWalletsWalletIdConfirmFactorsTypePostRequest;
+}
+
+export interface V1MpcWalletsWalletIdConfirmFactorsTypeVerifyPostOperationRequest {
+    /**
+     * 
+     */
+    walletId: string;
+    /**
+     * 
+     */
+    type: string;
+    /**
+     * 
+     */
+    v1MpcWalletsWalletIdConfirmFactorsTypeVerifyPostRequest: V1MpcWalletsWalletIdConfirmFactorsTypeVerifyPostRequest;
+}
+
+export interface V1MpcWalletsWalletIdConfirmationsIdAnswerPostOperationRequest {
+    /**
+     * 
+     */
+    walletId: string;
+    /**
+     * 
+     */
+    id: string;
+    /**
+     * 
+     */
+    v1MpcWalletsWalletIdConfirmationsIdAnswerPostRequest?: V1MpcWalletsWalletIdConfirmationsIdAnswerPostRequest;
+}
+
+export interface V1MpcWalletsWalletIdConfirmationsIdCancelPostRequest {
+    /**
+     * 
+     */
+    walletId: string;
+    /**
+     * 
+     */
+    id: string;
+}
+
+export interface V1MpcWalletsWalletIdConfirmationsIdEmailCodePostRequest {
+    /**
+     * 
+     */
+    walletId: string;
+    /**
+     * 
+     */
+    id: string;
+}
+
+export interface V1MpcWalletsWalletIdConfirmationsIdGetRequest {
+    /**
+     * 
+     */
+    walletId: string;
+    /**
+     * 
+     */
+    id: string;
+}
+
+export interface V1MpcWalletsWalletIdConfirmationsPostOperationRequest {
+    /**
+     * 
+     */
+    walletId: string;
+    /**
+     * 
+     */
+    v1MpcWalletsWalletIdConfirmationsPostRequest: V1MpcWalletsWalletIdConfirmationsPostRequest;
+}
+
 export interface V1MpcWalletsWalletIdPreparationPostOperationRequest {
     /**
      * 
@@ -807,6 +1356,42 @@ export interface V1MpcWalletsWalletIdPreparationPostOperationRequest {
      * 
      */
     v1MpcWalletsWalletIdPreparationPostRequest: V1MpcWalletsWalletIdPreparationPostRequest;
+}
+
+export interface V1MpcWalletsWalletIdRecoveryBackupGetRequest {
+    /**
+     * 
+     */
+    walletId: string;
+}
+
+export interface V1MpcWalletsWalletIdRecoveryBackupPutOperationRequest {
+    /**
+     * 
+     */
+    walletId: string;
+    /**
+     * 
+     */
+    v1MpcWalletsWalletIdRecoveryBackupPutRequest: V1MpcWalletsWalletIdRecoveryBackupPutRequest;
+}
+
+export interface V1MpcWalletsWalletIdRecoveryCancelPostOperationRequest {
+    /**
+     * 
+     */
+    walletId: string;
+    /**
+     * 
+     */
+    v1MpcWalletsWalletIdRecoveryCancelPostRequest?: V1MpcWalletsWalletIdRecoveryCancelPostRequest;
+}
+
+export interface V1MpcWalletsWalletIdRecoveryGetRequest {
+    /**
+     * 
+     */
+    walletId: string;
 }
 
 export interface V1MpcWalletsWalletIdRestartPostRequest {
@@ -850,6 +1435,17 @@ export interface V1MpcWalletsWalletIdStepUpOptionsPostRequest {
      * 
      */
     walletId: string;
+}
+
+export interface V1MpcWalletsWalletIdSuccessorPostOperationRequest {
+    /**
+     * 
+     */
+    walletId: string;
+    /**
+     * 
+     */
+    v1MpcWalletsWalletIdSuccessorPostRequest: V1MpcWalletsWalletIdSuccessorPostRequest;
 }
 
 export interface V1TenantMpcRecoveryKeyPutOperationRequest {
@@ -1659,6 +2255,61 @@ export class MpcApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for v1MpcSessionsSessionIdConfirmationGet without sending the request
+     */
+    async v1MpcSessionsSessionIdConfirmationGetRequestOpts(requestParameters: V1MpcSessionsSessionIdConfirmationGetRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['sessionId'] == null) {
+            throw new runtime.RequiredError(
+                'sessionId',
+                'Required parameter "sessionId" was null or undefined when calling v1MpcSessionsSessionIdConfirmationGet().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/mpc/sessions/{sessionId}/confirmation`;
+        urlPath = urlPath.replace('{sessionId}', encodeURIComponent(String(requestParameters['sessionId'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * When the cosigner asked for a confirmation before joining a signing (or re-bind) session, its relay answers the device 428 and this route the same view, for clients that poll.
+     * The confirmation that stopped a signing session
+     */
+    async v1MpcSessionsSessionIdConfirmationGetRaw(requestParameters: V1MpcSessionsSessionIdConfirmationGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1MpcWalletsWalletIdConfirmationsPost200Response>> {
+        const requestOptions = await this.v1MpcSessionsSessionIdConfirmationGetRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1MpcWalletsWalletIdConfirmationsPost200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * When the cosigner asked for a confirmation before joining a signing (or re-bind) session, its relay answers the device 428 and this route the same view, for clients that poll.
+     * The confirmation that stopped a signing session
+     */
+    async v1MpcSessionsSessionIdConfirmationGet(requestParameters: V1MpcSessionsSessionIdConfirmationGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcWalletsWalletIdConfirmationsPost200Response> {
+        const response = await this.v1MpcSessionsSessionIdConfirmationGetRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for v1MpcSolanaStatusGet without sending the request
      */
     async v1MpcSolanaStatusGetRequestOpts(requestParameters: V1MpcSolanaStatusGetRequest): Promise<runtime.RequestOpts> {
@@ -2020,6 +2671,299 @@ export class MpcApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for v1MpcWalletsWalletIdApprovalKeyRebindActivatePost without sending the request
+     */
+    async v1MpcWalletsWalletIdApprovalKeyRebindActivatePostRequestOpts(requestParameters: V1MpcWalletsWalletIdApprovalKeyRebindActivatePostOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['walletId'] == null) {
+            throw new runtime.RequiredError(
+                'walletId',
+                'Required parameter "walletId" was null or undefined when calling v1MpcWalletsWalletIdApprovalKeyRebindActivatePost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/mpc/wallets/{walletId}/approval-key/rebind/activate`;
+        urlPath = urlPath.replace('{walletId}', encodeURIComponent(String(requestParameters['walletId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: V1MpcWalletsWalletIdApprovalKeyRebindActivatePostRequestToJSON(requestParameters['v1MpcWalletsWalletIdApprovalKeyRebindActivatePostRequest']),
+        };
+    }
+
+    /**
+     * Asks the cosigner to make the pending request\'s key the wallet\'s approval key — only once its `activatesAt` has passed (423 before).
+     * Activate a pending approval re-bind whose time has come
+     */
+    async v1MpcWalletsWalletIdApprovalKeyRebindActivatePostRaw(requestParameters: V1MpcWalletsWalletIdApprovalKeyRebindActivatePostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1MpcWalletsWalletIdApprovalKeyRebindGet200Response>> {
+        const requestOptions = await this.v1MpcWalletsWalletIdApprovalKeyRebindActivatePostRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1MpcWalletsWalletIdApprovalKeyRebindGet200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Asks the cosigner to make the pending request\'s key the wallet\'s approval key — only once its `activatesAt` has passed (423 before).
+     * Activate a pending approval re-bind whose time has come
+     */
+    async v1MpcWalletsWalletIdApprovalKeyRebindActivatePost(requestParameters: V1MpcWalletsWalletIdApprovalKeyRebindActivatePostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcWalletsWalletIdApprovalKeyRebindGet200Response> {
+        const response = await this.v1MpcWalletsWalletIdApprovalKeyRebindActivatePostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1MpcWalletsWalletIdApprovalKeyRebindCancelPost without sending the request
+     */
+    async v1MpcWalletsWalletIdApprovalKeyRebindCancelPostRequestOpts(requestParameters: V1MpcWalletsWalletIdApprovalKeyRebindCancelPostRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['walletId'] == null) {
+            throw new runtime.RequiredError(
+                'walletId',
+                'Required parameter "walletId" was null or undefined when calling v1MpcWalletsWalletIdApprovalKeyRebindCancelPost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/v1/mpc/wallets/{walletId}/approval-key/rebind/cancel`;
+        urlPath = urlPath.replace('{walletId}', encodeURIComponent(String(requestParameters['walletId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: V1MpcWalletsWalletIdRecoveryCancelPostRequestToJSON(requestParameters['v1MpcWalletsWalletIdRecoveryCancelPostRequest']),
+        };
+    }
+
+    /**
+     * Stops the open request to bind a new approval key, at the cosigner: with the owner\'s session (bearer token), or without one with the single-use `token` of the link emailed to the owner.
+     * Stop an MPC wallet\'s approval re-bind (\"this was not me\")
+     */
+    async v1MpcWalletsWalletIdApprovalKeyRebindCancelPostRaw(requestParameters: V1MpcWalletsWalletIdApprovalKeyRebindCancelPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1MpcWalletsWalletIdApprovalKeyRebindGet200Response>> {
+        const requestOptions = await this.v1MpcWalletsWalletIdApprovalKeyRebindCancelPostRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1MpcWalletsWalletIdApprovalKeyRebindGet200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Stops the open request to bind a new approval key, at the cosigner: with the owner\'s session (bearer token), or without one with the single-use `token` of the link emailed to the owner.
+     * Stop an MPC wallet\'s approval re-bind (\"this was not me\")
+     */
+    async v1MpcWalletsWalletIdApprovalKeyRebindCancelPost(requestParameters: V1MpcWalletsWalletIdApprovalKeyRebindCancelPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcWalletsWalletIdApprovalKeyRebindGet200Response> {
+        const response = await this.v1MpcWalletsWalletIdApprovalKeyRebindCancelPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1MpcWalletsWalletIdApprovalKeyRebindEmailCodePost without sending the request
+     */
+    async v1MpcWalletsWalletIdApprovalKeyRebindEmailCodePostRequestOpts(requestParameters: V1MpcWalletsWalletIdApprovalKeyRebindEmailCodePostOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['walletId'] == null) {
+            throw new runtime.RequiredError(
+                'walletId',
+                'Required parameter "walletId" was null or undefined when calling v1MpcWalletsWalletIdApprovalKeyRebindEmailCodePost().'
+            );
+        }
+
+        if (requestParameters['v1MpcWalletsWalletIdApprovalKeyRebindEmailCodePostRequest'] == null) {
+            throw new runtime.RequiredError(
+                'v1MpcWalletsWalletIdApprovalKeyRebindEmailCodePostRequest',
+                'Required parameter "v1MpcWalletsWalletIdApprovalKeyRebindEmailCodePostRequest" was null or undefined when calling v1MpcWalletsWalletIdApprovalKeyRebindEmailCodePost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/mpc/wallets/{walletId}/approval-key/rebind/email-code`;
+        urlPath = urlPath.replace('{walletId}', encodeURIComponent(String(requestParameters['walletId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: V1MpcWalletsWalletIdApprovalKeyRebindEmailCodePostRequestToJSON(requestParameters['v1MpcWalletsWalletIdApprovalKeyRebindEmailCodePostRequest']),
+        };
+    }
+
+    /**
+     * Sends a six-digit code to the account\'s email, for the step-up of POST …/approval-key/rebind (`emailCode`) naming this key: ten minutes, five tries, used once.
+     * Email a code that confirms a new approval key
+     */
+    async v1MpcWalletsWalletIdApprovalKeyRebindEmailCodePostRaw(requestParameters: V1MpcWalletsWalletIdApprovalKeyRebindEmailCodePostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1MpcWalletsWalletIdApprovalKeyRebindEmailCodePost200Response>> {
+        const requestOptions = await this.v1MpcWalletsWalletIdApprovalKeyRebindEmailCodePostRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1MpcWalletsWalletIdApprovalKeyRebindEmailCodePost200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Sends a six-digit code to the account\'s email, for the step-up of POST …/approval-key/rebind (`emailCode`) naming this key: ten minutes, five tries, used once.
+     * Email a code that confirms a new approval key
+     */
+    async v1MpcWalletsWalletIdApprovalKeyRebindEmailCodePost(requestParameters: V1MpcWalletsWalletIdApprovalKeyRebindEmailCodePostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcWalletsWalletIdApprovalKeyRebindEmailCodePost200Response> {
+        const response = await this.v1MpcWalletsWalletIdApprovalKeyRebindEmailCodePostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1MpcWalletsWalletIdApprovalKeyRebindGet without sending the request
+     */
+    async v1MpcWalletsWalletIdApprovalKeyRebindGetRequestOpts(requestParameters: V1MpcWalletsWalletIdApprovalKeyRebindGetRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['walletId'] == null) {
+            throw new runtime.RequiredError(
+                'walletId',
+                'Required parameter "walletId" was null or undefined when calling v1MpcWalletsWalletIdApprovalKeyRebindGet().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/mpc/wallets/{walletId}/approval-key/rebind`;
+        urlPath = urlPath.replace('{walletId}', encodeURIComponent(String(requestParameters['walletId'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * The newest request to bind a new approval key: its state, when the recovery delay lets the ceremony run (`opensAt`), and when the new key counts (`activatesAt`, the cosigner\'s). A pending request whose time has come is activated before the answer.
+     * An MPC wallet\'s approval re-bind (owner only)
+     */
+    async v1MpcWalletsWalletIdApprovalKeyRebindGetRaw(requestParameters: V1MpcWalletsWalletIdApprovalKeyRebindGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1MpcWalletsWalletIdApprovalKeyRebindGet200Response>> {
+        const requestOptions = await this.v1MpcWalletsWalletIdApprovalKeyRebindGetRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1MpcWalletsWalletIdApprovalKeyRebindGet200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * The newest request to bind a new approval key: its state, when the recovery delay lets the ceremony run (`opensAt`), and when the new key counts (`activatesAt`, the cosigner\'s). A pending request whose time has come is activated before the answer.
+     * An MPC wallet\'s approval re-bind (owner only)
+     */
+    async v1MpcWalletsWalletIdApprovalKeyRebindGet(requestParameters: V1MpcWalletsWalletIdApprovalKeyRebindGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcWalletsWalletIdApprovalKeyRebindGet200Response> {
+        const response = await this.v1MpcWalletsWalletIdApprovalKeyRebindGetRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1MpcWalletsWalletIdApprovalKeyRebindPost without sending the request
+     */
+    async v1MpcWalletsWalletIdApprovalKeyRebindPostRequestOpts(requestParameters: V1MpcWalletsWalletIdApprovalKeyRebindPostOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['walletId'] == null) {
+            throw new runtime.RequiredError(
+                'walletId',
+                'Required parameter "walletId" was null or undefined when calling v1MpcWalletsWalletIdApprovalKeyRebindPost().'
+            );
+        }
+
+        if (requestParameters['v1MpcWalletsWalletIdApprovalKeyRebindPostRequest'] == null) {
+            throw new runtime.RequiredError(
+                'v1MpcWalletsWalletIdApprovalKeyRebindPostRequest',
+                'Required parameter "v1MpcWalletsWalletIdApprovalKeyRebindPostRequest" was null or undefined when calling v1MpcWalletsWalletIdApprovalKeyRebindPost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/mpc/wallets/{walletId}/approval-key/rebind`;
+        urlPath = urlPath.replace('{walletId}', encodeURIComponent(String(requestParameters['walletId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: V1MpcWalletsWalletIdApprovalKeyRebindPostRequestToJSON(requestParameters['v1MpcWalletsWalletIdApprovalKeyRebindPostRequest']),
+        };
+    }
+
+    /**
+     * For a wallet whose approval key is gone (a device key that died with its phone): the client makes a new key, proves it (`approval`: the new key\'s approval of the re-bind digest\'s challenge), and signs the re-bind digest with the wallet\'s backup share (`committee` BACKUP+AUREA, the default) in the session this answers. Needs the owner\'s step-up (`stepUpToken` of `mpc_wallet.approval_rebind` naming this key, or `password` + `mfaCode`, or `password` + `emailCode`, or `emailCode` alone for an account without a password). The owner is emailed at once with a link to stop it; the new key counts only from the cosigner\'s `activatesAt` (GET this route). The same `requestId` again, while started or held by the recovery delay, runs the ceremony again without a new step-up.
+     * Bind a new approval key to a recovered MPC wallet
+     */
+    async v1MpcWalletsWalletIdApprovalKeyRebindPostRaw(requestParameters: V1MpcWalletsWalletIdApprovalKeyRebindPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1MpcWalletsWalletIdApprovalKeyRebindPost202Response>> {
+        const requestOptions = await this.v1MpcWalletsWalletIdApprovalKeyRebindPostRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1MpcWalletsWalletIdApprovalKeyRebindPost202ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * For a wallet whose approval key is gone (a device key that died with its phone): the client makes a new key, proves it (`approval`: the new key\'s approval of the re-bind digest\'s challenge), and signs the re-bind digest with the wallet\'s backup share (`committee` BACKUP+AUREA, the default) in the session this answers. Needs the owner\'s step-up (`stepUpToken` of `mpc_wallet.approval_rebind` naming this key, or `password` + `mfaCode`, or `password` + `emailCode`, or `emailCode` alone for an account without a password). The owner is emailed at once with a link to stop it; the new key counts only from the cosigner\'s `activatesAt` (GET this route). The same `requestId` again, while started or held by the recovery delay, runs the ceremony again without a new step-up.
+     * Bind a new approval key to a recovered MPC wallet
+     */
+    async v1MpcWalletsWalletIdApprovalKeyRebindPost(requestParameters: V1MpcWalletsWalletIdApprovalKeyRebindPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcWalletsWalletIdApprovalKeyRebindPost202Response> {
+        const response = await this.v1MpcWalletsWalletIdApprovalKeyRebindPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for v1MpcWalletsWalletIdAuxStartPost without sending the request
      */
     async v1MpcWalletsWalletIdAuxStartPostRequestOpts(requestParameters: V1MpcWalletsWalletIdAuxStartPostOperationRequest): Promise<runtime.RequestOpts> {
@@ -2312,6 +3256,666 @@ export class MpcApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for v1MpcWalletsWalletIdConfirmFactorsGet without sending the request
+     */
+    async v1MpcWalletsWalletIdConfirmFactorsGetRequestOpts(requestParameters: V1MpcWalletsWalletIdConfirmFactorsGetRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['walletId'] == null) {
+            throw new runtime.RequiredError(
+                'walletId',
+                'Required parameter "walletId" was null or undefined when calling v1MpcWalletsWalletIdConfirmFactorsGet().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/mpc/wallets/{walletId}/confirm-factors`;
+        urlPath = urlPath.replace('{walletId}', encodeURIComponent(String(requestParameters['walletId'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * The wallet\'s bound passkey (`ready` once it proved it works), its authenticator app and email code methods as the cosigner holds them, which methods the tenant and the cosigner allow (`allowed`), whether email codes are allowed, whether the wallet has proven a method (`approvalReady`) and, where the platform asks for it, a set-up nudge (`prompt`).
+     * An MPC wallet\'s confirmation methods (owner only)
+     */
+    async v1MpcWalletsWalletIdConfirmFactorsGetRaw(requestParameters: V1MpcWalletsWalletIdConfirmFactorsGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1MpcWalletsWalletIdConfirmFactorsGet200Response>> {
+        const requestOptions = await this.v1MpcWalletsWalletIdConfirmFactorsGetRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1MpcWalletsWalletIdConfirmFactorsGet200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * The wallet\'s bound passkey (`ready` once it proved it works), its authenticator app and email code methods as the cosigner holds them, which methods the tenant and the cosigner allow (`allowed`), whether email codes are allowed, whether the wallet has proven a method (`approvalReady`) and, where the platform asks for it, a set-up nudge (`prompt`).
+     * An MPC wallet\'s confirmation methods (owner only)
+     */
+    async v1MpcWalletsWalletIdConfirmFactorsGet(requestParameters: V1MpcWalletsWalletIdConfirmFactorsGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcWalletsWalletIdConfirmFactorsGet200Response> {
+        const response = await this.v1MpcWalletsWalletIdConfirmFactorsGetRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1MpcWalletsWalletIdConfirmFactorsTypeBeginPost without sending the request
+     */
+    async v1MpcWalletsWalletIdConfirmFactorsTypeBeginPostRequestOpts(requestParameters: V1MpcWalletsWalletIdConfirmFactorsTypeBeginPostOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['walletId'] == null) {
+            throw new runtime.RequiredError(
+                'walletId',
+                'Required parameter "walletId" was null or undefined when calling v1MpcWalletsWalletIdConfirmFactorsTypeBeginPost().'
+            );
+        }
+
+        if (requestParameters['type'] == null) {
+            throw new runtime.RequiredError(
+                'type',
+                'Required parameter "type" was null or undefined when calling v1MpcWalletsWalletIdConfirmFactorsTypeBeginPost().'
+            );
+        }
+
+        if (requestParameters['v1MpcWalletsWalletIdConfirmFactorsTypeBeginPostRequest'] == null) {
+            throw new runtime.RequiredError(
+                'v1MpcWalletsWalletIdConfirmFactorsTypeBeginPostRequest',
+                'Required parameter "v1MpcWalletsWalletIdConfirmFactorsTypeBeginPostRequest" was null or undefined when calling v1MpcWalletsWalletIdConfirmFactorsTypeBeginPost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/mpc/wallets/{walletId}/confirm-factors/{type}/begin`;
+        urlPath = urlPath.replace('{walletId}', encodeURIComponent(String(requestParameters['walletId'])));
+        urlPath = urlPath.replace('{type}', encodeURIComponent(String(requestParameters['type'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: V1MpcWalletsWalletIdConfirmFactorsTypeBeginPostRequestToJSON(requestParameters['v1MpcWalletsWalletIdConfirmFactorsTypeBeginPostRequest']),
+        };
+    }
+
+    /**
+     * A single-use nonce (10 minutes) from the cosigner, and the challenge the wallet\'s bound approval key signs (§3.3): for `remove`, and for an email code\'s `enrol` with its `email`; for an authenticator app\'s `enrol`, only when `clientPub` (the client\'s ephemeral X25519 key) is sent — else the client computes it. The client recomputes the challenge and must find the same.
+     * Begin adding or removing a confirmation method
+     */
+    async v1MpcWalletsWalletIdConfirmFactorsTypeBeginPostRaw(requestParameters: V1MpcWalletsWalletIdConfirmFactorsTypeBeginPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1MpcWalletsWalletIdConfirmFactorsTypeBeginPost200Response>> {
+        const requestOptions = await this.v1MpcWalletsWalletIdConfirmFactorsTypeBeginPostRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1MpcWalletsWalletIdConfirmFactorsTypeBeginPost200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * A single-use nonce (10 minutes) from the cosigner, and the challenge the wallet\'s bound approval key signs (§3.3): for `remove`, and for an email code\'s `enrol` with its `email`; for an authenticator app\'s `enrol`, only when `clientPub` (the client\'s ephemeral X25519 key) is sent — else the client computes it. The client recomputes the challenge and must find the same.
+     * Begin adding or removing a confirmation method
+     */
+    async v1MpcWalletsWalletIdConfirmFactorsTypeBeginPost(requestParameters: V1MpcWalletsWalletIdConfirmFactorsTypeBeginPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcWalletsWalletIdConfirmFactorsTypeBeginPost200Response> {
+        const response = await this.v1MpcWalletsWalletIdConfirmFactorsTypeBeginPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1MpcWalletsWalletIdConfirmFactorsTypeDelete without sending the request
+     */
+    async v1MpcWalletsWalletIdConfirmFactorsTypeDeleteRequestOpts(requestParameters: V1MpcWalletsWalletIdConfirmFactorsTypeDeleteOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['walletId'] == null) {
+            throw new runtime.RequiredError(
+                'walletId',
+                'Required parameter "walletId" was null or undefined when calling v1MpcWalletsWalletIdConfirmFactorsTypeDelete().'
+            );
+        }
+
+        if (requestParameters['type'] == null) {
+            throw new runtime.RequiredError(
+                'type',
+                'Required parameter "type" was null or undefined when calling v1MpcWalletsWalletIdConfirmFactorsTypeDelete().'
+            );
+        }
+
+        if (requestParameters['v1MpcWalletsWalletIdConfirmFactorsTypeDeleteRequest'] == null) {
+            throw new runtime.RequiredError(
+                'v1MpcWalletsWalletIdConfirmFactorsTypeDeleteRequest',
+                'Required parameter "v1MpcWalletsWalletIdConfirmFactorsTypeDeleteRequest" was null or undefined when calling v1MpcWalletsWalletIdConfirmFactorsTypeDelete().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/mpc/wallets/{walletId}/confirm-factors/{type}`;
+        urlPath = urlPath.replace('{walletId}', encodeURIComponent(String(requestParameters['walletId'])));
+        urlPath = urlPath.replace('{type}', encodeURIComponent(String(requestParameters['type'])));
+
+        return {
+            path: urlPath,
+            method: 'DELETE',
+            headers: headerParameters,
+            query: queryParameters,
+            body: V1MpcWalletsWalletIdConfirmFactorsTypeDeleteRequestToJSON(requestParameters['v1MpcWalletsWalletIdConfirmFactorsTypeDeleteRequest']),
+        };
+    }
+
+    /**
+     * With the bound approval key\'s approval of the remove challenge (…/begin with op remove).
+     * Remove a confirmation method
+     */
+    async v1MpcWalletsWalletIdConfirmFactorsTypeDeleteRaw(requestParameters: V1MpcWalletsWalletIdConfirmFactorsTypeDeleteOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.v1MpcWalletsWalletIdConfirmFactorsTypeDeleteRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * With the bound approval key\'s approval of the remove challenge (…/begin with op remove).
+     * Remove a confirmation method
+     */
+    async v1MpcWalletsWalletIdConfirmFactorsTypeDelete(requestParameters: V1MpcWalletsWalletIdConfirmFactorsTypeDeleteOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.v1MpcWalletsWalletIdConfirmFactorsTypeDeleteRaw(requestParameters, initOverrides);
+    }
+
+    /**
+     * Creates request options for v1MpcWalletsWalletIdConfirmFactorsTypePost without sending the request
+     */
+    async v1MpcWalletsWalletIdConfirmFactorsTypePostRequestOpts(requestParameters: V1MpcWalletsWalletIdConfirmFactorsTypePostOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['walletId'] == null) {
+            throw new runtime.RequiredError(
+                'walletId',
+                'Required parameter "walletId" was null or undefined when calling v1MpcWalletsWalletIdConfirmFactorsTypePost().'
+            );
+        }
+
+        if (requestParameters['type'] == null) {
+            throw new runtime.RequiredError(
+                'type',
+                'Required parameter "type" was null or undefined when calling v1MpcWalletsWalletIdConfirmFactorsTypePost().'
+            );
+        }
+
+        if (requestParameters['v1MpcWalletsWalletIdConfirmFactorsTypePostRequest'] == null) {
+            throw new runtime.RequiredError(
+                'v1MpcWalletsWalletIdConfirmFactorsTypePostRequest',
+                'Required parameter "v1MpcWalletsWalletIdConfirmFactorsTypePostRequest" was null or undefined when calling v1MpcWalletsWalletIdConfirmFactorsTypePost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/mpc/wallets/{walletId}/confirm-factors/{type}`;
+        urlPath = urlPath.replace('{walletId}', encodeURIComponent(String(requestParameters['walletId'])));
+        urlPath = urlPath.replace('{type}', encodeURIComponent(String(requestParameters['type'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: V1MpcWalletsWalletIdConfirmFactorsTypePostRequestToJSON(requestParameters['v1MpcWalletsWalletIdConfirmFactorsTypePostRequest']),
+        };
+    }
+
+    /**
+     * With the bound approval key\'s approval of the enrol challenge. An authenticator app: the client\'s ephemeral X25519 key (`clientPub`); the answer carries the seed sealed to it (`sealedSeed`) — only the client can open it, the Hub never sees it. An email code: the address (`email`); a verification code is emailed to it. Then …/verify with the first code.
+     * Add a confirmation method
+     */
+    async v1MpcWalletsWalletIdConfirmFactorsTypePostRaw(requestParameters: V1MpcWalletsWalletIdConfirmFactorsTypePostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1MpcWalletsWalletIdConfirmFactorsTypePost200Response>> {
+        const requestOptions = await this.v1MpcWalletsWalletIdConfirmFactorsTypePostRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1MpcWalletsWalletIdConfirmFactorsTypePost200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * With the bound approval key\'s approval of the enrol challenge. An authenticator app: the client\'s ephemeral X25519 key (`clientPub`); the answer carries the seed sealed to it (`sealedSeed`) — only the client can open it, the Hub never sees it. An email code: the address (`email`); a verification code is emailed to it. Then …/verify with the first code.
+     * Add a confirmation method
+     */
+    async v1MpcWalletsWalletIdConfirmFactorsTypePost(requestParameters: V1MpcWalletsWalletIdConfirmFactorsTypePostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcWalletsWalletIdConfirmFactorsTypePost200Response> {
+        const response = await this.v1MpcWalletsWalletIdConfirmFactorsTypePostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1MpcWalletsWalletIdConfirmFactorsTypeVerifyPost without sending the request
+     */
+    async v1MpcWalletsWalletIdConfirmFactorsTypeVerifyPostRequestOpts(requestParameters: V1MpcWalletsWalletIdConfirmFactorsTypeVerifyPostOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['walletId'] == null) {
+            throw new runtime.RequiredError(
+                'walletId',
+                'Required parameter "walletId" was null or undefined when calling v1MpcWalletsWalletIdConfirmFactorsTypeVerifyPost().'
+            );
+        }
+
+        if (requestParameters['type'] == null) {
+            throw new runtime.RequiredError(
+                'type',
+                'Required parameter "type" was null or undefined when calling v1MpcWalletsWalletIdConfirmFactorsTypeVerifyPost().'
+            );
+        }
+
+        if (requestParameters['v1MpcWalletsWalletIdConfirmFactorsTypeVerifyPostRequest'] == null) {
+            throw new runtime.RequiredError(
+                'v1MpcWalletsWalletIdConfirmFactorsTypeVerifyPostRequest',
+                'Required parameter "v1MpcWalletsWalletIdConfirmFactorsTypeVerifyPostRequest" was null or undefined when calling v1MpcWalletsWalletIdConfirmFactorsTypeVerifyPost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/mpc/wallets/{walletId}/confirm-factors/{type}/verify`;
+        urlPath = urlPath.replace('{walletId}', encodeURIComponent(String(requestParameters['walletId'])));
+        urlPath = urlPath.replace('{type}', encodeURIComponent(String(requestParameters['type'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: V1MpcWalletsWalletIdConfirmFactorsTypeVerifyPostRequestToJSON(requestParameters['v1MpcWalletsWalletIdConfirmFactorsTypeVerifyPostRequest']),
+        };
+    }
+
+    /**
+     * Verify a new confirmation method with its first code
+     */
+    async v1MpcWalletsWalletIdConfirmFactorsTypeVerifyPostRaw(requestParameters: V1MpcWalletsWalletIdConfirmFactorsTypeVerifyPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1MpcWalletsWalletIdConfirmFactorsTypeVerifyPost200Response>> {
+        const requestOptions = await this.v1MpcWalletsWalletIdConfirmFactorsTypeVerifyPostRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1MpcWalletsWalletIdConfirmFactorsTypeVerifyPost200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Verify a new confirmation method with its first code
+     */
+    async v1MpcWalletsWalletIdConfirmFactorsTypeVerifyPost(requestParameters: V1MpcWalletsWalletIdConfirmFactorsTypeVerifyPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcWalletsWalletIdConfirmFactorsTypeVerifyPost200Response> {
+        const response = await this.v1MpcWalletsWalletIdConfirmFactorsTypeVerifyPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1MpcWalletsWalletIdConfirmationsIdAnswerPost without sending the request
+     */
+    async v1MpcWalletsWalletIdConfirmationsIdAnswerPostRequestOpts(requestParameters: V1MpcWalletsWalletIdConfirmationsIdAnswerPostOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['walletId'] == null) {
+            throw new runtime.RequiredError(
+                'walletId',
+                'Required parameter "walletId" was null or undefined when calling v1MpcWalletsWalletIdConfirmationsIdAnswerPost().'
+            );
+        }
+
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling v1MpcWalletsWalletIdConfirmationsIdAnswerPost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/mpc/wallets/{walletId}/confirmations/{id}/answer`;
+        urlPath = urlPath.replace('{walletId}', encodeURIComponent(String(requestParameters['walletId'])));
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: V1MpcWalletsWalletIdConfirmationsIdAnswerPostRequestToJSON(requestParameters['v1MpcWalletsWalletIdConfirmationsIdAnswerPostRequest']),
+        };
+    }
+
+    /**
+     * A passkey assertion over the view\'s challenge (`{type:\'passkey\', assertion}`), an authenticator code (`{type:\'totp\', code}`) or an emailed code (`{type:\'email_code\', code}`). The cosigner verifies it; then send the operation with the `confirmationId` within `expiresAt`.
+     * Answer a confirmation
+     */
+    async v1MpcWalletsWalletIdConfirmationsIdAnswerPostRaw(requestParameters: V1MpcWalletsWalletIdConfirmationsIdAnswerPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1MpcWalletsWalletIdConfirmationsIdAnswerPost200Response>> {
+        const requestOptions = await this.v1MpcWalletsWalletIdConfirmationsIdAnswerPostRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1MpcWalletsWalletIdConfirmationsIdAnswerPost200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * A passkey assertion over the view\'s challenge (`{type:\'passkey\', assertion}`), an authenticator code (`{type:\'totp\', code}`) or an emailed code (`{type:\'email_code\', code}`). The cosigner verifies it; then send the operation with the `confirmationId` within `expiresAt`.
+     * Answer a confirmation
+     */
+    async v1MpcWalletsWalletIdConfirmationsIdAnswerPost(requestParameters: V1MpcWalletsWalletIdConfirmationsIdAnswerPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcWalletsWalletIdConfirmationsIdAnswerPost200Response> {
+        const response = await this.v1MpcWalletsWalletIdConfirmationsIdAnswerPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1MpcWalletsWalletIdConfirmationsIdCancelPost without sending the request
+     */
+    async v1MpcWalletsWalletIdConfirmationsIdCancelPostRequestOpts(requestParameters: V1MpcWalletsWalletIdConfirmationsIdCancelPostRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['walletId'] == null) {
+            throw new runtime.RequiredError(
+                'walletId',
+                'Required parameter "walletId" was null or undefined when calling v1MpcWalletsWalletIdConfirmationsIdCancelPost().'
+            );
+        }
+
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling v1MpcWalletsWalletIdConfirmationsIdCancelPost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/mpc/wallets/{walletId}/confirmations/{id}/cancel`;
+        urlPath = urlPath.replace('{walletId}', encodeURIComponent(String(requestParameters['walletId'])));
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Cancel a confirmation
+     */
+    async v1MpcWalletsWalletIdConfirmationsIdCancelPostRaw(requestParameters: V1MpcWalletsWalletIdConfirmationsIdCancelPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1MpcWalletsWalletIdConfirmationsIdCancelPost200Response>> {
+        const requestOptions = await this.v1MpcWalletsWalletIdConfirmationsIdCancelPostRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1MpcWalletsWalletIdConfirmationsIdCancelPost200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Cancel a confirmation
+     */
+    async v1MpcWalletsWalletIdConfirmationsIdCancelPost(requestParameters: V1MpcWalletsWalletIdConfirmationsIdCancelPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcWalletsWalletIdConfirmationsIdCancelPost200Response> {
+        const response = await this.v1MpcWalletsWalletIdConfirmationsIdCancelPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1MpcWalletsWalletIdConfirmationsIdEmailCodePost without sending the request
+     */
+    async v1MpcWalletsWalletIdConfirmationsIdEmailCodePostRequestOpts(requestParameters: V1MpcWalletsWalletIdConfirmationsIdEmailCodePostRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['walletId'] == null) {
+            throw new runtime.RequiredError(
+                'walletId',
+                'Required parameter "walletId" was null or undefined when calling v1MpcWalletsWalletIdConfirmationsIdEmailCodePost().'
+            );
+        }
+
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling v1MpcWalletsWalletIdConfirmationsIdEmailCodePost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/mpc/wallets/{walletId}/confirmations/{id}/email-code`;
+        urlPath = urlPath.replace('{walletId}', encodeURIComponent(String(requestParameters['walletId'])));
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * The cosigner makes the code and seals it to the Hub\'s mailer, which emails it (10 minutes, one send a minute, three per confirmation).
+     * Email a confirmation code
+     */
+    async v1MpcWalletsWalletIdConfirmationsIdEmailCodePostRaw(requestParameters: V1MpcWalletsWalletIdConfirmationsIdEmailCodePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1MpcWalletsWalletIdConfirmationsIdEmailCodePost200Response>> {
+        const requestOptions = await this.v1MpcWalletsWalletIdConfirmationsIdEmailCodePostRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1MpcWalletsWalletIdConfirmationsIdEmailCodePost200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * The cosigner makes the code and seals it to the Hub\'s mailer, which emails it (10 minutes, one send a minute, three per confirmation).
+     * Email a confirmation code
+     */
+    async v1MpcWalletsWalletIdConfirmationsIdEmailCodePost(requestParameters: V1MpcWalletsWalletIdConfirmationsIdEmailCodePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcWalletsWalletIdConfirmationsIdEmailCodePost200Response> {
+        const response = await this.v1MpcWalletsWalletIdConfirmationsIdEmailCodePostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1MpcWalletsWalletIdConfirmationsIdGet without sending the request
+     */
+    async v1MpcWalletsWalletIdConfirmationsIdGetRequestOpts(requestParameters: V1MpcWalletsWalletIdConfirmationsIdGetRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['walletId'] == null) {
+            throw new runtime.RequiredError(
+                'walletId',
+                'Required parameter "walletId" was null or undefined when calling v1MpcWalletsWalletIdConfirmationsIdGet().'
+            );
+        }
+
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling v1MpcWalletsWalletIdConfirmationsIdGet().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/mpc/wallets/{walletId}/confirmations/{id}`;
+        urlPath = urlPath.replace('{walletId}', encodeURIComponent(String(requestParameters['walletId'])));
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * A confirmation\'s view, as the cosigner holds it now
+     */
+    async v1MpcWalletsWalletIdConfirmationsIdGetRaw(requestParameters: V1MpcWalletsWalletIdConfirmationsIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1MpcWalletsWalletIdConfirmationsPost200Response>> {
+        const requestOptions = await this.v1MpcWalletsWalletIdConfirmationsIdGetRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1MpcWalletsWalletIdConfirmationsPost200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * A confirmation\'s view, as the cosigner holds it now
+     */
+    async v1MpcWalletsWalletIdConfirmationsIdGet(requestParameters: V1MpcWalletsWalletIdConfirmationsIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcWalletsWalletIdConfirmationsPost200Response> {
+        const response = await this.v1MpcWalletsWalletIdConfirmationsIdGetRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1MpcWalletsWalletIdConfirmationsPost without sending the request
+     */
+    async v1MpcWalletsWalletIdConfirmationsPostRequestOpts(requestParameters: V1MpcWalletsWalletIdConfirmationsPostOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['walletId'] == null) {
+            throw new runtime.RequiredError(
+                'walletId',
+                'Required parameter "walletId" was null or undefined when calling v1MpcWalletsWalletIdConfirmationsPost().'
+            );
+        }
+
+        if (requestParameters['v1MpcWalletsWalletIdConfirmationsPostRequest'] == null) {
+            throw new runtime.RequiredError(
+                'v1MpcWalletsWalletIdConfirmationsPostRequest',
+                'Required parameter "v1MpcWalletsWalletIdConfirmationsPostRequest" was null or undefined when calling v1MpcWalletsWalletIdConfirmationsPost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/mpc/wallets/{walletId}/confirmations`;
+        urlPath = urlPath.replace('{walletId}', encodeURIComponent(String(requestParameters['walletId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: V1MpcWalletsWalletIdConfirmationsPostRequestToJSON(requestParameters['v1MpcWalletsWalletIdConfirmationsPostRequest']),
+        };
+    }
+
+    /**
+     * Before an operation the client knows will need one: a signature of a wallet that approves with an authenticator app or an email code (`sign`, with its `intent`), a re-bind (`rebind`, with the request\'s `requestId` and new `approvalKey`), or a check that a method works (`probe`, with a `probeNonce`). The same request again finds the same live confirmation (200, no second email); a new one answers 201. Then answer it, and send the operation with its `confirmationId`.
+     * Start a confirmation (or find the live one)
+     */
+    async v1MpcWalletsWalletIdConfirmationsPostRaw(requestParameters: V1MpcWalletsWalletIdConfirmationsPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1MpcWalletsWalletIdConfirmationsPost200Response>> {
+        const requestOptions = await this.v1MpcWalletsWalletIdConfirmationsPostRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1MpcWalletsWalletIdConfirmationsPost200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Before an operation the client knows will need one: a signature of a wallet that approves with an authenticator app or an email code (`sign`, with its `intent`), a re-bind (`rebind`, with the request\'s `requestId` and new `approvalKey`), or a check that a method works (`probe`, with a `probeNonce`). The same request again finds the same live confirmation (200, no second email); a new one answers 201. Then answer it, and send the operation with its `confirmationId`.
+     * Start a confirmation (or find the live one)
+     */
+    async v1MpcWalletsWalletIdConfirmationsPost(requestParameters: V1MpcWalletsWalletIdConfirmationsPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcWalletsWalletIdConfirmationsPost200Response> {
+        const response = await this.v1MpcWalletsWalletIdConfirmationsPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for v1MpcWalletsWalletIdPreparationPost without sending the request
      */
     async v1MpcWalletsWalletIdPreparationPostRequestOpts(requestParameters: V1MpcWalletsWalletIdPreparationPostOperationRequest): Promise<runtime.RequestOpts> {
@@ -2373,6 +3977,231 @@ export class MpcApi extends runtime.BaseAPI {
      */
     async v1MpcWalletsWalletIdPreparationPost(requestParameters: V1MpcWalletsWalletIdPreparationPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcWalletsWalletIdPreparationPost200Response> {
         const response = await this.v1MpcWalletsWalletIdPreparationPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1MpcWalletsWalletIdRecoveryBackupGet without sending the request
+     */
+    async v1MpcWalletsWalletIdRecoveryBackupGetRequestOpts(requestParameters: V1MpcWalletsWalletIdRecoveryBackupGetRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['walletId'] == null) {
+            throw new runtime.RequiredError(
+                'walletId',
+                'Required parameter "walletId" was null or undefined when calling v1MpcWalletsWalletIdRecoveryBackupGet().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/mpc/wallets/{walletId}/recovery-backup`;
+        urlPath = urlPath.replace('{walletId}', encodeURIComponent(String(requestParameters['walletId'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * The backup file kept for the wallet (open it on the phone with the user\'s passphrase), or `backup: null` when none is kept (then restore from the file the user saved).
+     * Read the MPC wallet\'s kept recovery backup
+     */
+    async v1MpcWalletsWalletIdRecoveryBackupGetRaw(requestParameters: V1MpcWalletsWalletIdRecoveryBackupGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1MpcWalletsWalletIdRecoveryBackupGet200Response>> {
+        const requestOptions = await this.v1MpcWalletsWalletIdRecoveryBackupGetRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1MpcWalletsWalletIdRecoveryBackupGet200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * The backup file kept for the wallet (open it on the phone with the user\'s passphrase), or `backup: null` when none is kept (then restore from the file the user saved).
+     * Read the MPC wallet\'s kept recovery backup
+     */
+    async v1MpcWalletsWalletIdRecoveryBackupGet(requestParameters: V1MpcWalletsWalletIdRecoveryBackupGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcWalletsWalletIdRecoveryBackupGet200Response> {
+        const response = await this.v1MpcWalletsWalletIdRecoveryBackupGetRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1MpcWalletsWalletIdRecoveryBackupPut without sending the request
+     */
+    async v1MpcWalletsWalletIdRecoveryBackupPutRequestOpts(requestParameters: V1MpcWalletsWalletIdRecoveryBackupPutOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['walletId'] == null) {
+            throw new runtime.RequiredError(
+                'walletId',
+                'Required parameter "walletId" was null or undefined when calling v1MpcWalletsWalletIdRecoveryBackupPut().'
+            );
+        }
+
+        if (requestParameters['v1MpcWalletsWalletIdRecoveryBackupPutRequest'] == null) {
+            throw new runtime.RequiredError(
+                'v1MpcWalletsWalletIdRecoveryBackupPutRequest',
+                'Required parameter "v1MpcWalletsWalletIdRecoveryBackupPutRequest" was null or undefined when calling v1MpcWalletsWalletIdRecoveryBackupPut().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/mpc/wallets/{walletId}/recovery-backup`;
+        urlPath = urlPath.replace('{walletId}', encodeURIComponent(String(requestParameters['walletId'])));
+
+        return {
+            path: urlPath,
+            method: 'PUT',
+            headers: headerParameters,
+            query: queryParameters,
+            body: V1MpcWalletsWalletIdRecoveryBackupPutRequestToJSON(requestParameters['v1MpcWalletsWalletIdRecoveryBackupPutRequest']),
+        };
+    }
+
+    /**
+     * Stores the backup file the phone sealed under the user\'s passphrase, so a new phone restores the wallet with the passphrase alone (GET this route). Ciphertext only: the Hub never sees the passphrase. Kept once: the same file again answers 200, another one 409 RECOVERY_BACKUP_EXISTS. 400 RECOVERY_BACKUP_INVALID (not a sealed backup file, or data in clear) or RECOVERY_BACKUP_WRONG_WALLET (the file names another address).
+     * Keep the MPC wallet\'s passphrase-sealed recovery backup
+     */
+    async v1MpcWalletsWalletIdRecoveryBackupPutRaw(requestParameters: V1MpcWalletsWalletIdRecoveryBackupPutOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1MpcWalletsWalletIdRecoveryBackupPut200Response>> {
+        const requestOptions = await this.v1MpcWalletsWalletIdRecoveryBackupPutRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1MpcWalletsWalletIdRecoveryBackupPut200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Stores the backup file the phone sealed under the user\'s passphrase, so a new phone restores the wallet with the passphrase alone (GET this route). Ciphertext only: the Hub never sees the passphrase. Kept once: the same file again answers 200, another one 409 RECOVERY_BACKUP_EXISTS. 400 RECOVERY_BACKUP_INVALID (not a sealed backup file, or data in clear) or RECOVERY_BACKUP_WRONG_WALLET (the file names another address).
+     * Keep the MPC wallet\'s passphrase-sealed recovery backup
+     */
+    async v1MpcWalletsWalletIdRecoveryBackupPut(requestParameters: V1MpcWalletsWalletIdRecoveryBackupPutOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcWalletsWalletIdRecoveryBackupPut200Response> {
+        const response = await this.v1MpcWalletsWalletIdRecoveryBackupPutRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1MpcWalletsWalletIdRecoveryCancelPost without sending the request
+     */
+    async v1MpcWalletsWalletIdRecoveryCancelPostRequestOpts(requestParameters: V1MpcWalletsWalletIdRecoveryCancelPostOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['walletId'] == null) {
+            throw new runtime.RequiredError(
+                'walletId',
+                'Required parameter "walletId" was null or undefined when calling v1MpcWalletsWalletIdRecoveryCancelPost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/v1/mpc/wallets/{walletId}/recovery/cancel`;
+        urlPath = urlPath.replace('{walletId}', encodeURIComponent(String(requestParameters['walletId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: V1MpcWalletsWalletIdRecoveryCancelPostRequestToJSON(requestParameters['v1MpcWalletsWalletIdRecoveryCancelPostRequest']),
+        };
+    }
+
+    /**
+     * Stops a recovery the cosigner holds back: with the owner\'s session (bearer token), or without one with the single-use `token` of the link emailed to the owner. The cosigner keeps the recovery cancelled until a new request after its window.
+     * Cancel an MPC wallet\'s recovery (\"this was not me\")
+     */
+    async v1MpcWalletsWalletIdRecoveryCancelPostRaw(requestParameters: V1MpcWalletsWalletIdRecoveryCancelPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1MpcWalletsWalletIdRecoveryGet200Response>> {
+        const requestOptions = await this.v1MpcWalletsWalletIdRecoveryCancelPostRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1MpcWalletsWalletIdRecoveryGet200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Stops a recovery the cosigner holds back: with the owner\'s session (bearer token), or without one with the single-use `token` of the link emailed to the owner. The cosigner keeps the recovery cancelled until a new request after its window.
+     * Cancel an MPC wallet\'s recovery (\"this was not me\")
+     */
+    async v1MpcWalletsWalletIdRecoveryCancelPost(requestParameters: V1MpcWalletsWalletIdRecoveryCancelPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcWalletsWalletIdRecoveryGet200Response> {
+        const response = await this.v1MpcWalletsWalletIdRecoveryCancelPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1MpcWalletsWalletIdRecoveryGet without sending the request
+     */
+    async v1MpcWalletsWalletIdRecoveryGetRequestOpts(requestParameters: V1MpcWalletsWalletIdRecoveryGetRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['walletId'] == null) {
+            throw new runtime.RequiredError(
+                'walletId',
+                'Required parameter "walletId" was null or undefined when calling v1MpcWalletsWalletIdRecoveryGet().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/mpc/wallets/{walletId}/recovery`;
+        urlPath = urlPath.replace('{walletId}', encodeURIComponent(String(requestParameters['walletId'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Whether the cosigner holds a recovery of this wallet back (a signature with its backup share, once the recovery delay is on): until when, whether it is open, and whether it was cancelled. The owner is told of a new request by email and push.
+     * An MPC wallet\'s recovery window (owner only)
+     */
+    async v1MpcWalletsWalletIdRecoveryGetRaw(requestParameters: V1MpcWalletsWalletIdRecoveryGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1MpcWalletsWalletIdRecoveryGet200Response>> {
+        const requestOptions = await this.v1MpcWalletsWalletIdRecoveryGetRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1MpcWalletsWalletIdRecoveryGet200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Whether the cosigner holds a recovery of this wallet back (a signature with its backup share, once the recovery delay is on): until when, whether it is open, and whether it was cancelled. The owner is told of a new request by email and push.
+     * An MPC wallet\'s recovery window (owner only)
+     */
+    async v1MpcWalletsWalletIdRecoveryGet(requestParameters: V1MpcWalletsWalletIdRecoveryGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcWalletsWalletIdRecoveryGet200Response> {
+        const response = await this.v1MpcWalletsWalletIdRecoveryGetRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -2666,6 +4495,71 @@ export class MpcApi extends runtime.BaseAPI {
      */
     async v1MpcWalletsWalletIdStepUpOptionsPost(requestParameters: V1MpcWalletsWalletIdStepUpOptionsPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcWalletsWalletIdStepUpOptionsPost200Response> {
         const response = await this.v1MpcWalletsWalletIdStepUpOptionsPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1MpcWalletsWalletIdSuccessorPost without sending the request
+     */
+    async v1MpcWalletsWalletIdSuccessorPostRequestOpts(requestParameters: V1MpcWalletsWalletIdSuccessorPostOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['walletId'] == null) {
+            throw new runtime.RequiredError(
+                'walletId',
+                'Required parameter "walletId" was null or undefined when calling v1MpcWalletsWalletIdSuccessorPost().'
+            );
+        }
+
+        if (requestParameters['v1MpcWalletsWalletIdSuccessorPostRequest'] == null) {
+            throw new runtime.RequiredError(
+                'v1MpcWalletsWalletIdSuccessorPostRequest',
+                'Required parameter "v1MpcWalletsWalletIdSuccessorPostRequest" was null or undefined when calling v1MpcWalletsWalletIdSuccessorPost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/mpc/wallets/{walletId}/successor`;
+        urlPath = urlPath.replace('{walletId}', encodeURIComponent(String(requestParameters['walletId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: V1MpcWalletsWalletIdSuccessorPostRequestToJSON(requestParameters['v1MpcWalletsWalletIdSuccessorPostRequest']),
+        };
+    }
+
+    /**
+     * Sets, once, the successor of a wallet: another MPC wallet of the same user and tenant, made with `approvalBinding`. The cosigner then lets the wallet sign only movements to it (its withdraw-only rule). Needs the owner\'s step-up: `stepUpToken` (a passkey step-up of `mpc_wallet.successor` with this `successorWalletId`) or the current `password`. The same successor again: 200; another one: 409.
+     * Name the wallet a legacy MPC wallet may only withdraw to
+     */
+    async v1MpcWalletsWalletIdSuccessorPostRaw(requestParameters: V1MpcWalletsWalletIdSuccessorPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1MpcWalletsWalletIdSuccessorPost200Response>> {
+        const requestOptions = await this.v1MpcWalletsWalletIdSuccessorPostRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1MpcWalletsWalletIdSuccessorPost200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Sets, once, the successor of a wallet: another MPC wallet of the same user and tenant, made with `approvalBinding`. The cosigner then lets the wallet sign only movements to it (its withdraw-only rule). Needs the owner\'s step-up: `stepUpToken` (a passkey step-up of `mpc_wallet.successor` with this `successorWalletId`) or the current `password`. The same successor again: 200; another one: 409.
+     * Name the wallet a legacy MPC wallet may only withdraw to
+     */
+    async v1MpcWalletsWalletIdSuccessorPost(requestParameters: V1MpcWalletsWalletIdSuccessorPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcWalletsWalletIdSuccessorPost200Response> {
+        const response = await this.v1MpcWalletsWalletIdSuccessorPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
