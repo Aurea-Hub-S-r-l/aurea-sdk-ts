@@ -1,5 +1,46 @@
 # Changelog
 
+## 0.6.0 — unreleased — Earn: the savings vault
+
+Generated from the production OpenAPI document of 4 December 2026 (sha256 `9285e29c…3e1e`) with the `/v1/earn` and
+`/v1/sandbox/earn` paths of the aurea_api branch `feat/earn-maple` (0ae1f87a) laid over it (input sha256
+`ab509d8f…e414`, `spec/source.sha256`). Regenerate from the production document alone once that release is live: the
+result must be the same. 601 routes (was 595): the six Earn routes below are new. Nothing is removed.
+
+### Added
+- `aurea.earn` is now `EarnClient`: the generated `EarnApi` (every method kept) plus typed calls —
+  `earnQuote()`, `earnDeposit()`, `earnWithdraw()`, `earnBroadcast()`, `earnOperation()`, and for the new routes
+  `earnOperationContinue()` (`POST /v1/earn/operations/{operationId}/continue`, `choice` for a partial conversion),
+  `earnRedemptionCancel()` (`POST /v1/earn/redemptions/{redemptionId}/cancel`), `earnPositionHistory()`
+  (`GET /v1/earn/positions/{productId}/history`), `earnEligibilityGet()` / `earnEligibilityPut()`
+  (`GET`/`PUT /v1/earn/users/{userId}/eligibility`) and `earnSandboxSimulate()`
+  (`POST /v1/sandbox/earn/operations/{operationId}/simulate`, test networks only).
+- `earn.depositAndWait(body, signer, options)`: deposits, signs every round through the caller's signer
+  (`signDigest()` over `digestToSign`, or `signTypedData()` for a typed-data step), sends each round to `/broadcast`
+  with its own Idempotency-Key (`<key>-r<round>`), then reads the operation until it is `completed` or
+  `action_required`. `earn.signAndWait(operation, signer, options)` does the same for an operation a withdrawal, a
+  cancel or `earnOperationContinue()` answered. It refuses a step whose `digestToSign` differs from `txHashToSign`.
+- `toEarnSignature()` (a 65-byte hex signature, or `{ r, s, v | yParity }` with v 0, 1, 27 or 28, as the y parity
+  `/broadcast` takes) and `signEarnRound()`; errors `EarnOperationFailedError` and `EarnOperationTimeoutError`.
+- Types: `EarnOperation` (legs, `actionRequired`, `homeCurrency`, `networkCost`, `fees`, `fx`, the redemption's
+  `redemptionId`), `EarnQuote` (`legs`, `networkCost`, `networkCostMax`, `invested`, `receive`, `speeds`), `EarnMoney`,
+  `EarnSigningStep` (`signKind`, `digestToSign`, `typedData`, `signIntent`, `round`, `legSeq`, `display`),
+  `EarnEligibility`, `EarnPositionHistory`, `EarnSandboxSimulation`, `EarnSigner` and the rest.
+
+- The generated `EarnApi` methods of the new routes: `v1EarnOperationsOperationIdContinuePost`,
+  `v1EarnRedemptionsRedemptionIdCancelPost`, `v1EarnPositionsProductIdHistoryGet`, `v1EarnUsersUserIdEligibilityGet`,
+  `v1EarnUsersUserIdEligibilityPut`, `v1SandboxEarnOperationsOperationIdSimulatePost`, and the savings vault's fields on
+  the existing Earn models (products, quote, deposits, withdrawals, broadcast, operations, positions).
+- From today's production document, on routes the SDK already had: `networkCosts` on a Solana order's quote and order;
+  the typed 400 answer of `v1MpcWalletsWalletIdSignStartPost`.
+
+### Changed
+- An Earn step's `signIntent` is now `eip1559` or `eip712` (`V1EarnDepositsPost201ResponseSigningStepsInnerSignIntent`
+  is the union); the tokenized-assets steps that shared that model now name the `eip1559` one
+  `V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentAnyOf`. Code that only reads the field is unchanged.
+- `PUT /v1/earn/*` and `POST /v1/sandbox/earn/operations/{operationId}/simulate` are signed like the other Earn
+  routes (the user's access token and the tenant's signature, or the server token in `X-Aurea-Server-Token`).
+
 ## 0.5.0 — unreleased — Solana MPC wallets and stock orders
 
 Generated from the production OpenAPI document of 3 December 2026 (sha256 `77a50129…09e0`), which now types the Solana

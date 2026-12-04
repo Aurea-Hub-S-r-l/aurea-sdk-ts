@@ -94,6 +94,49 @@ export type {
   SolanaRequester,
   BuildSolanaIntentInput,
 } from "./solana";
+export {
+  EarnClient,
+  EarnOperationFailedError,
+  EarnOperationTimeoutError,
+  signEarnRound,
+  toEarnSignature,
+} from "./earn";
+export type {
+  EarnSourceAsset,
+  EarnCurrency,
+  EarnMoney,
+  EarnOperationState,
+  EarnActionReason,
+  EarnLegKind,
+  EarnLegState,
+  EarnLeg,
+  EarnFee,
+  EarnFx,
+  EarnTypedData,
+  EarnStepPurpose,
+  EarnSigningStep,
+  EarnSigning,
+  EarnRedemption,
+  EarnOperation,
+  EarnQuoteQuery,
+  EarnSpeed,
+  EarnQuote,
+  EarnDepositRequest,
+  EarnWithdrawalRequest,
+  EarnHistoryPoint,
+  EarnPositionHistory,
+  EarnPositionHistoryQuery,
+  EarnEligibilityFacts,
+  EarnRestrictionReason,
+  EarnEligibility,
+  EarnSandboxOutcome,
+  EarnSandboxSimulation,
+  EarnSignature,
+  EarnSignatureLike,
+  EarnSigner,
+  EarnWaitOptions,
+  EarnRequester,
+} from "./earn";
 export { idempotencyKey, isValidIdempotencyKey, wasReplayed, withIdempotencyKey } from "./idempotency";
 export { paginateOffset, paginatePages, paginateSkip, collect } from "./pagination";
 export type { PaginateOptions, ItemOf } from "./pagination";
@@ -126,4 +169,4 @@ export * from "./generated/apis/index";
 export * from "./generated/models/index";
 export { Configuration, BASE_PATH, RequiredError } from "./generated/runtime";
 export type { ConfigurationParameters, Middleware, InitOverrideFunction, ApiResponse } from "./generated/runtime";
-export const VERSION = "0.5.0";
+export const VERSION = "0.6.0";

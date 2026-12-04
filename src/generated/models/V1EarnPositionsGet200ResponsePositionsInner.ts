@@ -13,6 +13,28 @@
  */
 
 import { mapValues } from '../runtime';
+import type { V1EarnPositionsGet200ResponsePositionsInnerHomeFxEffect } from './V1EarnPositionsGet200ResponsePositionsInnerHomeFxEffect';
+import {
+    V1EarnPositionsGet200ResponsePositionsInnerHomeFxEffectFromJSON,
+    V1EarnPositionsGet200ResponsePositionsInnerHomeFxEffectFromJSONTyped,
+    V1EarnPositionsGet200ResponsePositionsInnerHomeFxEffectToJSON,
+    V1EarnPositionsGet200ResponsePositionsInnerHomeFxEffectToJSONTyped,
+} from './V1EarnPositionsGet200ResponsePositionsInnerHomeFxEffect';
+import type { V1EarnPositionsGet200ResponsePositionsInnerUnderlying } from './V1EarnPositionsGet200ResponsePositionsInnerUnderlying';
+import {
+    V1EarnPositionsGet200ResponsePositionsInnerUnderlyingFromJSON,
+    V1EarnPositionsGet200ResponsePositionsInnerUnderlyingFromJSONTyped,
+    V1EarnPositionsGet200ResponsePositionsInnerUnderlyingToJSON,
+    V1EarnPositionsGet200ResponsePositionsInnerUnderlyingToJSONTyped,
+} from './V1EarnPositionsGet200ResponsePositionsInnerUnderlying';
+import type { V1EarnPositionsGet200ResponsePositionsInnerHome } from './V1EarnPositionsGet200ResponsePositionsInnerHome';
+import {
+    V1EarnPositionsGet200ResponsePositionsInnerHomeFromJSON,
+    V1EarnPositionsGet200ResponsePositionsInnerHomeFromJSONTyped,
+    V1EarnPositionsGet200ResponsePositionsInnerHomeToJSON,
+    V1EarnPositionsGet200ResponsePositionsInnerHomeToJSONTyped,
+} from './V1EarnPositionsGet200ResponsePositionsInnerHome';
+
 /**
  * 
  * @export
@@ -63,7 +85,67 @@ export interface V1EarnPositionsGet200ResponsePositionsInner {
      * A vault product: the share tokens the position is made of, valued in `balance` at the product's exit price.
      */
     shares?: string;
+    /**
+     * 
+     */
+    homeCurrency?: V1EarnPositionsGet200ResponsePositionsInnerHomeCurrencyEnum | null;
+    /**
+     * 
+     */
+    home?: V1EarnPositionsGet200ResponsePositionsInnerHome;
+    /**
+     * 
+     */
+    underlying?: V1EarnPositionsGet200ResponsePositionsInnerUnderlying;
+    /**
+     * 
+     */
+    apy?: number | null;
+    /**
+     * 
+     */
+    apyBasisPoints?: number | null;
+    /**
+     * 
+     */
+    apySource?: V1EarnPositionsGet200ResponsePositionsInnerApySourceEnum | null;
+    /**
+     * 
+     */
+    observedAt?: string | null;
+    /**
+     * 
+     */
+    pendingInvestment?: V1EarnPositionsGet200ResponsePositionsInnerHomeFxEffect | null;
+    /**
+     * 
+     */
+    readyToReceive?: V1EarnPositionsGet200ResponsePositionsInnerHomeFxEffect | null;
+    /**
+     * 
+     */
+    networkReserve?: V1EarnPositionsGet200ResponsePositionsInnerHomeFxEffect | null;
 }
+
+
+/**
+ * @export
+ */
+export const V1EarnPositionsGet200ResponsePositionsInnerHomeCurrencyEnum = {
+    Eur: 'EUR',
+    Usd: 'USD',
+} as const;
+export type V1EarnPositionsGet200ResponsePositionsInnerHomeCurrencyEnum = typeof V1EarnPositionsGet200ResponsePositionsInnerHomeCurrencyEnum[keyof typeof V1EarnPositionsGet200ResponsePositionsInnerHomeCurrencyEnum];
+
+/**
+ * @export
+ */
+export const V1EarnPositionsGet200ResponsePositionsInnerApySourceEnum = {
+    Onchain: 'onchain',
+    ProviderApi: 'provider_api',
+} as const;
+export type V1EarnPositionsGet200ResponsePositionsInnerApySourceEnum = typeof V1EarnPositionsGet200ResponsePositionsInnerApySourceEnum[keyof typeof V1EarnPositionsGet200ResponsePositionsInnerApySourceEnum];
+
 
 /**
  * Check if a given object implements the V1EarnPositionsGet200ResponsePositionsInner interface.
@@ -103,6 +185,16 @@ export function V1EarnPositionsGet200ResponsePositionsInnerFromJSONTyped(json: a
         'walletAddress': json['walletAddress'],
         'balance': json['balance'],
         'shares': json['shares'] == null ? undefined : json['shares'],
+        'homeCurrency': json['homeCurrency'] === undefined ? undefined : json['homeCurrency'] === null ? null : json['homeCurrency'],
+        'home': json['home'] == null ? undefined : V1EarnPositionsGet200ResponsePositionsInnerHomeFromJSON(json['home']),
+        'underlying': json['underlying'] == null ? undefined : V1EarnPositionsGet200ResponsePositionsInnerUnderlyingFromJSON(json['underlying']),
+        'apy': json['apy'] === undefined ? undefined : json['apy'] === null ? null : json['apy'],
+        'apyBasisPoints': json['apyBasisPoints'] === undefined ? undefined : json['apyBasisPoints'] === null ? null : json['apyBasisPoints'],
+        'apySource': json['apySource'] === undefined ? undefined : json['apySource'] === null ? null : json['apySource'],
+        'observedAt': json['observedAt'] === undefined ? undefined : json['observedAt'] === null ? null : json['observedAt'],
+        'pendingInvestment': json['pendingInvestment'] === undefined ? undefined : json['pendingInvestment'] === null ? null : V1EarnPositionsGet200ResponsePositionsInnerHomeFxEffectFromJSON(json['pendingInvestment']),
+        'readyToReceive': json['readyToReceive'] === undefined ? undefined : json['readyToReceive'] === null ? null : V1EarnPositionsGet200ResponsePositionsInnerHomeFxEffectFromJSON(json['readyToReceive']),
+        'networkReserve': json['networkReserve'] === undefined ? undefined : json['networkReserve'] === null ? null : V1EarnPositionsGet200ResponsePositionsInnerHomeFxEffectFromJSON(json['networkReserve']),
     };
 }
 
@@ -128,6 +220,16 @@ export function V1EarnPositionsGet200ResponsePositionsInnerToJSONTyped(value?: V
         'walletAddress': value['walletAddress'],
         'balance': value['balance'],
         'shares': value['shares'],
+        'homeCurrency': value['homeCurrency'],
+        'home': V1EarnPositionsGet200ResponsePositionsInnerHomeToJSON(value['home']),
+        'underlying': V1EarnPositionsGet200ResponsePositionsInnerUnderlyingToJSON(value['underlying']),
+        'apy': value['apy'],
+        'apyBasisPoints': value['apyBasisPoints'],
+        'apySource': value['apySource'],
+        'observedAt': value['observedAt'],
+        'pendingInvestment': V1EarnPositionsGet200ResponsePositionsInnerHomeFxEffectToJSON(value['pendingInvestment']),
+        'readyToReceive': V1EarnPositionsGet200ResponsePositionsInnerHomeFxEffectToJSON(value['readyToReceive']),
+        'networkReserve': V1EarnPositionsGet200ResponsePositionsInnerHomeFxEffectToJSON(value['networkReserve']),
     };
 }
 

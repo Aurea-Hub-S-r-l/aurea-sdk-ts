@@ -39,6 +39,14 @@ export interface V1EarnDepositsPost201ResponseSigning {
      * 
      */
     steps: Array<V1EarnDepositsPost201ResponseSigningStepsInner>;
+    /**
+     * A journey: the signing round these steps are (from 1).
+     */
+    round?: number;
+    /**
+     * A journey: another round follows; the broadcast's answer carries it, sign it without asking the user again.
+     */
+    moreRounds?: boolean;
 }
 
 /**
@@ -64,6 +72,8 @@ export function V1EarnDepositsPost201ResponseSigningFromJSONTyped(json: any, ign
         'walletAddress': json['walletAddress'],
         'expiresAt': json['expiresAt'],
         'steps': ((json['steps'] as Array<any>).map(V1EarnDepositsPost201ResponseSigningStepsInnerFromJSON)),
+        'round': json['round'] == null ? undefined : json['round'],
+        'moreRounds': json['moreRounds'] == null ? undefined : json['moreRounds'],
     };
 }
 
@@ -81,6 +91,8 @@ export function V1EarnDepositsPost201ResponseSigningToJSONTyped(value?: V1EarnDe
         'walletAddress': value['walletAddress'],
         'expiresAt': value['expiresAt'],
         'steps': ((value['steps'] as Array<any>).map(V1EarnDepositsPost201ResponseSigningStepsInnerToJSON)),
+        'round': value['round'],
+        'moreRounds': value['moreRounds'],
     };
 }
 

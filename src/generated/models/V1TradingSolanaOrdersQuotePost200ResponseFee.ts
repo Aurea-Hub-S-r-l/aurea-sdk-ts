@@ -44,6 +44,10 @@ export interface V1TradingSolanaOrdersQuotePost200ResponseFee {
      * 
      */
     rentLamports?: string | null;
+    /**
+     * 
+     */
+    networkCostsCents?: number;
 }
 
 /**
@@ -70,6 +74,7 @@ export function V1TradingSolanaOrdersQuotePost200ResponseFeeFromJSONTyped(json: 
         'included': json['included'] == null ? undefined : json['included'],
         'lamports': json['lamports'] === undefined ? undefined : json['lamports'] === null ? null : json['lamports'],
         'rentLamports': json['rentLamports'] === undefined ? undefined : json['rentLamports'] === null ? null : json['rentLamports'],
+        'networkCostsCents': json['networkCostsCents'] == null ? undefined : json['networkCostsCents'],
     };
 }
 
@@ -91,6 +96,7 @@ export function V1TradingSolanaOrdersQuotePost200ResponseFeeToJSONTyped(value?: 
         'included': value['included'],
         'lamports': value['lamports'],
         'rentLamports': value['rentLamports'],
+        'networkCostsCents': value['networkCostsCents'],
     };
 }
 

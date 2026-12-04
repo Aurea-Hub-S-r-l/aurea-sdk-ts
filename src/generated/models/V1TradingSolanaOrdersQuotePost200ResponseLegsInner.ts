@@ -59,6 +59,7 @@ export const V1TradingSolanaOrdersQuotePost200ResponseLegsInnerKindEnum = {
     Delivery: 'delivery',
     Refund: 'refund',
     Topup: 'topup',
+    NetworkFee: 'network_fee',
 } as const;
 export type V1TradingSolanaOrdersQuotePost200ResponseLegsInnerKindEnum = typeof V1TradingSolanaOrdersQuotePost200ResponseLegsInnerKindEnum[keyof typeof V1TradingSolanaOrdersQuotePost200ResponseLegsInnerKindEnum];
 
