@@ -21,7 +21,7 @@ import { mapValues } from '../runtime';
 export interface V1TradingSolanaOrdersIdPreparePost200ResponseSignTransactionsInner {
     [key: string]: any | any;
     /**
-     * 
+     * network_fee: the network costs' route (when the order carries them), the same contract as swap, signed last
      */
     kind?: V1TradingSolanaOrdersIdPreparePost200ResponseSignTransactionsInnerKindEnum;
     /**
@@ -41,6 +41,7 @@ export interface V1TradingSolanaOrdersIdPreparePost200ResponseSignTransactionsIn
 export const V1TradingSolanaOrdersIdPreparePost200ResponseSignTransactionsInnerKindEnum = {
     Approve: 'approve',
     Swap: 'swap',
+    NetworkFee: 'network_fee',
 } as const;
 export type V1TradingSolanaOrdersIdPreparePost200ResponseSignTransactionsInnerKindEnum = typeof V1TradingSolanaOrdersIdPreparePost200ResponseSignTransactionsInnerKindEnum[keyof typeof V1TradingSolanaOrdersIdPreparePost200ResponseSignTransactionsInnerKindEnum];
 

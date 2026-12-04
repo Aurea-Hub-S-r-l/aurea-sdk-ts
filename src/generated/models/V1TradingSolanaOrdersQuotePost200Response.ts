@@ -34,6 +34,13 @@ import {
     V1TradingSolanaOrdersQuotePost200ResponseLegsInnerToJSON,
     V1TradingSolanaOrdersQuotePost200ResponseLegsInnerToJSONTyped,
 } from './V1TradingSolanaOrdersQuotePost200ResponseLegsInner';
+import type { V1TradingSolanaOrdersQuotePost200ResponseNetworkCosts } from './V1TradingSolanaOrdersQuotePost200ResponseNetworkCosts';
+import {
+    V1TradingSolanaOrdersQuotePost200ResponseNetworkCostsFromJSON,
+    V1TradingSolanaOrdersQuotePost200ResponseNetworkCostsFromJSONTyped,
+    V1TradingSolanaOrdersQuotePost200ResponseNetworkCostsToJSON,
+    V1TradingSolanaOrdersQuotePost200ResponseNetworkCostsToJSONTyped,
+} from './V1TradingSolanaOrdersQuotePost200ResponseNetworkCosts';
 import type { V1TradingSolanaOrdersQuotePost200ResponseUnits } from './V1TradingSolanaOrdersQuotePost200ResponseUnits';
 import {
     V1TradingSolanaOrdersQuotePost200ResponseUnitsFromJSON,
@@ -96,6 +103,10 @@ export interface V1TradingSolanaOrdersQuotePost200Response {
      * 
      */
     fee: V1TradingSolanaOrdersQuotePost200ResponseFee | null;
+    /**
+     * 
+     */
+    networkCosts?: V1TradingSolanaOrdersQuotePost200ResponseNetworkCosts;
     /**
      * 
      */
@@ -225,6 +236,7 @@ export function V1TradingSolanaOrdersQuotePost200ResponseFromJSONTyped(json: any
         'minOut': json['minOut'],
         'valueCents': json['valueCents'],
         'fee': V1TradingSolanaOrdersQuotePost200ResponseFeeFromJSON(json['fee']),
+        'networkCosts': json['networkCosts'] == null ? undefined : V1TradingSolanaOrdersQuotePost200ResponseNetworkCostsFromJSON(json['networkCosts']),
         'legs': ((json['legs'] as Array<any>).map(V1TradingSolanaOrdersQuotePost200ResponseLegsInnerFromJSON)),
         'refund': V1TradingSolanaOrdersQuotePost200ResponseRefundFromJSON(json['refund']),
         'quoteExpiresAt': (json['quoteExpiresAt'] == null ? json['quoteExpiresAt'] : parseDateTime(json['quoteExpiresAt'])),
@@ -260,6 +272,7 @@ export function V1TradingSolanaOrdersQuotePost200ResponseToJSONTyped(value?: V1T
         'minOut': value['minOut'],
         'valueCents': value['valueCents'],
         'fee': V1TradingSolanaOrdersQuotePost200ResponseFeeToJSON(value['fee']),
+        'networkCosts': V1TradingSolanaOrdersQuotePost200ResponseNetworkCostsToJSON(value['networkCosts']),
         'legs': ((value['legs'] as Array<any>).map(V1TradingSolanaOrdersQuotePost200ResponseLegsInnerToJSON)),
         'refund': V1TradingSolanaOrdersQuotePost200ResponseRefundToJSON(value['refund']),
         'quoteExpiresAt': value['quoteExpiresAt'] == null ? value['quoteExpiresAt'] : serializeDateTime(value['quoteExpiresAt']),

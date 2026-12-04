@@ -128,11 +128,11 @@ export function randomServerTokenNonce(): string {
 
 /**
  * The routes where `Authorization` carries a signed-in user's access token and the tenant's server token goes in
- * `X-Aurea-Server-Token` instead: Lending, Earn and tokenized assets (docs › Server credentials › Where the token goes).
+ * `X-Aurea-Server-Token` instead: Lending, Earn (its sandbox too) and tokenized assets (docs › Server credentials › Where the token goes).
  */
 export function takesServerTokenHeader(path: string): boolean {
   const p = pathWithQuery(path).split("?")[0]!;
-  return /^\/v1\/(lending|earn|tokenized-assets)(\/|$)/.test(p);
+  return /^\/v1\/(lending|earn|tokenized-assets|sandbox\/earn)(\/|$)/.test(p);
 }
 
 function isKeyObject(value: unknown): value is KeyObjectLike {

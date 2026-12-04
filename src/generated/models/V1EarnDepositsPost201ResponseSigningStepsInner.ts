@@ -20,6 +20,20 @@ import {
     V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentToJSON,
     V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentToJSONTyped,
 } from './V1EarnDepositsPost201ResponseSigningStepsInnerSignIntent';
+import type { V1EarnDepositsPost201ResponseSigningStepsInnerDisplay } from './V1EarnDepositsPost201ResponseSigningStepsInnerDisplay';
+import {
+    V1EarnDepositsPost201ResponseSigningStepsInnerDisplayFromJSON,
+    V1EarnDepositsPost201ResponseSigningStepsInnerDisplayFromJSONTyped,
+    V1EarnDepositsPost201ResponseSigningStepsInnerDisplayToJSON,
+    V1EarnDepositsPost201ResponseSigningStepsInnerDisplayToJSONTyped,
+} from './V1EarnDepositsPost201ResponseSigningStepsInnerDisplay';
+import type { V1EarnDepositsPost201ResponseSigningStepsInnerTypedData } from './V1EarnDepositsPost201ResponseSigningStepsInnerTypedData';
+import {
+    V1EarnDepositsPost201ResponseSigningStepsInnerTypedDataFromJSON,
+    V1EarnDepositsPost201ResponseSigningStepsInnerTypedDataFromJSONTyped,
+    V1EarnDepositsPost201ResponseSigningStepsInnerTypedDataToJSON,
+    V1EarnDepositsPost201ResponseSigningStepsInnerTypedDataToJSONTyped,
+} from './V1EarnDepositsPost201ResponseSigningStepsInnerTypedData';
 
 /**
  * 
@@ -83,6 +97,30 @@ export interface V1EarnDepositsPost201ResponseSigningStepsInner {
      * 
      */
     signIntent?: V1EarnDepositsPost201ResponseSigningStepsInnerSignIntent;
+    /**
+     * What is signed: a transaction, or typed data (its transaction fields are placeholders).
+     */
+    signKind?: V1EarnDepositsPost201ResponseSigningStepsInnerSignKindEnum;
+    /**
+     * The 32-byte digest to sign (equal to txHashToSign).
+     */
+    digestToSign?: string;
+    /**
+     * 
+     */
+    typedData?: V1EarnDepositsPost201ResponseSigningStepsInnerTypedData;
+    /**
+     * The EVM chain id; null on Solana.
+     */
+    round?: number | null;
+    /**
+     * The leg the step belongs to.
+     */
+    legSeq?: number;
+    /**
+     * 
+     */
+    display?: V1EarnDepositsPost201ResponseSigningStepsInnerDisplay;
 }
 
 
@@ -93,8 +131,22 @@ export const V1EarnDepositsPost201ResponseSigningStepsInnerPurposeEnum = {
     Approve: 'approve',
     Deposit: 'deposit',
     Withdraw: 'withdraw',
+    Permit: 'permit',
+    SwapOrder: 'swap_order',
+    Fund: 'fund',
+    Return: 'return',
+    Cancel: 'cancel',
 } as const;
 export type V1EarnDepositsPost201ResponseSigningStepsInnerPurposeEnum = typeof V1EarnDepositsPost201ResponseSigningStepsInnerPurposeEnum[keyof typeof V1EarnDepositsPost201ResponseSigningStepsInnerPurposeEnum];
+
+/**
+ * @export
+ */
+export const V1EarnDepositsPost201ResponseSigningStepsInnerSignKindEnum = {
+    Transaction: 'transaction',
+    TypedData: 'typed_data',
+} as const;
+export type V1EarnDepositsPost201ResponseSigningStepsInnerSignKindEnum = typeof V1EarnDepositsPost201ResponseSigningStepsInnerSignKindEnum[keyof typeof V1EarnDepositsPost201ResponseSigningStepsInnerSignKindEnum];
 
 
 /**
@@ -141,6 +193,12 @@ export function V1EarnDepositsPost201ResponseSigningStepsInnerFromJSONTyped(json
         'maxFeePerGas': json['maxFeePerGas'],
         'maxPriorityFeePerGas': json['maxPriorityFeePerGas'],
         'signIntent': json['signIntent'] == null ? undefined : V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentFromJSON(json['signIntent']),
+        'signKind': json['signKind'] == null ? undefined : json['signKind'],
+        'digestToSign': json['digestToSign'] == null ? undefined : json['digestToSign'],
+        'typedData': json['typedData'] == null ? undefined : V1EarnDepositsPost201ResponseSigningStepsInnerTypedDataFromJSON(json['typedData']),
+        'round': json['round'] === undefined ? undefined : json['round'] === null ? null : json['round'],
+        'legSeq': json['legSeq'] == null ? undefined : json['legSeq'],
+        'display': json['display'] == null ? undefined : V1EarnDepositsPost201ResponseSigningStepsInnerDisplayFromJSON(json['display']),
     };
 }
 
@@ -169,6 +227,12 @@ export function V1EarnDepositsPost201ResponseSigningStepsInnerToJSONTyped(value?
         'maxFeePerGas': value['maxFeePerGas'],
         'maxPriorityFeePerGas': value['maxPriorityFeePerGas'],
         'signIntent': V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentToJSON(value['signIntent']),
+        'signKind': value['signKind'],
+        'digestToSign': value['digestToSign'],
+        'typedData': V1EarnDepositsPost201ResponseSigningStepsInnerTypedDataToJSON(value['typedData']),
+        'round': value['round'],
+        'legSeq': value['legSeq'],
+        'display': V1EarnDepositsPost201ResponseSigningStepsInnerDisplayToJSON(value['display']),
     };
 }
 

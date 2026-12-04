@@ -519,6 +519,11 @@ import {
     V1MpcWalletsWalletIdSignStartPost200ResponseToJSON,
 } from '../models/V1MpcWalletsWalletIdSignStartPost200Response';
 import {
+    type V1MpcWalletsWalletIdSignStartPost400Response,
+    V1MpcWalletsWalletIdSignStartPost400ResponseFromJSON,
+    V1MpcWalletsWalletIdSignStartPost400ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdSignStartPost400Response';
+import {
     type V1MpcWalletsWalletIdSignStartPost403Response,
     V1MpcWalletsWalletIdSignStartPost403ResponseFromJSON,
     V1MpcWalletsWalletIdSignStartPost403ResponseToJSON,
