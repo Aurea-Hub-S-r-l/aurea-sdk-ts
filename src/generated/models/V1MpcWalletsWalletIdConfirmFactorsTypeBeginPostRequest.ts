@@ -30,7 +30,7 @@ export interface V1MpcWalletsWalletIdConfirmFactorsTypeBeginPostRequest {
     /**
      * 
      */
-    clientPub?: string | null;
+    clientPub?: string;
 }
 
 
@@ -64,7 +64,7 @@ export function V1MpcWalletsWalletIdConfirmFactorsTypeBeginPostRequestFromJSONTy
         
         'op': json['op'],
         'email': json['email'] == null ? undefined : json['email'],
-        'clientPub': json['clientPub'] === undefined ? undefined : json['clientPub'] === null ? null : json['clientPub'],
+        'clientPub': json['clientPub'] == null ? undefined : json['clientPub'],
     };
 }
 

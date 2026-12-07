@@ -13,20 +13,20 @@
  */
 
 import { mapValues } from '../runtime';
-import type { V1AgentPaymentsConversationsIdGet200ResponseMessagesInner } from './V1AgentPaymentsConversationsIdGet200ResponseMessagesInner';
+import type { V1AgentPaymentsConversationsMessagesPost200ResponseMessage } from './V1AgentPaymentsConversationsMessagesPost200ResponseMessage';
 import {
-    V1AgentPaymentsConversationsIdGet200ResponseMessagesInnerFromJSON,
-    V1AgentPaymentsConversationsIdGet200ResponseMessagesInnerFromJSONTyped,
-    V1AgentPaymentsConversationsIdGet200ResponseMessagesInnerToJSON,
-    V1AgentPaymentsConversationsIdGet200ResponseMessagesInnerToJSONTyped,
-} from './V1AgentPaymentsConversationsIdGet200ResponseMessagesInner';
-import type { V1AgentPaymentsConversationsGet200ResponseConversationsInner } from './V1AgentPaymentsConversationsGet200ResponseConversationsInner';
+    V1AgentPaymentsConversationsMessagesPost200ResponseMessageFromJSON,
+    V1AgentPaymentsConversationsMessagesPost200ResponseMessageFromJSONTyped,
+    V1AgentPaymentsConversationsMessagesPost200ResponseMessageToJSON,
+    V1AgentPaymentsConversationsMessagesPost200ResponseMessageToJSONTyped,
+} from './V1AgentPaymentsConversationsMessagesPost200ResponseMessage';
+import type { V1AgentPaymentsConversationsIdGet200ResponseConversation } from './V1AgentPaymentsConversationsIdGet200ResponseConversation';
 import {
-    V1AgentPaymentsConversationsGet200ResponseConversationsInnerFromJSON,
-    V1AgentPaymentsConversationsGet200ResponseConversationsInnerFromJSONTyped,
-    V1AgentPaymentsConversationsGet200ResponseConversationsInnerToJSON,
-    V1AgentPaymentsConversationsGet200ResponseConversationsInnerToJSONTyped,
-} from './V1AgentPaymentsConversationsGet200ResponseConversationsInner';
+    V1AgentPaymentsConversationsIdGet200ResponseConversationFromJSON,
+    V1AgentPaymentsConversationsIdGet200ResponseConversationFromJSONTyped,
+    V1AgentPaymentsConversationsIdGet200ResponseConversationToJSON,
+    V1AgentPaymentsConversationsIdGet200ResponseConversationToJSONTyped,
+} from './V1AgentPaymentsConversationsIdGet200ResponseConversation';
 
 /**
  * The thread, the agent's answer (or the stored failure), and whether it failed
@@ -38,11 +38,11 @@ export interface V1AgentPaymentsConversationsMessagesPost200Response {
     /**
      * 
      */
-    conversation?: V1AgentPaymentsConversationsGet200ResponseConversationsInner;
+    conversation?: V1AgentPaymentsConversationsIdGet200ResponseConversation;
     /**
      * 
      */
-    message?: V1AgentPaymentsConversationsIdGet200ResponseMessagesInner;
+    message?: V1AgentPaymentsConversationsMessagesPost200ResponseMessage;
     /**
      * 
      */
@@ -67,8 +67,8 @@ export function V1AgentPaymentsConversationsMessagesPost200ResponseFromJSONTyped
     return {
         
             ...json,
-        'conversation': json['conversation'] == null ? undefined : V1AgentPaymentsConversationsGet200ResponseConversationsInnerFromJSON(json['conversation']),
-        'message': json['message'] == null ? undefined : V1AgentPaymentsConversationsIdGet200ResponseMessagesInnerFromJSON(json['message']),
+        'conversation': json['conversation'] == null ? undefined : V1AgentPaymentsConversationsIdGet200ResponseConversationFromJSON(json['conversation']),
+        'message': json['message'] == null ? undefined : V1AgentPaymentsConversationsMessagesPost200ResponseMessageFromJSON(json['message']),
         'failed': json['failed'] == null ? undefined : json['failed'],
     };
 }
@@ -85,8 +85,8 @@ export function V1AgentPaymentsConversationsMessagesPost200ResponseToJSONTyped(v
     return {
         
             ...value,
-        'conversation': V1AgentPaymentsConversationsGet200ResponseConversationsInnerToJSON(value['conversation']),
-        'message': V1AgentPaymentsConversationsIdGet200ResponseMessagesInnerToJSON(value['message']),
+        'conversation': V1AgentPaymentsConversationsIdGet200ResponseConversationToJSON(value['conversation']),
+        'message': V1AgentPaymentsConversationsMessagesPost200ResponseMessageToJSON(value['message']),
         'failed': value['failed'],
     };
 }

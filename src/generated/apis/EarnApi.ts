@@ -14,11 +14,6 @@
 
 import * as runtime from '../runtime';
 import {
-    type V1AuthPasskeysGet401Response,
-    V1AuthPasskeysGet401ResponseFromJSON,
-    V1AuthPasskeysGet401ResponseToJSON,
-} from '../models/V1AuthPasskeysGet401Response';
-import {
     type V1EarnDepositsPost201Response,
     V1EarnDepositsPost201ResponseFromJSON,
     V1EarnDepositsPost201ResponseToJSON,
@@ -39,10 +34,20 @@ import {
     V1EarnOperationsOperationIdBroadcastPostRequestToJSON,
 } from '../models/V1EarnOperationsOperationIdBroadcastPostRequest';
 import {
+    type V1EarnOperationsOperationIdContinuePostRequest,
+    V1EarnOperationsOperationIdContinuePostRequestFromJSON,
+    V1EarnOperationsOperationIdContinuePostRequestToJSON,
+} from '../models/V1EarnOperationsOperationIdContinuePostRequest';
+import {
     type V1EarnPositionsGet200Response,
     V1EarnPositionsGet200ResponseFromJSON,
     V1EarnPositionsGet200ResponseToJSON,
 } from '../models/V1EarnPositionsGet200Response';
+import {
+    type V1EarnPositionsProductIdHistoryGet200Response,
+    V1EarnPositionsProductIdHistoryGet200ResponseFromJSON,
+    V1EarnPositionsProductIdHistoryGet200ResponseToJSON,
+} from '../models/V1EarnPositionsProductIdHistoryGet200Response';
 import {
     type V1EarnProductsGet200Response,
     V1EarnProductsGet200ResponseFromJSON,
@@ -53,6 +58,11 @@ import {
     V1EarnProductsProductIdDisclosureAcceptancesPost200ResponseFromJSON,
     V1EarnProductsProductIdDisclosureAcceptancesPost200ResponseToJSON,
 } from '../models/V1EarnProductsProductIdDisclosureAcceptancesPost200Response';
+import {
+    type V1EarnProductsProductIdDisclosureAcceptancesPost201Response,
+    V1EarnProductsProductIdDisclosureAcceptancesPost201ResponseFromJSON,
+    V1EarnProductsProductIdDisclosureAcceptancesPost201ResponseToJSON,
+} from '../models/V1EarnProductsProductIdDisclosureAcceptancesPost201Response';
 import {
     type V1EarnProductsProductIdDisclosureAcceptancesPostRequest,
     V1EarnProductsProductIdDisclosureAcceptancesPostRequestFromJSON,
@@ -69,10 +79,50 @@ import {
     V1EarnQuoteGet200ResponseToJSON,
 } from '../models/V1EarnQuoteGet200Response';
 import {
+    type V1EarnRedemptionsRedemptionIdCancelPostRequest,
+    V1EarnRedemptionsRedemptionIdCancelPostRequestFromJSON,
+    V1EarnRedemptionsRedemptionIdCancelPostRequestToJSON,
+} from '../models/V1EarnRedemptionsRedemptionIdCancelPostRequest';
+import {
+    type V1EarnUsersUserIdEligibilityGet200Response,
+    V1EarnUsersUserIdEligibilityGet200ResponseFromJSON,
+    V1EarnUsersUserIdEligibilityGet200ResponseToJSON,
+} from '../models/V1EarnUsersUserIdEligibilityGet200Response';
+import {
+    type V1EarnUsersUserIdEligibilityPut200Response,
+    V1EarnUsersUserIdEligibilityPut200ResponseFromJSON,
+    V1EarnUsersUserIdEligibilityPut200ResponseToJSON,
+} from '../models/V1EarnUsersUserIdEligibilityPut200Response';
+import {
+    type V1EarnUsersUserIdEligibilityPutRequest,
+    V1EarnUsersUserIdEligibilityPutRequestFromJSON,
+    V1EarnUsersUserIdEligibilityPutRequestToJSON,
+} from '../models/V1EarnUsersUserIdEligibilityPutRequest';
+import {
+    type V1EarnWithdrawalsPost201Response,
+    V1EarnWithdrawalsPost201ResponseFromJSON,
+    V1EarnWithdrawalsPost201ResponseToJSON,
+} from '../models/V1EarnWithdrawalsPost201Response';
+import {
     type V1EarnWithdrawalsPostRequest,
     V1EarnWithdrawalsPostRequestFromJSON,
     V1EarnWithdrawalsPostRequestToJSON,
 } from '../models/V1EarnWithdrawalsPostRequest';
+import {
+    type V1SandboxEarnOperationsOperationIdSimulatePost200Response,
+    V1SandboxEarnOperationsOperationIdSimulatePost200ResponseFromJSON,
+    V1SandboxEarnOperationsOperationIdSimulatePost200ResponseToJSON,
+} from '../models/V1SandboxEarnOperationsOperationIdSimulatePost200Response';
+import {
+    type V1SandboxEarnOperationsOperationIdSimulatePostRequest,
+    V1SandboxEarnOperationsOperationIdSimulatePostRequestFromJSON,
+    V1SandboxEarnOperationsOperationIdSimulatePostRequestToJSON,
+} from '../models/V1SandboxEarnOperationsOperationIdSimulatePostRequest';
+import {
+    type V1TransactionsSimulatePost400Response,
+    V1TransactionsSimulatePost400ResponseFromJSON,
+    V1TransactionsSimulatePost400ResponseToJSON,
+} from '../models/V1TransactionsSimulatePost400Response';
 
 export interface V1EarnDepositsPostOperationRequest {
     /**
@@ -111,6 +161,21 @@ export interface V1EarnOperationsOperationIdBroadcastPostOperationRequest {
     idempotencyKey?: string;
 }
 
+export interface V1EarnOperationsOperationIdContinuePostOperationRequest {
+    /**
+     * 
+     */
+    operationId: string;
+    /**
+     * Optional. Up to 255 letters, digits, - or _. The same key with the same request answers the first answer again, with idempotency-replayed: true, and nothing is signed or sent twice. The same key with a different request answers 409 `IDEMPOTENCY_KEY_REUSED`, while the first is still running 409 `IDEMPOTENCY_IN_PROGRESS`; a key that is not one 400 `IDEMPOTENCY_KEY_INVALID`. The checks that need no chain are made before a key is replayed.
+     */
+    idempotencyKey?: string;
+    /**
+     * 
+     */
+    v1EarnOperationsOperationIdContinuePostRequest?: V1EarnOperationsOperationIdContinuePostRequest;
+}
+
 export interface V1EarnOperationsOperationIdGetRequest {
     /**
      * 
@@ -123,6 +188,29 @@ export interface V1EarnPositionsGetRequest {
      * The network: `true` testnet, `false` (the default) mainnet.
      */
     isTestnet?: V1EarnPositionsGetIsTestnetEnum;
+}
+
+export interface V1EarnPositionsProductIdHistoryGetRequest {
+    /**
+     * The product's identifier, for example `stablecoin-savings-usdc`.
+     */
+    productId: string;
+    /**
+     * The first day (YYYY-MM-DD, UTC). Without it, 89 days before `to`.
+     */
+    from?: string;
+    /**
+     * The last day (YYYY-MM-DD, UTC), included. Without it, today.
+     */
+    to?: string;
+    /**
+     * The network: `true` testnet, `false` (the default) mainnet.
+     */
+    isTestnet?: V1EarnPositionsProductIdHistoryGetIsTestnetEnum;
+    /**
+     * One of the user's wallets. Without it, the wallet of the user's latest operation in the product.
+     */
+    walletId?: string | null;
 }
 
 export interface V1EarnProductsGetRequest {
@@ -183,6 +271,75 @@ export interface V1EarnQuoteGetRequest {
      * The chain to quote on; without it, the one the wallet is on.
      */
     chainId?: number | null;
+    /**
+     * The stablecoin a deposit comes from (its `amount` in that stablecoin's smallest unit), or the home asset a withdrawal's `amount` is in (or `max`). With it, the quote answers the journey: legs, fees, exchange rate and the network-cost line.
+     */
+    sourceAsset?: V1EarnQuoteGetSourceAssetEnum;
+    /**
+     * The chain of `sourceAsset`; without it, the one the product lists for it.
+     */
+    sourceChainId?: number | null;
+    /**
+     * A withdrawal's speed: `standard` (free from the product; usually within 2 days, at most `withdrawal.maxDays`) or `instant` (sold at once, its cost shown first). Default `standard`.
+     */
+    speed?: V1EarnQuoteGetSpeedEnum;
+    /**
+     * The end user's access country (ISO 3166-1 alpha-2), as the tenant's server saw it. Server credentials only; ignored for a user's token.
+     */
+    endUserAccessCountry?: string;
+}
+
+export interface V1EarnRedemptionsRedemptionIdCancelPostOperationRequest {
+    /**
+     * 
+     */
+    redemptionId: string | null;
+    /**
+     * Optional. Up to 255 letters, digits, - or _. The same key with the same request answers the first answer again, with idempotency-replayed: true, and nothing is signed or sent twice. The same key with a different request answers 409 `IDEMPOTENCY_KEY_REUSED`, while the first is still running 409 `IDEMPOTENCY_IN_PROGRESS`; a key that is not one 400 `IDEMPOTENCY_KEY_INVALID`. The checks that need no chain are made before a key is replayed.
+     */
+    idempotencyKey?: string;
+    /**
+     * 
+     */
+    v1EarnRedemptionsRedemptionIdCancelPostRequest?: V1EarnRedemptionsRedemptionIdCancelPostRequest;
+}
+
+export interface V1EarnUsersUserIdEligibilityGetRequest {
+    /**
+     * The product's identifier, for example `stablecoin-savings-usdc`.
+     */
+    productId: string;
+    /**
+     * 
+     */
+    userId: string;
+    /**
+     * The network: `true` testnet, `false` (the default) mainnet.
+     */
+    isTestnet?: V1EarnUsersUserIdEligibilityGetIsTestnetEnum;
+}
+
+export interface V1EarnUsersUserIdEligibilityPutOperationRequest {
+    /**
+     * 
+     */
+    userId: string;
+    /**
+     * 
+     */
+    v1EarnUsersUserIdEligibilityPutRequest: V1EarnUsersUserIdEligibilityPutRequest;
+    /**
+     * The product's identifier, for example `stablecoin-savings-usdc`.
+     */
+    productId?: string;
+    /**
+     * The network: `true` testnet, `false` (the default) mainnet.
+     */
+    isTestnet?: V1EarnUsersUserIdEligibilityPutOperationIsTestnetEnum;
+    /**
+     * Optional. Up to 255 letters, digits, - or _. The same key with the same request answers the first answer again, with idempotency-replayed: true. The same key with a different request answers 409 `IDEMPOTENCY_KEY_REUSED`.
+     */
+    idempotencyKey?: string | null;
 }
 
 export interface V1EarnWithdrawalsPostOperationRequest {
@@ -194,6 +351,17 @@ export interface V1EarnWithdrawalsPostOperationRequest {
      * Optional. Up to 255 letters, digits, - or _. The same key with the same request answers the first answer again, with idempotency-replayed: true, and nothing is signed or sent twice. The same key with a different request answers 409 `IDEMPOTENCY_KEY_REUSED`, while the first is still running 409 `IDEMPOTENCY_IN_PROGRESS`; a key that is not one 400 `IDEMPOTENCY_KEY_INVALID`. The checks that need no chain are made before a key is replayed.
      */
     idempotencyKey?: string;
+}
+
+export interface V1SandboxEarnOperationsOperationIdSimulatePostOperationRequest {
+    /**
+     * 
+     */
+    operationId: string;
+    /**
+     * 
+     */
+    v1SandboxEarnOperationsOperationIdSimulatePostRequest: V1SandboxEarnOperationsOperationIdSimulatePostRequest;
 }
 
 /**
@@ -382,19 +550,85 @@ export class EarnApi extends runtime.BaseAPI {
      * The signatures of an operation answered submitted, one per step, in order: each is checked against the operation\'s wallet (422 `EARN_SIGNATURE_INVALID`; a count that does not match, 400 `EARN_SIGNATURES_MISMATCH`), the product is read again (as for the write), then the steps are sent exactly as they were built. The client sends signatures only. 404 `EARN_OPERATION_NOT_FOUND`; 409 `EARN_OPERATION_NOT_AWAITING_SIGNATURES` for an operation in another state; 410 `EARN_SIGNING_EXPIRED` past `signing.expiresAt`; 400 `EARN_BROADCAST_REFUSED` when the node refuses the first step (nothing was sent: the same signatures may be sent again). Once a step is out, the answer is the operation in the state it reached.
      * Send the signatures of an operation
      */
-    async v1EarnOperationsOperationIdBroadcastPostRaw(requestParameters: V1EarnOperationsOperationIdBroadcastPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1EarnDepositsPost201Response>> {
+    async v1EarnOperationsOperationIdBroadcastPostRaw(requestParameters: V1EarnOperationsOperationIdBroadcastPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1EarnWithdrawalsPost201Response>> {
         const requestOptions = await this.v1EarnOperationsOperationIdBroadcastPostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1EarnDepositsPost201ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1EarnWithdrawalsPost201ResponseFromJSON(jsonValue));
     }
 
     /**
      * The signatures of an operation answered submitted, one per step, in order: each is checked against the operation\'s wallet (422 `EARN_SIGNATURE_INVALID`; a count that does not match, 400 `EARN_SIGNATURES_MISMATCH`), the product is read again (as for the write), then the steps are sent exactly as they were built. The client sends signatures only. 404 `EARN_OPERATION_NOT_FOUND`; 409 `EARN_OPERATION_NOT_AWAITING_SIGNATURES` for an operation in another state; 410 `EARN_SIGNING_EXPIRED` past `signing.expiresAt`; 400 `EARN_BROADCAST_REFUSED` when the node refuses the first step (nothing was sent: the same signatures may be sent again). Once a step is out, the answer is the operation in the state it reached.
      * Send the signatures of an operation
      */
-    async v1EarnOperationsOperationIdBroadcastPost(requestParameters: V1EarnOperationsOperationIdBroadcastPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1EarnDepositsPost201Response> {
+    async v1EarnOperationsOperationIdBroadcastPost(requestParameters: V1EarnOperationsOperationIdBroadcastPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1EarnWithdrawalsPost201Response> {
         const response = await this.v1EarnOperationsOperationIdBroadcastPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1EarnOperationsOperationIdContinuePost without sending the request
+     */
+    async v1EarnOperationsOperationIdContinuePostRequestOpts(requestParameters: V1EarnOperationsOperationIdContinuePostOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['operationId'] == null) {
+            throw new runtime.RequiredError(
+                'operationId',
+                'Required parameter "operationId" was null or undefined when calling v1EarnOperationsOperationIdContinuePost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['idempotency-key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["x-tenant-api-key"] = await this.configuration.apiKey("x-tenant-api-key"); // tenantSignature authentication
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/earn/operations/{operationId}/continue`;
+        urlPath = urlPath.replace('{operationId}', encodeURIComponent(String(requestParameters['operationId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: V1EarnOperationsOperationIdContinuePostRequestToJSON(requestParameters['v1EarnOperationsOperationIdContinuePostRequest']),
+        };
+    }
+
+    /**
+     * For an operation answered `action_required` (`actionRequired.reason`: return_leg_ready — the withdrawal is paid and comes back to the home currency; resign_needed — a step must be signed again; partial_fund — a conversion delivered less than its minimum, another stablecoin, or nothing to the wallet): builds the next steps from where the money is now and answers the operation with `signing` round 1; sign it and send the signatures to POST /v1/earn/operations/{operationId}/broadcast. 409 `EARN_OPERATION_NOT_AWAITING_ACTION` otherwise. The body is an empty object, or for partial_fund `{choice: \"invest\" | \"return\"}` (default invest).
+     * Continue an operation that waits for the user
+     */
+    async v1EarnOperationsOperationIdContinuePostRaw(requestParameters: V1EarnOperationsOperationIdContinuePostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1EarnWithdrawalsPost201Response>> {
+        const requestOptions = await this.v1EarnOperationsOperationIdContinuePostRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1EarnWithdrawalsPost201ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * For an operation answered `action_required` (`actionRequired.reason`: return_leg_ready — the withdrawal is paid and comes back to the home currency; resign_needed — a step must be signed again; partial_fund — a conversion delivered less than its minimum, another stablecoin, or nothing to the wallet): builds the next steps from where the money is now and answers the operation with `signing` round 1; sign it and send the signatures to POST /v1/earn/operations/{operationId}/broadcast. 409 `EARN_OPERATION_NOT_AWAITING_ACTION` otherwise. The body is an empty object, or for partial_fund `{choice: \"invest\" | \"return\"}` (default invest).
+     * Continue an operation that waits for the user
+     */
+    async v1EarnOperationsOperationIdContinuePost(requestParameters: V1EarnOperationsOperationIdContinuePostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1EarnWithdrawalsPost201Response> {
+        const response = await this.v1EarnOperationsOperationIdContinuePostRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -441,18 +675,18 @@ export class EarnApi extends runtime.BaseAPI {
      * One of the user\'s operations, brought up to date first: a broadcast one is read from its chain and completed or failed when its receipts say so; one whose signatures never came in time is expired.
      * One earn operation
      */
-    async v1EarnOperationsOperationIdGetRaw(requestParameters: V1EarnOperationsOperationIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1EarnDepositsPost201Response>> {
+    async v1EarnOperationsOperationIdGetRaw(requestParameters: V1EarnOperationsOperationIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1EarnWithdrawalsPost201Response>> {
         const requestOptions = await this.v1EarnOperationsOperationIdGetRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1EarnDepositsPost201ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1EarnWithdrawalsPost201ResponseFromJSON(jsonValue));
     }
 
     /**
      * One of the user\'s operations, brought up to date first: a broadcast one is read from its chain and completed or failed when its receipts say so; one whose signatures never came in time is expired.
      * One earn operation
      */
-    async v1EarnOperationsOperationIdGet(requestParameters: V1EarnOperationsOperationIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1EarnDepositsPost201Response> {
+    async v1EarnOperationsOperationIdGet(requestParameters: V1EarnOperationsOperationIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1EarnWithdrawalsPost201Response> {
         const response = await this.v1EarnOperationsOperationIdGetRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -509,6 +743,81 @@ export class EarnApi extends runtime.BaseAPI {
      */
     async v1EarnPositionsGet(requestParameters: V1EarnPositionsGetRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1EarnPositionsGet200Response> {
         const response = await this.v1EarnPositionsGetRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1EarnPositionsProductIdHistoryGet without sending the request
+     */
+    async v1EarnPositionsProductIdHistoryGetRequestOpts(requestParameters: V1EarnPositionsProductIdHistoryGetRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['productId'] == null) {
+            throw new runtime.RequiredError(
+                'productId',
+                'Required parameter "productId" was null or undefined when calling v1EarnPositionsProductIdHistoryGet().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['from'] != null) {
+            queryParameters['from'] = requestParameters['from'];
+        }
+
+        if (requestParameters['to'] != null) {
+            queryParameters['to'] = requestParameters['to'];
+        }
+
+        if (requestParameters['isTestnet'] != null) {
+            queryParameters['isTestnet'] = requestParameters['isTestnet'];
+        }
+
+        if (requestParameters['walletId'] != null) {
+            queryParameters['walletId'] = requestParameters['walletId'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["x-tenant-api-key"] = await this.configuration.apiKey("x-tenant-api-key"); // tenantSignature authentication
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/earn/positions/{productId}/history`;
+        urlPath = urlPath.replace('{productId}', encodeURIComponent(String(requestParameters['productId'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * The user\'s position in the product day by day: balance, principal, earnings and, for a euro position, the exchange-rate effect, in the position\'s own currency; at most 400 days per call.
+     * A position\'s daily history
+     */
+    async v1EarnPositionsProductIdHistoryGetRaw(requestParameters: V1EarnPositionsProductIdHistoryGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1EarnPositionsProductIdHistoryGet200Response>> {
+        const requestOptions = await this.v1EarnPositionsProductIdHistoryGetRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1EarnPositionsProductIdHistoryGet200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * The user\'s position in the product day by day: balance, principal, earnings and, for a euro position, the exchange-rate effect, in the position\'s own currency; at most 400 days per call.
+     * A position\'s daily history
+     */
+    async v1EarnPositionsProductIdHistoryGet(requestParameters: V1EarnPositionsProductIdHistoryGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1EarnPositionsProductIdHistoryGet200Response> {
+        const response = await this.v1EarnPositionsProductIdHistoryGetRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -754,6 +1063,22 @@ export class EarnApi extends runtime.BaseAPI {
             queryParameters['chainId'] = requestParameters['chainId'];
         }
 
+        if (requestParameters['sourceAsset'] != null) {
+            queryParameters['sourceAsset'] = requestParameters['sourceAsset'];
+        }
+
+        if (requestParameters['sourceChainId'] != null) {
+            queryParameters['sourceChainId'] = requestParameters['sourceChainId'];
+        }
+
+        if (requestParameters['speed'] != null) {
+            queryParameters['speed'] = requestParameters['speed'];
+        }
+
+        if (requestParameters['endUserAccessCountry'] != null) {
+            queryParameters['endUserAccessCountry'] = requestParameters['endUserAccessCountry'];
+        }
+
         const headerParameters: runtime.HTTPHeaders = {};
 
         if (this.configuration && this.configuration.apiKey) {
@@ -780,7 +1105,7 @@ export class EarnApi extends runtime.BaseAPI {
     }
 
     /**
-     * The same checks as the write, then what it would do: the route, who signs, the wallet, the amount expected, the fee, what the wallet or the position holds and the exact approval a deposit needs first. The reading\'s age and the chain\'s state are answered, not refused. The tenant must offer the product on the network (403 `EARN_PRODUCT_OFF`; an unknown product is 404 `EARN_PRODUCT_NOT_FOUND`). A product the tenant switched off, or that is paused, takes no new deposit; a withdrawal of a position goes on.
+     * The same checks as the write, then what it would do: the route, who signs, the wallet, the amount expected, the fee, what the wallet or the position holds and the exact approval a deposit needs first. The reading\'s age and the chain\'s state are answered, not refused. A savings vault amount below the smallest one the network costs allow for this wallet: 400 `EARN_AMOUNT_OUT_OF_LIMITS` with `reason` `below_network_minimum`, `side`, `limit` (`network_cost` for a deposit, `withdrawal_minimum` for a withdrawal), `minimum` (an amount in the asset named) and `minimumEur` (a decimal in euro, or null). The tenant must offer the product on the network (403 `EARN_PRODUCT_OFF`; an unknown product is 404 `EARN_PRODUCT_NOT_FOUND`). A product the tenant switched off, or that is paused, takes no new deposit; a withdrawal of a position goes on.
      * What a deposit or a withdrawal would do
      */
     async v1EarnQuoteGetRaw(requestParameters: V1EarnQuoteGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1EarnQuoteGet200Response>> {
@@ -791,11 +1116,232 @@ export class EarnApi extends runtime.BaseAPI {
     }
 
     /**
-     * The same checks as the write, then what it would do: the route, who signs, the wallet, the amount expected, the fee, what the wallet or the position holds and the exact approval a deposit needs first. The reading\'s age and the chain\'s state are answered, not refused. The tenant must offer the product on the network (403 `EARN_PRODUCT_OFF`; an unknown product is 404 `EARN_PRODUCT_NOT_FOUND`). A product the tenant switched off, or that is paused, takes no new deposit; a withdrawal of a position goes on.
+     * The same checks as the write, then what it would do: the route, who signs, the wallet, the amount expected, the fee, what the wallet or the position holds and the exact approval a deposit needs first. The reading\'s age and the chain\'s state are answered, not refused. A savings vault amount below the smallest one the network costs allow for this wallet: 400 `EARN_AMOUNT_OUT_OF_LIMITS` with `reason` `below_network_minimum`, `side`, `limit` (`network_cost` for a deposit, `withdrawal_minimum` for a withdrawal), `minimum` (an amount in the asset named) and `minimumEur` (a decimal in euro, or null). The tenant must offer the product on the network (403 `EARN_PRODUCT_OFF`; an unknown product is 404 `EARN_PRODUCT_NOT_FOUND`). A product the tenant switched off, or that is paused, takes no new deposit; a withdrawal of a position goes on.
      * What a deposit or a withdrawal would do
      */
     async v1EarnQuoteGet(requestParameters: V1EarnQuoteGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1EarnQuoteGet200Response> {
         const response = await this.v1EarnQuoteGetRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1EarnRedemptionsRedemptionIdCancelPost without sending the request
+     */
+    async v1EarnRedemptionsRedemptionIdCancelPostRequestOpts(requestParameters: V1EarnRedemptionsRedemptionIdCancelPostOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['redemptionId'] == null) {
+            throw new runtime.RequiredError(
+                'redemptionId',
+                'Required parameter "redemptionId" was null or undefined when calling v1EarnRedemptionsRedemptionIdCancelPost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['idempotency-key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["x-tenant-api-key"] = await this.configuration.apiKey("x-tenant-api-key"); // tenantSignature authentication
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/earn/redemptions/{redemptionId}/cancel`;
+        urlPath = urlPath.replace('{redemptionId}', encodeURIComponent(String(requestParameters['redemptionId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: V1EarnRedemptionsRedemptionIdCancelPostRequestToJSON(requestParameters['v1EarnRedemptionsRedemptionIdCancelPostRequest']),
+        };
+    }
+
+    /**
+     * A withdrawal still `queued` gives its shares back to the position: answers a `withdrawal_cancel` operation to sign (send its signatures to POST /v1/earn/operations/{operationId}/broadcast). 404 `EARN_REDEMPTION_NOT_FOUND`; 409 `EARN_REDEMPTION_NOT_CANCELLABLE` once it is no longer queued. The body is an empty object.
+     * Cancel a queued withdrawal
+     */
+    async v1EarnRedemptionsRedemptionIdCancelPostRaw(requestParameters: V1EarnRedemptionsRedemptionIdCancelPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1EarnWithdrawalsPost201Response>> {
+        const requestOptions = await this.v1EarnRedemptionsRedemptionIdCancelPostRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1EarnWithdrawalsPost201ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * A withdrawal still `queued` gives its shares back to the position: answers a `withdrawal_cancel` operation to sign (send its signatures to POST /v1/earn/operations/{operationId}/broadcast). 404 `EARN_REDEMPTION_NOT_FOUND`; 409 `EARN_REDEMPTION_NOT_CANCELLABLE` once it is no longer queued. The body is an empty object.
+     * Cancel a queued withdrawal
+     */
+    async v1EarnRedemptionsRedemptionIdCancelPost(requestParameters: V1EarnRedemptionsRedemptionIdCancelPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1EarnWithdrawalsPost201Response> {
+        const response = await this.v1EarnRedemptionsRedemptionIdCancelPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1EarnUsersUserIdEligibilityGet without sending the request
+     */
+    async v1EarnUsersUserIdEligibilityGetRequestOpts(requestParameters: V1EarnUsersUserIdEligibilityGetRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['productId'] == null) {
+            throw new runtime.RequiredError(
+                'productId',
+                'Required parameter "productId" was null or undefined when calling v1EarnUsersUserIdEligibilityGet().'
+            );
+        }
+
+        if (requestParameters['userId'] == null) {
+            throw new runtime.RequiredError(
+                'userId',
+                'Required parameter "userId" was null or undefined when calling v1EarnUsersUserIdEligibilityGet().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['productId'] != null) {
+            queryParameters['productId'] = requestParameters['productId'];
+        }
+
+        if (requestParameters['isTestnet'] != null) {
+            queryParameters['isTestnet'] = requestParameters['isTestnet'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["x-tenant-api-key"] = await this.configuration.apiKey("x-tenant-api-key"); // tenantSignature authentication
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/earn/users/{userId}/eligibility`;
+        urlPath = urlPath.replace('{userId}', encodeURIComponent(String(requestParameters['userId'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * What the user declared (or the tenant attested) about where they live, their citizenships and tax residences, and what a new deposit into the product would be told on it. Withdrawals are never refused for eligibility. A user\'s session names its own id only (else 403 `PERMISSION_DENIED`); the tenant\'s server, signing with its server credential, names any user of the tenant (an unknown one is 404 `USER_NOT_FOUND`).
+     * A user\'s eligibility declaration for a product, and its verdict
+     */
+    async v1EarnUsersUserIdEligibilityGetRaw(requestParameters: V1EarnUsersUserIdEligibilityGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1EarnUsersUserIdEligibilityGet200Response>> {
+        const requestOptions = await this.v1EarnUsersUserIdEligibilityGetRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1EarnUsersUserIdEligibilityGet200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * What the user declared (or the tenant attested) about where they live, their citizenships and tax residences, and what a new deposit into the product would be told on it. Withdrawals are never refused for eligibility. A user\'s session names its own id only (else 403 `PERMISSION_DENIED`); the tenant\'s server, signing with its server credential, names any user of the tenant (an unknown one is 404 `USER_NOT_FOUND`).
+     * A user\'s eligibility declaration for a product, and its verdict
+     */
+    async v1EarnUsersUserIdEligibilityGet(requestParameters: V1EarnUsersUserIdEligibilityGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1EarnUsersUserIdEligibilityGet200Response> {
+        const response = await this.v1EarnUsersUserIdEligibilityGetRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1EarnUsersUserIdEligibilityPut without sending the request
+     */
+    async v1EarnUsersUserIdEligibilityPutRequestOpts(requestParameters: V1EarnUsersUserIdEligibilityPutOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['userId'] == null) {
+            throw new runtime.RequiredError(
+                'userId',
+                'Required parameter "userId" was null or undefined when calling v1EarnUsersUserIdEligibilityPut().'
+            );
+        }
+
+        if (requestParameters['v1EarnUsersUserIdEligibilityPutRequest'] == null) {
+            throw new runtime.RequiredError(
+                'v1EarnUsersUserIdEligibilityPutRequest',
+                'Required parameter "v1EarnUsersUserIdEligibilityPutRequest" was null or undefined when calling v1EarnUsersUserIdEligibilityPut().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['productId'] != null) {
+            queryParameters['productId'] = requestParameters['productId'];
+        }
+
+        if (requestParameters['isTestnet'] != null) {
+            queryParameters['isTestnet'] = requestParameters['isTestnet'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['idempotency-key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["x-tenant-api-key"] = await this.configuration.apiKey("x-tenant-api-key"); // tenantSignature authentication
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/earn/users/{userId}/eligibility`;
+        urlPath = urlPath.replace('{userId}', encodeURIComponent(String(requestParameters['userId'])));
+
+        return {
+            path: urlPath,
+            method: 'PUT',
+            headers: headerParameters,
+            query: queryParameters,
+            body: V1EarnUsersUserIdEligibilityPutRequestToJSON(requestParameters['v1EarnUsersUserIdEligibilityPutRequest']),
+        };
+    }
+
+    /**
+     * Replaces the user\'s facts: residence, citizenships, tax residences, whether a US person, and for a company its country of incorporation (optional). Stored as `self_declared` from the user\'s session, `tenant_attested` from the tenant\'s server credential; ISO codes only. The answer carries the verdict for `productId` (default `stablecoin-savings-usdc`). A user\'s session names its own id only (else 403 `PERMISSION_DENIED`); the tenant\'s server, signing with its server credential, names any user of the tenant (an unknown one is 404 `USER_NOT_FOUND`).
+     * Declare (or attest) a user\'s eligibility facts
+     */
+    async v1EarnUsersUserIdEligibilityPutRaw(requestParameters: V1EarnUsersUserIdEligibilityPutOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1EarnUsersUserIdEligibilityPut200Response>> {
+        const requestOptions = await this.v1EarnUsersUserIdEligibilityPutRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1EarnUsersUserIdEligibilityPut200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Replaces the user\'s facts: residence, citizenships, tax residences, whether a US person, and for a company its country of incorporation (optional). Stored as `self_declared` from the user\'s session, `tenant_attested` from the tenant\'s server credential; ISO codes only. The answer carries the verdict for `productId` (default `stablecoin-savings-usdc`). A user\'s session names its own id only (else 403 `PERMISSION_DENIED`); the tenant\'s server, signing with its server credential, names any user of the tenant (an unknown one is 404 `USER_NOT_FOUND`).
+     * Declare (or attest) a user\'s eligibility facts
+     */
+    async v1EarnUsersUserIdEligibilityPut(requestParameters: V1EarnUsersUserIdEligibilityPutOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1EarnUsersUserIdEligibilityPut200Response> {
+        const response = await this.v1EarnUsersUserIdEligibilityPutRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -848,19 +1394,88 @@ export class EarnApi extends runtime.BaseAPI {
      * Withdraws `amount` (\"max\": the whole position) to the wallet the position is held by. The position must hold it (400 `EARN_INSUFFICIENT_POSITION`). A paused product, or one the tenant switched off, still pays out. A vault product\'s `direct` withdrawal asks the product to redeem the shares: the operation completes once asked, and `redemption` follows it until it is paid; `secondary_market` sells the shares at once. The tenant must offer the product on the network (403 `EARN_PRODUCT_OFF`; an unknown product is 404 `EARN_PRODUCT_NOT_FOUND`). A product the tenant switched off, or that is paused, takes no new deposit; a withdrawal of a position goes on. A custodial wallet: the Hub signs and sends the steps at once and answers the operation completed, failed, or broadcast when a receipt is late. A client-side or MPC wallet: the operation is answered submitted with `signing.steps`; sign each `txHashToSign` and send the signatures to POST /v1/earn/operations/{operationId}/broadcast. Before anything is built, the product\'s state and rate are read again: older than the Hub\'s limit, 503 `EARN_READING_STALE`; not taking the operation on chain, 409 `EARN_PRODUCT_NOT_ACCEPTING`; unreadable, 503 `EARN_READING_FAILED`. A wallet: `walletId`, or the first one somebody can sign for (404 `EARN_WALLET_NOT_FOUND`, 400 `EARN_WALLET_NOT_SIGNABLE` for a watch-only address, 400 `EARN_NO_WALLET`).
      * Withdraw from an earn product
      */
-    async v1EarnWithdrawalsPostRaw(requestParameters: V1EarnWithdrawalsPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1EarnDepositsPost201Response>> {
+    async v1EarnWithdrawalsPostRaw(requestParameters: V1EarnWithdrawalsPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1EarnWithdrawalsPost201Response>> {
         const requestOptions = await this.v1EarnWithdrawalsPostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1EarnDepositsPost201ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1EarnWithdrawalsPost201ResponseFromJSON(jsonValue));
     }
 
     /**
      * Withdraws `amount` (\"max\": the whole position) to the wallet the position is held by. The position must hold it (400 `EARN_INSUFFICIENT_POSITION`). A paused product, or one the tenant switched off, still pays out. A vault product\'s `direct` withdrawal asks the product to redeem the shares: the operation completes once asked, and `redemption` follows it until it is paid; `secondary_market` sells the shares at once. The tenant must offer the product on the network (403 `EARN_PRODUCT_OFF`; an unknown product is 404 `EARN_PRODUCT_NOT_FOUND`). A product the tenant switched off, or that is paused, takes no new deposit; a withdrawal of a position goes on. A custodial wallet: the Hub signs and sends the steps at once and answers the operation completed, failed, or broadcast when a receipt is late. A client-side or MPC wallet: the operation is answered submitted with `signing.steps`; sign each `txHashToSign` and send the signatures to POST /v1/earn/operations/{operationId}/broadcast. Before anything is built, the product\'s state and rate are read again: older than the Hub\'s limit, 503 `EARN_READING_STALE`; not taking the operation on chain, 409 `EARN_PRODUCT_NOT_ACCEPTING`; unreadable, 503 `EARN_READING_FAILED`. A wallet: `walletId`, or the first one somebody can sign for (404 `EARN_WALLET_NOT_FOUND`, 400 `EARN_WALLET_NOT_SIGNABLE` for a watch-only address, 400 `EARN_NO_WALLET`).
      * Withdraw from an earn product
      */
-    async v1EarnWithdrawalsPost(requestParameters: V1EarnWithdrawalsPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1EarnDepositsPost201Response> {
+    async v1EarnWithdrawalsPost(requestParameters: V1EarnWithdrawalsPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1EarnWithdrawalsPost201Response> {
         const response = await this.v1EarnWithdrawalsPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1SandboxEarnOperationsOperationIdSimulatePost without sending the request
+     */
+    async v1SandboxEarnOperationsOperationIdSimulatePostRequestOpts(requestParameters: V1SandboxEarnOperationsOperationIdSimulatePostOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['operationId'] == null) {
+            throw new runtime.RequiredError(
+                'operationId',
+                'Required parameter "operationId" was null or undefined when calling v1SandboxEarnOperationsOperationIdSimulatePost().'
+            );
+        }
+
+        if (requestParameters['v1SandboxEarnOperationsOperationIdSimulatePostRequest'] == null) {
+            throw new runtime.RequiredError(
+                'v1SandboxEarnOperationsOperationIdSimulatePostRequest',
+                'Required parameter "v1SandboxEarnOperationsOperationIdSimulatePostRequest" was null or undefined when calling v1SandboxEarnOperationsOperationIdSimulatePost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["x-tenant-api-key"] = await this.configuration.apiKey("x-tenant-api-key"); // tenantSignature authentication
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/sandbox/earn/operations/{operationId}/simulate`;
+        urlPath = urlPath.replace('{operationId}', encodeURIComponent(String(requestParameters['operationId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: V1SandboxEarnOperationsOperationIdSimulatePostRequestToJSON(requestParameters['v1SandboxEarnOperationsOperationIdSimulatePostRequest']),
+        };
+    }
+
+    /**
+     * For integration tests on the test network: moves the operation\'s withdrawal request or conversion as the outcome says, forward only, as it would move for real; the Hub\'s jobs carry on from there. A mainnet operation is refused (403 `EARN_SANDBOX_ONLY`); one of another tenant, or unknown, is 404 `EARN_OPERATION_NOT_FOUND`.
+     * Force the outcome of a test-network Earn operation
+     */
+    async v1SandboxEarnOperationsOperationIdSimulatePostRaw(requestParameters: V1SandboxEarnOperationsOperationIdSimulatePostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1SandboxEarnOperationsOperationIdSimulatePost200Response>> {
+        const requestOptions = await this.v1SandboxEarnOperationsOperationIdSimulatePostRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1SandboxEarnOperationsOperationIdSimulatePost200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * For integration tests on the test network: moves the operation\'s withdrawal request or conversion as the outcome says, forward only, as it would move for real; the Hub\'s jobs carry on from there. A mainnet operation is refused (403 `EARN_SANDBOX_ONLY`); one of another tenant, or unknown, is 404 `EARN_OPERATION_NOT_FOUND`.
+     * Force the outcome of a test-network Earn operation
+     */
+    async v1SandboxEarnOperationsOperationIdSimulatePost(requestParameters: V1SandboxEarnOperationsOperationIdSimulatePostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1SandboxEarnOperationsOperationIdSimulatePost200Response> {
+        const response = await this.v1SandboxEarnOperationsOperationIdSimulatePostRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -882,6 +1497,14 @@ export const V1EarnPositionsGetIsTestnetEnum = {
     False: 'false',
 } as const;
 export type V1EarnPositionsGetIsTestnetEnum = typeof V1EarnPositionsGetIsTestnetEnum[keyof typeof V1EarnPositionsGetIsTestnetEnum];
+/**
+ * @export
+ */
+export const V1EarnPositionsProductIdHistoryGetIsTestnetEnum = {
+    True: 'true',
+    False: 'false',
+} as const;
+export type V1EarnPositionsProductIdHistoryGetIsTestnetEnum = typeof V1EarnPositionsProductIdHistoryGetIsTestnetEnum[keyof typeof V1EarnPositionsProductIdHistoryGetIsTestnetEnum];
 /**
  * @export
  */
@@ -915,3 +1538,37 @@ export const V1EarnQuoteGetRouteEnum = {
     SecondaryMarket: 'secondary_market',
 } as const;
 export type V1EarnQuoteGetRouteEnum = typeof V1EarnQuoteGetRouteEnum[keyof typeof V1EarnQuoteGetRouteEnum];
+/**
+ * @export
+ */
+export const V1EarnQuoteGetSourceAssetEnum = {
+    Eure: 'EURe',
+    Eurc: 'EURC',
+    Usdc: 'USDC',
+    Usdt: 'USDT',
+} as const;
+export type V1EarnQuoteGetSourceAssetEnum = typeof V1EarnQuoteGetSourceAssetEnum[keyof typeof V1EarnQuoteGetSourceAssetEnum];
+/**
+ * @export
+ */
+export const V1EarnQuoteGetSpeedEnum = {
+    Standard: 'standard',
+    Instant: 'instant',
+} as const;
+export type V1EarnQuoteGetSpeedEnum = typeof V1EarnQuoteGetSpeedEnum[keyof typeof V1EarnQuoteGetSpeedEnum];
+/**
+ * @export
+ */
+export const V1EarnUsersUserIdEligibilityGetIsTestnetEnum = {
+    True: 'true',
+    False: 'false',
+} as const;
+export type V1EarnUsersUserIdEligibilityGetIsTestnetEnum = typeof V1EarnUsersUserIdEligibilityGetIsTestnetEnum[keyof typeof V1EarnUsersUserIdEligibilityGetIsTestnetEnum];
+/**
+ * @export
+ */
+export const V1EarnUsersUserIdEligibilityPutOperationIsTestnetEnum = {
+    True: 'true',
+    False: 'false',
+} as const;
+export type V1EarnUsersUserIdEligibilityPutOperationIsTestnetEnum = typeof V1EarnUsersUserIdEligibilityPutOperationIsTestnetEnum[keyof typeof V1EarnUsersUserIdEligibilityPutOperationIsTestnetEnum];

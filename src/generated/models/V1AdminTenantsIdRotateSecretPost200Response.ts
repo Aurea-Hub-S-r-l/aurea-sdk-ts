@@ -22,7 +22,7 @@ export interface V1AdminTenantsIdRotateSecretPost200Response {
     /**
      * 
      */
-    apiSecret?: string | null;
+    apiSecret?: string;
     /**
      * Where Aurea keeps a replaced secret working for a while (a rotation overlap): until when a request signed with the old secret is still accepted. Absent: the old secret stopped at once.
      */
@@ -46,7 +46,7 @@ export function V1AdminTenantsIdRotateSecretPost200ResponseFromJSONTyped(json: a
     }
     return {
         
-        'apiSecret': json['apiSecret'] === undefined ? undefined : json['apiSecret'] === null ? null : json['apiSecret'],
+        'apiSecret': json['apiSecret'] == null ? undefined : json['apiSecret'],
         'previousSecretValidUntil': json['previousSecretValidUntil'] == null ? undefined : (parseDateTime(json['previousSecretValidUntil'])),
     };
 }

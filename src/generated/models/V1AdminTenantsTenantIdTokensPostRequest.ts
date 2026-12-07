@@ -30,7 +30,7 @@ export interface V1AdminTenantsTenantIdTokensPostRequest {
     /**
      * 
      */
-    chain: string | null;
+    chain: string;
     /**
      * 
      */

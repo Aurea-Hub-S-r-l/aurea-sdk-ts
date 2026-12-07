@@ -43,6 +43,18 @@ export interface V1EarnWithdrawalsPostRequest {
      * The chain to operate on, by its id. Without it, the one the wallet is on. A chain the product is not on is refused (400 `EARN_CHAIN_NOT_OFFERED`).
      */
     chainId?: number | null;
+    /**
+     * A withdrawal's speed: `standard` (free from the product; usually within 2 days, at most `withdrawal.maxDays`) or `instant` (sold at once, its cost shown first). Default `standard`.
+     */
+    speed?: V1EarnWithdrawalsPostRequestSpeedEnum | null;
+    /**
+     * A stablecoin, spelled exactly: `EURe`, `EURC`, `USDC` or `USDT` (one of the product's `sourceAssets`).
+     */
+    destinationAsset?: V1EarnWithdrawalsPostRequestDestinationAssetEnum | null;
+    /**
+     * The chain to operate on, by its id. Without it, the one the wallet is on. A chain the product is not on is refused (400 `EARN_CHAIN_NOT_OFFERED`).
+     */
+    destinationChainId?: number | null;
 }
 
 
@@ -55,6 +67,26 @@ export const V1EarnWithdrawalsPostRequestRouteEnum = {
     SecondaryMarket: 'secondary_market',
 } as const;
 export type V1EarnWithdrawalsPostRequestRouteEnum = typeof V1EarnWithdrawalsPostRequestRouteEnum[keyof typeof V1EarnWithdrawalsPostRequestRouteEnum];
+
+/**
+ * @export
+ */
+export const V1EarnWithdrawalsPostRequestSpeedEnum = {
+    Standard: 'standard',
+    Instant: 'instant',
+} as const;
+export type V1EarnWithdrawalsPostRequestSpeedEnum = typeof V1EarnWithdrawalsPostRequestSpeedEnum[keyof typeof V1EarnWithdrawalsPostRequestSpeedEnum];
+
+/**
+ * @export
+ */
+export const V1EarnWithdrawalsPostRequestDestinationAssetEnum = {
+    Eure: 'EURe',
+    Eurc: 'EURC',
+    Usdc: 'USDC',
+    Usdt: 'USDT',
+} as const;
+export type V1EarnWithdrawalsPostRequestDestinationAssetEnum = typeof V1EarnWithdrawalsPostRequestDestinationAssetEnum[keyof typeof V1EarnWithdrawalsPostRequestDestinationAssetEnum];
 
 
 /**
@@ -83,6 +115,9 @@ export function V1EarnWithdrawalsPostRequestFromJSONTyped(json: any, ignoreDiscr
         'walletId': json['walletId'] === undefined ? undefined : json['walletId'] === null ? null : json['walletId'],
         'route': json['route'] === undefined ? undefined : json['route'] === null ? null : json['route'],
         'chainId': json['chainId'] === undefined ? undefined : json['chainId'] === null ? null : json['chainId'],
+        'speed': json['speed'] === undefined ? undefined : json['speed'] === null ? null : json['speed'],
+        'destinationAsset': json['destinationAsset'] === undefined ? undefined : json['destinationAsset'] === null ? null : json['destinationAsset'],
+        'destinationChainId': json['destinationChainId'] === undefined ? undefined : json['destinationChainId'] === null ? null : json['destinationChainId'],
     };
 }
 
@@ -103,6 +138,9 @@ export function V1EarnWithdrawalsPostRequestToJSONTyped(value?: V1EarnWithdrawal
         'walletId': value['walletId'],
         'route': value['route'],
         'chainId': value['chainId'],
+        'speed': value['speed'],
+        'destinationAsset': value['destinationAsset'],
+        'destinationChainId': value['destinationChainId'],
     };
 }
 

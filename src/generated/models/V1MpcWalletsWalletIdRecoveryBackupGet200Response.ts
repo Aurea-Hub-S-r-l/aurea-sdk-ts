@@ -20,9 +20,9 @@ import { mapValues, parseDate, parseDateTime, serializeDate, serializeDateTime }
  */
 export interface V1MpcWalletsWalletIdRecoveryBackupGet200Response {
     /**
-     * Aurea's id of the deposit that paid for it: the deposit the transaction names by the bank ramp's deposit id or, for an on-ramp's on-chain delivery, which names none, the deposit of another transaction of the same rule execution. null when Aurea has none.
+     * 
      */
-    walletId?: string | null;
+    walletId?: string;
     /**
      * The backup file sealed on the phone under the user's passphrase (type aurea-mpc-backup: ciphertext, iv, kdf, address, …), exactly as the user can save it. Opened on the phone only.
      */
@@ -50,7 +50,7 @@ export function V1MpcWalletsWalletIdRecoveryBackupGet200ResponseFromJSONTyped(js
     }
     return {
         
-        'walletId': json['walletId'] === undefined ? undefined : json['walletId'] === null ? null : json['walletId'],
+        'walletId': json['walletId'] == null ? undefined : json['walletId'],
         'backup': json['backup'] === undefined ? undefined : json['backup'] === null ? null : json['backup'],
         'updatedAt': json['updatedAt'] === undefined ? undefined : json['updatedAt'] === null ? null : (parseDateTime(json['updatedAt'])),
     };

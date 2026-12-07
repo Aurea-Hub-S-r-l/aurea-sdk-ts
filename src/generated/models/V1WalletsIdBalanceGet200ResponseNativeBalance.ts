@@ -22,15 +22,15 @@ export interface V1WalletsIdBalanceGet200ResponseNativeBalance {
     /**
      * 
      */
-    balance?: string | null;
+    balance?: string;
     /**
      * 
      */
-    symbol?: string | null;
+    symbol?: string;
     /**
-     * The EVM chain id; null on Solana.
+     * 
      */
-    decimals?: number | null;
+    decimals?: number;
 }
 
 /**
@@ -50,9 +50,9 @@ export function V1WalletsIdBalanceGet200ResponseNativeBalanceFromJSONTyped(json:
     }
     return {
         
-        'balance': json['balance'] === undefined ? undefined : json['balance'] === null ? null : json['balance'],
-        'symbol': json['symbol'] === undefined ? undefined : json['symbol'] === null ? null : json['symbol'],
-        'decimals': json['decimals'] === undefined ? undefined : json['decimals'] === null ? null : json['decimals'],
+        'balance': json['balance'] == null ? undefined : json['balance'],
+        'symbol': json['symbol'] == null ? undefined : json['symbol'],
+        'decimals': json['decimals'] == null ? undefined : json['decimals'],
     };
 }
 

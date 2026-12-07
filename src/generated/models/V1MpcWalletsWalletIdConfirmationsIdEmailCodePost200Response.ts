@@ -23,7 +23,7 @@ export interface V1MpcWalletsWalletIdConfirmationsIdEmailCodePost200Response {
     /**
      * 
      */
-    sentTo?: string | null;
+    sentTo?: string;
     /**
      * 
      */
@@ -52,7 +52,7 @@ export function V1MpcWalletsWalletIdConfirmationsIdEmailCodePost200ResponseFromJ
     return {
         
             ...json,
-        'sentTo': json['sentTo'] === undefined ? undefined : json['sentTo'] === null ? null : json['sentTo'],
+        'sentTo': json['sentTo'] == null ? undefined : json['sentTo'],
         'resendAfter': json['resendAfter'] === undefined ? undefined : json['resendAfter'] === null ? null : (parseDateTime(json['resendAfter'])),
         'sendsLeft': json['sendsLeft'] === undefined ? undefined : json['sendsLeft'] === null ? null : json['sendsLeft'],
     };

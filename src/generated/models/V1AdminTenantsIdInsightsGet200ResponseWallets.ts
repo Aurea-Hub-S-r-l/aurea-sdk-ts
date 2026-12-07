@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { V1AdminTenantsIdInsightsGet200ResponseUsersCreated } from './V1AdminTenantsIdInsightsGet200ResponseUsersCreated';
+import type { V1AdminTenantsIdInsightsGet200ResponseWalletsCreated } from './V1AdminTenantsIdInsightsGet200ResponseWalletsCreated';
 import {
-    V1AdminTenantsIdInsightsGet200ResponseUsersCreatedFromJSON,
-    V1AdminTenantsIdInsightsGet200ResponseUsersCreatedFromJSONTyped,
-    V1AdminTenantsIdInsightsGet200ResponseUsersCreatedToJSON,
-    V1AdminTenantsIdInsightsGet200ResponseUsersCreatedToJSONTyped,
-} from './V1AdminTenantsIdInsightsGet200ResponseUsersCreated';
+    V1AdminTenantsIdInsightsGet200ResponseWalletsCreatedFromJSON,
+    V1AdminTenantsIdInsightsGet200ResponseWalletsCreatedFromJSONTyped,
+    V1AdminTenantsIdInsightsGet200ResponseWalletsCreatedToJSON,
+    V1AdminTenantsIdInsightsGet200ResponseWalletsCreatedToJSONTyped,
+} from './V1AdminTenantsIdInsightsGet200ResponseWalletsCreated';
 
 /**
  * 
@@ -42,7 +42,7 @@ export interface V1AdminTenantsIdInsightsGet200ResponseWallets {
     /**
      * 
      */
-    created: V1AdminTenantsIdInsightsGet200ResponseUsersCreated;
+    created: V1AdminTenantsIdInsightsGet200ResponseWalletsCreated;
 }
 
 /**
@@ -69,7 +69,7 @@ export function V1AdminTenantsIdInsightsGet200ResponseWalletsFromJSONTyped(json:
         'active': json['active'],
         'activeSevenDaysAgo': json['activeSevenDaysAgo'],
         'changePercent7d': json['changePercent7d'],
-        'created': V1AdminTenantsIdInsightsGet200ResponseUsersCreatedFromJSON(json['created']),
+        'created': V1AdminTenantsIdInsightsGet200ResponseWalletsCreatedFromJSON(json['created']),
     };
 }
 
@@ -87,7 +87,7 @@ export function V1AdminTenantsIdInsightsGet200ResponseWalletsToJSONTyped(value?:
         'active': value['active'],
         'activeSevenDaysAgo': value['activeSevenDaysAgo'],
         'changePercent7d': value['changePercent7d'],
-        'created': V1AdminTenantsIdInsightsGet200ResponseUsersCreatedToJSON(value['created']),
+        'created': V1AdminTenantsIdInsightsGet200ResponseWalletsCreatedToJSON(value['created']),
     };
 }
 

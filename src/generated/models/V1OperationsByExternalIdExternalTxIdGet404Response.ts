@@ -34,7 +34,7 @@ export interface V1OperationsByExternalIdExternalTxIdGet404Response {
     /**
      * 
      */
-    details?: { [key: string]: any | null; };
+    details?: { [key: string]: any; };
 }
 
 /**

@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../runtime';
-import type { V1AgentPaymentsAgentsGet200ResponseDataInner } from './V1AgentPaymentsAgentsGet200ResponseDataInner';
-import {
-    V1AgentPaymentsAgentsGet200ResponseDataInnerFromJSON,
-    V1AgentPaymentsAgentsGet200ResponseDataInnerFromJSONTyped,
-    V1AgentPaymentsAgentsGet200ResponseDataInnerToJSON,
-    V1AgentPaymentsAgentsGet200ResponseDataInnerToJSONTyped,
-} from './V1AgentPaymentsAgentsGet200ResponseDataInner';
 import type { V1AgentPaymentsAgentsProvisionMerchantPost201ResponsePublishableKey } from './V1AgentPaymentsAgentsProvisionMerchantPost201ResponsePublishableKey';
 import {
     V1AgentPaymentsAgentsProvisionMerchantPost201ResponsePublishableKeyFromJSON,
@@ -27,6 +20,13 @@ import {
     V1AgentPaymentsAgentsProvisionMerchantPost201ResponsePublishableKeyToJSON,
     V1AgentPaymentsAgentsProvisionMerchantPost201ResponsePublishableKeyToJSONTyped,
 } from './V1AgentPaymentsAgentsProvisionMerchantPost201ResponsePublishableKey';
+import type { V1AgentPaymentsAgentsIdGet200Response } from './V1AgentPaymentsAgentsIdGet200Response';
+import {
+    V1AgentPaymentsAgentsIdGet200ResponseFromJSON,
+    V1AgentPaymentsAgentsIdGet200ResponseFromJSONTyped,
+    V1AgentPaymentsAgentsIdGet200ResponseToJSON,
+    V1AgentPaymentsAgentsIdGet200ResponseToJSONTyped,
+} from './V1AgentPaymentsAgentsIdGet200Response';
 
 /**
  * The merchant agent and its publishable key (the key shown this once)
@@ -38,7 +38,7 @@ export interface V1AgentPaymentsAgentsProvisionMerchantPost201Response {
     /**
      * 
      */
-    agent?: V1AgentPaymentsAgentsGet200ResponseDataInner;
+    agent?: V1AgentPaymentsAgentsIdGet200Response;
     /**
      * 
      */
@@ -63,7 +63,7 @@ export function V1AgentPaymentsAgentsProvisionMerchantPost201ResponseFromJSONTyp
     return {
         
             ...json,
-        'agent': json['agent'] == null ? undefined : V1AgentPaymentsAgentsGet200ResponseDataInnerFromJSON(json['agent']),
+        'agent': json['agent'] == null ? undefined : V1AgentPaymentsAgentsIdGet200ResponseFromJSON(json['agent']),
         'publishableKey': json['publishableKey'] == null ? undefined : V1AgentPaymentsAgentsProvisionMerchantPost201ResponsePublishableKeyFromJSON(json['publishableKey']),
     };
 }
@@ -80,7 +80,7 @@ export function V1AgentPaymentsAgentsProvisionMerchantPost201ResponseToJSONTyped
     return {
         
             ...value,
-        'agent': V1AgentPaymentsAgentsGet200ResponseDataInnerToJSON(value['agent']),
+        'agent': V1AgentPaymentsAgentsIdGet200ResponseToJSON(value['agent']),
         'publishableKey': V1AgentPaymentsAgentsProvisionMerchantPost201ResponsePublishableKeyToJSON(value['publishableKey']),
     };
 }

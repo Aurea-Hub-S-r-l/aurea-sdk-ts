@@ -54,7 +54,7 @@ export interface V1OperationsSigningChecksCheckIdGet200Response {
     /**
      * Numbers in the smallest unit, codes and public contract addresses: the token and spender, the amount, the allowance before, the residue after, the reasons
      */
-    details?: { [key: string]: any | null; };
+    details?: { [key: string]: any; };
     /**
      * 
      */

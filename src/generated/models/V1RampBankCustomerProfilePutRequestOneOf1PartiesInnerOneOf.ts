@@ -20,13 +20,13 @@ import {
     V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOfOwnershipToJSON,
     V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOfOwnershipToJSONTyped,
 } from './V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOfOwnership';
-import type { V1RampBankCustomerProfilePutRequestOneOfConfirmations } from './V1RampBankCustomerProfilePutRequestOneOfConfirmations';
+import type { V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOfConfirmations } from './V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOfConfirmations';
 import {
-    V1RampBankCustomerProfilePutRequestOneOfConfirmationsFromJSON,
-    V1RampBankCustomerProfilePutRequestOneOfConfirmationsFromJSONTyped,
-    V1RampBankCustomerProfilePutRequestOneOfConfirmationsToJSON,
-    V1RampBankCustomerProfilePutRequestOneOfConfirmationsToJSONTyped,
-} from './V1RampBankCustomerProfilePutRequestOneOfConfirmations';
+    V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOfConfirmationsFromJSON,
+    V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOfConfirmationsFromJSONTyped,
+    V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOfConfirmationsToJSON,
+    V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOfConfirmationsToJSONTyped,
+} from './V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOfConfirmations';
 import type { V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOfDeclared } from './V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOfDeclared';
 import {
     V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOfDeclaredFromJSON,
@@ -64,7 +64,7 @@ export interface V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOf {
     /**
      * 
      */
-    confirmations: V1RampBankCustomerProfilePutRequestOneOfConfirmations;
+    confirmations: V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOfConfirmations;
 }
 
 
@@ -107,7 +107,7 @@ export function V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOfFromJS
         'declared': V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOfDeclaredFromJSON(json['declared']),
         'roles': json['roles'],
         'ownership': V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOfOwnershipFromJSON(json['ownership']),
-        'confirmations': V1RampBankCustomerProfilePutRequestOneOfConfirmationsFromJSON(json['confirmations']),
+        'confirmations': V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOfConfirmationsFromJSON(json['confirmations']),
     };
 }
 
@@ -127,7 +127,7 @@ export function V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOfToJSON
         'declared': V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOfDeclaredToJSON(value['declared']),
         'roles': value['roles'],
         'ownership': V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOfOwnershipToJSON(value['ownership']),
-        'confirmations': V1RampBankCustomerProfilePutRequestOneOfConfirmationsToJSON(value['confirmations']),
+        'confirmations': V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOfConfirmationsToJSON(value['confirmations']),
     };
 }
 

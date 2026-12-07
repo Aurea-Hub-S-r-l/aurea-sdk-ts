@@ -21,9 +21,9 @@ import { mapValues, parseDate, parseDateTime, serializeDate, serializeDateTime }
 export interface V1MpcPreparationsGet200ResponseDataInner {
     [key: string]: any | any;
     /**
-     * Aurea's id of the deposit that paid for it: the deposit the transaction names by the bank ramp's deposit id or, for an on-ramp's on-chain delivery, which names none, the deposit of another transaction of the same rule execution. null when Aurea has none.
+     * 
      */
-    preparationId?: string | null;
+    preparationId?: string;
     /**
      * The preparation's relay session (prep-…): the device runs its two parties there
      */
@@ -91,7 +91,7 @@ export function V1MpcPreparationsGet200ResponseDataInnerFromJSONTyped(json: any,
     return {
         
             ...json,
-        'preparationId': json['preparationId'] === undefined ? undefined : json['preparationId'] === null ? null : json['preparationId'],
+        'preparationId': json['preparationId'] == null ? undefined : json['preparationId'],
         'sessionId': json['sessionId'] == null ? undefined : json['sessionId'],
         'state': json['state'] == null ? undefined : json['state'],
         'createdAt': json['createdAt'] == null ? undefined : (parseDateTime(json['createdAt'])),

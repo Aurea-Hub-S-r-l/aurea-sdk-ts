@@ -20,17 +20,17 @@ import { mapValues } from '../runtime';
  */
 export interface V1WalletsCustodialMigrationGet200ResponseDueInnerTargetsInner {
     /**
-     * Aurea's id of the deposit that paid for it: the deposit the transaction names by the bank ramp's deposit id or, for an on-ramp's on-chain delivery, which names none, the deposit of another transaction of the same rule execution. null when Aurea has none.
+     * 
      */
-    walletId: string | null;
+    walletId: string;
     /**
      * 
      */
-    address: string | null;
+    address: string;
     /**
      * 
      */
-    chain: string | null;
+    chain: string;
 }
 
 /**

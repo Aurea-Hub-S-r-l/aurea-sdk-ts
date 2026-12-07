@@ -43,6 +43,18 @@ export interface V1EarnDepositsPostRequest {
      * The chain to operate on, by its id. Without it, the one the wallet is on. A chain the product is not on is refused (400 `EARN_CHAIN_NOT_OFFERED`).
      */
     chainId?: number | null;
+    /**
+     * A stablecoin, spelled exactly: `EURe`, `EURC`, `USDC` or `USDT` (one of the product's `sourceAssets`).
+     */
+    sourceAsset?: V1EarnDepositsPostRequestSourceAssetEnum | null;
+    /**
+     * The chain to operate on, by its id. Without it, the one the wallet is on. A chain the product is not on is refused (400 `EARN_CHAIN_NOT_OFFERED`).
+     */
+    sourceChainId?: number | null;
+    /**
+     * The end user's access country (ISO 3166-1 alpha-2), as the tenant's server saw it. Server credentials only; ignored for a user's token.
+     */
+    endUserAccessCountry?: string | null;
 }
 
 
@@ -55,6 +67,17 @@ export const V1EarnDepositsPostRequestRouteEnum = {
     SecondaryMarket: 'secondary_market',
 } as const;
 export type V1EarnDepositsPostRequestRouteEnum = typeof V1EarnDepositsPostRequestRouteEnum[keyof typeof V1EarnDepositsPostRequestRouteEnum];
+
+/**
+ * @export
+ */
+export const V1EarnDepositsPostRequestSourceAssetEnum = {
+    Eure: 'EURe',
+    Eurc: 'EURC',
+    Usdc: 'USDC',
+    Usdt: 'USDT',
+} as const;
+export type V1EarnDepositsPostRequestSourceAssetEnum = typeof V1EarnDepositsPostRequestSourceAssetEnum[keyof typeof V1EarnDepositsPostRequestSourceAssetEnum];
 
 
 /**
@@ -83,6 +106,9 @@ export function V1EarnDepositsPostRequestFromJSONTyped(json: any, ignoreDiscrimi
         'walletId': json['walletId'] === undefined ? undefined : json['walletId'] === null ? null : json['walletId'],
         'route': json['route'] === undefined ? undefined : json['route'] === null ? null : json['route'],
         'chainId': json['chainId'] === undefined ? undefined : json['chainId'] === null ? null : json['chainId'],
+        'sourceAsset': json['sourceAsset'] === undefined ? undefined : json['sourceAsset'] === null ? null : json['sourceAsset'],
+        'sourceChainId': json['sourceChainId'] === undefined ? undefined : json['sourceChainId'] === null ? null : json['sourceChainId'],
+        'endUserAccessCountry': json['endUserAccessCountry'] === undefined ? undefined : json['endUserAccessCountry'] === null ? null : json['endUserAccessCountry'],
     };
 }
 
@@ -103,6 +129,9 @@ export function V1EarnDepositsPostRequestToJSONTyped(value?: V1EarnDepositsPostR
         'walletId': value['walletId'],
         'route': value['route'],
         'chainId': value['chainId'],
+        'sourceAsset': value['sourceAsset'],
+        'sourceChainId': value['sourceChainId'],
+        'endUserAccessCountry': value['endUserAccessCountry'],
     };
 }
 

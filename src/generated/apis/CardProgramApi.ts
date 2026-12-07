@@ -274,7 +274,7 @@ export class CardProgramApi extends runtime.BaseAPI {
      * Sends the signed sign-in message; the card program\'s session is kept for the user. The same route as before under a neutral name; the older path answers as before.
      * Sign in to the card program
      */
-    async v1CardProgramAuthChallengePostRaw(requestParameters: V1CardProgramAuthChallengePostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any | null; }>> {
+    async v1CardProgramAuthChallengePostRaw(requestParameters: V1CardProgramAuthChallengePostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any; }>> {
         const requestOptions = await this.v1CardProgramAuthChallengePostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
@@ -285,7 +285,7 @@ export class CardProgramApi extends runtime.BaseAPI {
      * Sends the signed sign-in message; the card program\'s session is kept for the user. The same route as before under a neutral name; the older path answers as before.
      * Sign in to the card program
      */
-    async v1CardProgramAuthChallengePost(requestParameters: V1CardProgramAuthChallengePostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any | null; }> {
+    async v1CardProgramAuthChallengePost(requestParameters: V1CardProgramAuthChallengePostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any; }> {
         const response = await this.v1CardProgramAuthChallengePostRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -382,7 +382,7 @@ export class CardProgramApi extends runtime.BaseAPI {
      * Creates the user\'s account with the card program. The same route as before under a neutral name; the older path answers as before.
      * Create the user\'s card program account
      */
-    async v1CardProgramAuthSignupPostRaw(requestParameters: V1CardProgramAuthSignupPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any | null; }>> {
+    async v1CardProgramAuthSignupPostRaw(requestParameters: V1CardProgramAuthSignupPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any; }>> {
         const requestOptions = await this.v1CardProgramAuthSignupPostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
@@ -393,7 +393,7 @@ export class CardProgramApi extends runtime.BaseAPI {
      * Creates the user\'s account with the card program. The same route as before under a neutral name; the older path answers as before.
      * Create the user\'s card program account
      */
-    async v1CardProgramAuthSignupPost(requestParameters: V1CardProgramAuthSignupPostOperationRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any | null; }> {
+    async v1CardProgramAuthSignupPost(requestParameters: V1CardProgramAuthSignupPostOperationRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any; }> {
         const response = await this.v1CardProgramAuthSignupPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -604,7 +604,7 @@ export class CardProgramApi extends runtime.BaseAPI {
      * The message the user\'s wallet signs to get the account\'s IBAN. The same route as before under a neutral name; the older path answers as before.
      * Get the IBAN signing message
      */
-    async v1CardProgramIbansSigningMessageGetRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any | null; }>> {
+    async v1CardProgramIbansSigningMessageGetRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any; }>> {
         const requestOptions = await this.v1CardProgramIbansSigningMessageGetRequestOpts();
         const response = await this.request(requestOptions, initOverrides);
 
@@ -615,7 +615,7 @@ export class CardProgramApi extends runtime.BaseAPI {
      * The message the user\'s wallet signs to get the account\'s IBAN. The same route as before under a neutral name; the older path answers as before.
      * Get the IBAN signing message
      */
-    async v1CardProgramIbansSigningMessageGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any | null; }> {
+    async v1CardProgramIbansSigningMessageGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any; }> {
         const response = await this.v1CardProgramIbansSigningMessageGetRaw(initOverrides);
         return await response.value();
     }
@@ -654,7 +654,7 @@ export class CardProgramApi extends runtime.BaseAPI {
      * Connects the user\'s EUR account with the code its authorization gave. The same route as before under a neutral name; the older path answers as before.
      * Connect the EUR account
      */
-    async v1CardProgramIntegrationsEurAccountPostRaw(requestParameters: V1CardProgramIntegrationsEurAccountPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any | null; }>> {
+    async v1CardProgramIntegrationsEurAccountPostRaw(requestParameters: V1CardProgramIntegrationsEurAccountPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any; }>> {
         const requestOptions = await this.v1CardProgramIntegrationsEurAccountPostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
@@ -665,7 +665,7 @@ export class CardProgramApi extends runtime.BaseAPI {
      * Connects the user\'s EUR account with the code its authorization gave. The same route as before under a neutral name; the older path answers as before.
      * Connect the EUR account
      */
-    async v1CardProgramIntegrationsEurAccountPost(requestParameters: V1CardProgramIntegrationsEurAccountPostOperationRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any | null; }> {
+    async v1CardProgramIntegrationsEurAccountPost(requestParameters: V1CardProgramIntegrationsEurAccountPostOperationRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any; }> {
         const response = await this.v1CardProgramIntegrationsEurAccountPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -701,7 +701,7 @@ export class CardProgramApi extends runtime.BaseAPI {
      * Where the user verifies their identity for the card program. The same route as before under a neutral name; the older path answers as before.
      * Get the identity verification link
      */
-    async v1CardProgramKycIntegrationGetRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any | null; }>> {
+    async v1CardProgramKycIntegrationGetRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any; }>> {
         const requestOptions = await this.v1CardProgramKycIntegrationGetRequestOpts();
         const response = await this.request(requestOptions, initOverrides);
 
@@ -712,7 +712,7 @@ export class CardProgramApi extends runtime.BaseAPI {
      * Where the user verifies their identity for the card program. The same route as before under a neutral name; the older path answers as before.
      * Get the identity verification link
      */
-    async v1CardProgramKycIntegrationGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any | null; }> {
+    async v1CardProgramKycIntegrationGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any; }> {
         const response = await this.v1CardProgramKycIntegrationGetRaw(initOverrides);
         return await response.value();
     }
@@ -967,7 +967,7 @@ export class CardProgramApi extends runtime.BaseAPI {
      * Deploys the smart account the card spends from. The same route as before under a neutral name; the older path answers as before.
      * Deploy the user\'s card smart account
      */
-    async v1CardProgramSmartAccountDeployPostRaw(requestParameters: V1CardProgramSmartAccountDeployPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any | null; }>> {
+    async v1CardProgramSmartAccountDeployPostRaw(requestParameters: V1CardProgramSmartAccountDeployPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any; }>> {
         const requestOptions = await this.v1CardProgramSmartAccountDeployPostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
@@ -978,7 +978,7 @@ export class CardProgramApi extends runtime.BaseAPI {
      * Deploys the smart account the card spends from. The same route as before under a neutral name; the older path answers as before.
      * Deploy the user\'s card smart account
      */
-    async v1CardProgramSmartAccountDeployPost(requestParameters: V1CardProgramSmartAccountDeployPostOperationRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any | null; }> {
+    async v1CardProgramSmartAccountDeployPost(requestParameters: V1CardProgramSmartAccountDeployPostOperationRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any; }> {
         const response = await this.v1CardProgramSmartAccountDeployPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -1014,7 +1014,7 @@ export class CardProgramApi extends runtime.BaseAPI {
      * The smart account the card spends from: its address, whether it is deployed and its settings. The same route as before under a neutral name; the older path answers as before.
      * Get the user\'s card smart account
      */
-    async v1CardProgramSmartAccountGetRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any | null; }>> {
+    async v1CardProgramSmartAccountGetRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any; }>> {
         const requestOptions = await this.v1CardProgramSmartAccountGetRequestOpts();
         const response = await this.request(requestOptions, initOverrides);
 
@@ -1025,7 +1025,7 @@ export class CardProgramApi extends runtime.BaseAPI {
      * The smart account the card spends from: its address, whether it is deployed and its settings. The same route as before under a neutral name; the older path answers as before.
      * Get the user\'s card smart account
      */
-    async v1CardProgramSmartAccountGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any | null; }> {
+    async v1CardProgramSmartAccountGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any; }> {
         const response = await this.v1CardProgramSmartAccountGetRaw(initOverrides);
         return await response.value();
     }
@@ -1061,7 +1061,7 @@ export class CardProgramApi extends runtime.BaseAPI {
      * The questions the card program asks about the user\'s funds. The same route as before under a neutral name; the older path answers as before.
      * Get the source-of-funds questions
      */
-    async v1CardProgramSourceOfFundsGetRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any | null; }>> {
+    async v1CardProgramSourceOfFundsGetRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any; }>> {
         const requestOptions = await this.v1CardProgramSourceOfFundsGetRequestOpts();
         const response = await this.request(requestOptions, initOverrides);
 
@@ -1072,7 +1072,7 @@ export class CardProgramApi extends runtime.BaseAPI {
      * The questions the card program asks about the user\'s funds. The same route as before under a neutral name; the older path answers as before.
      * Get the source-of-funds questions
      */
-    async v1CardProgramSourceOfFundsGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any | null; }> {
+    async v1CardProgramSourceOfFundsGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any; }> {
         const response = await this.v1CardProgramSourceOfFundsGetRaw(initOverrides);
         return await response.value();
     }
@@ -1118,7 +1118,7 @@ export class CardProgramApi extends runtime.BaseAPI {
      * Sends the user\'s answers. The same route as before under a neutral name; the older path answers as before.
      * Answer the source-of-funds questions
      */
-    async v1CardProgramSourceOfFundsPostRaw(requestParameters: V1CardProgramSourceOfFundsPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any | null; }>> {
+    async v1CardProgramSourceOfFundsPostRaw(requestParameters: V1CardProgramSourceOfFundsPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any; }>> {
         const requestOptions = await this.v1CardProgramSourceOfFundsPostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
@@ -1129,7 +1129,7 @@ export class CardProgramApi extends runtime.BaseAPI {
      * Sends the user\'s answers. The same route as before under a neutral name; the older path answers as before.
      * Answer the source-of-funds questions
      */
-    async v1CardProgramSourceOfFundsPost(requestParameters: V1CardProgramSourceOfFundsPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any | null; }> {
+    async v1CardProgramSourceOfFundsPost(requestParameters: V1CardProgramSourceOfFundsPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any; }> {
         const response = await this.v1CardProgramSourceOfFundsPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -1165,7 +1165,7 @@ export class CardProgramApi extends runtime.BaseAPI {
      * The user\'s account as the card program answers it. The same route as before under a neutral name; the older path answers as before.
      * Get the user\'s card program account
      */
-    async v1CardProgramUserGetRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any | null; }>> {
+    async v1CardProgramUserGetRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any; }>> {
         const requestOptions = await this.v1CardProgramUserGetRequestOpts();
         const response = await this.request(requestOptions, initOverrides);
 
@@ -1176,7 +1176,7 @@ export class CardProgramApi extends runtime.BaseAPI {
      * The user\'s account as the card program answers it. The same route as before under a neutral name; the older path answers as before.
      * Get the user\'s card program account
      */
-    async v1CardProgramUserGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any | null; }> {
+    async v1CardProgramUserGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any; }> {
         const response = await this.v1CardProgramUserGetRaw(initOverrides);
         return await response.value();
     }
@@ -1212,7 +1212,7 @@ export class CardProgramApi extends runtime.BaseAPI {
      * The terms the user has accepted and those still to accept. The same route as before under a neutral name; the older path answers as before.
      * List the card program\'s terms
      */
-    async v1CardProgramUserTermsGetRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any | null; }>> {
+    async v1CardProgramUserTermsGetRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any; }>> {
         const requestOptions = await this.v1CardProgramUserTermsGetRequestOpts();
         const response = await this.request(requestOptions, initOverrides);
 
@@ -1223,7 +1223,7 @@ export class CardProgramApi extends runtime.BaseAPI {
      * The terms the user has accepted and those still to accept. The same route as before under a neutral name; the older path answers as before.
      * List the card program\'s terms
      */
-    async v1CardProgramUserTermsGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any | null; }> {
+    async v1CardProgramUserTermsGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any; }> {
         const response = await this.v1CardProgramUserTermsGetRaw(initOverrides);
         return await response.value();
     }
@@ -1269,7 +1269,7 @@ export class CardProgramApi extends runtime.BaseAPI {
      * Accepts one of the terms (the neutral `type` values are taken). The same route as before under a neutral name; the older path answers as before.
      * Accept the card program\'s terms
      */
-    async v1CardProgramUserTermsPostRaw(requestParameters: V1CardProgramUserTermsPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any | null; }>> {
+    async v1CardProgramUserTermsPostRaw(requestParameters: V1CardProgramUserTermsPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any; }>> {
         const requestOptions = await this.v1CardProgramUserTermsPostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
@@ -1280,7 +1280,7 @@ export class CardProgramApi extends runtime.BaseAPI {
      * Accepts one of the terms (the neutral `type` values are taken). The same route as before under a neutral name; the older path answers as before.
      * Accept the card program\'s terms
      */
-    async v1CardProgramUserTermsPost(requestParameters: V1CardProgramUserTermsPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any | null; }> {
+    async v1CardProgramUserTermsPost(requestParameters: V1CardProgramUserTermsPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any; }> {
         const response = await this.v1CardProgramUserTermsPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -1319,7 +1319,7 @@ export class CardProgramApi extends runtime.BaseAPI {
      * Checks the code the user received. The same route as before under a neutral name; the older path answers as before.
      * Check the phone verification code
      */
-    async v1CardProgramVerificationCheckPostRaw(requestParameters: V1CardProgramVerificationCheckPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any | null; }>> {
+    async v1CardProgramVerificationCheckPostRaw(requestParameters: V1CardProgramVerificationCheckPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any; }>> {
         const requestOptions = await this.v1CardProgramVerificationCheckPostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
@@ -1330,7 +1330,7 @@ export class CardProgramApi extends runtime.BaseAPI {
      * Checks the code the user received. The same route as before under a neutral name; the older path answers as before.
      * Check the phone verification code
      */
-    async v1CardProgramVerificationCheckPost(requestParameters: V1CardProgramVerificationCheckPostOperationRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any | null; }> {
+    async v1CardProgramVerificationCheckPost(requestParameters: V1CardProgramVerificationCheckPostOperationRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any; }> {
         const response = await this.v1CardProgramVerificationCheckPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -1369,7 +1369,7 @@ export class CardProgramApi extends runtime.BaseAPI {
      * Sends a code to the user\'s phone. The same route as before under a neutral name; the older path answers as before.
      * Send the phone verification code
      */
-    async v1CardProgramVerificationPostRaw(requestParameters: V1CardProgramVerificationPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any | null; }>> {
+    async v1CardProgramVerificationPostRaw(requestParameters: V1CardProgramVerificationPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any; }>> {
         const requestOptions = await this.v1CardProgramVerificationPostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
@@ -1380,7 +1380,7 @@ export class CardProgramApi extends runtime.BaseAPI {
      * Sends a code to the user\'s phone. The same route as before under a neutral name; the older path answers as before.
      * Send the phone verification code
      */
-    async v1CardProgramVerificationPost(requestParameters: V1CardProgramVerificationPostOperationRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any | null; }> {
+    async v1CardProgramVerificationPost(requestParameters: V1CardProgramVerificationPostOperationRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any; }> {
         const response = await this.v1CardProgramVerificationPostRaw(requestParameters, initOverrides);
         return await response.value();
     }

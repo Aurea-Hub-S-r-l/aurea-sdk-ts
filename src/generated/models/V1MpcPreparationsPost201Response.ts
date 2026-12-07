@@ -21,13 +21,13 @@ import { mapValues, parseDate, parseDateTime, serializeDate, serializeDateTime }
 export interface V1MpcPreparationsPost201Response {
     [key: string]: any | any;
     /**
-     * Aurea's id of the deposit that paid for it: the deposit the transaction names by the bank ramp's deposit id or, for an on-ramp's on-chain delivery, which names none, the deposit of another transaction of the same rule execution. null when Aurea has none.
+     * 
      */
-    preparationId?: string | null;
+    preparationId?: string;
     /**
      * 
      */
-    sessionId?: string | null;
+    sessionId?: string;
     /**
      * 
      */
@@ -66,8 +66,8 @@ export function V1MpcPreparationsPost201ResponseFromJSONTyped(json: any, ignoreD
     return {
         
             ...json,
-        'preparationId': json['preparationId'] === undefined ? undefined : json['preparationId'] === null ? null : json['preparationId'],
-        'sessionId': json['sessionId'] === undefined ? undefined : json['sessionId'] === null ? null : json['sessionId'],
+        'preparationId': json['preparationId'] == null ? undefined : json['preparationId'],
+        'sessionId': json['sessionId'] == null ? undefined : json['sessionId'],
         'state': json['state'] == null ? undefined : json['state'],
         'expiresAt': json['expiresAt'] == null ? undefined : (parseDateTime(json['expiresAt'])),
     };

@@ -22,11 +22,11 @@ export interface V1MpcWalletsWalletIdConfirmFactorsTypeVerifyPostRequest {
     /**
      * 
      */
-    enrolmentId: string | null;
+    enrolmentId: string;
     /**
      * 
      */
-    code: string | null;
+    code: string;
 }
 
 /**

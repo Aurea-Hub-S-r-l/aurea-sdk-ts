@@ -35,9 +35,9 @@ import {
  */
 export interface V1OperationsIdGet200ResponseSimulationsInner {
     /**
-     * Aurea's id of the deposit that paid for it: the deposit the transaction names by the bank ramp's deposit id or, for an on-ramp's on-chain delivery, which names none, the deposit of another transaction of the same rule execution. null when Aurea has none.
+     * 
      */
-    id?: string | null;
+    id?: string;
     /**
      * The signing point it ran at (e.g. custodial_transfer)
      */
@@ -61,11 +61,11 @@ export interface V1OperationsIdGet200ResponseSimulationsInner {
     /**
      * The call decoded: its kind (native_transfer, erc20_transfer, erc20_approve, erc20_permit, swap, lending_supply, lending_withdraw, vault_deposit, forwarded_transfer, safe_transaction, unknown_contract_call…, or solana_transaction), its function, the asset, amount, recipient or spender it names
      */
-    decoded?: { [key: string]: any | null; } | null;
+    decoded?: { [key: string]: any; } | null;
     /**
      * What was asked (kind send, approve, swap, supply, withdraw, spend or none) and its asset, amount and counterparty
      */
-    intent?: { [key: string]: any | null; };
+    intent?: { [key: string]: any; };
     /**
      * simulated: it would run; reverted: it would fail; unavailable: it could not be simulated (never taken for a success); not_applicable: a message signature, no transaction
      */
@@ -151,7 +151,7 @@ export function V1OperationsIdGet200ResponseSimulationsInnerFromJSONTyped(json: 
     }
     return {
         
-        'id': json['id'] === undefined ? undefined : json['id'] === null ? null : json['id'],
+        'id': json['id'] == null ? undefined : json['id'],
         'point': json['point'] == null ? undefined : json['point'],
         'mode': json['mode'] == null ? undefined : json['mode'],
         'chain': json['chain'] === undefined ? undefined : json['chain'] === null ? null : json['chain'],

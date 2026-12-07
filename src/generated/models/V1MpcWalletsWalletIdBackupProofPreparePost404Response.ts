@@ -14,7 +14,7 @@
 
 import { mapValues } from '../runtime';
 /**
- * No such MPC wallet (MPC_WALLET_NOT_FOUND), or the route is off (BACKUP_PROOF_PREPARE_OFF)
+ * No such MPC wallet (MPC_WALLET_NOT_FOUND), or the route is off (BACKUP_PROOF_PREPARE_OFF), or `auxRefresh` for a wallet without an aux refresh (MPC_AUX_REFRESH_NOT_AVAILABLE)
  * @export
  * @interface V1MpcWalletsWalletIdBackupProofPreparePost404Response
  */
@@ -31,7 +31,7 @@ export interface V1MpcWalletsWalletIdBackupProofPreparePost404Response {
     /**
      * 
      */
-    message?: string | null;
+    message?: string;
     /**
      * An object (for example `{ code }`) or, for a validation error, an array
      */
@@ -58,7 +58,7 @@ export function V1MpcWalletsWalletIdBackupProofPreparePost404ResponseFromJSONTyp
             ...json,
         'statusCode': json['statusCode'] == null ? undefined : json['statusCode'],
         'error': json['error'] == null ? undefined : json['error'],
-        'message': json['message'] === undefined ? undefined : json['message'] === null ? null : json['message'],
+        'message': json['message'] == null ? undefined : json['message'],
         'details': json['details'] === undefined ? undefined : json['details'] === null ? null : json['details'],
     };
 }

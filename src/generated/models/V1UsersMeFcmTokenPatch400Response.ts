@@ -22,11 +22,11 @@ export interface V1UsersMeFcmTokenPatch400Response {
     /**
      * 
      */
-    error?: string | null;
+    error?: string;
     /**
      * 
      */
-    message: string | null;
+    message: string;
 }
 
 /**
@@ -47,7 +47,7 @@ export function V1UsersMeFcmTokenPatch400ResponseFromJSONTyped(json: any, ignore
     }
     return {
         
-        'error': json['error'] === undefined ? undefined : json['error'] === null ? null : json['error'],
+        'error': json['error'] == null ? undefined : json['error'],
         'message': json['message'],
     };
 }

@@ -28,13 +28,13 @@ import {
  */
 export interface V1UsersSearchGet200ResponseDataInner {
     /**
-     * Aurea's id of the deposit that paid for it: the deposit the transaction names by the bank ramp's deposit id or, for an on-ramp's on-chain delivery, which names none, the deposit of another transaction of the same rule execution. null when Aurea has none.
+     * 
      */
-    id?: string | null;
+    id?: string;
     /**
      * 
      */
-    username?: string | null;
+    username?: string;
     /**
      * 
      */
@@ -62,8 +62,8 @@ export function V1UsersSearchGet200ResponseDataInnerFromJSONTyped(json: any, ign
     }
     return {
         
-        'id': json['id'] === undefined ? undefined : json['id'] === null ? null : json['id'],
-        'username': json['username'] === undefined ? undefined : json['username'] === null ? null : json['username'],
+        'id': json['id'] == null ? undefined : json['id'],
+        'username': json['username'] == null ? undefined : json['username'],
         'qrCode': json['qrCode'] === undefined ? undefined : json['qrCode'] === null ? null : json['qrCode'],
         'wallets': json['wallets'] == null ? undefined : ((json['wallets'] as Array<any>).map(V1UsersSearchGet200ResponseDataInnerWalletsInnerFromJSON)),
     };

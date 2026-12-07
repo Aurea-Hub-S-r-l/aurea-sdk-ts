@@ -22,7 +22,7 @@ export interface V1AdminTenantsIdApiSecretGet200Response {
     /**
      * 
      */
-    apiSecret?: string | null;
+    apiSecret?: string;
 }
 
 /**
@@ -42,7 +42,7 @@ export function V1AdminTenantsIdApiSecretGet200ResponseFromJSONTyped(json: any, 
     }
     return {
         
-        'apiSecret': json['apiSecret'] === undefined ? undefined : json['apiSecret'] === null ? null : json['apiSecret'],
+        'apiSecret': json['apiSecret'] == null ? undefined : json['apiSecret'],
     };
 }
 

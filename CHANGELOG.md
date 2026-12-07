@@ -1,5 +1,62 @@
 # Changelog
 
+## 0.6.0 — unreleased — Earn: the savings vault
+
+Generated from the production OpenAPI document of 7 December 2026 alone (sha256 `2e1b3aa5…43aa`, `spec/source.sha256`),
+now that the savings vault is live. 648 routes, the operations docs.aureahub.com documents (0.5.0's list plus the six Earn routes below). Nothing is removed.
+
+### Added
+- `aurea.earn` is now `EarnClient`: the generated `EarnApi` (every method kept) plus typed calls —
+  `earnQuote()`, `earnDeposit()`, `earnWithdraw()`, `earnBroadcast()`, `earnOperation()`, and for the new routes
+  `earnOperationContinue()` (`POST /v1/earn/operations/{operationId}/continue`, `choice` for a partial conversion),
+  `earnRedemptionCancel()` (`POST /v1/earn/redemptions/{redemptionId}/cancel`), `earnPositionHistory()`
+  (`GET /v1/earn/positions/{productId}/history`), `earnEligibilityGet()` / `earnEligibilityPut()`
+  (`GET`/`PUT /v1/earn/users/{userId}/eligibility`) and `earnSandboxSimulate()`
+  (`POST /v1/sandbox/earn/operations/{operationId}/simulate`, test networks only).
+- `earn.depositAndWait(body, signer, options)`: deposits, signs every round through the caller's signer
+  (`signDigest()` over `digestToSign`, or `signTypedData()` for a typed-data step), sends each round to `/broadcast`
+  with its own Idempotency-Key (`<key>-r<round>`), then reads the operation until it is `completed` or
+  `action_required`. `earn.signAndWait(operation, signer, options)` does the same for an operation a withdrawal, a
+  cancel or `earnOperationContinue()` answered. It refuses a step whose `digestToSign` differs from `txHashToSign`.
+- `toEarnSignature()` (a 65-byte hex signature, or `{ r, s, v | yParity }` with v 0, 1, 27 or 28, as the y parity
+  `/broadcast` takes) and `signEarnRound()`; errors `EarnOperationFailedError` and `EarnOperationTimeoutError`.
+- Types: `EarnOperation` (legs, `actionRequired`, `homeCurrency`, `networkCost`, `fees`, `fx`, the redemption's
+  `redemptionId`), `EarnQuote` (`legs`, `networkCost`, `networkCostMax`, `invested`, `receive`, `speeds`), `EarnMoney`,
+  `EarnSigningStep` (`signKind`, `digestToSign`, `typedData`, `signIntent`, `round`, `legSeq`, `display`),
+  `EarnEligibility`, `EarnPositionHistory`, `EarnSandboxSimulation`, `EarnSigner` and the rest.
+
+- The generated `EarnApi` methods of the new routes: `v1EarnOperationsOperationIdContinuePost`,
+  `v1EarnRedemptionsRedemptionIdCancelPost`, `v1EarnPositionsProductIdHistoryGet`, `v1EarnUsersUserIdEligibilityGet`,
+  `v1EarnUsersUserIdEligibilityPut`, `v1SandboxEarnOperationsOperationIdSimulatePost`, and the savings vault's fields on
+  the existing Earn models (products, quote, deposits, withdrawals, broadcast, operations, positions).
+- From today's production document, on routes the SDK already had: `networkCosts` on a Solana order's quote and order;
+  the typed 400 answer of `v1MpcWalletsWalletIdSignStartPost`.
+
+- Earn minimums (savings vault): `limits.minDepositEur`, `limits.minWithdrawEur` and `limits.minimumsBasis`
+  (`wallet` | `no_native`) on `GET /v1/earn/products`, and `minDepositAmount` / `minWithdrawAmount` on each
+  `sourceAssets` entry (generated models, typed as `EarnProductMinimums` / `EarnSourceAssetMinimums`). Null: not known
+  now; read again after 5 minutes.
+- `earnBelowMinimumOf(error)`: the details of a 400 `EARN_AMOUNT_OUT_OF_LIMITS` with `reason: "below_network_minimum"`
+  (`side`, `limit` `network_cost` | `withdrawal_minimum`, `minimum` in the asset named, `minimumEur`) answered by a
+  quote, a deposit or a withdrawal below the wallet's minimum, or null for any other error (type `EarnBelowMinimum`).
+  Exactly `minimum` goes through.
+
+### Changed
+- Generated model names follow today's production document, which names its Solana schemas: the inline
+  `V1TradingSolana…` and `V1MpcSolana…` models are now `SolanaOrder…` and `SolanaMpc…` (for example
+  `V1TradingSolanaOrdersQuotePost200Response` → `SolanaOrder`); a few other inline answer models were renamed the same
+  way (login, passkeys, MFA, users, tenant secret and credential rotation, email change). The names 0.5.0 pinned
+  (`--inline-schema-name-mappings` in scripts/generate.sh) are kept. The calls, their paths and the JSON are unchanged; only
+  code that imports a generated model by its old name needs the new one.
+- `v1RampBankCustomerAccountsWalletTransfersPost()` takes its body as
+  `v1RampBankCustomerAccountsWalletTransfersPostRequest` (it has its own model now, with `asset`, `network` and
+  `payout`), no longer `v1RampBankCustomerAccountsWalletTransfersQuotePostRequest`.
+- An Earn step's `signIntent` is now `eip1559` or `eip712` (`V1EarnDepositsPost201ResponseSigningStepsInnerSignIntent`
+  is the union); the tokenized-assets steps that shared that model now name the `eip1559` one
+  `V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentAnyOf`. Code that only reads the field is unchanged.
+- `PUT /v1/earn/*` and `POST /v1/sandbox/earn/operations/{operationId}/simulate` are signed like the other Earn
+  routes (the user's access token and the tenant's signature, or the server token in `X-Aurea-Server-Token`).
+
 ## 0.5.1 — 8 December 2026 — forgot-password's audience
 
 The forgot-password call's schema as the production API declares it (live since 7 December 2026), written as the

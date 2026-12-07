@@ -23,6 +23,10 @@ export interface V1MpcWalletsWalletIdBackupProofPreparePostRequest {
      * The relay version wanted (as at sign/start): 2 for any tenant, 1 only where the tenant may still use it
      */
     wireVersion?: V1MpcWalletsWalletIdBackupProofPreparePostRequestWireVersionEnum;
+    /**
+     * The proof that confirms the wallet's new backup after its aux refresh (GET …/aux-refresh `refreshed`, the re-sealed backup sent with PUT …/aux-refresh/backup). The proof then signs with the refreshed aux, and its completion keeps the new backup and answers `auxRefresh: "backup_confirmed"`. Where the aux refresh is off or not ready: 404 MPC_AUX_REFRESH_NOT_AVAILABLE / 409 MPC_AUX_REFRESH_NOT_READY.
+     */
+    auxRefresh?: boolean;
 }
 
 
@@ -54,6 +58,7 @@ export function V1MpcWalletsWalletIdBackupProofPreparePostRequestFromJSONTyped(j
     return {
         
         'wireVersion': json['wireVersion'] == null ? undefined : json['wireVersion'],
+        'auxRefresh': json['auxRefresh'] == null ? undefined : json['auxRefresh'],
     };
 }
 
@@ -69,6 +74,7 @@ export function V1MpcWalletsWalletIdBackupProofPreparePostRequestToJSONTyped(val
     return {
         
         'wireVersion': value['wireVersion'],
+        'auxRefresh': value['auxRefresh'],
     };
 }
 

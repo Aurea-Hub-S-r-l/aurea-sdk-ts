@@ -22,7 +22,7 @@ export interface V1MpcWalletsWalletIdApprovalKeyRebindEmailCodePostRequest {
     /**
      * 
      */
-    approvalKeyFingerprint: string | null;
+    approvalKeyFingerprint: string;
 }
 
 /**

@@ -26,7 +26,7 @@ export interface V1WalletsMigrationChallengeGet200Response {
     /**
      * 
      */
-    expiresAt?: string | null;
+    expiresAt?: string;
 }
 
 /**
@@ -47,7 +47,7 @@ export function V1WalletsMigrationChallengeGet200ResponseFromJSONTyped(json: any
     return {
         
         'challenge': json['challenge'] == null ? undefined : json['challenge'],
-        'expiresAt': json['expiresAt'] === undefined ? undefined : json['expiresAt'] === null ? null : json['expiresAt'],
+        'expiresAt': json['expiresAt'] == null ? undefined : json['expiresAt'],
     };
 }
 

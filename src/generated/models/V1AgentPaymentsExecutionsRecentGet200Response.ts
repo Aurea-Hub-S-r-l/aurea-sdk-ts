@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { V1AgentPaymentsExecutionsIdApprovePost200Response } from './V1AgentPaymentsExecutionsIdApprovePost200Response';
+import type { V1AgentPaymentsAgentRequestsIdApprovePost200Response } from './V1AgentPaymentsAgentRequestsIdApprovePost200Response';
 import {
-    V1AgentPaymentsExecutionsIdApprovePost200ResponseFromJSON,
-    V1AgentPaymentsExecutionsIdApprovePost200ResponseFromJSONTyped,
-    V1AgentPaymentsExecutionsIdApprovePost200ResponseToJSON,
-    V1AgentPaymentsExecutionsIdApprovePost200ResponseToJSONTyped,
-} from './V1AgentPaymentsExecutionsIdApprovePost200Response';
+    V1AgentPaymentsAgentRequestsIdApprovePost200ResponseFromJSON,
+    V1AgentPaymentsAgentRequestsIdApprovePost200ResponseFromJSONTyped,
+    V1AgentPaymentsAgentRequestsIdApprovePost200ResponseToJSON,
+    V1AgentPaymentsAgentRequestsIdApprovePost200ResponseToJSONTyped,
+} from './V1AgentPaymentsAgentRequestsIdApprovePost200Response';
 
 /**
  * The executions, newest first
@@ -31,7 +31,7 @@ export interface V1AgentPaymentsExecutionsRecentGet200Response {
     /**
      * 
      */
-    data?: Array<V1AgentPaymentsExecutionsIdApprovePost200Response>;
+    data?: Array<V1AgentPaymentsAgentRequestsIdApprovePost200Response>;
 }
 
 /**
@@ -52,7 +52,7 @@ export function V1AgentPaymentsExecutionsRecentGet200ResponseFromJSONTyped(json:
     return {
         
             ...json,
-        'data': json['data'] == null ? undefined : ((json['data'] as Array<any>).map(V1AgentPaymentsExecutionsIdApprovePost200ResponseFromJSON)),
+        'data': json['data'] == null ? undefined : ((json['data'] as Array<any>).map(V1AgentPaymentsAgentRequestsIdApprovePost200ResponseFromJSON)),
     };
 }
 
@@ -68,7 +68,7 @@ export function V1AgentPaymentsExecutionsRecentGet200ResponseToJSONTyped(value?:
     return {
         
             ...value,
-        'data': value['data'] == null ? undefined : ((value['data'] as Array<any>).map(V1AgentPaymentsExecutionsIdApprovePost200ResponseToJSON)),
+        'data': value['data'] == null ? undefined : ((value['data'] as Array<any>).map(V1AgentPaymentsAgentRequestsIdApprovePost200ResponseToJSON)),
     };
 }
 

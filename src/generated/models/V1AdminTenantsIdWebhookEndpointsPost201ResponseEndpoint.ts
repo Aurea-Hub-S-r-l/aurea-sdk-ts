@@ -177,6 +177,7 @@ export const V1AdminTenantsIdWebhookEndpointsPost201ResponseEndpointEventTypesEn
     MpcConfirmationConfirmed: 'mpc.confirmation.confirmed',
     IdentityVerificationUpdated: 'identity.verification.updated',
     IdentityHandoffUpdated: 'identity.handoff.updated',
+    EarnOperationActionRequired: 'earn.operation.action_required',
 } as const;
 export type V1AdminTenantsIdWebhookEndpointsPost201ResponseEndpointEventTypesEnum = typeof V1AdminTenantsIdWebhookEndpointsPost201ResponseEndpointEventTypesEnum[keyof typeof V1AdminTenantsIdWebhookEndpointsPost201ResponseEndpointEventTypesEnum];
 

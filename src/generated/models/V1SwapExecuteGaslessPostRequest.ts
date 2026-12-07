@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { V1SwapExecuteGaslessPostRequestAnyOf1TransactionData } from './V1SwapExecuteGaslessPostRequestAnyOf1TransactionData';
+import {
+    V1SwapExecuteGaslessPostRequestAnyOf1TransactionDataFromJSON,
+    V1SwapExecuteGaslessPostRequestAnyOf1TransactionDataFromJSONTyped,
+    V1SwapExecuteGaslessPostRequestAnyOf1TransactionDataToJSON,
+    V1SwapExecuteGaslessPostRequestAnyOf1TransactionDataToJSONTyped,
+} from './V1SwapExecuteGaslessPostRequestAnyOf1TransactionData';
 import type { V1SwapExecuteGaslessPostRequestAnyOfMetaTxSignature } from './V1SwapExecuteGaslessPostRequestAnyOfMetaTxSignature';
 import {
     V1SwapExecuteGaslessPostRequestAnyOfMetaTxSignatureFromJSON,
@@ -34,13 +41,6 @@ import {
     V1SwapExecuteGaslessPostRequestAnyOf1ToJSON,
     V1SwapExecuteGaslessPostRequestAnyOf1ToJSONTyped,
 } from './V1SwapExecuteGaslessPostRequestAnyOf1';
-import type { V1SwapExecuteGaslessPostRequestAnyOfTransactionData } from './V1SwapExecuteGaslessPostRequestAnyOfTransactionData';
-import {
-    V1SwapExecuteGaslessPostRequestAnyOfTransactionDataFromJSON,
-    V1SwapExecuteGaslessPostRequestAnyOfTransactionDataFromJSONTyped,
-    V1SwapExecuteGaslessPostRequestAnyOfTransactionDataToJSON,
-    V1SwapExecuteGaslessPostRequestAnyOfTransactionDataToJSONTyped,
-} from './V1SwapExecuteGaslessPostRequestAnyOfTransactionData';
 import type { V1SwapExecuteGaslessPostRequestAnyOf1PermitSignature } from './V1SwapExecuteGaslessPostRequestAnyOf1PermitSignature';
 import {
     V1SwapExecuteGaslessPostRequestAnyOf1PermitSignatureFromJSON,
@@ -74,7 +74,7 @@ export interface V1SwapExecuteGaslessPostRequest {
     /**
      * 
      */
-    transactionData: V1SwapExecuteGaslessPostRequestAnyOfTransactionData;
+    transactionData: V1SwapExecuteGaslessPostRequestAnyOf1TransactionData;
     /**
      * 
      */
@@ -158,7 +158,7 @@ export function V1SwapExecuteGaslessPostRequestFromJSONTyped(json: any, ignoreDi
         'quoteId': json['quoteId'],
         'amount': json['amount'],
         'tokenAddress': json['tokenAddress'],
-        'transactionData': V1SwapExecuteGaslessPostRequestAnyOfTransactionDataFromJSON(json['transactionData']),
+        'transactionData': V1SwapExecuteGaslessPostRequestAnyOf1TransactionDataFromJSON(json['transactionData']),
         'isTestnet': json['isTestnet'] == null ? undefined : json['isTestnet'],
         'fromTokenSymbol': json['fromTokenSymbol'] == null ? undefined : json['fromTokenSymbol'],
         'fromTokenDecimals': json['fromTokenDecimals'] == null ? undefined : json['fromTokenDecimals'],
@@ -187,7 +187,7 @@ export function V1SwapExecuteGaslessPostRequestToJSONTyped(value?: V1SwapExecute
         'quoteId': value['quoteId'],
         'amount': value['amount'],
         'tokenAddress': value['tokenAddress'],
-        'transactionData': V1SwapExecuteGaslessPostRequestAnyOfTransactionDataToJSON(value['transactionData']),
+        'transactionData': V1SwapExecuteGaslessPostRequestAnyOf1TransactionDataToJSON(value['transactionData']),
         'isTestnet': value['isTestnet'],
         'fromTokenSymbol': value['fromTokenSymbol'],
         'fromTokenDecimals': value['fromTokenDecimals'],

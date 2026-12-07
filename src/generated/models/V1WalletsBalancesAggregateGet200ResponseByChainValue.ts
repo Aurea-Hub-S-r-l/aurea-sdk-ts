@@ -30,7 +30,7 @@ export interface V1WalletsBalancesAggregateGet200ResponseByChainValue {
     /**
      * 
      */
-    walletAddress: string | null;
+    walletAddress: string;
     /**
      * 
      */

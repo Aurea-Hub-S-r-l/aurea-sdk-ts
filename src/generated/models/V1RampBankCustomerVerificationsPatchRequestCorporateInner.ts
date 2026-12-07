@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { V1RampBankCustomerVerificationsPatchRequestPersonalInnerDocumentsInner } from './V1RampBankCustomerVerificationsPatchRequestPersonalInnerDocumentsInner';
+import type { V1RampBankCustomerVerificationsPatchRequestCorporateInnerDocumentsInner } from './V1RampBankCustomerVerificationsPatchRequestCorporateInnerDocumentsInner';
 import {
-    V1RampBankCustomerVerificationsPatchRequestPersonalInnerDocumentsInnerFromJSON,
-    V1RampBankCustomerVerificationsPatchRequestPersonalInnerDocumentsInnerFromJSONTyped,
-    V1RampBankCustomerVerificationsPatchRequestPersonalInnerDocumentsInnerToJSON,
-    V1RampBankCustomerVerificationsPatchRequestPersonalInnerDocumentsInnerToJSONTyped,
-} from './V1RampBankCustomerVerificationsPatchRequestPersonalInnerDocumentsInner';
+    V1RampBankCustomerVerificationsPatchRequestCorporateInnerDocumentsInnerFromJSON,
+    V1RampBankCustomerVerificationsPatchRequestCorporateInnerDocumentsInnerFromJSONTyped,
+    V1RampBankCustomerVerificationsPatchRequestCorporateInnerDocumentsInnerToJSON,
+    V1RampBankCustomerVerificationsPatchRequestCorporateInnerDocumentsInnerToJSONTyped,
+} from './V1RampBankCustomerVerificationsPatchRequestCorporateInnerDocumentsInner';
 
 /**
  * 
@@ -38,7 +38,7 @@ export interface V1RampBankCustomerVerificationsPatchRequestCorporateInner {
     /**
      * 
      */
-    documents?: Array<V1RampBankCustomerVerificationsPatchRequestPersonalInnerDocumentsInner>;
+    documents?: Array<V1RampBankCustomerVerificationsPatchRequestCorporateInnerDocumentsInner>;
 }
 
 
@@ -79,7 +79,7 @@ export function V1RampBankCustomerVerificationsPatchRequestCorporateInnerFromJSO
         
         'kind': json['kind'],
         'personId': json['personId'] == null ? undefined : json['personId'],
-        'documents': json['documents'] == null ? undefined : ((json['documents'] as Array<any>).map(V1RampBankCustomerVerificationsPatchRequestPersonalInnerDocumentsInnerFromJSON)),
+        'documents': json['documents'] == null ? undefined : ((json['documents'] as Array<any>).map(V1RampBankCustomerVerificationsPatchRequestCorporateInnerDocumentsInnerFromJSON)),
     };
 }
 
@@ -96,7 +96,7 @@ export function V1RampBankCustomerVerificationsPatchRequestCorporateInnerToJSONT
         
         'kind': value['kind'],
         'personId': value['personId'],
-        'documents': value['documents'] == null ? undefined : ((value['documents'] as Array<any>).map(V1RampBankCustomerVerificationsPatchRequestPersonalInnerDocumentsInnerToJSON)),
+        'documents': value['documents'] == null ? undefined : ((value['documents'] as Array<any>).map(V1RampBankCustomerVerificationsPatchRequestCorporateInnerDocumentsInnerToJSON)),
     };
 }
 

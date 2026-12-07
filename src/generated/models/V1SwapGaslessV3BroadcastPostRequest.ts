@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { V1SwapGaslessV3BroadcastPostRequestPermitSignature } from './V1SwapGaslessV3BroadcastPostRequestPermitSignature';
+import {
+    V1SwapGaslessV3BroadcastPostRequestPermitSignatureFromJSON,
+    V1SwapGaslessV3BroadcastPostRequestPermitSignatureFromJSONTyped,
+    V1SwapGaslessV3BroadcastPostRequestPermitSignatureToJSON,
+    V1SwapGaslessV3BroadcastPostRequestPermitSignatureToJSONTyped,
+} from './V1SwapGaslessV3BroadcastPostRequestPermitSignature';
 import type { V1SwapGaslessV3BroadcastPostRequestOrderSignature } from './V1SwapGaslessV3BroadcastPostRequestOrderSignature';
 import {
     V1SwapGaslessV3BroadcastPostRequestOrderSignatureFromJSON,
@@ -38,7 +45,7 @@ export interface V1SwapGaslessV3BroadcastPostRequest {
     /**
      * 
      */
-    permitSignature: V1SwapGaslessV3BroadcastPostRequestOrderSignature;
+    permitSignature: V1SwapGaslessV3BroadcastPostRequestPermitSignature;
 }
 
 /**
@@ -63,7 +70,7 @@ export function V1SwapGaslessV3BroadcastPostRequestFromJSONTyped(json: any, igno
         
         'preparedOrderId': json['preparedOrderId'],
         'orderSignature': V1SwapGaslessV3BroadcastPostRequestOrderSignatureFromJSON(json['orderSignature']),
-        'permitSignature': V1SwapGaslessV3BroadcastPostRequestOrderSignatureFromJSON(json['permitSignature']),
+        'permitSignature': V1SwapGaslessV3BroadcastPostRequestPermitSignatureFromJSON(json['permitSignature']),
     };
 }
 
@@ -80,7 +87,7 @@ export function V1SwapGaslessV3BroadcastPostRequestToJSONTyped(value?: V1SwapGas
         
         'preparedOrderId': value['preparedOrderId'],
         'orderSignature': V1SwapGaslessV3BroadcastPostRequestOrderSignatureToJSON(value['orderSignature']),
-        'permitSignature': V1SwapGaslessV3BroadcastPostRequestOrderSignatureToJSON(value['permitSignature']),
+        'permitSignature': V1SwapGaslessV3BroadcastPostRequestPermitSignatureToJSON(value['permitSignature']),
     };
 }
 

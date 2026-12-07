@@ -42,9 +42,9 @@ import {
  */
 export interface V1QuorumRequestsIdGet200Response {
     /**
-     * Aurea's id of the deposit that paid for it: the deposit the transaction names by the bank ramp's deposit id or, for an on-ramp's on-chain delivery, which names none, the deposit of another transaction of the same rule execution. null when Aurea has none.
+     * 
      */
-    id?: string | null;
+    id?: string;
     /**
      * The action key, e.g. users.role.change
      */
@@ -68,11 +68,11 @@ export interface V1QuorumRequestsIdGet200Response {
     /**
      * What the action changes, by name (never a secret)
      */
-    details?: { [key: string]: any | null; };
+    details?: { [key: string]: any; };
     /**
-     * Aurea's id of the deposit that paid for it: the deposit the transaction names by the bank ramp's deposit id or, for an on-ramp's on-chain delivery, which names none, the deposit of another transaction of the same rule execution. null when Aurea has none.
+     * 
      */
-    requestedBy?: string | null;
+    requestedBy?: string;
     /**
      * 
      */
@@ -90,13 +90,13 @@ export interface V1QuorumRequestsIdGet200Response {
      */
     awaitingAurea?: boolean;
     /**
-     * The EVM chain id; null on Solana.
+     * 
      */
-    requiredApprovals?: number | null;
+    requiredApprovals?: number;
     /**
-     * The EVM chain id; null on Solana.
+     * 
      */
-    approvals?: number | null;
+    approvals?: number;
     /**
      * 
      */
@@ -178,20 +178,20 @@ export function V1QuorumRequestsIdGet200ResponseFromJSONTyped(json: any, ignoreD
     }
     return {
         
-        'id': json['id'] === undefined ? undefined : json['id'] === null ? null : json['id'],
+        'id': json['id'] == null ? undefined : json['id'],
         'action': json['action'] == null ? undefined : json['action'],
         'group': json['group'] === undefined ? undefined : json['group'] === null ? null : json['group'],
         'state': json['state'] == null ? undefined : json['state'],
         'mode': json['mode'] == null ? undefined : json['mode'],
         'target': json['target'] == null ? undefined : V1QuorumRequestsGet200ResponseRequestsInnerTargetFromJSON(json['target']),
         'details': json['details'] == null ? undefined : json['details'],
-        'requestedBy': json['requestedBy'] === undefined ? undefined : json['requestedBy'] === null ? null : json['requestedBy'],
+        'requestedBy': json['requestedBy'] == null ? undefined : json['requestedBy'],
         'requestedAt': json['requestedAt'] == null ? undefined : (parseDateTime(json['requestedAt'])),
         'route': json['route'] == null ? undefined : json['route'],
         'requestId': json['requestId'] === undefined ? undefined : json['requestId'] === null ? null : json['requestId'],
         'awaitingAurea': json['awaitingAurea'] == null ? undefined : json['awaitingAurea'],
-        'requiredApprovals': json['requiredApprovals'] === undefined ? undefined : json['requiredApprovals'] === null ? null : json['requiredApprovals'],
-        'approvals': json['approvals'] === undefined ? undefined : json['approvals'] === null ? null : json['approvals'],
+        'requiredApprovals': json['requiredApprovals'] == null ? undefined : json['requiredApprovals'],
+        'approvals': json['approvals'] == null ? undefined : json['approvals'],
         'expiresAt': json['expiresAt'] === undefined ? undefined : json['expiresAt'] === null ? null : (parseDateTime(json['expiresAt'])),
         'decidedAt': json['decidedAt'] === undefined ? undefined : json['decidedAt'] === null ? null : (parseDateTime(json['decidedAt'])),
         'executedAt': json['executedAt'] === undefined ? undefined : json['executedAt'] === null ? null : (parseDateTime(json['executedAt'])),

@@ -49,7 +49,7 @@ export interface V1SwapGaslessV3PreparePost200Response {
     /**
      * 
      */
-    order: { [key: string]: any | null; };
+    order: { [key: string]: any; };
     /**
      * 
      */

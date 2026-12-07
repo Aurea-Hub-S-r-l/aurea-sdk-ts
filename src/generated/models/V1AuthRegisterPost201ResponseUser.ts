@@ -22,11 +22,11 @@ export interface V1AuthRegisterPost201ResponseUser {
     /**
      * 
      */
-    id?: string | null;
+    id?: string;
     /**
      * 
      */
-    username?: string | null;
+    username?: string;
     /**
      * 
      */
@@ -84,8 +84,8 @@ export function V1AuthRegisterPost201ResponseUserFromJSONTyped(json: any, ignore
     }
     return {
         
-        'id': json['id'] === undefined ? undefined : json['id'] === null ? null : json['id'],
-        'username': json['username'] === undefined ? undefined : json['username'] === null ? null : json['username'],
+        'id': json['id'] == null ? undefined : json['id'],
+        'username': json['username'] == null ? undefined : json['username'],
         'email': json['email'] === undefined ? undefined : json['email'] === null ? null : json['email'],
         'qrCode': json['qrCode'] === undefined ? undefined : json['qrCode'] === null ? null : json['qrCode'],
         'role': json['role'] == null ? undefined : json['role'],

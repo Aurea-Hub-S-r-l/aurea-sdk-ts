@@ -30,11 +30,11 @@ export interface V1AuthLoginPost404Response {
     /**
      * 
      */
-    error?: string | null;
+    error?: string;
     /**
      * 
      */
-    message?: string | null;
+    message?: string;
     /**
      * 
      */
@@ -58,8 +58,8 @@ export function V1AuthLoginPost404ResponseFromJSONTyped(json: any, ignoreDiscrim
     }
     return {
         
-        'error': json['error'] === undefined ? undefined : json['error'] === null ? null : json['error'],
-        'message': json['message'] === undefined ? undefined : json['message'] === null ? null : json['message'],
+        'error': json['error'] == null ? undefined : json['error'],
+        'message': json['message'] == null ? undefined : json['message'],
         'details': json['details'] == null ? undefined : V1AuthLoginPost404ResponseDetailsFromJSON(json['details']),
     };
 }

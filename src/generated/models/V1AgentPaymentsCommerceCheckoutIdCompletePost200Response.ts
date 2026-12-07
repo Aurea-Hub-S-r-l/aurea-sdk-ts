@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { V1AgentPaymentsExecutionsIdApprovePost200Response } from './V1AgentPaymentsExecutionsIdApprovePost200Response';
+import type { V1AgentPaymentsAgentRequestsIdApprovePost200Response } from './V1AgentPaymentsAgentRequestsIdApprovePost200Response';
 import {
-    V1AgentPaymentsExecutionsIdApprovePost200ResponseFromJSON,
-    V1AgentPaymentsExecutionsIdApprovePost200ResponseFromJSONTyped,
-    V1AgentPaymentsExecutionsIdApprovePost200ResponseToJSON,
-    V1AgentPaymentsExecutionsIdApprovePost200ResponseToJSONTyped,
-} from './V1AgentPaymentsExecutionsIdApprovePost200Response';
+    V1AgentPaymentsAgentRequestsIdApprovePost200ResponseFromJSON,
+    V1AgentPaymentsAgentRequestsIdApprovePost200ResponseFromJSONTyped,
+    V1AgentPaymentsAgentRequestsIdApprovePost200ResponseToJSON,
+    V1AgentPaymentsAgentRequestsIdApprovePost200ResponseToJSONTyped,
+} from './V1AgentPaymentsAgentRequestsIdApprovePost200Response';
 import type { V1AgentPaymentsCommerceCheckoutIdCompletePost200ResponseLegsInner } from './V1AgentPaymentsCommerceCheckoutIdCompletePost200ResponseLegsInner';
 import {
     V1AgentPaymentsCommerceCheckoutIdCompletePost200ResponseLegsInnerFromJSON,
@@ -42,7 +42,7 @@ export interface V1AgentPaymentsCommerceCheckoutIdCompletePost200Response {
     /**
      * 
      */
-    execution?: V1AgentPaymentsExecutionsIdApprovePost200Response;
+    execution?: V1AgentPaymentsAgentRequestsIdApprovePost200Response;
     /**
      * 
      */
@@ -68,7 +68,7 @@ export function V1AgentPaymentsCommerceCheckoutIdCompletePost200ResponseFromJSON
         
             ...json,
         'checkoutId': json['checkoutId'] === undefined ? undefined : json['checkoutId'] === null ? null : json['checkoutId'],
-        'execution': json['execution'] == null ? undefined : V1AgentPaymentsExecutionsIdApprovePost200ResponseFromJSON(json['execution']),
+        'execution': json['execution'] == null ? undefined : V1AgentPaymentsAgentRequestsIdApprovePost200ResponseFromJSON(json['execution']),
         'legs': json['legs'] == null ? undefined : ((json['legs'] as Array<any>).map(V1AgentPaymentsCommerceCheckoutIdCompletePost200ResponseLegsInnerFromJSON)),
     };
 }
@@ -86,7 +86,7 @@ export function V1AgentPaymentsCommerceCheckoutIdCompletePost200ResponseToJSONTy
         
             ...value,
         'checkoutId': value['checkoutId'],
-        'execution': V1AgentPaymentsExecutionsIdApprovePost200ResponseToJSON(value['execution']),
+        'execution': V1AgentPaymentsAgentRequestsIdApprovePost200ResponseToJSON(value['execution']),
         'legs': value['legs'] == null ? undefined : ((value['legs'] as Array<any>).map(V1AgentPaymentsCommerceCheckoutIdCompletePost200ResponseLegsInnerToJSON)),
     };
 }

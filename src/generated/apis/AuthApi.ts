@@ -144,11 +144,6 @@ import {
     V1AuthLoginPost200ResponseToJSON,
 } from '../models/V1AuthLoginPost200Response';
 import {
-    type V1AuthLoginPost400Response,
-    V1AuthLoginPost400ResponseFromJSON,
-    V1AuthLoginPost400ResponseToJSON,
-} from '../models/V1AuthLoginPost400Response';
-import {
     type V1AuthLoginPost401Response,
     V1AuthLoginPost401ResponseFromJSON,
     V1AuthLoginPost401ResponseToJSON,
@@ -199,6 +194,11 @@ import {
     V1AuthMfaTotpConfirmPost200ResponseToJSON,
 } from '../models/V1AuthMfaTotpConfirmPost200Response';
 import {
+    type V1AuthMfaTotpConfirmPost400Response,
+    V1AuthMfaTotpConfirmPost400ResponseFromJSON,
+    V1AuthMfaTotpConfirmPost400ResponseToJSON,
+} from '../models/V1AuthMfaTotpConfirmPost400Response';
+import {
     type V1AuthMfaTotpConfirmPost409Response,
     V1AuthMfaTotpConfirmPost409ResponseFromJSON,
     V1AuthMfaTotpConfirmPost409ResponseToJSON,
@@ -239,11 +239,6 @@ import {
     V1AuthMfaTotpPost409ResponseToJSON,
 } from '../models/V1AuthMfaTotpPost409Response';
 import {
-    type V1AuthMfaVerifyPost200Response,
-    V1AuthMfaVerifyPost200ResponseFromJSON,
-    V1AuthMfaVerifyPost200ResponseToJSON,
-} from '../models/V1AuthMfaVerifyPost200Response';
-import {
     type V1AuthMfaVerifyPost401Response,
     V1AuthMfaVerifyPost401ResponseFromJSON,
     V1AuthMfaVerifyPost401ResponseToJSON,
@@ -259,6 +254,11 @@ import {
     V1AuthPasskeysGet200ResponseToJSON,
 } from '../models/V1AuthPasskeysGet200Response';
 import {
+    type V1AuthPasskeysGet200ResponseDataInner,
+    V1AuthPasskeysGet200ResponseDataInnerFromJSON,
+    V1AuthPasskeysGet200ResponseDataInnerToJSON,
+} from '../models/V1AuthPasskeysGet200ResponseDataInner';
+import {
     type V1AuthPasskeysGet401Response,
     V1AuthPasskeysGet401ResponseFromJSON,
     V1AuthPasskeysGet401ResponseToJSON,
@@ -268,11 +268,6 @@ import {
     V1AuthPasskeysPasskeyIdRevokePostRequestFromJSON,
     V1AuthPasskeysPasskeyIdRevokePostRequestToJSON,
 } from '../models/V1AuthPasskeysPasskeyIdRevokePostRequest';
-import {
-    type V1AuthPasskeysPost201Response,
-    V1AuthPasskeysPost201ResponseFromJSON,
-    V1AuthPasskeysPost201ResponseToJSON,
-} from '../models/V1AuthPasskeysPost201Response';
 import {
     type V1AuthPasskeysPostRequest,
     V1AuthPasskeysPostRequestFromJSON,
@@ -398,6 +393,11 @@ import {
     V1AuthStepUpPostRequestFromJSON,
     V1AuthStepUpPostRequestToJSON,
 } from '../models/V1AuthStepUpPostRequest';
+import {
+    type V1TransactionsSimulatePost400Response,
+    V1TransactionsSimulatePost400ResponseFromJSON,
+    V1TransactionsSimulatePost400ResponseToJSON,
+} from '../models/V1TransactionsSimulatePost400Response';
 
 export interface V1AdminTenantsIdPasskeyAddressGetRequest {
     /**
@@ -480,7 +480,7 @@ export interface V1AuthPasskeysPasskeyIdRevokePostOperationRequest {
     /**
      * 
      */
-    passkeyId: string | null;
+    passkeyId: string;
     /**
      * 
      */
@@ -526,7 +526,7 @@ export interface V1AuthResetPasswordValidateGetRequest {
     /**
      * 
      */
-    token: string | null;
+    token: string;
 }
 
 export interface V1AuthSessionsSessionIdDeleteRequest {
@@ -1199,18 +1199,18 @@ export class AuthApi extends runtime.BaseAPI {
      * When POST /v1/auth/login answers 401 with `details.code` MFA_REQUIRED, the sign-in goes on here within 5 minutes: the `mfaToken` it gave and a current code of the authenticator app, or one of the recovery codes. The answer is the login\'s. A wrong code counts as a failed sign-in (429 with Retry-After after too many). Signed as the login is.
      * Sign in: the second step
      */
-    async v1AuthMfaVerifyPostRaw(requestParameters: V1AuthMfaVerifyPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AuthMfaVerifyPost200Response>> {
+    async v1AuthMfaVerifyPostRaw(requestParameters: V1AuthMfaVerifyPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AuthLoginPost200Response>> {
         const requestOptions = await this.v1AuthMfaVerifyPostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1AuthMfaVerifyPost200ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1AuthLoginPost200ResponseFromJSON(jsonValue));
     }
 
     /**
      * When POST /v1/auth/login answers 401 with `details.code` MFA_REQUIRED, the sign-in goes on here within 5 minutes: the `mfaToken` it gave and a current code of the authenticator app, or one of the recovery codes. The answer is the login\'s. A wrong code counts as a failed sign-in (429 with Retry-After after too many). Signed as the login is.
      * Sign in: the second step
      */
-    async v1AuthMfaVerifyPost(requestParameters: V1AuthMfaVerifyPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AuthMfaVerifyPost200Response> {
+    async v1AuthMfaVerifyPost(requestParameters: V1AuthMfaVerifyPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AuthLoginPost200Response> {
         const response = await this.v1AuthMfaVerifyPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -1304,18 +1304,18 @@ export class AuthApi extends runtime.BaseAPI {
      * One of the caller\'s passkeys, revoked for good. Refusals: 404 `PASSKEY_NOT_FOUND`; 409 `PASSKEY_REVOKED`; 403 `STEP_UP_REQUIRED`, `STEP_UP_INVALID`. Every role but the End User (403 `PASSKEY_NOT_AVAILABLE`), and the End User too once the platform allows it (not by default); 503 `PASSKEYS_NOT_CONFIGURED` when the platform has no relying party.
      * Revoke a passkey
      */
-    async v1AuthPasskeysPasskeyIdRevokePostRaw(requestParameters: V1AuthPasskeysPasskeyIdRevokePostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AuthPasskeysPost201Response>> {
+    async v1AuthPasskeysPasskeyIdRevokePostRaw(requestParameters: V1AuthPasskeysPasskeyIdRevokePostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AuthPasskeysGet200ResponseDataInner>> {
         const requestOptions = await this.v1AuthPasskeysPasskeyIdRevokePostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1AuthPasskeysPost201ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1AuthPasskeysGet200ResponseDataInnerFromJSON(jsonValue));
     }
 
     /**
      * One of the caller\'s passkeys, revoked for good. Refusals: 404 `PASSKEY_NOT_FOUND`; 409 `PASSKEY_REVOKED`; 403 `STEP_UP_REQUIRED`, `STEP_UP_INVALID`. Every role but the End User (403 `PASSKEY_NOT_AVAILABLE`), and the End User too once the platform allows it (not by default); 503 `PASSKEYS_NOT_CONFIGURED` when the platform has no relying party.
      * Revoke a passkey
      */
-    async v1AuthPasskeysPasskeyIdRevokePost(requestParameters: V1AuthPasskeysPasskeyIdRevokePostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AuthPasskeysPost201Response> {
+    async v1AuthPasskeysPasskeyIdRevokePost(requestParameters: V1AuthPasskeysPasskeyIdRevokePostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AuthPasskeysGet200ResponseDataInner> {
         const response = await this.v1AuthPasskeysPasskeyIdRevokePostRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -1361,18 +1361,18 @@ export class AuthApi extends runtime.BaseAPI {
      * The authenticator\'s answer to the registration\'s options (`credential`: the RegistrationResponseJSON — `PublicKeyCredential.toJSON()`), verified against its challenge, the relying party its options named and that relying party\'s origins, with user verification. A credential is registered once; at most ten active passkeys. Refusals: 400 `PASSKEY_CHALLENGE_INVALID`, `PASSKEY_REGISTRATION_INVALID`, `PASSKEY_NAME_INVALID`; 403 `STEP_UP_REQUIRED`, `STEP_UP_INVALID`; 409 `PASSKEY_IN_USE`, `PASSKEY_LIMIT`. Every role but the End User (403 `PASSKEY_NOT_AVAILABLE`), and the End User too once the platform allows it (not by default); 503 `PASSKEYS_NOT_CONFIGURED` when the platform has no relying party.
      * Register a passkey
      */
-    async v1AuthPasskeysPostRaw(requestParameters: V1AuthPasskeysPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AuthPasskeysPost201Response>> {
+    async v1AuthPasskeysPostRaw(requestParameters: V1AuthPasskeysPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AuthPasskeysGet200ResponseDataInner>> {
         const requestOptions = await this.v1AuthPasskeysPostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1AuthPasskeysPost201ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1AuthPasskeysGet200ResponseDataInnerFromJSON(jsonValue));
     }
 
     /**
      * The authenticator\'s answer to the registration\'s options (`credential`: the RegistrationResponseJSON — `PublicKeyCredential.toJSON()`), verified against its challenge, the relying party its options named and that relying party\'s origins, with user verification. A credential is registered once; at most ten active passkeys. Refusals: 400 `PASSKEY_CHALLENGE_INVALID`, `PASSKEY_REGISTRATION_INVALID`, `PASSKEY_NAME_INVALID`; 403 `STEP_UP_REQUIRED`, `STEP_UP_INVALID`; 409 `PASSKEY_IN_USE`, `PASSKEY_LIMIT`. Every role but the End User (403 `PASSKEY_NOT_AVAILABLE`), and the End User too once the platform allows it (not by default); 503 `PASSKEYS_NOT_CONFIGURED` when the platform has no relying party.
      * Register a passkey
      */
-    async v1AuthPasskeysPost(requestParameters: V1AuthPasskeysPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AuthPasskeysPost201Response> {
+    async v1AuthPasskeysPost(requestParameters: V1AuthPasskeysPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AuthPasskeysGet200ResponseDataInner> {
         const response = await this.v1AuthPasskeysPostRaw(requestParameters, initOverrides);
         return await response.value();
     }

@@ -27,6 +27,27 @@ import {
     V1EarnProductsGet200ResponseProductsInnerVenuesInnerToJSON,
     V1EarnProductsGet200ResponseProductsInnerVenuesInnerToJSONTyped,
 } from './V1EarnProductsGet200ResponseProductsInnerVenuesInner';
+import type { V1EarnProductsGet200ResponseProductsInnerWithdrawal } from './V1EarnProductsGet200ResponseProductsInnerWithdrawal';
+import {
+    V1EarnProductsGet200ResponseProductsInnerWithdrawalFromJSON,
+    V1EarnProductsGet200ResponseProductsInnerWithdrawalFromJSONTyped,
+    V1EarnProductsGet200ResponseProductsInnerWithdrawalToJSON,
+    V1EarnProductsGet200ResponseProductsInnerWithdrawalToJSONTyped,
+} from './V1EarnProductsGet200ResponseProductsInnerWithdrawal';
+import type { V1EarnProductsGet200ResponseProductsInnerPositionTokensInner } from './V1EarnProductsGet200ResponseProductsInnerPositionTokensInner';
+import {
+    V1EarnProductsGet200ResponseProductsInnerPositionTokensInnerFromJSON,
+    V1EarnProductsGet200ResponseProductsInnerPositionTokensInnerFromJSONTyped,
+    V1EarnProductsGet200ResponseProductsInnerPositionTokensInnerToJSON,
+    V1EarnProductsGet200ResponseProductsInnerPositionTokensInnerToJSONTyped,
+} from './V1EarnProductsGet200ResponseProductsInnerPositionTokensInner';
+import type { V1EarnProductsGet200ResponseProductsInnerSourceAssetsInner } from './V1EarnProductsGet200ResponseProductsInnerSourceAssetsInner';
+import {
+    V1EarnProductsGet200ResponseProductsInnerSourceAssetsInnerFromJSON,
+    V1EarnProductsGet200ResponseProductsInnerSourceAssetsInnerFromJSONTyped,
+    V1EarnProductsGet200ResponseProductsInnerSourceAssetsInnerToJSON,
+    V1EarnProductsGet200ResponseProductsInnerSourceAssetsInnerToJSONTyped,
+} from './V1EarnProductsGet200ResponseProductsInnerSourceAssetsInner';
 import type { V1EarnProductsGet200ResponseProductsInnerLimits } from './V1EarnProductsGet200ResponseProductsInnerLimits';
 import {
     V1EarnProductsGet200ResponseProductsInnerLimitsFromJSON,
@@ -73,6 +94,26 @@ export interface V1EarnProductsGet200ResponseProductsInner {
      * 
      */
     venues: Array<V1EarnProductsGet200ResponseProductsInnerVenuesInner>;
+    /**
+     * The stablecoins a deposit may come from for this tenant (a savings vault product).
+     */
+    sourceAssets?: Array<V1EarnProductsGet200ResponseProductsInnerSourceAssetsInner>;
+    /**
+     * 
+     */
+    homeCurrencies?: Array<V1EarnProductsGet200ResponseProductsInnerHomeCurrenciesEnum | null>;
+    /**
+     * 
+     */
+    withdrawal?: V1EarnProductsGet200ResponseProductsInnerWithdrawal;
+    /**
+     * True when a deposit in euro is offered (an exchange-rate risk).
+     */
+    fx?: boolean;
+    /**
+     * The tokens a position is held in: a wallet hides them from its token list and shows the position instead.
+     */
+    positionTokens?: Array<V1EarnProductsGet200ResponseProductsInnerPositionTokensInner>;
 }
 
 
@@ -85,6 +126,15 @@ export const V1EarnProductsGet200ResponseProductsInnerStatusEnum = {
     Retired: 'retired',
 } as const;
 export type V1EarnProductsGet200ResponseProductsInnerStatusEnum = typeof V1EarnProductsGet200ResponseProductsInnerStatusEnum[keyof typeof V1EarnProductsGet200ResponseProductsInnerStatusEnum];
+
+/**
+ * @export
+ */
+export const V1EarnProductsGet200ResponseProductsInnerHomeCurrenciesEnum = {
+    Eur: 'EUR',
+    Usd: 'USD',
+} as const;
+export type V1EarnProductsGet200ResponseProductsInnerHomeCurrenciesEnum = typeof V1EarnProductsGet200ResponseProductsInnerHomeCurrenciesEnum[keyof typeof V1EarnProductsGet200ResponseProductsInnerHomeCurrenciesEnum];
 
 
 /**
@@ -120,6 +170,11 @@ export function V1EarnProductsGet200ResponseProductsInnerFromJSONTyped(json: any
         'disclosureVersion': json['disclosureVersion'],
         'limits': V1EarnProductsGet200ResponseProductsInnerLimitsFromJSON(json['limits']),
         'venues': ((json['venues'] as Array<any>).map(V1EarnProductsGet200ResponseProductsInnerVenuesInnerFromJSON)),
+        'sourceAssets': json['sourceAssets'] == null ? undefined : ((json['sourceAssets'] as Array<any>).map(V1EarnProductsGet200ResponseProductsInnerSourceAssetsInnerFromJSON)),
+        'homeCurrencies': json['homeCurrencies'] == null ? undefined : json['homeCurrencies'],
+        'withdrawal': json['withdrawal'] == null ? undefined : V1EarnProductsGet200ResponseProductsInnerWithdrawalFromJSON(json['withdrawal']),
+        'fx': json['fx'] == null ? undefined : json['fx'],
+        'positionTokens': json['positionTokens'] == null ? undefined : ((json['positionTokens'] as Array<any>).map(V1EarnProductsGet200ResponseProductsInnerPositionTokensInnerFromJSON)),
     };
 }
 
@@ -142,6 +197,11 @@ export function V1EarnProductsGet200ResponseProductsInnerToJSONTyped(value?: V1E
         'disclosureVersion': value['disclosureVersion'],
         'limits': V1EarnProductsGet200ResponseProductsInnerLimitsToJSON(value['limits']),
         'venues': ((value['venues'] as Array<any>).map(V1EarnProductsGet200ResponseProductsInnerVenuesInnerToJSON)),
+        'sourceAssets': value['sourceAssets'] == null ? undefined : ((value['sourceAssets'] as Array<any>).map(V1EarnProductsGet200ResponseProductsInnerSourceAssetsInnerToJSON)),
+        'homeCurrencies': value['homeCurrencies'],
+        'withdrawal': V1EarnProductsGet200ResponseProductsInnerWithdrawalToJSON(value['withdrawal']),
+        'fx': value['fx'],
+        'positionTokens': value['positionTokens'] == null ? undefined : ((value['positionTokens'] as Array<any>).map(V1EarnProductsGet200ResponseProductsInnerPositionTokensInnerToJSON)),
     };
 }
 

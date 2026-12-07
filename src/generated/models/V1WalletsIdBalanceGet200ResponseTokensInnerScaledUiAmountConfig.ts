@@ -22,15 +22,15 @@ export interface V1WalletsIdBalanceGet200ResponseTokensInnerScaledUiAmountConfig
     /**
      * 
      */
-    multiplier?: string | null;
+    multiplier?: string;
     /**
      * 
      */
-    newMultiplier?: string | null;
+    newMultiplier?: string;
     /**
-     * The EVM chain id; null on Solana.
+     * 
      */
-    newMultiplierEffectiveTimestamp?: number | null;
+    newMultiplierEffectiveTimestamp?: number;
 }
 
 /**
@@ -50,9 +50,9 @@ export function V1WalletsIdBalanceGet200ResponseTokensInnerScaledUiAmountConfigF
     }
     return {
         
-        'multiplier': json['multiplier'] === undefined ? undefined : json['multiplier'] === null ? null : json['multiplier'],
-        'newMultiplier': json['newMultiplier'] === undefined ? undefined : json['newMultiplier'] === null ? null : json['newMultiplier'],
-        'newMultiplierEffectiveTimestamp': json['newMultiplierEffectiveTimestamp'] === undefined ? undefined : json['newMultiplierEffectiveTimestamp'] === null ? null : json['newMultiplierEffectiveTimestamp'],
+        'multiplier': json['multiplier'] == null ? undefined : json['multiplier'],
+        'newMultiplier': json['newMultiplier'] == null ? undefined : json['newMultiplier'],
+        'newMultiplierEffectiveTimestamp': json['newMultiplierEffectiveTimestamp'] == null ? undefined : json['newMultiplierEffectiveTimestamp'],
     };
 }
 

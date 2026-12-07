@@ -42,7 +42,7 @@ export interface V1WalletsClientPostRequest {
     /**
      * 
      */
-    label?: string | null;
+    label?: string;
 }
 
 /**
@@ -70,7 +70,7 @@ export function V1WalletsClientPostRequestFromJSONTyped(json: any, ignoreDiscrim
         'signedChallenge': json['signedChallenge'],
         'isPrimary': json['isPrimary'] == null ? undefined : json['isPrimary'],
         'isTestnet': json['isTestnet'] == null ? undefined : json['isTestnet'],
-        'label': json['label'] === undefined ? undefined : json['label'] === null ? null : json['label'],
+        'label': json['label'] == null ? undefined : json['label'],
     };
 }
 

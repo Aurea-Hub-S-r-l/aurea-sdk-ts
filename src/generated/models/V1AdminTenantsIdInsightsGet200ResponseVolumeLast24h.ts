@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { V1AdminTenantsIdInsightsGet200ResponseVolumeLast24hPrevious } from './V1AdminTenantsIdInsightsGet200ResponseVolumeLast24hPrevious';
+import {
+    V1AdminTenantsIdInsightsGet200ResponseVolumeLast24hPreviousFromJSON,
+    V1AdminTenantsIdInsightsGet200ResponseVolumeLast24hPreviousFromJSONTyped,
+    V1AdminTenantsIdInsightsGet200ResponseVolumeLast24hPreviousToJSON,
+    V1AdminTenantsIdInsightsGet200ResponseVolumeLast24hPreviousToJSONTyped,
+} from './V1AdminTenantsIdInsightsGet200ResponseVolumeLast24hPrevious';
 import type { V1AdminTenantsIdInsightsGet200ResponseVolumeLast24hCurrent } from './V1AdminTenantsIdInsightsGet200ResponseVolumeLast24hCurrent';
 import {
     V1AdminTenantsIdInsightsGet200ResponseVolumeLast24hCurrentFromJSON,
@@ -34,7 +41,7 @@ export interface V1AdminTenantsIdInsightsGet200ResponseVolumeLast24h {
     /**
      * 
      */
-    previous: V1AdminTenantsIdInsightsGet200ResponseVolumeLast24hCurrent;
+    previous: V1AdminTenantsIdInsightsGet200ResponseVolumeLast24hPrevious;
     /**
      * The change from the previous period in percent, one decimal; null when the previous period had none
      */
@@ -62,7 +69,7 @@ export function V1AdminTenantsIdInsightsGet200ResponseVolumeLast24hFromJSONTyped
     return {
         
         'current': V1AdminTenantsIdInsightsGet200ResponseVolumeLast24hCurrentFromJSON(json['current']),
-        'previous': V1AdminTenantsIdInsightsGet200ResponseVolumeLast24hCurrentFromJSON(json['previous']),
+        'previous': V1AdminTenantsIdInsightsGet200ResponseVolumeLast24hPreviousFromJSON(json['previous']),
         'changePercent': json['changePercent'],
     };
 }
@@ -79,7 +86,7 @@ export function V1AdminTenantsIdInsightsGet200ResponseVolumeLast24hToJSONTyped(v
     return {
         
         'current': V1AdminTenantsIdInsightsGet200ResponseVolumeLast24hCurrentToJSON(value['current']),
-        'previous': V1AdminTenantsIdInsightsGet200ResponseVolumeLast24hCurrentToJSON(value['previous']),
+        'previous': V1AdminTenantsIdInsightsGet200ResponseVolumeLast24hPreviousToJSON(value['previous']),
         'changePercent': value['changePercent'],
     };
 }

@@ -30,7 +30,7 @@ export interface V1SwapGaslessV3PreparePost200ResponseOrderIntent {
     /**
      * 
      */
-    typedData: { [key: string]: any | null; };
+    typedData: { [key: string]: any; };
 }
 
 /**

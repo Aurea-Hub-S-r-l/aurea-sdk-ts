@@ -14,7 +14,7 @@
 
 import { mapValues } from '../runtime';
 /**
- * Not a wallet whose key can be re-bound: no bound key (legacy), not CGGMP secp256k1, or a v3 wallet (MPC_APPROVAL_REBIND_UNSUPPORTED); the key is the bound one (MPC_APPROVAL_REBIND_SAME_KEY)
+ * Not a wallet whose key can be re-bound: no bound key (legacy), not CGGMP secp256k1 (or, where Aurea turned it on, a Solana FROST wallet), or a v3 wallet (MPC_APPROVAL_REBIND_UNSUPPORTED); the key is the bound one (MPC_APPROVAL_REBIND_SAME_KEY); `pairedRequestId` is not a re-bind of the user's other wallet with this key in the last 30 minutes (MPC_APPROVAL_REBIND_PAIR_INVALID)
  * @export
  * @interface V1MpcWalletsWalletIdApprovalKeyRebindPost422Response
  */
@@ -31,7 +31,7 @@ export interface V1MpcWalletsWalletIdApprovalKeyRebindPost422Response {
     /**
      * 
      */
-    message?: string | null;
+    message?: string;
     /**
      * An object (for example `{ code }`) or, for a validation error, an array
      */
@@ -58,7 +58,7 @@ export function V1MpcWalletsWalletIdApprovalKeyRebindPost422ResponseFromJSONType
             ...json,
         'statusCode': json['statusCode'] == null ? undefined : json['statusCode'],
         'error': json['error'] == null ? undefined : json['error'],
-        'message': json['message'] === undefined ? undefined : json['message'] === null ? null : json['message'],
+        'message': json['message'] == null ? undefined : json['message'],
         'details': json['details'] === undefined ? undefined : json['details'] === null ? null : json['details'],
     };
 }

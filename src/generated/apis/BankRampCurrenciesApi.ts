@@ -14,11 +14,6 @@
 
 import * as runtime from '../runtime';
 import {
-    type V1AuthPasskeysGet401Response,
-    V1AuthPasskeysGet401ResponseFromJSON,
-    V1AuthPasskeysGet401ResponseToJSON,
-} from '../models/V1AuthPasskeysGet401Response';
-import {
     type V1RampBankCurrenciesGet200Response,
     V1RampBankCurrenciesGet200ResponseFromJSON,
     V1RampBankCurrenciesGet200ResponseToJSON,
@@ -28,6 +23,11 @@ import {
     V1RampBankSettingsGet200ResponseFromJSON,
     V1RampBankSettingsGet200ResponseToJSON,
 } from '../models/V1RampBankSettingsGet200Response';
+import {
+    type V1TransactionsSimulatePost400Response,
+    V1TransactionsSimulatePost400ResponseFromJSON,
+    V1TransactionsSimulatePost400ResponseToJSON,
+} from '../models/V1TransactionsSimulatePost400Response';
 
 export interface V1RampBankCurrenciesGetRequest {
     /**

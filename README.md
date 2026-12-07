@@ -111,6 +111,47 @@ await user.solanaOrders.submit(order.id, { signature }); // then follow order.ne
 A refusal is an `AureaApiError` with one of `SOLANA_ERROR_STATUS`' codes (`isSolanaError()`); a 403
 `SOLANA_POLICY_REFUSED` names its reasons (`solanaPolicyReasons()`).
 
+### Earn: the savings vault
+
+`aurea.earn` is the generated class plus typed calls for the savings vault (docs.aureahub.com › Earn: Savings Vault):
+`earnQuote`, `earnDeposit`, `earnWithdraw`, `earnBroadcast`, `earnOperation`, `earnOperationContinue`,
+`earnRedemptionCancel`, `earnPositionHistory`, `earnEligibilityGet` / `earnEligibilityPut` and, on a test network,
+`earnSandboxSimulate`. A deposit from a euro or dollar stablecoin is signed in rounds inside one tap of the user;
+`depositAndWait()` signs every round through your signer, sends it, and follows the operation:
+
+```ts
+const quote = await user.earn.earnQuote({ productId: 'stablecoin-savings-usdc', side: 'deposit', amount, sourceAsset: 'EURe' });
+// show quote.networkCost (the one line of network costs) and quote.invested.minimum, then:
+const operation = await user.earn.depositAndWait(
+  { productId: 'stablecoin-savings-usdc', amount, isTestnet: false, sourceAsset: 'EURe' },
+  { signDigest: (digest) => signingKey.sign(digest) }, // 32 bytes, no prefix; or the MPC signing ceremony
+);
+if (operation.state === 'action_required') {
+  // operation.actionRequired.reason: return_leg_ready | resign_needed | partial_fund — when the user is ready:
+  const next = await user.earn.earnOperationContinue(operation.operationId, {}, { idempotencyKey: idempotencyKey() });
+  await user.earn.signAndWait(next, signer);
+}
+```
+
+It answers the operation `completed` or `action_required`, and throws `EarnOperationFailedError` (failed or expired)
+or `EarnOperationTimeoutError` (still under way after `timeoutMs`). Every step is signed over `digestToSign`; a signer
+may also implement `signTypedData()` for the typed-data steps. `v` is sent as the y parity.
+
+Every deposit and withdrawal has a smallest amount the network costs allow, for the user's wallet. Show it before the
+user types: `GET /v1/earn/products` answers `limits.minDepositEur` / `limits.minWithdrawEur` (euro) and, per
+stablecoin, `sourceAssets[].minDepositAmount` / `minWithdrawAmount` (its smallest unit). Below it, a quote, deposit or
+withdrawal answers 400 `EARN_AMOUNT_OUT_OF_LIMITS`; `earnBelowMinimumOf()` reads the minimum that goes through:
+
+```ts
+try {
+  await user.earn.earnQuote({ productId: 'stablecoin-savings-usdc', side: 'deposit', amount, sourceAsset: 'EURe' });
+} catch (error) {
+  const below = earnBelowMinimumOf(error); // null for any other error
+  if (!below) throw error;
+  offerMinimum(below.minimum.amount, below.minimumEur); // in the asset the user named; minimumEur may be null
+}
+```
+
 A route newer than this SDK, or one you prefer to call by its path:
 
 ```ts

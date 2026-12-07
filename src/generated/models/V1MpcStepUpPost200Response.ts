@@ -23,7 +23,7 @@ export interface V1MpcStepUpPost200Response {
     /**
      * 
      */
-    stepUpToken?: string | null;
+    stepUpToken?: string;
     /**
      * 
      */
@@ -64,7 +64,7 @@ export function V1MpcStepUpPost200ResponseFromJSONTyped(json: any, ignoreDiscrim
     return {
         
             ...json,
-        'stepUpToken': json['stepUpToken'] === undefined ? undefined : json['stepUpToken'] === null ? null : json['stepUpToken'],
+        'stepUpToken': json['stepUpToken'] == null ? undefined : json['stepUpToken'],
         'action': json['action'] == null ? undefined : json['action'],
         'expiresAt': json['expiresAt'] == null ? undefined : (parseDateTime(json['expiresAt'])),
     };

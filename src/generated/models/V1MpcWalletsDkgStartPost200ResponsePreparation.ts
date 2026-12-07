@@ -20,9 +20,9 @@ import { mapValues } from '../runtime';
  */
 export interface V1MpcWalletsDkgStartPost200ResponsePreparation {
     /**
-     * Aurea's id of the deposit that paid for it: the deposit the transaction names by the bank ramp's deposit id or, for an on-ramp's on-chain delivery, which names none, the deposit of another transaction of the same rule execution. null when Aurea has none.
+     * 
      */
-    id?: string | null;
+    id?: string;
     /**
      * 
      */
@@ -56,7 +56,7 @@ export function V1MpcWalletsDkgStartPost200ResponsePreparationFromJSONTyped(json
     }
     return {
         
-        'id': json['id'] === undefined ? undefined : json['id'] === null ? null : json['id'],
+        'id': json['id'] == null ? undefined : json['id'],
         'used': json['used'] == null ? undefined : json['used'],
     };
 }

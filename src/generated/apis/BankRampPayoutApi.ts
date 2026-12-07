@@ -14,11 +14,6 @@
 
 import * as runtime from '../runtime';
 import {
-    type V1AuthPasskeysGet401Response,
-    V1AuthPasskeysGet401ResponseFromJSON,
-    V1AuthPasskeysGet401ResponseToJSON,
-} from '../models/V1AuthPasskeysGet401Response';
-import {
     type V1RampBankPayoutBeneficiariesGet200Response,
     V1RampBankPayoutBeneficiariesGet200ResponseFromJSON,
     V1RampBankPayoutBeneficiariesGet200ResponseToJSON,
@@ -54,10 +49,10 @@ import {
     V1RampBankPayoutPayoutsGet200ResponseToJSON,
 } from '../models/V1RampBankPayoutPayoutsGet200Response';
 import {
-    type V1RampBankPayoutPayoutsGet200ResponsePayoutsInner,
-    V1RampBankPayoutPayoutsGet200ResponsePayoutsInnerFromJSON,
-    V1RampBankPayoutPayoutsGet200ResponsePayoutsInnerToJSON,
-} from '../models/V1RampBankPayoutPayoutsGet200ResponsePayoutsInner';
+    type V1RampBankPayoutPayoutsPost201Response,
+    V1RampBankPayoutPayoutsPost201ResponseFromJSON,
+    V1RampBankPayoutPayoutsPost201ResponseToJSON,
+} from '../models/V1RampBankPayoutPayoutsPost201Response';
 import {
     type V1RampBankPayoutPayoutsPostRequest,
     V1RampBankPayoutPayoutsPostRequestFromJSON,
@@ -83,6 +78,11 @@ import {
     V1RampBankPayoutQuotesQuoteIdStepsPostRequestFromJSON,
     V1RampBankPayoutQuotesQuoteIdStepsPostRequestToJSON,
 } from '../models/V1RampBankPayoutQuotesQuoteIdStepsPostRequest';
+import {
+    type V1TransactionsSimulatePost400Response,
+    V1TransactionsSimulatePost400ResponseFromJSON,
+    V1TransactionsSimulatePost400ResponseToJSON,
+} from '../models/V1TransactionsSimulatePost400Response';
 
 export interface V1RampBankPayoutBeneficiariesGetRequest {
     /**
@@ -521,17 +521,17 @@ export class BankRampPayoutApi extends runtime.BaseAPI {
     /**
      * Get a payout paid from the user\'s wallet
      */
-    async v1RampBankPayoutPayoutsPayoutIdGetRaw(requestParameters: V1RampBankPayoutPayoutsPayoutIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1RampBankPayoutPayoutsGet200ResponsePayoutsInner>> {
+    async v1RampBankPayoutPayoutsPayoutIdGetRaw(requestParameters: V1RampBankPayoutPayoutsPayoutIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1RampBankPayoutPayoutsPost201Response>> {
         const requestOptions = await this.v1RampBankPayoutPayoutsPayoutIdGetRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1RampBankPayoutPayoutsGet200ResponsePayoutsInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1RampBankPayoutPayoutsPost201ResponseFromJSON(jsonValue));
     }
 
     /**
      * Get a payout paid from the user\'s wallet
      */
-    async v1RampBankPayoutPayoutsPayoutIdGet(requestParameters: V1RampBankPayoutPayoutsPayoutIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1RampBankPayoutPayoutsGet200ResponsePayoutsInner> {
+    async v1RampBankPayoutPayoutsPayoutIdGet(requestParameters: V1RampBankPayoutPayoutsPayoutIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1RampBankPayoutPayoutsPost201Response> {
         const response = await this.v1RampBankPayoutPayoutsPayoutIdGetRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -584,17 +584,17 @@ export class BankRampPayoutApi extends runtime.BaseAPI {
     /**
      * Pay out a quote from the user\'s wallet
      */
-    async v1RampBankPayoutPayoutsPostRaw(requestParameters: V1RampBankPayoutPayoutsPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1RampBankPayoutPayoutsGet200ResponsePayoutsInner>> {
+    async v1RampBankPayoutPayoutsPostRaw(requestParameters: V1RampBankPayoutPayoutsPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1RampBankPayoutPayoutsPost201Response>> {
         const requestOptions = await this.v1RampBankPayoutPayoutsPostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1RampBankPayoutPayoutsGet200ResponsePayoutsInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1RampBankPayoutPayoutsPost201ResponseFromJSON(jsonValue));
     }
 
     /**
      * Pay out a quote from the user\'s wallet
      */
-    async v1RampBankPayoutPayoutsPost(requestParameters: V1RampBankPayoutPayoutsPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1RampBankPayoutPayoutsGet200ResponsePayoutsInner> {
+    async v1RampBankPayoutPayoutsPost(requestParameters: V1RampBankPayoutPayoutsPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1RampBankPayoutPayoutsPost201Response> {
         const response = await this.v1RampBankPayoutPayoutsPostRaw(requestParameters, initOverrides);
         return await response.value();
     }

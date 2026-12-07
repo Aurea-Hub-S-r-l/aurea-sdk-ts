@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { V1TokenizedAssetsQuotesIndicativePost200ResponseFee } from './V1TokenizedAssetsQuotesIndicativePost200ResponseFee';
+import type { V1TokenizedAssetsQuotesPost201ResponseFee } from './V1TokenizedAssetsQuotesPost201ResponseFee';
 import {
-    V1TokenizedAssetsQuotesIndicativePost200ResponseFeeFromJSON,
-    V1TokenizedAssetsQuotesIndicativePost200ResponseFeeFromJSONTyped,
-    V1TokenizedAssetsQuotesIndicativePost200ResponseFeeToJSON,
-    V1TokenizedAssetsQuotesIndicativePost200ResponseFeeToJSONTyped,
-} from './V1TokenizedAssetsQuotesIndicativePost200ResponseFee';
+    V1TokenizedAssetsQuotesPost201ResponseFeeFromJSON,
+    V1TokenizedAssetsQuotesPost201ResponseFeeFromJSONTyped,
+    V1TokenizedAssetsQuotesPost201ResponseFeeToJSON,
+    V1TokenizedAssetsQuotesPost201ResponseFeeToJSONTyped,
+} from './V1TokenizedAssetsQuotesPost201ResponseFee';
 
 /**
  * 
@@ -62,7 +62,7 @@ export interface V1TokenizedAssetsQuotesPost201Response {
     /**
      * 
      */
-    fee: V1TokenizedAssetsQuotesIndicativePost200ResponseFee;
+    fee: V1TokenizedAssetsQuotesPost201ResponseFee;
     /**
      * A buy: paymentAmount plus the fee. A sale: paymentAmount less the fee.
      */
@@ -183,7 +183,7 @@ export function V1TokenizedAssetsQuotesPost201ResponseFromJSONTyped(json: any, i
         'value': json['value'],
         'paymentToken': json['paymentToken'],
         'paymentAmount': json['paymentAmount'],
-        'fee': V1TokenizedAssetsQuotesIndicativePost200ResponseFeeFromJSON(json['fee']),
+        'fee': V1TokenizedAssetsQuotesPost201ResponseFeeFromJSON(json['fee']),
         'total': json['total'],
         'isTestnet': json['isTestnet'],
         'quoteId': json['quoteId'],
@@ -214,7 +214,7 @@ export function V1TokenizedAssetsQuotesPost201ResponseToJSONTyped(value?: V1Toke
         'value': value['value'],
         'paymentToken': value['paymentToken'],
         'paymentAmount': value['paymentAmount'],
-        'fee': V1TokenizedAssetsQuotesIndicativePost200ResponseFeeToJSON(value['fee']),
+        'fee': V1TokenizedAssetsQuotesPost201ResponseFeeToJSON(value['fee']),
         'total': value['total'],
         'isTestnet': value['isTestnet'],
         'quoteId': value['quoteId'],

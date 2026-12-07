@@ -35,11 +35,11 @@ export interface V1AuthResetPasswordPost200Response {
     /**
      * 
      */
-    accessToken?: string | null;
+    accessToken?: string;
     /**
      * 
      */
-    refreshToken?: string | null;
+    refreshToken?: string;
     /**
      * Seconds the access token lasts
      */
@@ -47,7 +47,7 @@ export interface V1AuthResetPasswordPost200Response {
     /**
      * 
      */
-    userId?: string | null;
+    userId?: string;
     /**
      * With `details` only: what follows the reset
      */
@@ -77,10 +77,10 @@ export function V1AuthResetPasswordPost200ResponseFromJSONTyped(json: any, ignor
         
             ...json,
         'ok': json['ok'] == null ? undefined : json['ok'],
-        'accessToken': json['accessToken'] === undefined ? undefined : json['accessToken'] === null ? null : json['accessToken'],
-        'refreshToken': json['refreshToken'] === undefined ? undefined : json['refreshToken'] === null ? null : json['refreshToken'],
+        'accessToken': json['accessToken'] == null ? undefined : json['accessToken'],
+        'refreshToken': json['refreshToken'] == null ? undefined : json['refreshToken'],
         'expiresIn': json['expiresIn'] == null ? undefined : json['expiresIn'],
-        'userId': json['userId'] === undefined ? undefined : json['userId'] === null ? null : json['userId'],
+        'userId': json['userId'] == null ? undefined : json['userId'],
         'message': json['message'] == null ? undefined : json['message'],
         'details': json['details'] == null ? undefined : V1AuthResetPasswordPost200ResponseDetailsFromJSON(json['details']),
     };

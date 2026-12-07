@@ -13,20 +13,20 @@
  */
 
 import { mapValues } from '../runtime';
-import type { V1AuthLoginPost200ResponseWallet } from './V1AuthLoginPost200ResponseWallet';
+import type { V1AuthRegisterPost201ResponseWallet } from './V1AuthRegisterPost201ResponseWallet';
 import {
-    V1AuthLoginPost200ResponseWalletFromJSON,
-    V1AuthLoginPost200ResponseWalletFromJSONTyped,
-    V1AuthLoginPost200ResponseWalletToJSON,
-    V1AuthLoginPost200ResponseWalletToJSONTyped,
-} from './V1AuthLoginPost200ResponseWallet';
-import type { V1AuthLoginPost200ResponseUser } from './V1AuthLoginPost200ResponseUser';
+    V1AuthRegisterPost201ResponseWalletFromJSON,
+    V1AuthRegisterPost201ResponseWalletFromJSONTyped,
+    V1AuthRegisterPost201ResponseWalletToJSON,
+    V1AuthRegisterPost201ResponseWalletToJSONTyped,
+} from './V1AuthRegisterPost201ResponseWallet';
+import type { V1AuthRegisterPost201ResponseUser } from './V1AuthRegisterPost201ResponseUser';
 import {
-    V1AuthLoginPost200ResponseUserFromJSON,
-    V1AuthLoginPost200ResponseUserFromJSONTyped,
-    V1AuthLoginPost200ResponseUserToJSON,
-    V1AuthLoginPost200ResponseUserToJSONTyped,
-} from './V1AuthLoginPost200ResponseUser';
+    V1AuthRegisterPost201ResponseUserFromJSON,
+    V1AuthRegisterPost201ResponseUserFromJSONTyped,
+    V1AuthRegisterPost201ResponseUserToJSON,
+    V1AuthRegisterPost201ResponseUserToJSONTyped,
+} from './V1AuthRegisterPost201ResponseUser';
 
 /**
  * Google Sign-In successful
@@ -37,11 +37,11 @@ export interface V1AuthGooglePost200Response {
     /**
      * 
      */
-    accessToken?: string | null;
+    accessToken?: string;
     /**
      * 
      */
-    refreshToken?: string | null;
+    refreshToken?: string;
     /**
      * 
      */
@@ -49,11 +49,11 @@ export interface V1AuthGooglePost200Response {
     /**
      * 
      */
-    user?: V1AuthLoginPost200ResponseUser;
+    user?: V1AuthRegisterPost201ResponseUser;
     /**
      * 
      */
-    wallet?: V1AuthLoginPost200ResponseWallet | null;
+    wallet?: V1AuthRegisterPost201ResponseWallet | null;
     /**
      * 
      */
@@ -77,11 +77,11 @@ export function V1AuthGooglePost200ResponseFromJSONTyped(json: any, ignoreDiscri
     }
     return {
         
-        'accessToken': json['accessToken'] === undefined ? undefined : json['accessToken'] === null ? null : json['accessToken'],
-        'refreshToken': json['refreshToken'] === undefined ? undefined : json['refreshToken'] === null ? null : json['refreshToken'],
+        'accessToken': json['accessToken'] == null ? undefined : json['accessToken'],
+        'refreshToken': json['refreshToken'] == null ? undefined : json['refreshToken'],
         'expiresIn': json['expiresIn'] == null ? undefined : json['expiresIn'],
-        'user': json['user'] == null ? undefined : V1AuthLoginPost200ResponseUserFromJSON(json['user']),
-        'wallet': json['wallet'] === undefined ? undefined : json['wallet'] === null ? null : V1AuthLoginPost200ResponseWalletFromJSON(json['wallet']),
+        'user': json['user'] == null ? undefined : V1AuthRegisterPost201ResponseUserFromJSON(json['user']),
+        'wallet': json['wallet'] === undefined ? undefined : json['wallet'] === null ? null : V1AuthRegisterPost201ResponseWalletFromJSON(json['wallet']),
         'isNewUser': json['isNewUser'] == null ? undefined : json['isNewUser'],
     };
 }
@@ -100,8 +100,8 @@ export function V1AuthGooglePost200ResponseToJSONTyped(value?: V1AuthGooglePost2
         'accessToken': value['accessToken'],
         'refreshToken': value['refreshToken'],
         'expiresIn': value['expiresIn'],
-        'user': V1AuthLoginPost200ResponseUserToJSON(value['user']),
-        'wallet': V1AuthLoginPost200ResponseWalletToJSON(value['wallet']),
+        'user': V1AuthRegisterPost201ResponseUserToJSON(value['user']),
+        'wallet': V1AuthRegisterPost201ResponseWalletToJSON(value['wallet']),
         'isNewUser': value['isNewUser'],
     };
 }

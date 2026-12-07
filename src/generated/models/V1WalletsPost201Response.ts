@@ -20,13 +20,13 @@ import { mapValues, parseDate, parseDateTime, serializeDate, serializeDateTime }
  */
 export interface V1WalletsPost201Response {
     /**
-     * Aurea's id of the deposit that paid for it: the deposit the transaction names by the bank ramp's deposit id or, for an on-ramp's on-chain delivery, which names none, the deposit of another transaction of the same rule execution. null when Aurea has none.
+     * 
      */
-    id?: string | null;
+    id?: string;
     /**
      * 
      */
-    chain?: string | null;
+    chain?: string;
     /**
      * 
      */
@@ -54,7 +54,7 @@ export interface V1WalletsPost201Response {
     /**
      * 
      */
-    keyManagementScheme?: string | null;
+    keyManagementScheme?: string;
     /**
      * 
      */
@@ -94,15 +94,15 @@ export function V1WalletsPost201ResponseFromJSONTyped(json: any, ignoreDiscrimin
     }
     return {
         
-        'id': json['id'] === undefined ? undefined : json['id'] === null ? null : json['id'],
-        'chain': json['chain'] === undefined ? undefined : json['chain'] === null ? null : json['chain'],
+        'id': json['id'] == null ? undefined : json['id'],
+        'chain': json['chain'] == null ? undefined : json['chain'],
         'address': json['address'] == null ? undefined : json['address'],
         'walletType': json['walletType'] == null ? undefined : json['walletType'],
         'isPrimary': json['isPrimary'] == null ? undefined : json['isPrimary'],
         'isTestnet': json['isTestnet'] == null ? undefined : json['isTestnet'],
         'label': json['label'] === undefined ? undefined : json['label'] === null ? null : json['label'],
         'isWatchOnly': json['isWatchOnly'] == null ? undefined : json['isWatchOnly'],
-        'keyManagementScheme': json['keyManagementScheme'] === undefined ? undefined : json['keyManagementScheme'] === null ? null : json['keyManagementScheme'],
+        'keyManagementScheme': json['keyManagementScheme'] == null ? undefined : json['keyManagementScheme'],
         'createdAt': json['createdAt'] == null ? undefined : (parseDateTime(json['createdAt'])),
         'updatedAt': json['updatedAt'] == null ? undefined : (parseDateTime(json['updatedAt'])),
     };

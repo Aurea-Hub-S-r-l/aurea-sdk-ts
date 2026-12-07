@@ -26,7 +26,7 @@ export interface V1QuorumStepUpPostRequest {
     /**
      * 
      */
-    credential: { [key: string]: any | null; };
+    credential: { [key: string]: any; };
 }
 
 /**

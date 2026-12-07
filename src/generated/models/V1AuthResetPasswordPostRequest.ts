@@ -22,7 +22,7 @@ export interface V1AuthResetPasswordPostRequest {
     /**
      * 
      */
-    token: string | null;
+    token: string;
     /**
      * 
      */

@@ -24,25 +24,25 @@ export interface V1AuthStepUpOptionsPostRequest {
      */
     action: V1AuthStepUpOptionsPostRequestActionEnum;
     /**
-     * Aurea's id of the deposit that paid for it: the deposit the transaction names by the bank ramp's deposit id or, for an on-ramp's on-chain delivery, which names none, the deposit of another transaction of the same rule execution. null when Aurea has none.
+     * 
      */
-    operationId?: string | null;
+    operationId?: string;
     /**
-     * Aurea's id of the deposit that paid for it: the deposit the transaction names by the bank ramp's deposit id or, for an on-ramp's on-chain delivery, which names none, the deposit of another transaction of the same rule execution. null when Aurea has none.
+     * 
      */
-    setId?: string | null;
+    setId?: string;
     /**
-     * Aurea's id of the deposit that paid for it: the deposit the transaction names by the bank ramp's deposit id or, for an on-ramp's on-chain delivery, which names none, the deposit of another transaction of the same rule execution. null when Aurea has none.
+     * 
      */
-    tenantId?: string | null;
+    tenantId?: string;
     /**
-     * Aurea's id of the deposit that paid for it: the deposit the transaction names by the bank ramp's deposit id or, for an on-ramp's on-chain delivery, which names none, the deposit of another transaction of the same rule execution. null when Aurea has none.
+     * 
      */
-    passkeyId?: string | null;
+    passkeyId?: string;
     /**
-     * Aurea's id of the deposit that paid for it: the deposit the transaction names by the bank ramp's deposit id or, for an on-ramp's on-chain delivery, which names none, the deposit of another transaction of the same rule execution. null when Aurea has none.
+     * 
      */
-    executionId?: string | null;
+    executionId?: string;
     /**
      * The relying party id the options are for: your tenant's passkey address (`rpId` of GET /v1/admin/tenants/{id}/passkey-address), for your own app's passkeys; absent, Aurea's own. Any other: 400 `PASSKEY_RP_NOT_ALLOWED`.
      */
@@ -87,11 +87,11 @@ export function V1AuthStepUpOptionsPostRequestFromJSONTyped(json: any, ignoreDis
     return {
         
         'action': json['action'],
-        'operationId': json['operationId'] === undefined ? undefined : json['operationId'] === null ? null : json['operationId'],
-        'setId': json['setId'] === undefined ? undefined : json['setId'] === null ? null : json['setId'],
-        'tenantId': json['tenantId'] === undefined ? undefined : json['tenantId'] === null ? null : json['tenantId'],
-        'passkeyId': json['passkeyId'] === undefined ? undefined : json['passkeyId'] === null ? null : json['passkeyId'],
-        'executionId': json['executionId'] === undefined ? undefined : json['executionId'] === null ? null : json['executionId'],
+        'operationId': json['operationId'] == null ? undefined : json['operationId'],
+        'setId': json['setId'] == null ? undefined : json['setId'],
+        'tenantId': json['tenantId'] == null ? undefined : json['tenantId'],
+        'passkeyId': json['passkeyId'] == null ? undefined : json['passkeyId'],
+        'executionId': json['executionId'] == null ? undefined : json['executionId'],
         'rpId': json['rpId'] == null ? undefined : json['rpId'],
     };
 }

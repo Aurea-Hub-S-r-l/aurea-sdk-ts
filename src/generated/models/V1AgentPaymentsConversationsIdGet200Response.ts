@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { V1AgentPaymentsConversationsIdGet200ResponseConversation } from './V1AgentPaymentsConversationsIdGet200ResponseConversation';
+import {
+    V1AgentPaymentsConversationsIdGet200ResponseConversationFromJSON,
+    V1AgentPaymentsConversationsIdGet200ResponseConversationFromJSONTyped,
+    V1AgentPaymentsConversationsIdGet200ResponseConversationToJSON,
+    V1AgentPaymentsConversationsIdGet200ResponseConversationToJSONTyped,
+} from './V1AgentPaymentsConversationsIdGet200ResponseConversation';
 import type { V1AgentPaymentsConversationsIdGet200ResponseMessagesInner } from './V1AgentPaymentsConversationsIdGet200ResponseMessagesInner';
 import {
     V1AgentPaymentsConversationsIdGet200ResponseMessagesInnerFromJSON,
@@ -20,13 +27,6 @@ import {
     V1AgentPaymentsConversationsIdGet200ResponseMessagesInnerToJSON,
     V1AgentPaymentsConversationsIdGet200ResponseMessagesInnerToJSONTyped,
 } from './V1AgentPaymentsConversationsIdGet200ResponseMessagesInner';
-import type { V1AgentPaymentsConversationsGet200ResponseConversationsInner } from './V1AgentPaymentsConversationsGet200ResponseConversationsInner';
-import {
-    V1AgentPaymentsConversationsGet200ResponseConversationsInnerFromJSON,
-    V1AgentPaymentsConversationsGet200ResponseConversationsInnerFromJSONTyped,
-    V1AgentPaymentsConversationsGet200ResponseConversationsInnerToJSON,
-    V1AgentPaymentsConversationsGet200ResponseConversationsInnerToJSONTyped,
-} from './V1AgentPaymentsConversationsGet200ResponseConversationsInner';
 
 /**
  * The thread and its messages, oldest first
@@ -38,7 +38,7 @@ export interface V1AgentPaymentsConversationsIdGet200Response {
     /**
      * 
      */
-    conversation?: V1AgentPaymentsConversationsGet200ResponseConversationsInner;
+    conversation?: V1AgentPaymentsConversationsIdGet200ResponseConversation;
     /**
      * 
      */
@@ -63,7 +63,7 @@ export function V1AgentPaymentsConversationsIdGet200ResponseFromJSONTyped(json: 
     return {
         
             ...json,
-        'conversation': json['conversation'] == null ? undefined : V1AgentPaymentsConversationsGet200ResponseConversationsInnerFromJSON(json['conversation']),
+        'conversation': json['conversation'] == null ? undefined : V1AgentPaymentsConversationsIdGet200ResponseConversationFromJSON(json['conversation']),
         'messages': json['messages'] == null ? undefined : ((json['messages'] as Array<any>).map(V1AgentPaymentsConversationsIdGet200ResponseMessagesInnerFromJSON)),
     };
 }
@@ -80,7 +80,7 @@ export function V1AgentPaymentsConversationsIdGet200ResponseToJSONTyped(value?: 
     return {
         
             ...value,
-        'conversation': V1AgentPaymentsConversationsGet200ResponseConversationsInnerToJSON(value['conversation']),
+        'conversation': V1AgentPaymentsConversationsIdGet200ResponseConversationToJSON(value['conversation']),
         'messages': value['messages'] == null ? undefined : ((value['messages'] as Array<any>).map(V1AgentPaymentsConversationsIdGet200ResponseMessagesInnerToJSON)),
     };
 }

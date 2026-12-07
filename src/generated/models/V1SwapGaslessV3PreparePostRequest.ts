@@ -51,6 +51,10 @@ export interface V1SwapGaslessV3PreparePostRequest {
      * 
      */
     acceptedPriceImpactBps?: number;
+    /**
+     * 
+     */
+    acceptedMinAmountOut?: string;
 }
 
 
@@ -101,6 +105,7 @@ export function V1SwapGaslessV3PreparePostRequestFromJSONTyped(json: any, ignore
         'recipient': json['recipient'] == null ? undefined : json['recipient'],
         'chain': json['chain'] == null ? undefined : json['chain'],
         'acceptedPriceImpactBps': json['acceptedPriceImpactBps'] == null ? undefined : json['acceptedPriceImpactBps'],
+        'acceptedMinAmountOut': json['acceptedMinAmountOut'] == null ? undefined : json['acceptedMinAmountOut'],
     };
 }
 
@@ -123,6 +128,7 @@ export function V1SwapGaslessV3PreparePostRequestToJSONTyped(value?: V1SwapGasle
         'recipient': value['recipient'],
         'chain': value['chain'],
         'acceptedPriceImpactBps': value['acceptedPriceImpactBps'],
+        'acceptedMinAmountOut': value['acceptedMinAmountOut'],
     };
 }
 

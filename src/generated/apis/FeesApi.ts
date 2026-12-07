@@ -24,15 +24,15 @@ import {
     V1AddressesValidatePostRequestToJSON,
 } from '../models/V1AddressesValidatePostRequest';
 import {
-    type V1AuthPasskeysGet401Response,
-    V1AuthPasskeysGet401ResponseFromJSON,
-    V1AuthPasskeysGet401ResponseToJSON,
-} from '../models/V1AuthPasskeysGet401Response';
-import {
     type V1FeesEstimateGet200Response,
     V1FeesEstimateGet200ResponseFromJSON,
     V1FeesEstimateGet200ResponseToJSON,
 } from '../models/V1FeesEstimateGet200Response';
+import {
+    type V1TransactionsSimulatePost400Response,
+    V1TransactionsSimulatePost400ResponseFromJSON,
+    V1TransactionsSimulatePost400ResponseToJSON,
+} from '../models/V1TransactionsSimulatePost400Response';
 import {
     type V1WalletsIdMaxSpendableGet200Response,
     V1WalletsIdMaxSpendableGet200ResponseFromJSON,

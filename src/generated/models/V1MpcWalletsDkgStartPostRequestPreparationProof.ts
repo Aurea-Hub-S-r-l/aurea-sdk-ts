@@ -20,9 +20,9 @@ import { mapValues } from '../runtime';
  */
 export interface V1MpcWalletsDkgStartPostRequestPreparationProof {
     /**
-     * The EVM chain id; null on Solana.
+     * 
      */
-    ts: number | null;
+    ts: number;
     /**
      * 
      */

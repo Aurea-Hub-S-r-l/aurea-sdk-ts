@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { V1AgentPaymentsMcpGrantsGet200ResponseDataInner } from './V1AgentPaymentsMcpGrantsGet200ResponseDataInner';
+import type { V1AgentPaymentsMcpGrantsPost201ResponseGrant } from './V1AgentPaymentsMcpGrantsPost201ResponseGrant';
 import {
-    V1AgentPaymentsMcpGrantsGet200ResponseDataInnerFromJSON,
-    V1AgentPaymentsMcpGrantsGet200ResponseDataInnerFromJSONTyped,
-    V1AgentPaymentsMcpGrantsGet200ResponseDataInnerToJSON,
-    V1AgentPaymentsMcpGrantsGet200ResponseDataInnerToJSONTyped,
-} from './V1AgentPaymentsMcpGrantsGet200ResponseDataInner';
+    V1AgentPaymentsMcpGrantsPost201ResponseGrantFromJSON,
+    V1AgentPaymentsMcpGrantsPost201ResponseGrantFromJSONTyped,
+    V1AgentPaymentsMcpGrantsPost201ResponseGrantToJSON,
+    V1AgentPaymentsMcpGrantsPost201ResponseGrantToJSONTyped,
+} from './V1AgentPaymentsMcpGrantsPost201ResponseGrant';
 
 /**
  * The grant, with its token (once) — or, with PKCE, its one-time code, how long it lasts and where to send the user back
@@ -31,7 +31,7 @@ export interface V1AgentPaymentsMcpGrantsPost201Response {
     /**
      * 
      */
-    grant?: V1AgentPaymentsMcpGrantsGet200ResponseDataInner;
+    grant?: V1AgentPaymentsMcpGrantsPost201ResponseGrant;
     /**
      * The bearer token (amcp_…), answered once
      */
@@ -68,7 +68,7 @@ export function V1AgentPaymentsMcpGrantsPost201ResponseFromJSONTyped(json: any, 
     return {
         
             ...json,
-        'grant': json['grant'] == null ? undefined : V1AgentPaymentsMcpGrantsGet200ResponseDataInnerFromJSON(json['grant']),
+        'grant': json['grant'] == null ? undefined : V1AgentPaymentsMcpGrantsPost201ResponseGrantFromJSON(json['grant']),
         'token': json['token'] == null ? undefined : json['token'],
         'code': json['code'] == null ? undefined : json['code'],
         'codeExpiresIn': json['codeExpiresIn'] == null ? undefined : json['codeExpiresIn'],
@@ -88,7 +88,7 @@ export function V1AgentPaymentsMcpGrantsPost201ResponseToJSONTyped(value?: V1Age
     return {
         
             ...value,
-        'grant': V1AgentPaymentsMcpGrantsGet200ResponseDataInnerToJSON(value['grant']),
+        'grant': V1AgentPaymentsMcpGrantsPost201ResponseGrantToJSON(value['grant']),
         'token': value['token'],
         'code': value['code'],
         'codeExpiresIn': value['codeExpiresIn'],

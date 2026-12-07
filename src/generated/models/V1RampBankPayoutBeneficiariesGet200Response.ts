@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { V1RampBankPayoutChannelsSearchPost200ResponseChannelsInnerSavedPaymentMethodsInner } from './V1RampBankPayoutChannelsSearchPost200ResponseChannelsInnerSavedPaymentMethodsInner';
+import type { V1RampBankPayoutBeneficiariesGet200ResponseBeneficiariesInner } from './V1RampBankPayoutBeneficiariesGet200ResponseBeneficiariesInner';
 import {
-    V1RampBankPayoutChannelsSearchPost200ResponseChannelsInnerSavedPaymentMethodsInnerFromJSON,
-    V1RampBankPayoutChannelsSearchPost200ResponseChannelsInnerSavedPaymentMethodsInnerFromJSONTyped,
-    V1RampBankPayoutChannelsSearchPost200ResponseChannelsInnerSavedPaymentMethodsInnerToJSON,
-    V1RampBankPayoutChannelsSearchPost200ResponseChannelsInnerSavedPaymentMethodsInnerToJSONTyped,
-} from './V1RampBankPayoutChannelsSearchPost200ResponseChannelsInnerSavedPaymentMethodsInner';
+    V1RampBankPayoutBeneficiariesGet200ResponseBeneficiariesInnerFromJSON,
+    V1RampBankPayoutBeneficiariesGet200ResponseBeneficiariesInnerFromJSONTyped,
+    V1RampBankPayoutBeneficiariesGet200ResponseBeneficiariesInnerToJSON,
+    V1RampBankPayoutBeneficiariesGet200ResponseBeneficiariesInnerToJSONTyped,
+} from './V1RampBankPayoutBeneficiariesGet200ResponseBeneficiariesInner';
 
 /**
  * 
@@ -34,7 +34,7 @@ export interface V1RampBankPayoutBeneficiariesGet200Response {
     /**
      * 
      */
-    beneficiaries: Array<V1RampBankPayoutChannelsSearchPost200ResponseChannelsInnerSavedPaymentMethodsInner>;
+    beneficiaries: Array<V1RampBankPayoutBeneficiariesGet200ResponseBeneficiariesInner>;
     /**
      * Send it back as pageToken to read the next page; null when there is none.
      */
@@ -73,7 +73,7 @@ export function V1RampBankPayoutBeneficiariesGet200ResponseFromJSONTyped(json: a
     return {
         
         'environment': json['environment'],
-        'beneficiaries': ((json['beneficiaries'] as Array<any>).map(V1RampBankPayoutChannelsSearchPost200ResponseChannelsInnerSavedPaymentMethodsInnerFromJSON)),
+        'beneficiaries': ((json['beneficiaries'] as Array<any>).map(V1RampBankPayoutBeneficiariesGet200ResponseBeneficiariesInnerFromJSON)),
         'nextPageToken': json['nextPageToken'],
     };
 }
@@ -90,7 +90,7 @@ export function V1RampBankPayoutBeneficiariesGet200ResponseToJSONTyped(value?: V
     return {
         
         'environment': value['environment'],
-        'beneficiaries': ((value['beneficiaries'] as Array<any>).map(V1RampBankPayoutChannelsSearchPost200ResponseChannelsInnerSavedPaymentMethodsInnerToJSON)),
+        'beneficiaries': ((value['beneficiaries'] as Array<any>).map(V1RampBankPayoutBeneficiariesGet200ResponseBeneficiariesInnerToJSON)),
         'nextPageToken': value['nextPageToken'],
     };
 }

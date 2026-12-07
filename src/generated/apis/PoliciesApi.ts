@@ -14,11 +14,6 @@
 
 import * as runtime from '../runtime';
 import {
-    type V1AuthPasskeysGet401Response,
-    V1AuthPasskeysGet401ResponseFromJSON,
-    V1AuthPasskeysGet401ResponseToJSON,
-} from '../models/V1AuthPasskeysGet401Response';
-import {
     type V1PolicySetsGet200Response,
     V1PolicySetsGet200ResponseFromJSON,
     V1PolicySetsGet200ResponseToJSON,
@@ -68,6 +63,11 @@ import {
     V1PolicySetsSetIdValidatePost200ResponseFromJSON,
     V1PolicySetsSetIdValidatePost200ResponseToJSON,
 } from '../models/V1PolicySetsSetIdValidatePost200Response';
+import {
+    type V1TransactionsSimulatePost400Response,
+    V1TransactionsSimulatePost400ResponseFromJSON,
+    V1TransactionsSimulatePost400ResponseToJSON,
+} from '../models/V1TransactionsSimulatePost400Response';
 
 export interface V1PolicySetsGetRequest {
     /**

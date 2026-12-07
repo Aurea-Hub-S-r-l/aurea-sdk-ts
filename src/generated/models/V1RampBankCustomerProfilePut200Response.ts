@@ -54,7 +54,7 @@ export interface V1RampBankCustomerProfilePut200Response {
     /**
      * The profile as saved (the body of Save the customer's financial profile, without `isTestnet`), or null.
      */
-    profile: { [key: string]: any | null; } | null;
+    profile: { [key: string]: any; } | null;
     /**
      * 
      */

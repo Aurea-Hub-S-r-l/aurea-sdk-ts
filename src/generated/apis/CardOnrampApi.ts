@@ -14,11 +14,6 @@
 
 import * as runtime from '../runtime';
 import {
-    type V1AuthPasskeysGet401Response,
-    V1AuthPasskeysGet401ResponseFromJSON,
-    V1AuthPasskeysGet401ResponseToJSON,
-} from '../models/V1AuthPasskeysGet401Response';
-import {
     type V1RampCardAddressesChallengePost201Response,
     V1RampCardAddressesChallengePost201ResponseFromJSON,
     V1RampCardAddressesChallengePost201ResponseToJSON,
@@ -93,6 +88,11 @@ import {
     V1RampCardSessionsPostRequestFromJSON,
     V1RampCardSessionsPostRequestToJSON,
 } from '../models/V1RampCardSessionsPostRequest';
+import {
+    type V1TransactionsSimulatePost400Response,
+    V1TransactionsSimulatePost400ResponseFromJSON,
+    V1TransactionsSimulatePost400ResponseToJSON,
+} from '../models/V1TransactionsSimulatePost400Response';
 
 export interface V1RampCardAddressesChallengePostOperationRequest {
     /**

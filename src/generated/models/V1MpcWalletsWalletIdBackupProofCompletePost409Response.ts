@@ -14,7 +14,7 @@
 
 import { mapValues } from '../runtime';
 /**
- * Used, burnt, not finished by the cosigner yet, or not finished at all (BACKUP_PROOF_USED, BACKUP_PROOF_BURNT, BACKUP_PROOF_PENDING, BACKUP_PROOF_CEREMONY_FAILED)
+ * Used, burnt, not finished by the cosigner yet, or not finished at all (BACKUP_PROOF_USED, BACKUP_PROOF_BURNT, BACKUP_PROOF_PENDING, BACKUP_PROOF_CEREMONY_FAILED); with `auxRefresh`, the cosigner did not promote the refreshed aux (MPC_AUX_REFRESH_NOT_PROMOTED: nothing was recorded, the old backup is kept — start the refresh again)
  * @export
  * @interface V1MpcWalletsWalletIdBackupProofCompletePost409Response
  */
@@ -31,7 +31,7 @@ export interface V1MpcWalletsWalletIdBackupProofCompletePost409Response {
     /**
      * 
      */
-    message?: string | null;
+    message?: string;
     /**
      * An object (for example `{ code }`) or, for a validation error, an array
      */
@@ -58,7 +58,7 @@ export function V1MpcWalletsWalletIdBackupProofCompletePost409ResponseFromJSONTy
             ...json,
         'statusCode': json['statusCode'] == null ? undefined : json['statusCode'],
         'error': json['error'] == null ? undefined : json['error'],
-        'message': json['message'] === undefined ? undefined : json['message'] === null ? null : json['message'],
+        'message': json['message'] == null ? undefined : json['message'],
         'details': json['details'] === undefined ? undefined : json['details'] === null ? null : json['details'],
     };
 }

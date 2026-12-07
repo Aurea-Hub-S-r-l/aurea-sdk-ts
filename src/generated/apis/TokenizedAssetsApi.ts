@@ -39,6 +39,11 @@ import {
     V1TokenizedAssetsAssetsSymbolDocumentsAcceptancesPost200ResponseToJSON,
 } from '../models/V1TokenizedAssetsAssetsSymbolDocumentsAcceptancesPost200Response';
 import {
+    type V1TokenizedAssetsAssetsSymbolDocumentsAcceptancesPost201Response,
+    V1TokenizedAssetsAssetsSymbolDocumentsAcceptancesPost201ResponseFromJSON,
+    V1TokenizedAssetsAssetsSymbolDocumentsAcceptancesPost201ResponseToJSON,
+} from '../models/V1TokenizedAssetsAssetsSymbolDocumentsAcceptancesPost201Response';
+import {
     type V1TokenizedAssetsAssetsSymbolDocumentsAcceptancesPostRequest,
     V1TokenizedAssetsAssetsSymbolDocumentsAcceptancesPostRequestFromJSON,
     V1TokenizedAssetsAssetsSymbolDocumentsAcceptancesPostRequestToJSON,
@@ -179,6 +184,11 @@ import {
     V1TokenizedAssetsQuotesPost201ResponseToJSON,
 } from '../models/V1TokenizedAssetsQuotesPost201Response';
 import {
+    type V1TokenizedAssetsQuotesPostRequest,
+    V1TokenizedAssetsQuotesPostRequestFromJSON,
+    V1TokenizedAssetsQuotesPostRequestToJSON,
+} from '../models/V1TokenizedAssetsQuotesPostRequest';
+import {
     type V1TokenizedAssetsQuotesQuoteIdExecutePost201Response,
     V1TokenizedAssetsQuotesQuoteIdExecutePost201ResponseFromJSON,
     V1TokenizedAssetsQuotesQuoteIdExecutePost201ResponseToJSON,
@@ -204,10 +214,20 @@ import {
     V1TokenizedAssetsSecondaryQuotesQuoteIdApprovePost200ResponseToJSON,
 } from '../models/V1TokenizedAssetsSecondaryQuotesQuoteIdApprovePost200Response';
 import {
+    type V1TokenizedAssetsSecondaryQuotesQuoteIdApprovePostRequest,
+    V1TokenizedAssetsSecondaryQuotesQuoteIdApprovePostRequestFromJSON,
+    V1TokenizedAssetsSecondaryQuotesQuoteIdApprovePostRequestToJSON,
+} from '../models/V1TokenizedAssetsSecondaryQuotesQuoteIdApprovePostRequest';
+import {
     type V1TokenizedAssetsSecondaryQuotesQuoteIdBroadcastPostRequest,
     V1TokenizedAssetsSecondaryQuotesQuoteIdBroadcastPostRequestFromJSON,
     V1TokenizedAssetsSecondaryQuotesQuoteIdBroadcastPostRequestToJSON,
 } from '../models/V1TokenizedAssetsSecondaryQuotesQuoteIdBroadcastPostRequest';
+import {
+    type V1TokenizedAssetsSecondaryQuotesQuoteIdGet200Response,
+    V1TokenizedAssetsSecondaryQuotesQuoteIdGet200ResponseFromJSON,
+    V1TokenizedAssetsSecondaryQuotesQuoteIdGet200ResponseToJSON,
+} from '../models/V1TokenizedAssetsSecondaryQuotesQuoteIdGet200Response';
 import {
     type V1TokenizedAssetsUsersUserIdEligibilityGet200Response,
     V1TokenizedAssetsUsersUserIdEligibilityGet200ResponseFromJSON,
@@ -587,11 +607,11 @@ export interface V1TokenizedAssetsQuotesIndicativePostOperationRequest {
     v1TokenizedAssetsQuotesIndicativePostRequest: V1TokenizedAssetsQuotesIndicativePostRequest;
 }
 
-export interface V1TokenizedAssetsQuotesPostRequest {
+export interface V1TokenizedAssetsQuotesPostOperationRequest {
     /**
      * 
      */
-    v1TokenizedAssetsQuotesIndicativePostRequest: V1TokenizedAssetsQuotesIndicativePostRequest;
+    v1TokenizedAssetsQuotesPostRequest: V1TokenizedAssetsQuotesPostRequest;
 }
 
 export interface V1TokenizedAssetsQuotesQuoteIdExecutePostOperationRequest {
@@ -631,7 +651,7 @@ export interface V1TokenizedAssetsSecondaryQuotesPostOperationRequest {
     v1TokenizedAssetsSecondaryQuotesPostRequest: V1TokenizedAssetsSecondaryQuotesPostRequest;
 }
 
-export interface V1TokenizedAssetsSecondaryQuotesQuoteIdApprovePostRequest {
+export interface V1TokenizedAssetsSecondaryQuotesQuoteIdApprovePostOperationRequest {
     /**
      * 
      */
@@ -647,7 +667,7 @@ export interface V1TokenizedAssetsSecondaryQuotesQuoteIdApprovePostRequest {
     /**
      * 
      */
-    v1TokenizedAssetsQuotesQuoteIdExecutePostRequest?: V1TokenizedAssetsQuotesQuoteIdExecutePostRequest;
+    v1TokenizedAssetsSecondaryQuotesQuoteIdApprovePostRequest?: V1TokenizedAssetsSecondaryQuotesQuoteIdApprovePostRequest;
 }
 
 export interface V1TokenizedAssetsSecondaryQuotesQuoteIdBroadcastPostOperationRequest {
@@ -681,7 +701,7 @@ export interface V1TokenizedAssetsSecondaryQuotesQuoteIdExecutePostRequest {
     /**
      * 
      */
-    v1TokenizedAssetsQuotesQuoteIdExecutePostRequest?: V1TokenizedAssetsQuotesQuoteIdExecutePostRequest;
+    v1TokenizedAssetsSecondaryQuotesQuoteIdApprovePostRequest?: V1TokenizedAssetsSecondaryQuotesQuoteIdApprovePostRequest;
 }
 
 export interface V1TokenizedAssetsSecondaryQuotesQuoteIdGetRequest {
@@ -2597,11 +2617,11 @@ export class TokenizedAssetsApi extends runtime.BaseAPI {
     /**
      * Creates request options for v1TokenizedAssetsQuotesPost without sending the request
      */
-    async v1TokenizedAssetsQuotesPostRequestOpts(requestParameters: V1TokenizedAssetsQuotesPostRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['v1TokenizedAssetsQuotesIndicativePostRequest'] == null) {
+    async v1TokenizedAssetsQuotesPostRequestOpts(requestParameters: V1TokenizedAssetsQuotesPostOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['v1TokenizedAssetsQuotesPostRequest'] == null) {
             throw new runtime.RequiredError(
-                'v1TokenizedAssetsQuotesIndicativePostRequest',
-                'Required parameter "v1TokenizedAssetsQuotesIndicativePostRequest" was null or undefined when calling v1TokenizedAssetsQuotesPost().'
+                'v1TokenizedAssetsQuotesPostRequest',
+                'Required parameter "v1TokenizedAssetsQuotesPostRequest" was null or undefined when calling v1TokenizedAssetsQuotesPost().'
             );
         }
 
@@ -2631,7 +2651,7 @@ export class TokenizedAssetsApi extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: V1TokenizedAssetsQuotesIndicativePostRequestToJSON(requestParameters['v1TokenizedAssetsQuotesIndicativePostRequest']),
+            body: V1TokenizedAssetsQuotesPostRequestToJSON(requestParameters['v1TokenizedAssetsQuotesPostRequest']),
         };
     }
 
@@ -2639,7 +2659,7 @@ export class TokenizedAssetsApi extends runtime.BaseAPI {
      * A quote that holds until expiresAt, kept by Aurea for the execution of the order: its terms are answered, never its signature. Only for a user who meets every requirement — 403 `TOKENIZED_ASSETS_ELIGIBILITY_INCOMPLETE` names what is missing (`details.missing`: residence, residence_subdivision, us_person_declaration, classification, appropriateness, document:<kind>, acceptance:<kind>); 403 `TOKENIZED_ASSETS_COUNTRY_EXCLUDED`, `…_US_PERSON`, `…_NOT_APPROPRIATE` or `…_PROFESSIONAL_ONLY` when one says no — within the tenant\'s limits (409 `TOKENIZED_ASSETS_TENANT_LIMIT_EXCEEDED`) and the market\'s (409), in the tenant\'s trading hours (409 `TOKENIZED_ASSETS_AFTER_HOURS_OFF`), from a registered wallet (409 `TOKENIZED_ASSETS_WALLET_NOT_REGISTERED`). A tenant without tokenized assets set up in the environment is answered 403 `TOKENIZED_ASSETS_NOT_CONFIGURED`; set up but not offering them there, 403 `TOKENIZED_ASSETS_OFF`. Contact us for details: https://www.aureahub.com/contact
      * A binding quote
      */
-    async v1TokenizedAssetsQuotesPostRaw(requestParameters: V1TokenizedAssetsQuotesPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1TokenizedAssetsQuotesPost201Response>> {
+    async v1TokenizedAssetsQuotesPostRaw(requestParameters: V1TokenizedAssetsQuotesPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1TokenizedAssetsQuotesPost201Response>> {
         const requestOptions = await this.v1TokenizedAssetsQuotesPostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
@@ -2650,7 +2670,7 @@ export class TokenizedAssetsApi extends runtime.BaseAPI {
      * A quote that holds until expiresAt, kept by Aurea for the execution of the order: its terms are answered, never its signature. Only for a user who meets every requirement — 403 `TOKENIZED_ASSETS_ELIGIBILITY_INCOMPLETE` names what is missing (`details.missing`: residence, residence_subdivision, us_person_declaration, classification, appropriateness, document:<kind>, acceptance:<kind>); 403 `TOKENIZED_ASSETS_COUNTRY_EXCLUDED`, `…_US_PERSON`, `…_NOT_APPROPRIATE` or `…_PROFESSIONAL_ONLY` when one says no — within the tenant\'s limits (409 `TOKENIZED_ASSETS_TENANT_LIMIT_EXCEEDED`) and the market\'s (409), in the tenant\'s trading hours (409 `TOKENIZED_ASSETS_AFTER_HOURS_OFF`), from a registered wallet (409 `TOKENIZED_ASSETS_WALLET_NOT_REGISTERED`). A tenant without tokenized assets set up in the environment is answered 403 `TOKENIZED_ASSETS_NOT_CONFIGURED`; set up but not offering them there, 403 `TOKENIZED_ASSETS_OFF`. Contact us for details: https://www.aureahub.com/contact
      * A binding quote
      */
-    async v1TokenizedAssetsQuotesPost(requestParameters: V1TokenizedAssetsQuotesPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1TokenizedAssetsQuotesPost201Response> {
+    async v1TokenizedAssetsQuotesPost(requestParameters: V1TokenizedAssetsQuotesPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1TokenizedAssetsQuotesPost201Response> {
         const response = await this.v1TokenizedAssetsQuotesPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -2852,7 +2872,7 @@ export class TokenizedAssetsApi extends runtime.BaseAPI {
     /**
      * Creates request options for v1TokenizedAssetsSecondaryQuotesQuoteIdApprovePost without sending the request
      */
-    async v1TokenizedAssetsSecondaryQuotesQuoteIdApprovePostRequestOpts(requestParameters: V1TokenizedAssetsSecondaryQuotesQuoteIdApprovePostRequest): Promise<runtime.RequestOpts> {
+    async v1TokenizedAssetsSecondaryQuotesQuoteIdApprovePostRequestOpts(requestParameters: V1TokenizedAssetsSecondaryQuotesQuoteIdApprovePostOperationRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['quoteId'] == null) {
             throw new runtime.RequiredError(
                 'quoteId',
@@ -2895,7 +2915,7 @@ export class TokenizedAssetsApi extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: V1TokenizedAssetsQuotesQuoteIdExecutePostRequestToJSON(requestParameters['v1TokenizedAssetsQuotesQuoteIdExecutePostRequest']),
+            body: V1TokenizedAssetsSecondaryQuotesQuoteIdApprovePostRequestToJSON(requestParameters['v1TokenizedAssetsSecondaryQuotesQuoteIdApprovePostRequest']),
         };
     }
 
@@ -2903,7 +2923,7 @@ export class TokenizedAssetsApi extends runtime.BaseAPI {
      * Allows the swap exactly the amount the quote pays, from the quote\'s wallet. Only for a quote with approvalRequired, waiting and within its time (409 `TOKENIZED_ASSETS_QUOTE_NOT_EXECUTABLE`, `TOKENIZED_ASSETS_QUOTE_EXPIRED`). A wallet Aurea signs for is signed and sent at once (`txHash`); a wallet its owner signs for gets the transaction to sign (`requiresClientSigning`, `txHashToSign`, `preparedTxId`) and sends the signature to /broadcast — on Solana the message to sign (`messageToSign`), sent to /broadcast-solana. The secondary route: offered only by a tenant that switched it on (else 403 `TOKENIZED_ASSETS_SECONDARY_ROUTE_OFF`), in production only (409 `TOKENIZED_ASSETS_SECONDARY_ROUTE_UNAVAILABLE`), with the same eligibility and documents as the primary route (403) and refused while the asset is paused (409 `TOKENIZED_ASSETS_ASSET_PAUSED`). A tenant without tokenized assets set up in the environment is answered 403 `TOKENIZED_ASSETS_NOT_CONFIGURED`; set up but not offering them there, 403 `TOKENIZED_ASSETS_OFF`. Contact us for details: https://www.aureahub.com/contact
      * Approve a secondary-market quote\'s payment
      */
-    async v1TokenizedAssetsSecondaryQuotesQuoteIdApprovePostRaw(requestParameters: V1TokenizedAssetsSecondaryQuotesQuoteIdApprovePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1TokenizedAssetsSecondaryQuotesQuoteIdApprovePost200Response>> {
+    async v1TokenizedAssetsSecondaryQuotesQuoteIdApprovePostRaw(requestParameters: V1TokenizedAssetsSecondaryQuotesQuoteIdApprovePostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1TokenizedAssetsSecondaryQuotesQuoteIdApprovePost200Response>> {
         const requestOptions = await this.v1TokenizedAssetsSecondaryQuotesQuoteIdApprovePostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
@@ -2914,7 +2934,7 @@ export class TokenizedAssetsApi extends runtime.BaseAPI {
      * Allows the swap exactly the amount the quote pays, from the quote\'s wallet. Only for a quote with approvalRequired, waiting and within its time (409 `TOKENIZED_ASSETS_QUOTE_NOT_EXECUTABLE`, `TOKENIZED_ASSETS_QUOTE_EXPIRED`). A wallet Aurea signs for is signed and sent at once (`txHash`); a wallet its owner signs for gets the transaction to sign (`requiresClientSigning`, `txHashToSign`, `preparedTxId`) and sends the signature to /broadcast — on Solana the message to sign (`messageToSign`), sent to /broadcast-solana. The secondary route: offered only by a tenant that switched it on (else 403 `TOKENIZED_ASSETS_SECONDARY_ROUTE_OFF`), in production only (409 `TOKENIZED_ASSETS_SECONDARY_ROUTE_UNAVAILABLE`), with the same eligibility and documents as the primary route (403) and refused while the asset is paused (409 `TOKENIZED_ASSETS_ASSET_PAUSED`). A tenant without tokenized assets set up in the environment is answered 403 `TOKENIZED_ASSETS_NOT_CONFIGURED`; set up but not offering them there, 403 `TOKENIZED_ASSETS_OFF`. Contact us for details: https://www.aureahub.com/contact
      * Approve a secondary-market quote\'s payment
      */
-    async v1TokenizedAssetsSecondaryQuotesQuoteIdApprovePost(requestParameters: V1TokenizedAssetsSecondaryQuotesQuoteIdApprovePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1TokenizedAssetsSecondaryQuotesQuoteIdApprovePost200Response> {
+    async v1TokenizedAssetsSecondaryQuotesQuoteIdApprovePost(requestParameters: V1TokenizedAssetsSecondaryQuotesQuoteIdApprovePostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1TokenizedAssetsSecondaryQuotesQuoteIdApprovePost200Response> {
         const response = await this.v1TokenizedAssetsSecondaryQuotesQuoteIdApprovePostRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -3038,7 +3058,7 @@ export class TokenizedAssetsApi extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: V1TokenizedAssetsQuotesQuoteIdExecutePostRequestToJSON(requestParameters['v1TokenizedAssetsQuotesQuoteIdExecutePostRequest']),
+            body: V1TokenizedAssetsSecondaryQuotesQuoteIdApprovePostRequestToJSON(requestParameters['v1TokenizedAssetsSecondaryQuotesQuoteIdApprovePostRequest']),
         };
     }
 
@@ -3109,18 +3129,18 @@ export class TokenizedAssetsApi extends runtime.BaseAPI {
      * One of the user\'s own secondary-market quotes, in the environment asked. A tenant without tokenized assets set up in the environment is answered 403 `TOKENIZED_ASSETS_NOT_CONFIGURED`; set up but not offering them there, 403 `TOKENIZED_ASSETS_OFF`. Contact us for details: https://www.aureahub.com/contact
      * A secondary-market quote
      */
-    async v1TokenizedAssetsSecondaryQuotesQuoteIdGetRaw(requestParameters: V1TokenizedAssetsSecondaryQuotesQuoteIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1TokenizedAssetsSecondaryQuotesPost201Response>> {
+    async v1TokenizedAssetsSecondaryQuotesQuoteIdGetRaw(requestParameters: V1TokenizedAssetsSecondaryQuotesQuoteIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1TokenizedAssetsSecondaryQuotesQuoteIdGet200Response>> {
         const requestOptions = await this.v1TokenizedAssetsSecondaryQuotesQuoteIdGetRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1TokenizedAssetsSecondaryQuotesPost201ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1TokenizedAssetsSecondaryQuotesQuoteIdGet200ResponseFromJSON(jsonValue));
     }
 
     /**
      * One of the user\'s own secondary-market quotes, in the environment asked. A tenant without tokenized assets set up in the environment is answered 403 `TOKENIZED_ASSETS_NOT_CONFIGURED`; set up but not offering them there, 403 `TOKENIZED_ASSETS_OFF`. Contact us for details: https://www.aureahub.com/contact
      * A secondary-market quote
      */
-    async v1TokenizedAssetsSecondaryQuotesQuoteIdGet(requestParameters: V1TokenizedAssetsSecondaryQuotesQuoteIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1TokenizedAssetsSecondaryQuotesPost201Response> {
+    async v1TokenizedAssetsSecondaryQuotesQuoteIdGet(requestParameters: V1TokenizedAssetsSecondaryQuotesQuoteIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1TokenizedAssetsSecondaryQuotesQuoteIdGet200Response> {
         const response = await this.v1TokenizedAssetsSecondaryQuotesQuoteIdGetRaw(requestParameters, initOverrides);
         return await response.value();
     }

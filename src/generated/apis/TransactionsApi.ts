@@ -14,25 +14,20 @@
 
 import * as runtime from '../runtime';
 import {
-    type V1AuthAdminSendResetPost401Response,
-    V1AuthAdminSendResetPost401ResponseFromJSON,
-    V1AuthAdminSendResetPost401ResponseToJSON,
-} from '../models/V1AuthAdminSendResetPost401Response';
+    type V1AuthRegisterPost400Response,
+    V1AuthRegisterPost400ResponseFromJSON,
+    V1AuthRegisterPost400ResponseToJSON,
+} from '../models/V1AuthRegisterPost400Response';
 import {
-    type V1AuthLoginPost400Response,
-    V1AuthLoginPost400ResponseFromJSON,
-    V1AuthLoginPost400ResponseToJSON,
-} from '../models/V1AuthLoginPost400Response';
+    type V1MpcConfigGet401Response,
+    V1MpcConfigGet401ResponseFromJSON,
+    V1MpcConfigGet401ResponseToJSON,
+} from '../models/V1MpcConfigGet401Response';
 import {
-    type V1AuthPasskeysGet401Response,
-    V1AuthPasskeysGet401ResponseFromJSON,
-    V1AuthPasskeysGet401ResponseToJSON,
-} from '../models/V1AuthPasskeysGet401Response';
-import {
-    type V1MpcPreparationsIdGet400Response,
-    V1MpcPreparationsIdGet400ResponseFromJSON,
-    V1MpcPreparationsIdGet400ResponseToJSON,
-} from '../models/V1MpcPreparationsIdGet400Response';
+    type V1MpcPreparationsIdDelete400Response,
+    V1MpcPreparationsIdDelete400ResponseFromJSON,
+    V1MpcPreparationsIdDelete400ResponseToJSON,
+} from '../models/V1MpcPreparationsIdDelete400Response';
 import {
     type V1TransactionsAggregatedIdGet200Response,
     V1TransactionsAggregatedIdGet200ResponseFromJSON,
@@ -78,6 +73,11 @@ import {
     V1TransactionsIdStatusGet200ResponseFromJSON,
     V1TransactionsIdStatusGet200ResponseToJSON,
 } from '../models/V1TransactionsIdStatusGet200Response';
+import {
+    type V1TransactionsIdStatusGet404Response,
+    V1TransactionsIdStatusGet404ResponseFromJSON,
+    V1TransactionsIdStatusGet404ResponseToJSON,
+} from '../models/V1TransactionsIdStatusGet404Response';
 import {
     type V1TransactionsIdTravelRuleGet200Response,
     V1TransactionsIdTravelRuleGet200ResponseFromJSON,
@@ -138,6 +138,11 @@ import {
     V1TransactionsSimulatePost200ResponseFromJSON,
     V1TransactionsSimulatePost200ResponseToJSON,
 } from '../models/V1TransactionsSimulatePost200Response';
+import {
+    type V1TransactionsSimulatePost400Response,
+    V1TransactionsSimulatePost400ResponseFromJSON,
+    V1TransactionsSimulatePost400ResponseToJSON,
+} from '../models/V1TransactionsSimulatePost400Response';
 import {
     type V1TransactionsSimulatePostRequest,
     V1TransactionsSimulatePostRequestFromJSON,

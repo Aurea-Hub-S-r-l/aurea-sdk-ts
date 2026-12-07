@@ -22,7 +22,7 @@ export interface V1RampBankPayinOnboardSessionPost201ResponseVerificationAgreeme
     /**
      * 
      */
-    name: string | null;
+    name: string;
     /**
      * 
      */

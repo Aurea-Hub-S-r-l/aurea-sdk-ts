@@ -20,17 +20,17 @@ import { mapValues } from '../runtime';
  */
 export interface V1AdminTenantsTenantIdTokensGet200ResponsePagination {
     /**
-     * The EVM chain id; null on Solana.
+     * 
      */
-    total: number | null;
+    total: number;
     /**
-     * The EVM chain id; null on Solana.
+     * 
      */
-    limit: number | null;
+    limit: number;
     /**
-     * The EVM chain id; null on Solana.
+     * 
      */
-    offset: number | null;
+    offset: number;
     /**
      * 
      */

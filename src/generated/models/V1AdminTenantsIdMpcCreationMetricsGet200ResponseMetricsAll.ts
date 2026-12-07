@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsAllClickToAux } from './V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsAllClickToAux';
+import {
+    V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsAllClickToAuxFromJSON,
+    V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsAllClickToAuxFromJSONTyped,
+    V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsAllClickToAuxToJSON,
+    V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsAllClickToAuxToJSONTyped,
+} from './V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsAllClickToAux';
 import type { V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsAllClickToAddress } from './V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsAllClickToAddress';
 import {
     V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsAllClickToAddressFromJSON,
@@ -62,7 +69,7 @@ export interface V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsAll {
     /**
      * 
      */
-    clickToAux: V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsAllClickToAddress;
+    clickToAux: V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsAllClickToAux;
 }
 
 /**
@@ -99,7 +106,7 @@ export function V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsAllFromJS
         'retired': json['retired'],
         'withErrors': json['withErrors'],
         'clickToAddress': V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsAllClickToAddressFromJSON(json['clickToAddress']),
-        'clickToAux': V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsAllClickToAddressFromJSON(json['clickToAux']),
+        'clickToAux': V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsAllClickToAuxFromJSON(json['clickToAux']),
     };
 }
 
@@ -122,7 +129,7 @@ export function V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsAllToJSON
         'retired': value['retired'],
         'withErrors': value['withErrors'],
         'clickToAddress': V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsAllClickToAddressToJSON(value['clickToAddress']),
-        'clickToAux': V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsAllClickToAddressToJSON(value['clickToAux']),
+        'clickToAux': V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsAllClickToAuxToJSON(value['clickToAux']),
     };
 }
 

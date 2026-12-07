@@ -22,11 +22,11 @@ export interface V1TokenizedAssetsAssetsSymbolCorporateActionsCalendarGet200Resp
     /**
      * 
      */
-    id: string | null;
+    id: string;
     /**
-     * The EVM chain id; null on Solana.
+     * 
      */
-    version: number | null;
+    version: number;
     /**
      * cash_dividend, stock_dividend, cash_and_stock_dividend, forward_split, reverse_split, unit_split, spin_off, cash_merger, stock_merger, stock_and_cash_merger, redemption, name_change, worthless_removal, rights_distribution, reorganization or unknown.
      */

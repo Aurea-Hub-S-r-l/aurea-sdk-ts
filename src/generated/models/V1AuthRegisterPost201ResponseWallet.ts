@@ -22,15 +22,15 @@ export interface V1AuthRegisterPost201ResponseWallet {
     /**
      * 
      */
-    id?: string | null;
+    id?: string;
     /**
      * 
      */
-    chain?: string | null;
+    chain?: string;
     /**
      * 
      */
-    address?: string | null;
+    address?: string;
     /**
      * 
      */
@@ -58,9 +58,9 @@ export function V1AuthRegisterPost201ResponseWalletFromJSONTyped(json: any, igno
     }
     return {
         
-        'id': json['id'] === undefined ? undefined : json['id'] === null ? null : json['id'],
-        'chain': json['chain'] === undefined ? undefined : json['chain'] === null ? null : json['chain'],
-        'address': json['address'] === undefined ? undefined : json['address'] === null ? null : json['address'],
+        'id': json['id'] == null ? undefined : json['id'],
+        'chain': json['chain'] == null ? undefined : json['chain'],
+        'address': json['address'] == null ? undefined : json['address'],
         'isPrimary': json['isPrimary'] == null ? undefined : json['isPrimary'],
         'createdAt': json['createdAt'] == null ? undefined : (parseDateTime(json['createdAt'])),
     };

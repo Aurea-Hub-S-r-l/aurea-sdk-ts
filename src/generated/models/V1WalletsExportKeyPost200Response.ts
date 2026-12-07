@@ -26,23 +26,23 @@ export interface V1WalletsExportKeyPost200Response {
     /**
      * 
      */
-    encryptedPayload?: string | null;
+    encryptedPayload?: string;
     /**
      * 
      */
-    ephemeralPublicKey?: string | null;
+    ephemeralPublicKey?: string;
     /**
      * 
      */
-    iv?: string | null;
+    iv?: string;
     /**
      * 
      */
-    tag?: string | null;
+    tag?: string;
     /**
      * 
      */
-    exportedAt?: string | null;
+    exportedAt?: string;
 }
 
 
@@ -74,11 +74,11 @@ export function V1WalletsExportKeyPost200ResponseFromJSONTyped(json: any, ignore
     return {
         
         'keyType': json['keyType'] == null ? undefined : json['keyType'],
-        'encryptedPayload': json['encryptedPayload'] === undefined ? undefined : json['encryptedPayload'] === null ? null : json['encryptedPayload'],
-        'ephemeralPublicKey': json['ephemeralPublicKey'] === undefined ? undefined : json['ephemeralPublicKey'] === null ? null : json['ephemeralPublicKey'],
-        'iv': json['iv'] === undefined ? undefined : json['iv'] === null ? null : json['iv'],
-        'tag': json['tag'] === undefined ? undefined : json['tag'] === null ? null : json['tag'],
-        'exportedAt': json['exportedAt'] === undefined ? undefined : json['exportedAt'] === null ? null : json['exportedAt'],
+        'encryptedPayload': json['encryptedPayload'] == null ? undefined : json['encryptedPayload'],
+        'ephemeralPublicKey': json['ephemeralPublicKey'] == null ? undefined : json['ephemeralPublicKey'],
+        'iv': json['iv'] == null ? undefined : json['iv'],
+        'tag': json['tag'] == null ? undefined : json['tag'],
+        'exportedAt': json['exportedAt'] == null ? undefined : json['exportedAt'],
     };
 }
 

@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { V1RampBankCustomerDetailsPatchRequestPersonalIdDocument } from './V1RampBankCustomerDetailsPatchRequestPersonalIdDocument';
+import type { V1RampBankCustomerDetailsPatchRequestCorporateRepresentativesInnerIdDocument } from './V1RampBankCustomerDetailsPatchRequestCorporateRepresentativesInnerIdDocument';
 import {
-    V1RampBankCustomerDetailsPatchRequestPersonalIdDocumentFromJSON,
-    V1RampBankCustomerDetailsPatchRequestPersonalIdDocumentFromJSONTyped,
-    V1RampBankCustomerDetailsPatchRequestPersonalIdDocumentToJSON,
-    V1RampBankCustomerDetailsPatchRequestPersonalIdDocumentToJSONTyped,
-} from './V1RampBankCustomerDetailsPatchRequestPersonalIdDocument';
+    V1RampBankCustomerDetailsPatchRequestCorporateRepresentativesInnerIdDocumentFromJSON,
+    V1RampBankCustomerDetailsPatchRequestCorporateRepresentativesInnerIdDocumentFromJSONTyped,
+    V1RampBankCustomerDetailsPatchRequestCorporateRepresentativesInnerIdDocumentToJSON,
+    V1RampBankCustomerDetailsPatchRequestCorporateRepresentativesInnerIdDocumentToJSONTyped,
+} from './V1RampBankCustomerDetailsPatchRequestCorporateRepresentativesInnerIdDocument';
 
 /**
  * 
@@ -74,7 +74,7 @@ export interface V1RampBankCustomerDetailsPatchRequestCorporateRepresentativesIn
     /**
      * 
      */
-    idDocument: V1RampBankCustomerDetailsPatchRequestPersonalIdDocument;
+    idDocument: V1RampBankCustomerDetailsPatchRequestCorporateRepresentativesInnerIdDocument;
 }
 
 /**
@@ -116,7 +116,7 @@ export function V1RampBankCustomerDetailsPatchRequestCorporateRepresentativesInn
         'birthday': json['birthday'],
         'phone': json['phone'],
         'email': json['email'],
-        'idDocument': V1RampBankCustomerDetailsPatchRequestPersonalIdDocumentFromJSON(json['idDocument']),
+        'idDocument': V1RampBankCustomerDetailsPatchRequestCorporateRepresentativesInnerIdDocumentFromJSON(json['idDocument']),
     };
 }
 
@@ -142,7 +142,7 @@ export function V1RampBankCustomerDetailsPatchRequestCorporateRepresentativesInn
         'birthday': value['birthday'],
         'phone': value['phone'],
         'email': value['email'],
-        'idDocument': V1RampBankCustomerDetailsPatchRequestPersonalIdDocumentToJSON(value['idDocument']),
+        'idDocument': V1RampBankCustomerDetailsPatchRequestCorporateRepresentativesInnerIdDocumentToJSON(value['idDocument']),
     };
 }
 

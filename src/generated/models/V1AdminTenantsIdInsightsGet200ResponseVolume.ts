@@ -20,6 +20,13 @@ import {
     V1AdminTenantsIdInsightsGet200ResponseVolumeUnpricedAssetsInnerToJSON,
     V1AdminTenantsIdInsightsGet200ResponseVolumeUnpricedAssetsInnerToJSONTyped,
 } from './V1AdminTenantsIdInsightsGet200ResponseVolumeUnpricedAssetsInner';
+import type { V1AdminTenantsIdInsightsGet200ResponseVolumeLast7d } from './V1AdminTenantsIdInsightsGet200ResponseVolumeLast7d';
+import {
+    V1AdminTenantsIdInsightsGet200ResponseVolumeLast7dFromJSON,
+    V1AdminTenantsIdInsightsGet200ResponseVolumeLast7dFromJSONTyped,
+    V1AdminTenantsIdInsightsGet200ResponseVolumeLast7dToJSON,
+    V1AdminTenantsIdInsightsGet200ResponseVolumeLast7dToJSONTyped,
+} from './V1AdminTenantsIdInsightsGet200ResponseVolumeLast7d';
 import type { V1AdminTenantsIdInsightsGet200ResponseVolumeLast24h } from './V1AdminTenantsIdInsightsGet200ResponseVolumeLast24h';
 import {
     V1AdminTenantsIdInsightsGet200ResponseVolumeLast24hFromJSON,
@@ -49,11 +56,11 @@ export interface V1AdminTenantsIdInsightsGet200ResponseVolume {
     /**
      * 
      */
-    last7d: V1AdminTenantsIdInsightsGet200ResponseVolumeLast24h;
+    last7d: V1AdminTenantsIdInsightsGet200ResponseVolumeLast7d;
     /**
      * 
      */
-    last30d: V1AdminTenantsIdInsightsGet200ResponseVolumeLast24h;
+    last30d: V1AdminTenantsIdInsightsGet200ResponseVolumeLast7d;
     /**
      * The assets with an amount in any period that could not be priced
      */
@@ -108,8 +115,8 @@ export function V1AdminTenantsIdInsightsGet200ResponseVolumeFromJSONTyped(json: 
         'currency': json['currency'],
         'valuation': json['valuation'],
         'last24h': V1AdminTenantsIdInsightsGet200ResponseVolumeLast24hFromJSON(json['last24h']),
-        'last7d': V1AdminTenantsIdInsightsGet200ResponseVolumeLast24hFromJSON(json['last7d']),
-        'last30d': V1AdminTenantsIdInsightsGet200ResponseVolumeLast24hFromJSON(json['last30d']),
+        'last7d': V1AdminTenantsIdInsightsGet200ResponseVolumeLast7dFromJSON(json['last7d']),
+        'last30d': V1AdminTenantsIdInsightsGet200ResponseVolumeLast7dFromJSON(json['last30d']),
         'unpricedAssets': ((json['unpricedAssets'] as Array<any>).map(V1AdminTenantsIdInsightsGet200ResponseVolumeUnpricedAssetsInnerFromJSON)),
     };
 }
@@ -128,8 +135,8 @@ export function V1AdminTenantsIdInsightsGet200ResponseVolumeToJSONTyped(value?: 
         'currency': value['currency'],
         'valuation': value['valuation'],
         'last24h': V1AdminTenantsIdInsightsGet200ResponseVolumeLast24hToJSON(value['last24h']),
-        'last7d': V1AdminTenantsIdInsightsGet200ResponseVolumeLast24hToJSON(value['last7d']),
-        'last30d': V1AdminTenantsIdInsightsGet200ResponseVolumeLast24hToJSON(value['last30d']),
+        'last7d': V1AdminTenantsIdInsightsGet200ResponseVolumeLast7dToJSON(value['last7d']),
+        'last30d': V1AdminTenantsIdInsightsGet200ResponseVolumeLast7dToJSON(value['last30d']),
         'unpricedAssets': ((value['unpricedAssets'] as Array<any>).map(V1AdminTenantsIdInsightsGet200ResponseVolumeUnpricedAssetsInnerToJSON)),
     };
 }

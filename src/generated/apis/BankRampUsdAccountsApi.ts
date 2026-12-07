@@ -14,11 +14,6 @@
 
 import * as runtime from '../runtime';
 import {
-    type V1RampBankCustomerAccountOpeningsOpeningIdUpgradePostRequest,
-    V1RampBankCustomerAccountOpeningsOpeningIdUpgradePostRequestFromJSON,
-    V1RampBankCustomerAccountOpeningsOpeningIdUpgradePostRequestToJSON,
-} from '../models/V1RampBankCustomerAccountOpeningsOpeningIdUpgradePostRequest';
-import {
     type V1RampBankCustomerAccountsCollectionsGet200Response,
     V1RampBankCustomerAccountsCollectionsGet200ResponseFromJSON,
     V1RampBankCustomerAccountsCollectionsGet200ResponseToJSON,
@@ -54,6 +49,11 @@ import {
     V1RampBankCustomerAccountsCustodyPut200ResponseToJSON,
 } from '../models/V1RampBankCustomerAccountsCustodyPut200Response';
 import {
+    type V1RampBankCustomerAccountsCustodyPut409Response,
+    V1RampBankCustomerAccountsCustodyPut409ResponseFromJSON,
+    V1RampBankCustomerAccountsCustodyPut409ResponseToJSON,
+} from '../models/V1RampBankCustomerAccountsCustodyPut409Response';
+import {
     type V1RampBankCustomerAccountsCustodyPut503Response,
     V1RampBankCustomerAccountsCustodyPut503ResponseFromJSON,
     V1RampBankCustomerAccountsCustodyPut503ResponseToJSON,
@@ -68,6 +68,11 @@ import {
     V1RampBankCustomerAccountsDepositAddressesGet200ResponseFromJSON,
     V1RampBankCustomerAccountsDepositAddressesGet200ResponseToJSON,
 } from '../models/V1RampBankCustomerAccountsDepositAddressesGet200Response';
+import {
+    type V1RampBankCustomerAccountsDepositAddressesGet503Response,
+    V1RampBankCustomerAccountsDepositAddressesGet503ResponseFromJSON,
+    V1RampBankCustomerAccountsDepositAddressesGet503ResponseToJSON,
+} from '../models/V1RampBankCustomerAccountsDepositAddressesGet503Response';
 import {
     type V1RampBankCustomerAccountsDepositAddressesPost200Response,
     V1RampBankCustomerAccountsDepositAddressesPost200ResponseFromJSON,
@@ -134,6 +139,11 @@ import {
     V1RampBankCustomerAccountsPayoutsGet200ResponseToJSON,
 } from '../models/V1RampBankCustomerAccountsPayoutsGet200Response';
 import {
+    type V1RampBankCustomerAccountsPayoutsIdGet404Response,
+    V1RampBankCustomerAccountsPayoutsIdGet404ResponseFromJSON,
+    V1RampBankCustomerAccountsPayoutsIdGet404ResponseToJSON,
+} from '../models/V1RampBankCustomerAccountsPayoutsIdGet404Response';
+import {
     type V1RampBankCustomerAccountsPayoutsPost201Response,
     V1RampBankCustomerAccountsPayoutsPost201ResponseFromJSON,
     V1RampBankCustomerAccountsPayoutsPost201ResponseToJSON,
@@ -169,6 +179,16 @@ import {
     V1RampBankCustomerAccountsPost200ResponseToJSON,
 } from '../models/V1RampBankCustomerAccountsPost200Response';
 import {
+    type V1RampBankCustomerAccountsPost400Response,
+    V1RampBankCustomerAccountsPost400ResponseFromJSON,
+    V1RampBankCustomerAccountsPost400ResponseToJSON,
+} from '../models/V1RampBankCustomerAccountsPost400Response';
+import {
+    type V1RampBankCustomerAccountsPost404Response,
+    V1RampBankCustomerAccountsPost404ResponseFromJSON,
+    V1RampBankCustomerAccountsPost404ResponseToJSON,
+} from '../models/V1RampBankCustomerAccountsPost404Response';
+import {
     type V1RampBankCustomerAccountsPost409Response,
     V1RampBankCustomerAccountsPost409ResponseFromJSON,
     V1RampBankCustomerAccountsPost409ResponseToJSON,
@@ -189,6 +209,11 @@ import {
     V1RampBankCustomerAccountsWalletTransfersGet200ResponseToJSON,
 } from '../models/V1RampBankCustomerAccountsWalletTransfersGet200Response';
 import {
+    type V1RampBankCustomerAccountsWalletTransfersIdCancelPostRequest,
+    V1RampBankCustomerAccountsWalletTransfersIdCancelPostRequestFromJSON,
+    V1RampBankCustomerAccountsWalletTransfersIdCancelPostRequestToJSON,
+} from '../models/V1RampBankCustomerAccountsWalletTransfersIdCancelPostRequest';
+import {
     type V1RampBankCustomerAccountsWalletTransfersIdSentPostRequest,
     V1RampBankCustomerAccountsWalletTransfersIdSentPostRequestFromJSON,
     V1RampBankCustomerAccountsWalletTransfersIdSentPostRequestToJSON,
@@ -199,15 +224,45 @@ import {
     V1RampBankCustomerAccountsWalletTransfersPost200ResponseToJSON,
 } from '../models/V1RampBankCustomerAccountsWalletTransfersPost200Response';
 import {
+    type V1RampBankCustomerAccountsWalletTransfersPostRequest,
+    V1RampBankCustomerAccountsWalletTransfersPostRequestFromJSON,
+    V1RampBankCustomerAccountsWalletTransfersPostRequestToJSON,
+} from '../models/V1RampBankCustomerAccountsWalletTransfersPostRequest';
+import {
     type V1RampBankCustomerAccountsWalletTransfersQuotePost200Response,
     V1RampBankCustomerAccountsWalletTransfersQuotePost200ResponseFromJSON,
     V1RampBankCustomerAccountsWalletTransfersQuotePost200ResponseToJSON,
 } from '../models/V1RampBankCustomerAccountsWalletTransfersQuotePost200Response';
 import {
+    type V1RampBankCustomerAccountsWalletTransfersQuotePost400Response,
+    V1RampBankCustomerAccountsWalletTransfersQuotePost400ResponseFromJSON,
+    V1RampBankCustomerAccountsWalletTransfersQuotePost400ResponseToJSON,
+} from '../models/V1RampBankCustomerAccountsWalletTransfersQuotePost400Response';
+import {
+    type V1RampBankCustomerAccountsWalletTransfersQuotePost403Response,
+    V1RampBankCustomerAccountsWalletTransfersQuotePost403ResponseFromJSON,
+    V1RampBankCustomerAccountsWalletTransfersQuotePost403ResponseToJSON,
+} from '../models/V1RampBankCustomerAccountsWalletTransfersQuotePost403Response';
+import {
+    type V1RampBankCustomerAccountsWalletTransfersQuotePost404Response,
+    V1RampBankCustomerAccountsWalletTransfersQuotePost404ResponseFromJSON,
+    V1RampBankCustomerAccountsWalletTransfersQuotePost404ResponseToJSON,
+} from '../models/V1RampBankCustomerAccountsWalletTransfersQuotePost404Response';
+import {
+    type V1RampBankCustomerAccountsWalletTransfersQuotePost409Response,
+    V1RampBankCustomerAccountsWalletTransfersQuotePost409ResponseFromJSON,
+    V1RampBankCustomerAccountsWalletTransfersQuotePost409ResponseToJSON,
+} from '../models/V1RampBankCustomerAccountsWalletTransfersQuotePost409Response';
+import {
     type V1RampBankCustomerAccountsWalletTransfersQuotePostRequest,
     V1RampBankCustomerAccountsWalletTransfersQuotePostRequestFromJSON,
     V1RampBankCustomerAccountsWalletTransfersQuotePostRequestToJSON,
 } from '../models/V1RampBankCustomerAccountsWalletTransfersQuotePostRequest';
+import {
+    type V1RampBankCustomerBalancesGet403Response,
+    V1RampBankCustomerBalancesGet403ResponseFromJSON,
+    V1RampBankCustomerBalancesGet403ResponseToJSON,
+} from '../models/V1RampBankCustomerBalancesGet403Response';
 import {
     type V1RampBankCustomerBeneficiariesGet200Response,
     V1RampBankCustomerBeneficiariesGet200ResponseFromJSON,
@@ -233,6 +288,16 @@ import {
     V1RampBankCustomerProfileGet200ResponseFromJSON,
     V1RampBankCustomerProfileGet200ResponseToJSON,
 } from '../models/V1RampBankCustomerProfileGet200Response';
+import {
+    type V1RampBankCustomerProfileGet400Response,
+    V1RampBankCustomerProfileGet400ResponseFromJSON,
+    V1RampBankCustomerProfileGet400ResponseToJSON,
+} from '../models/V1RampBankCustomerProfileGet400Response';
+import {
+    type V1RampBankCustomerProfileGet403Response,
+    V1RampBankCustomerProfileGet403ResponseFromJSON,
+    V1RampBankCustomerProfileGet403ResponseToJSON,
+} from '../models/V1RampBankCustomerProfileGet403Response';
 import {
     type V1RampBankCustomerProfileListsGet200Response,
     V1RampBankCustomerProfileListsGet200ResponseFromJSON,
@@ -279,6 +344,11 @@ import {
     V1RampBankCustomerProfilePut422ResponseToJSON,
 } from '../models/V1RampBankCustomerProfilePut422Response';
 import {
+    type V1RampBankCustomerProfilePut503Response,
+    V1RampBankCustomerProfilePut503ResponseFromJSON,
+    V1RampBankCustomerProfilePut503ResponseToJSON,
+} from '../models/V1RampBankCustomerProfilePut503Response';
+import {
     type V1RampBankCustomerProfilePutRequest,
     V1RampBankCustomerProfilePutRequestFromJSON,
     V1RampBankCustomerProfilePutRequestToJSON,
@@ -314,10 +384,10 @@ import {
     V1RampBankCustomerVerificationDocumentsPost400ResponseToJSON,
 } from '../models/V1RampBankCustomerVerificationDocumentsPost400Response';
 import {
-    type V1RampBankCustomerVerificationGet403Response,
-    V1RampBankCustomerVerificationGet403ResponseFromJSON,
-    V1RampBankCustomerVerificationGet403ResponseToJSON,
-} from '../models/V1RampBankCustomerVerificationGet403Response';
+    type V1RampBankCustomerVerificationDocumentsPost413Response,
+    V1RampBankCustomerVerificationDocumentsPost413ResponseFromJSON,
+    V1RampBankCustomerVerificationDocumentsPost413ResponseToJSON,
+} from '../models/V1RampBankCustomerVerificationDocumentsPost413Response';
 
 export interface V1RampBankCustomerAccountsCollectionsGetRequest {
     /**
@@ -457,7 +527,7 @@ export interface V1RampBankCustomerAccountsWalletTransfersGetRequest {
     offset?: number;
 }
 
-export interface V1RampBankCustomerAccountsWalletTransfersIdCancelPostRequest {
+export interface V1RampBankCustomerAccountsWalletTransfersIdCancelPostOperationRequest {
     /**
      * 
      */
@@ -465,7 +535,7 @@ export interface V1RampBankCustomerAccountsWalletTransfersIdCancelPostRequest {
     /**
      * 
      */
-    v1RampBankCustomerAccountOpeningsOpeningIdUpgradePostRequest?: V1RampBankCustomerAccountOpeningsOpeningIdUpgradePostRequest;
+    v1RampBankCustomerAccountsWalletTransfersIdCancelPostRequest?: V1RampBankCustomerAccountsWalletTransfersIdCancelPostRequest;
 }
 
 export interface V1RampBankCustomerAccountsWalletTransfersIdGetRequest {
@@ -490,11 +560,11 @@ export interface V1RampBankCustomerAccountsWalletTransfersIdSentPostOperationReq
     v1RampBankCustomerAccountsWalletTransfersIdSentPostRequest: V1RampBankCustomerAccountsWalletTransfersIdSentPostRequest;
 }
 
-export interface V1RampBankCustomerAccountsWalletTransfersPostRequest {
+export interface V1RampBankCustomerAccountsWalletTransfersPostOperationRequest {
     /**
      * 
      */
-    v1RampBankCustomerAccountsWalletTransfersQuotePostRequest: V1RampBankCustomerAccountsWalletTransfersQuotePostRequest;
+    v1RampBankCustomerAccountsWalletTransfersPostRequest: V1RampBankCustomerAccountsWalletTransfersPostRequest;
     /**
      * 
      */
@@ -1378,7 +1448,7 @@ export class BankRampUsdAccountsApi extends runtime.BaseAPI {
     /**
      * Creates request options for v1RampBankCustomerAccountsWalletTransfersIdCancelPost without sending the request
      */
-    async v1RampBankCustomerAccountsWalletTransfersIdCancelPostRequestOpts(requestParameters: V1RampBankCustomerAccountsWalletTransfersIdCancelPostRequest): Promise<runtime.RequestOpts> {
+    async v1RampBankCustomerAccountsWalletTransfersIdCancelPostRequestOpts(requestParameters: V1RampBankCustomerAccountsWalletTransfersIdCancelPostOperationRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['id'] == null) {
             throw new runtime.RequiredError(
                 'id',
@@ -1409,7 +1479,7 @@ export class BankRampUsdAccountsApi extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: V1RampBankCustomerAccountOpeningsOpeningIdUpgradePostRequestToJSON(requestParameters['v1RampBankCustomerAccountOpeningsOpeningIdUpgradePostRequest']),
+            body: V1RampBankCustomerAccountsWalletTransfersIdCancelPostRequestToJSON(requestParameters['v1RampBankCustomerAccountsWalletTransfersIdCancelPostRequest']),
         };
     }
 
@@ -1417,7 +1487,7 @@ export class BankRampUsdAccountsApi extends runtime.BaseAPI {
      * A transfer still waiting is cancelled (its amount is free again). Never cancel one the wallet has sent. While custody is not switched on for the deployment the route answers 404.
      * Cancel a wallet transfer that never left the wallet
      */
-    async v1RampBankCustomerAccountsWalletTransfersIdCancelPostRaw(requestParameters: V1RampBankCustomerAccountsWalletTransfersIdCancelPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1RampBankCustomerAccountsWalletTransfersPost200Response>> {
+    async v1RampBankCustomerAccountsWalletTransfersIdCancelPostRaw(requestParameters: V1RampBankCustomerAccountsWalletTransfersIdCancelPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1RampBankCustomerAccountsWalletTransfersPost200Response>> {
         const requestOptions = await this.v1RampBankCustomerAccountsWalletTransfersIdCancelPostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
@@ -1428,7 +1498,7 @@ export class BankRampUsdAccountsApi extends runtime.BaseAPI {
      * A transfer still waiting is cancelled (its amount is free again). Never cancel one the wallet has sent. While custody is not switched on for the deployment the route answers 404.
      * Cancel a wallet transfer that never left the wallet
      */
-    async v1RampBankCustomerAccountsWalletTransfersIdCancelPost(requestParameters: V1RampBankCustomerAccountsWalletTransfersIdCancelPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1RampBankCustomerAccountsWalletTransfersPost200Response> {
+    async v1RampBankCustomerAccountsWalletTransfersIdCancelPost(requestParameters: V1RampBankCustomerAccountsWalletTransfersIdCancelPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1RampBankCustomerAccountsWalletTransfersPost200Response> {
         const response = await this.v1RampBankCustomerAccountsWalletTransfersIdCancelPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -1560,11 +1630,11 @@ export class BankRampUsdAccountsApi extends runtime.BaseAPI {
     /**
      * Creates request options for v1RampBankCustomerAccountsWalletTransfersPost without sending the request
      */
-    async v1RampBankCustomerAccountsWalletTransfersPostRequestOpts(requestParameters: V1RampBankCustomerAccountsWalletTransfersPostRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['v1RampBankCustomerAccountsWalletTransfersQuotePostRequest'] == null) {
+    async v1RampBankCustomerAccountsWalletTransfersPostRequestOpts(requestParameters: V1RampBankCustomerAccountsWalletTransfersPostOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['v1RampBankCustomerAccountsWalletTransfersPostRequest'] == null) {
             throw new runtime.RequiredError(
-                'v1RampBankCustomerAccountsWalletTransfersQuotePostRequest',
-                'Required parameter "v1RampBankCustomerAccountsWalletTransfersQuotePostRequest" was null or undefined when calling v1RampBankCustomerAccountsWalletTransfersPost().'
+                'v1RampBankCustomerAccountsWalletTransfersPostRequest',
+                'Required parameter "v1RampBankCustomerAccountsWalletTransfersPostRequest" was null or undefined when calling v1RampBankCustomerAccountsWalletTransfersPost().'
             );
         }
 
@@ -1598,7 +1668,7 @@ export class BankRampUsdAccountsApi extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: V1RampBankCustomerAccountsWalletTransfersQuotePostRequestToJSON(requestParameters['v1RampBankCustomerAccountsWalletTransfersQuotePostRequest']),
+            body: V1RampBankCustomerAccountsWalletTransfersPostRequestToJSON(requestParameters['v1RampBankCustomerAccountsWalletTransfersPostRequest']),
         };
     }
 
@@ -1606,7 +1676,7 @@ export class BankRampUsdAccountsApi extends runtime.BaseAPI {
      * `to_wallet` (\"move to my wallet\"): a payout from the account\'s balance to the customer\'s Aurea wallet, made at once (state paying, then paid). `to_account`: records the transfer the customer\'s wallet must sign — to the account\'s `depositAddress`, on `network`, for exactly `amount` — then the account takes it: \"back to account\" on a custodial account, or, on a self-custody account, the bank payout named in `payout`, made as soon as the deposit lands (if it cannot be made the deposit goes back to the wallet). Send it from the wallet (Aurea Pay: /v1/mpc), then report its hash (POST …/{id}/sent). Optional `Idempotency-Key`. Changes are sent to the tenant as `ramp.wallet_transfer.updated`. While custody is not switched on for the deployment the route answers 404.
      * Move money between the account and the Aurea wallet
      */
-    async v1RampBankCustomerAccountsWalletTransfersPostRaw(requestParameters: V1RampBankCustomerAccountsWalletTransfersPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1RampBankCustomerAccountsWalletTransfersPost200Response>> {
+    async v1RampBankCustomerAccountsWalletTransfersPostRaw(requestParameters: V1RampBankCustomerAccountsWalletTransfersPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1RampBankCustomerAccountsWalletTransfersPost200Response>> {
         const requestOptions = await this.v1RampBankCustomerAccountsWalletTransfersPostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
@@ -1617,7 +1687,7 @@ export class BankRampUsdAccountsApi extends runtime.BaseAPI {
      * `to_wallet` (\"move to my wallet\"): a payout from the account\'s balance to the customer\'s Aurea wallet, made at once (state paying, then paid). `to_account`: records the transfer the customer\'s wallet must sign — to the account\'s `depositAddress`, on `network`, for exactly `amount` — then the account takes it: \"back to account\" on a custodial account, or, on a self-custody account, the bank payout named in `payout`, made as soon as the deposit lands (if it cannot be made the deposit goes back to the wallet). Send it from the wallet (Aurea Pay: /v1/mpc), then report its hash (POST …/{id}/sent). Optional `Idempotency-Key`. Changes are sent to the tenant as `ramp.wallet_transfer.updated`. While custody is not switched on for the deployment the route answers 404.
      * Move money between the account and the Aurea wallet
      */
-    async v1RampBankCustomerAccountsWalletTransfersPost(requestParameters: V1RampBankCustomerAccountsWalletTransfersPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1RampBankCustomerAccountsWalletTransfersPost200Response> {
+    async v1RampBankCustomerAccountsWalletTransfersPost(requestParameters: V1RampBankCustomerAccountsWalletTransfersPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1RampBankCustomerAccountsWalletTransfersPost200Response> {
         const response = await this.v1RampBankCustomerAccountsWalletTransfersPostRaw(requestParameters, initOverrides);
         return await response.value();
     }

@@ -38,7 +38,7 @@ export interface V1AuthMfaGet200Response {
     /**
      * 
      */
-    methods: Array<string | null>;
+    methods: Array<string>;
     /**
      * 
      */

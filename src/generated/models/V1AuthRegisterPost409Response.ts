@@ -30,11 +30,11 @@ export interface V1AuthRegisterPost409Response {
     /**
      * 
      */
-    error?: string | null;
+    error?: string;
     /**
      * 
      */
-    message?: string | null;
+    message?: string;
     /**
      * 
      */
@@ -58,8 +58,8 @@ export function V1AuthRegisterPost409ResponseFromJSONTyped(json: any, ignoreDisc
     }
     return {
         
-        'error': json['error'] === undefined ? undefined : json['error'] === null ? null : json['error'],
-        'message': json['message'] === undefined ? undefined : json['message'] === null ? null : json['message'],
+        'error': json['error'] == null ? undefined : json['error'],
+        'message': json['message'] == null ? undefined : json['message'],
         'details': json['details'] == null ? undefined : V1AuthRegisterPost409ResponseDetailsFromJSON(json['details']),
     };
 }

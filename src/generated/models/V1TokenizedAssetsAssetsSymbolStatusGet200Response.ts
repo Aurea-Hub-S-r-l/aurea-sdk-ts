@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { V1TokenizedAssetsMarketAssetStatusesGet200ResponseStatusesInnerEventsInner } from './V1TokenizedAssetsMarketAssetStatusesGet200ResponseStatusesInnerEventsInner';
+import type { V1TokenizedAssetsAssetsSymbolStatusGet200ResponseEventsInner } from './V1TokenizedAssetsAssetsSymbolStatusGet200ResponseEventsInner';
 import {
-    V1TokenizedAssetsMarketAssetStatusesGet200ResponseStatusesInnerEventsInnerFromJSON,
-    V1TokenizedAssetsMarketAssetStatusesGet200ResponseStatusesInnerEventsInnerFromJSONTyped,
-    V1TokenizedAssetsMarketAssetStatusesGet200ResponseStatusesInnerEventsInnerToJSON,
-    V1TokenizedAssetsMarketAssetStatusesGet200ResponseStatusesInnerEventsInnerToJSONTyped,
-} from './V1TokenizedAssetsMarketAssetStatusesGet200ResponseStatusesInnerEventsInner';
+    V1TokenizedAssetsAssetsSymbolStatusGet200ResponseEventsInnerFromJSON,
+    V1TokenizedAssetsAssetsSymbolStatusGet200ResponseEventsInnerFromJSONTyped,
+    V1TokenizedAssetsAssetsSymbolStatusGet200ResponseEventsInnerToJSON,
+    V1TokenizedAssetsAssetsSymbolStatusGet200ResponseEventsInnerToJSONTyped,
+} from './V1TokenizedAssetsAssetsSymbolStatusGet200ResponseEventsInner';
 
 /**
  * 
@@ -54,7 +54,7 @@ export interface V1TokenizedAssetsAssetsSymbolStatusGet200Response {
     /**
      * The pauses the feed reports, now or scheduled.
      */
-    events: Array<V1TokenizedAssetsMarketAssetStatusesGet200ResponseStatusesInnerEventsInner>;
+    events: Array<V1TokenizedAssetsAssetsSymbolStatusGet200ResponseEventsInner>;
     /**
      * Where the value was read: the market data feed, or the token's contracts on chain when the feed could not be read.
      */
@@ -108,7 +108,7 @@ export function V1TokenizedAssetsAssetsSymbolStatusGet200ResponseFromJSONTyped(j
         'buyPaused': json['buyPaused'],
         'sellPaused': json['sellPaused'],
         'tokenPaused': json['tokenPaused'],
-        'events': ((json['events'] as Array<any>).map(V1TokenizedAssetsMarketAssetStatusesGet200ResponseStatusesInnerEventsInnerFromJSON)),
+        'events': ((json['events'] as Array<any>).map(V1TokenizedAssetsAssetsSymbolStatusGet200ResponseEventsInnerFromJSON)),
         'source': json['source'],
         'isTestnet': json['isTestnet'],
     };
@@ -131,7 +131,7 @@ export function V1TokenizedAssetsAssetsSymbolStatusGet200ResponseToJSONTyped(val
         'buyPaused': value['buyPaused'],
         'sellPaused': value['sellPaused'],
         'tokenPaused': value['tokenPaused'],
-        'events': ((value['events'] as Array<any>).map(V1TokenizedAssetsMarketAssetStatusesGet200ResponseStatusesInnerEventsInnerToJSON)),
+        'events': ((value['events'] as Array<any>).map(V1TokenizedAssetsAssetsSymbolStatusGet200ResponseEventsInnerToJSON)),
         'source': value['source'],
         'isTestnet': value['isTestnet'],
     };

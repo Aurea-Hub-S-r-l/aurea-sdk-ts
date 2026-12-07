@@ -22,11 +22,11 @@ export interface V1MpcWalletsWalletIdConfirmFactorsTypeDeleteRequest {
     /**
      * 
      */
-    enrolNonce: string | null;
+    enrolNonce: string;
     /**
      * 
      */
-    approval: { [key: string]: any | null; };
+    approval: { [key: string]: any; };
 }
 
 /**

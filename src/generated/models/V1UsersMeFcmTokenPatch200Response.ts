@@ -26,7 +26,7 @@ export interface V1UsersMeFcmTokenPatch200Response {
     /**
      * 
      */
-    message: string | null;
+    message: string;
 }
 
 /**

@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { V1RampBankPayinInitiatePost201ResponseFee } from './V1RampBankPayinInitiatePost201ResponseFee';
+import type { V1RampBankPayinInitiatePost201ResponseRelatedPaymentMethodsInnerFee } from './V1RampBankPayinInitiatePost201ResponseRelatedPaymentMethodsInnerFee';
 import {
-    V1RampBankPayinInitiatePost201ResponseFeeFromJSON,
-    V1RampBankPayinInitiatePost201ResponseFeeFromJSONTyped,
-    V1RampBankPayinInitiatePost201ResponseFeeToJSON,
-    V1RampBankPayinInitiatePost201ResponseFeeToJSONTyped,
-} from './V1RampBankPayinInitiatePost201ResponseFee';
+    V1RampBankPayinInitiatePost201ResponseRelatedPaymentMethodsInnerFeeFromJSON,
+    V1RampBankPayinInitiatePost201ResponseRelatedPaymentMethodsInnerFeeFromJSONTyped,
+    V1RampBankPayinInitiatePost201ResponseRelatedPaymentMethodsInnerFeeToJSON,
+    V1RampBankPayinInitiatePost201ResponseRelatedPaymentMethodsInnerFeeToJSONTyped,
+} from './V1RampBankPayinInitiatePost201ResponseRelatedPaymentMethodsInnerFee';
 
 /**
  * 
@@ -46,7 +46,7 @@ export interface V1RampBankPayinInitiatePost201ResponseRelatedPaymentMethodsInne
     /**
      * 
      */
-    fee: V1RampBankPayinInitiatePost201ResponseFee | null;
+    fee: V1RampBankPayinInitiatePost201ResponseRelatedPaymentMethodsInnerFee | null;
 }
 
 /**
@@ -74,7 +74,7 @@ export function V1RampBankPayinInitiatePost201ResponseRelatedPaymentMethodsInner
         'paymentMethodType': json['paymentMethodType'],
         'accountNumber': json['accountNumber'],
         'bankCode': json['bankCode'],
-        'fee': V1RampBankPayinInitiatePost201ResponseFeeFromJSON(json['fee']),
+        'fee': V1RampBankPayinInitiatePost201ResponseRelatedPaymentMethodsInnerFeeFromJSON(json['fee']),
     };
 }
 
@@ -93,7 +93,7 @@ export function V1RampBankPayinInitiatePost201ResponseRelatedPaymentMethodsInner
         'paymentMethodType': value['paymentMethodType'],
         'accountNumber': value['accountNumber'],
         'bankCode': value['bankCode'],
-        'fee': V1RampBankPayinInitiatePost201ResponseFeeToJSON(value['fee']),
+        'fee': V1RampBankPayinInitiatePost201ResponseRelatedPaymentMethodsInnerFeeToJSON(value['fee']),
     };
 }
 

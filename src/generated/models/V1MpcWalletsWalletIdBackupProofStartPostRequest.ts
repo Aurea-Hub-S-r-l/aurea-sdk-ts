@@ -28,9 +28,17 @@ export interface V1MpcWalletsWalletIdBackupProofStartPostRequest {
      */
     prepared?: any | null;
     /**
+     * A Solana MPC wallet's pending key refresh (where Aurea turned key refresh on): `"pending"` — the proof signs with the refresh's NEW backup share (after PUT /v1/mpc/solana/wallets/{walletId}/refresh/backup); its completion is recorded on the refresh (409 SOLANA_MPC_REFRESH_NOT_PENDING / SOLANA_MPC_REFRESH_BACKUP_MISSING first). Elsewhere it is ignored.
+     */
+    frostEpoch?: any | null;
+    /**
      * With `prepared`: the wallet approval key's approval of the prepared digest, an object — `{"alg":"webauthn-es256","credentialId","authenticatorData","clientDataJSON","signature"}` (base64url) or `{"alg":"p256-raw","signature"}` — over challenge = SHA-256("aurea-mpc-approval/v1" 0x00 ‖ lp16(walletId) ‖ digest), exactly as at sign/start. The Hub forwards it; the cosigner verifies it.
      */
     approval?: any | null;
+    /**
+     * The proof that confirms the wallet's new backup after its aux refresh (GET …/aux-refresh `refreshed`, the re-sealed backup sent with PUT …/aux-refresh/backup). The proof then signs with the refreshed aux, and its completion keeps the new backup and answers `auxRefresh: "backup_confirmed"`. Where the aux refresh is off or not ready: 404 MPC_AUX_REFRESH_NOT_AVAILABLE / 409 MPC_AUX_REFRESH_NOT_READY.
+     */
+    auxRefresh?: boolean;
 }
 
 
@@ -63,7 +71,9 @@ export function V1MpcWalletsWalletIdBackupProofStartPostRequestFromJSONTyped(jso
         
         'wireVersion': json['wireVersion'] == null ? undefined : json['wireVersion'],
         'prepared': json['prepared'] === undefined ? undefined : json['prepared'] === null ? null : json['prepared'],
+        'frostEpoch': json['frostEpoch'] === undefined ? undefined : json['frostEpoch'] === null ? null : json['frostEpoch'],
         'approval': json['approval'] === undefined ? undefined : json['approval'] === null ? null : json['approval'],
+        'auxRefresh': json['auxRefresh'] == null ? undefined : json['auxRefresh'],
     };
 }
 
@@ -80,7 +90,9 @@ export function V1MpcWalletsWalletIdBackupProofStartPostRequestToJSONTyped(value
         
         'wireVersion': value['wireVersion'],
         'prepared': value['prepared'],
+        'frostEpoch': value['frostEpoch'],
         'approval': value['approval'],
+        'auxRefresh': value['auxRefresh'],
     };
 }
 

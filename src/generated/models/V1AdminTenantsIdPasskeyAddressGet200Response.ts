@@ -20,9 +20,9 @@ import { mapValues, parseDate, parseDateTime, serializeDate, serializeDateTime }
  */
 export interface V1AdminTenantsIdPasskeyAddressGet200Response {
     /**
-     * Aurea's id of the deposit that paid for it: the deposit the transaction names by the bank ramp's deposit id or, for an on-ramp's on-chain delivery, which names none, the deposit of another transaction of the same rule execution. null when Aurea has none.
+     * 
      */
-    tenantId: string | null;
+    tenantId: string;
     /**
      * The relying party id (RP ID) of your own apps' passkeys — a domain of yours — or null when your tenant has none: then passkeys and the step-up work on Aurea's own relying party only. Ask Aurea to set it up.
      */
@@ -30,7 +30,7 @@ export interface V1AdminTenantsIdPasskeyAddressGet200Response {
     /**
      * The https origins of your apps that may register and assert passkeys for `rpId` (each on `rpId` or one of its subdomains); empty when there is no `rpId`.
      */
-    origins: Array<string | null>;
+    origins: Array<string>;
     /**
      * 
      */

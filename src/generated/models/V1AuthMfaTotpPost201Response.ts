@@ -26,7 +26,7 @@ export interface V1AuthMfaTotpPost201Response {
     /**
      * 
      */
-    otpauthUri: string | null;
+    otpauthUri: string;
     /**
      * 
      */

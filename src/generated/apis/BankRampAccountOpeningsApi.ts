@@ -59,6 +59,16 @@ import {
     V1RampBankCustomerAccountOpeningsOpeningIdQuestionnaireGet200ResponseToJSON,
 } from '../models/V1RampBankCustomerAccountOpeningsOpeningIdQuestionnaireGet200Response';
 import {
+    type V1RampBankCustomerAccountOpeningsOpeningIdQuestionnaireGet400Response,
+    V1RampBankCustomerAccountOpeningsOpeningIdQuestionnaireGet400ResponseFromJSON,
+    V1RampBankCustomerAccountOpeningsOpeningIdQuestionnaireGet400ResponseToJSON,
+} from '../models/V1RampBankCustomerAccountOpeningsOpeningIdQuestionnaireGet400Response';
+import {
+    type V1RampBankCustomerAccountOpeningsOpeningIdQuestionnaireGet404Response,
+    V1RampBankCustomerAccountOpeningsOpeningIdQuestionnaireGet404ResponseFromJSON,
+    V1RampBankCustomerAccountOpeningsOpeningIdQuestionnaireGet404ResponseToJSON,
+} from '../models/V1RampBankCustomerAccountOpeningsOpeningIdQuestionnaireGet404Response';
+import {
     type V1RampBankCustomerAccountOpeningsOpeningIdQuestionnairePut409Response,
     V1RampBankCustomerAccountOpeningsOpeningIdQuestionnairePut409ResponseFromJSON,
     V1RampBankCustomerAccountOpeningsOpeningIdQuestionnairePut409ResponseToJSON,

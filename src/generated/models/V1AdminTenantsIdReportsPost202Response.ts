@@ -35,9 +35,9 @@ import {
  */
 export interface V1AdminTenantsIdReportsPost202Response {
     /**
-     * Aurea's id of the deposit that paid for it: the deposit the transaction names by the bank ramp's deposit id or, for an on-ramp's on-chain delivery, which names none, the deposit of another transaction of the same rule execution. null when Aurea has none.
+     * 
      */
-    id?: string | null;
+    id?: string;
     /**
      * 
      */
@@ -91,9 +91,9 @@ export interface V1AdminTenantsIdReportsPost202Response {
      */
     expiresAt?: Date | null;
     /**
-     * The EVM chain id; null on Solana.
+     * 
      */
-    downloads?: number | null;
+    downloads?: number;
     /**
      * 
      */
@@ -151,7 +151,7 @@ export function V1AdminTenantsIdReportsPost202ResponseFromJSONTyped(json: any, i
     }
     return {
         
-        'id': json['id'] === undefined ? undefined : json['id'] === null ? null : json['id'],
+        'id': json['id'] == null ? undefined : json['id'],
         'type': json['type'] == null ? undefined : json['type'],
         'format': json['format'] == null ? undefined : json['format'],
         'filters': json['filters'] == null ? undefined : V1AdminTenantsIdReportsPostRequestFiltersFromJSON(json['filters']),
@@ -165,7 +165,7 @@ export function V1AdminTenantsIdReportsPost202ResponseFromJSONTyped(json: any, i
         'startedAt': json['startedAt'] === undefined ? undefined : json['startedAt'] === null ? null : (parseDateTime(json['startedAt'])),
         'finishedAt': json['finishedAt'] === undefined ? undefined : json['finishedAt'] === null ? null : (parseDateTime(json['finishedAt'])),
         'expiresAt': json['expiresAt'] === undefined ? undefined : json['expiresAt'] === null ? null : (parseDateTime(json['expiresAt'])),
-        'downloads': json['downloads'] === undefined ? undefined : json['downloads'] === null ? null : json['downloads'],
+        'downloads': json['downloads'] == null ? undefined : json['downloads'],
         'download': json['download'] === undefined ? undefined : json['download'] === null ? null : V1AdminTenantsIdReportsGet200ResponseReportsInnerDownloadFromJSON(json['download']),
     };
 }
