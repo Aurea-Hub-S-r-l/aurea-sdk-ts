@@ -27,6 +27,10 @@ export interface V1AuthForgotPasswordPostRequest {
      * 
      */
     locale?: V1AuthForgotPasswordPostRequestLocaleEnum;
+    /**
+     * Which account of the address the link is for, when one person has both in the tenant: `app` the app customer's (End User), `console` the operator's. Without it the address's only account gets the link, whatever its kind, and the app customer's when both exist (the answer before this field). The rate limit counts each audience apart.
+     */
+    audience?: V1AuthForgotPasswordPostRequestAudienceEnum;
 }
 
 
@@ -38,6 +42,15 @@ export const V1AuthForgotPasswordPostRequestLocaleEnum = {
     It: 'it',
 } as const;
 export type V1AuthForgotPasswordPostRequestLocaleEnum = typeof V1AuthForgotPasswordPostRequestLocaleEnum[keyof typeof V1AuthForgotPasswordPostRequestLocaleEnum];
+
+/**
+ * @export
+ */
+export const V1AuthForgotPasswordPostRequestAudienceEnum = {
+    App: 'app',
+    Console: 'console',
+} as const;
+export type V1AuthForgotPasswordPostRequestAudienceEnum = typeof V1AuthForgotPasswordPostRequestAudienceEnum[keyof typeof V1AuthForgotPasswordPostRequestAudienceEnum];
 
 
 /**
@@ -60,6 +73,7 @@ export function V1AuthForgotPasswordPostRequestFromJSONTyped(json: any, ignoreDi
         
         'email': json['email'],
         'locale': json['locale'] == null ? undefined : json['locale'],
+        'audience': json['audience'] == null ? undefined : json['audience'],
     };
 }
 
@@ -76,6 +90,7 @@ export function V1AuthForgotPasswordPostRequestToJSONTyped(value?: V1AuthForgotP
         
         'email': value['email'],
         'locale': value['locale'],
+        'audience': value['audience'],
     };
 }
 

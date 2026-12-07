@@ -13,6 +13,7 @@ import {
   paginateOffset,
   collect,
   wasReplayed,
+  V1AuthForgotPasswordPostRequestAudienceEnum,
 } from "../src/index";
 
 const apiKey = "ak_live_EXAMPLE_key";
@@ -56,6 +57,22 @@ describe("Aurea client", () => {
     expect(call.headers["x-tenant-api-key"]).toBe(apiKey);
     expect(call.headers["x-signature"]).toBe(expectedSignature("POST", "/v1/auth/login", call.headers["x-timestamp"], call.body));
     expect(call.headers.authorization).toBeUndefined();
+  });
+
+  it("sends forgot-password's optional audience, signed; without it the body is as before", async () => {
+    const answer = { ok: true, message: "If an account exists for that email, a password-reset link is on its way." };
+    const { fn, calls } = fakeFetch([ok(answer)]);
+    const aurea = new Aurea({ apiKey, apiSecret, fetch: fn });
+    await aurea.auth.v1AuthForgotPasswordPost({
+      v1AuthForgotPasswordPostRequest: { email: "alice@example.com", audience: V1AuthForgotPasswordPostRequestAudienceEnum.Console },
+    });
+    await aurea.auth.v1AuthForgotPasswordPost({ v1AuthForgotPasswordPostRequest: { email: "alice@example.com", locale: "en" } });
+    expect(calls[0].url).toBe("https://api.aureahub.com/v1/auth/forgot-password");
+    expect(JSON.parse(calls[0].body!)).toEqual({ email: "alice@example.com", audience: "console" });
+    expect(calls[0].headers["x-signature"]).toBe(
+      expectedSignature("POST", "/v1/auth/forgot-password", calls[0].headers["x-timestamp"], calls[0].body),
+    );
+    expect(JSON.parse(calls[1].body!)).toEqual({ email: "alice@example.com", locale: "en" });
   });
 
   it("sends the access token, not the signature, on a bearer route", async () => {
