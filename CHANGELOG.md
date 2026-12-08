@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.5.0 — 3 December 2026 — Solana MPC wallets and stock orders
+## 0.5.0 — 8 December 2026 — Solana MPC wallets and stock orders
 
 Generated from the production OpenAPI document of 3 December 2026 (sha256 `77a50129…09e0`), which now types the Solana
 routes' bodies and answers, with the operations docs.aureahub.com documents on 3 December 2026. 642 routes (was 585):
