@@ -744,6 +744,13 @@ export interface V1AgentPaymentsAgentsIdApiKeysPostRequest {
     id: string;
 }
 
+export interface V1AgentPaymentsAgentsIdConnectedAccountPostRequest {
+    /**
+     * 
+     */
+    id: string;
+}
+
 export interface V1AgentPaymentsAgentsIdCredentialRevokePostRequest {
     /**
      * 
@@ -1441,6 +1448,53 @@ export class AgentPaymentsApi extends runtime.BaseAPI {
      */
     async v1AgentPaymentsAgentsIdApiKeysPost(requestParameters: V1AgentPaymentsAgentsIdApiKeysPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AgentPaymentsAgentsProvisionMerchantPost201ResponsePublishableKey> {
         const response = await this.v1AgentPaymentsAgentsIdApiKeysPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1AgentPaymentsAgentsIdConnectedAccountPost without sending the request
+     */
+    async v1AgentPaymentsAgentsIdConnectedAccountPostRequestOpts(requestParameters: V1AgentPaymentsAgentsIdConnectedAccountPostRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling v1AgentPaymentsAgentsIdConnectedAccountPost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/v1/agent-payments/agents/{id}/connected-account`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Sets (or clears, when null) the merchant agent\'s connected account id at the card payment provider (acct_…), so hosted card checkouts are charged to the merchant\'s connected account. Body: { connectedAccountId }. Returns the updated agent; 404 if not found.
+     * Set an agent\'s connected account
+     */
+    async v1AgentPaymentsAgentsIdConnectedAccountPostRaw(requestParameters: V1AgentPaymentsAgentsIdConnectedAccountPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AgentPaymentsAgentsGet200ResponseDataInner>> {
+        const requestOptions = await this.v1AgentPaymentsAgentsIdConnectedAccountPostRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1AgentPaymentsAgentsGet200ResponseDataInnerFromJSON(jsonValue));
+    }
+
+    /**
+     * Sets (or clears, when null) the merchant agent\'s connected account id at the card payment provider (acct_…), so hosted card checkouts are charged to the merchant\'s connected account. Body: { connectedAccountId }. Returns the updated agent; 404 if not found.
+     * Set an agent\'s connected account
+     */
+    async v1AgentPaymentsAgentsIdConnectedAccountPost(requestParameters: V1AgentPaymentsAgentsIdConnectedAccountPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AgentPaymentsAgentsGet200ResponseDataInner> {
+        const response = await this.v1AgentPaymentsAgentsIdConnectedAccountPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

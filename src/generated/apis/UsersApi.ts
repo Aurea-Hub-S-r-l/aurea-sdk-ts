@@ -109,6 +109,11 @@ import {
     V1UsersIdQrCodeGet404ResponseToJSON,
 } from '../models/V1UsersIdQrCodeGet404Response';
 import {
+    type V1UsersIdReleaseUsernamePost200Response,
+    V1UsersIdReleaseUsernamePost200ResponseFromJSON,
+    V1UsersIdReleaseUsernamePost200ResponseToJSON,
+} from '../models/V1UsersIdReleaseUsernamePost200Response';
+import {
     type V1UsersIdWalletsGet200Response,
     V1UsersIdWalletsGet200ResponseFromJSON,
     V1UsersIdWalletsGet200ResponseToJSON,
@@ -311,6 +316,17 @@ export interface V1UsersIdQrCodeGetRequest {
      * 
      */
     id: string;
+}
+
+export interface V1UsersIdReleaseUsernamePostRequest {
+    /**
+     * 
+     */
+    id: string;
+    /**
+     * 
+     */
+    tenantId?: string | null;
 }
 
 export interface V1UsersIdWalletsGetRequest {
@@ -843,6 +859,65 @@ export class UsersApi extends runtime.BaseAPI {
      */
     async v1UsersIdQrCodeGet(requestParameters: V1UsersIdQrCodeGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1UsersIdQrCodeGet200Response> {
         const response = await this.v1UsersIdQrCodeGetRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1UsersIdReleaseUsernamePost without sending the request
+     */
+    async v1UsersIdReleaseUsernamePostRequestOpts(requestParameters: V1UsersIdReleaseUsernamePostRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling v1UsersIdReleaseUsernamePost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['tenantId'] != null) {
+            queryParameters['tenantId'] = requestParameters['tenantId'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/users/{id}/release-username`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Exists where the platform refuses to register a deactivated user\'s username again; otherwise not answered here. Only a deactivated user\'s username can be released, once.
+     * Free a deactivated user\'s username for a new registration
+     */
+    async v1UsersIdReleaseUsernamePostRaw(requestParameters: V1UsersIdReleaseUsernamePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1UsersIdReleaseUsernamePost200Response>> {
+        const requestOptions = await this.v1UsersIdReleaseUsernamePostRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1UsersIdReleaseUsernamePost200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Exists where the platform refuses to register a deactivated user\'s username again; otherwise not answered here. Only a deactivated user\'s username can be released, once.
+     * Free a deactivated user\'s username for a new registration
+     */
+    async v1UsersIdReleaseUsernamePost(requestParameters: V1UsersIdReleaseUsernamePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1UsersIdReleaseUsernamePost200Response> {
+        const response = await this.v1UsersIdReleaseUsernamePostRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

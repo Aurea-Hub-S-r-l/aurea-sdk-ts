@@ -94,6 +94,26 @@ import {
     V1SwapExecutePostRequestToJSON,
 } from '../models/V1SwapExecutePostRequest';
 import {
+    type V1SwapGaslessV3BroadcastPost200Response,
+    V1SwapGaslessV3BroadcastPost200ResponseFromJSON,
+    V1SwapGaslessV3BroadcastPost200ResponseToJSON,
+} from '../models/V1SwapGaslessV3BroadcastPost200Response';
+import {
+    type V1SwapGaslessV3BroadcastPostRequest,
+    V1SwapGaslessV3BroadcastPostRequestFromJSON,
+    V1SwapGaslessV3BroadcastPostRequestToJSON,
+} from '../models/V1SwapGaslessV3BroadcastPostRequest';
+import {
+    type V1SwapGaslessV3PreparePost200Response,
+    V1SwapGaslessV3PreparePost200ResponseFromJSON,
+    V1SwapGaslessV3PreparePost200ResponseToJSON,
+} from '../models/V1SwapGaslessV3PreparePost200Response';
+import {
+    type V1SwapGaslessV3PreparePostRequest,
+    V1SwapGaslessV3PreparePostRequestFromJSON,
+    V1SwapGaslessV3PreparePostRequestToJSON,
+} from '../models/V1SwapGaslessV3PreparePostRequest';
+import {
     type V1SwapQuotePost200Response,
     V1SwapQuotePost200ResponseFromJSON,
     V1SwapQuotePost200ResponseToJSON,
@@ -233,6 +253,24 @@ export interface V1SwapExecuteSolanaPostRequest {
      * Optional. Your own id for the operation this call starts: up to 255 letters, digits, and - _ . : — unique for your tenant for ever. The operation keeps it (externalTxId) and GET /v1/operations/by-external-id/{externalTxId} finds it. An id another operation of your tenant already holds answers 409 with details.code EXTERNAL_TX_ID_REUSED and details.operationId, before anything is signed or sent; an id that is not one answers 400 EXTERNAL_TX_ID_INVALID. A call refused before it recorded an operation (a validation error, say) leaves the id free. With an Idempotency-Key, the same key and the same id answer the first answer again. Honoured once Aurea records your operations (GET /v1/operations lists them); until then the header is not read. A request without it behaves as it always has.
      */
     xExternalTxId?: string;
+}
+
+export interface V1SwapGaslessV3BroadcastPostOperationRequest {
+    /**
+     * 
+     */
+    v1SwapGaslessV3BroadcastPostRequest: V1SwapGaslessV3BroadcastPostRequest;
+    /**
+     * Optional (required for institutional tenants). Up to 255 letters, digits, - or _. Sending the same key again with the same request answers with the first answer instead of running it again, and the response carries idempotency-replayed: true. The same key with a different request, or while the first call is still running, answers 409 with details.code IDEMPOTENCY_KEY_REUSED or IDEMPOTENCY_IN_PROGRESS; after a first call that may have taken effect without answering, 409 IDEMPOTENCY_OUTCOME_UNKNOWN (it is never run again: check the operation, then use a new key). A key that is not one answers 400 IDEMPOTENCY_KEY_INVALID. A request without the header behaves as it always has. Keys last 24 hours.
+     */
+    idempotencyKey?: string;
+}
+
+export interface V1SwapGaslessV3PreparePostOperationRequest {
+    /**
+     * 
+     */
+    v1SwapGaslessV3PreparePostRequest: V1SwapGaslessV3PreparePostRequest;
 }
 
 export interface V1SwapQuotePostOperationRequest {
@@ -812,6 +850,124 @@ export class SwapApi extends runtime.BaseAPI {
      */
     async v1SwapExecuteSolanaPost(requestParameters: V1SwapExecuteSolanaPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1SwapExecutePost200Response> {
         const response = await this.v1SwapExecuteSolanaPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1SwapGaslessV3BroadcastPost without sending the request
+     */
+    async v1SwapGaslessV3BroadcastPostRequestOpts(requestParameters: V1SwapGaslessV3BroadcastPostOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['v1SwapGaslessV3BroadcastPostRequest'] == null) {
+            throw new runtime.RequiredError(
+                'v1SwapGaslessV3BroadcastPostRequest',
+                'Required parameter "v1SwapGaslessV3BroadcastPostRequest" was null or undefined when calling v1SwapGaslessV3BroadcastPost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['idempotency-key'] = String(requestParameters['idempotencyKey']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/swap/gasless-v3/broadcast`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: V1SwapGaslessV3BroadcastPostRequestToJSON(requestParameters['v1SwapGaslessV3BroadcastPostRequest']),
+        };
+    }
+
+    /**
+     * Takes the signatures (v = 27|28) of orderHashToSign and permitHashToSign answered by POST /v1/swap/gasless-v3/prepare, checks both against the stored typed data, and has the relayer send executeSwap with exactly that order, once.
+     * Broadcast a gasless swap order the user signed (executor V3)
+     */
+    async v1SwapGaslessV3BroadcastPostRaw(requestParameters: V1SwapGaslessV3BroadcastPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1SwapGaslessV3BroadcastPost200Response>> {
+        const requestOptions = await this.v1SwapGaslessV3BroadcastPostRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1SwapGaslessV3BroadcastPost200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Takes the signatures (v = 27|28) of orderHashToSign and permitHashToSign answered by POST /v1/swap/gasless-v3/prepare, checks both against the stored typed data, and has the relayer send executeSwap with exactly that order, once.
+     * Broadcast a gasless swap order the user signed (executor V3)
+     */
+    async v1SwapGaslessV3BroadcastPost(requestParameters: V1SwapGaslessV3BroadcastPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1SwapGaslessV3BroadcastPost200Response> {
+        const response = await this.v1SwapGaslessV3BroadcastPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1SwapGaslessV3PreparePost without sending the request
+     */
+    async v1SwapGaslessV3PreparePostRequestOpts(requestParameters: V1SwapGaslessV3PreparePostOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['v1SwapGaslessV3PreparePostRequest'] == null) {
+            throw new runtime.RequiredError(
+                'v1SwapGaslessV3PreparePostRequest',
+                'Required parameter "v1SwapGaslessV3PreparePostRequest" was null or undefined when calling v1SwapGaslessV3PreparePost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/swap/gasless-v3/prepare`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: V1SwapGaslessV3PreparePostRequestToJSON(requestParameters['v1SwapGaslessV3PreparePostRequest']),
+        };
+    }
+
+    /**
+     * For a self-custody or MPC wallet on a network whose GaslessSwapExecutorV3 is configured: quotes the swap on the router the executor allows and answers the SwapOrder (router, calldata, tokenIn, tokenOut, amountIn, minAmountOut, recipient, fee, nonce, deadline) and the permit of tokenIn for the executor, each as EIP-712 typed data with its digest. The client shows and recomputes both, signs both digests, and calls POST /v1/swap/gasless-v3/broadcast.
+     * Prepare a gasless swap the user signs as an order (executor V3)
+     */
+    async v1SwapGaslessV3PreparePostRaw(requestParameters: V1SwapGaslessV3PreparePostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1SwapGaslessV3PreparePost200Response>> {
+        const requestOptions = await this.v1SwapGaslessV3PreparePostRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1SwapGaslessV3PreparePost200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * For a self-custody or MPC wallet on a network whose GaslessSwapExecutorV3 is configured: quotes the swap on the router the executor allows and answers the SwapOrder (router, calldata, tokenIn, tokenOut, amountIn, minAmountOut, recipient, fee, nonce, deadline) and the permit of tokenIn for the executor, each as EIP-712 typed data with its digest. The client shows and recomputes both, signs both digests, and calls POST /v1/swap/gasless-v3/broadcast.
+     * Prepare a gasless swap the user signs as an order (executor V3)
+     */
+    async v1SwapGaslessV3PreparePost(requestParameters: V1SwapGaslessV3PreparePostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1SwapGaslessV3PreparePost200Response> {
+        const response = await this.v1SwapGaslessV3PreparePostRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

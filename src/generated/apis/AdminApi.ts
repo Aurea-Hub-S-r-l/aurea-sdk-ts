@@ -14,6 +14,11 @@
 
 import * as runtime from '../runtime';
 import {
+    type V1AdminTenantsIdFreezesFreezeIdLiftPostRequest,
+    V1AdminTenantsIdFreezesFreezeIdLiftPostRequestFromJSON,
+    V1AdminTenantsIdFreezesFreezeIdLiftPostRequestToJSON,
+} from '../models/V1AdminTenantsIdFreezesFreezeIdLiftPostRequest';
+import {
     type V1AdminTenantsIdInstitutionCallbackEnvironmentPut200Response,
     V1AdminTenantsIdInstitutionCallbackEnvironmentPut200ResponseFromJSON,
     V1AdminTenantsIdInstitutionCallbackEnvironmentPut200ResponseToJSON,
@@ -63,6 +68,26 @@ import {
     V1AdminTenantsIdRotateSecretPost202ResponseFromJSON,
     V1AdminTenantsIdRotateSecretPost202ResponseToJSON,
 } from '../models/V1AdminTenantsIdRotateSecretPost202Response';
+import {
+    type V1AdminTenantsIdWalletEmbedKeysGet200Response,
+    V1AdminTenantsIdWalletEmbedKeysGet200ResponseFromJSON,
+    V1AdminTenantsIdWalletEmbedKeysGet200ResponseToJSON,
+} from '../models/V1AdminTenantsIdWalletEmbedKeysGet200Response';
+import {
+    type V1AdminTenantsIdWalletEmbedKeysKeyIdOriginsPutRequest,
+    V1AdminTenantsIdWalletEmbedKeysKeyIdOriginsPutRequestFromJSON,
+    V1AdminTenantsIdWalletEmbedKeysKeyIdOriginsPutRequestToJSON,
+} from '../models/V1AdminTenantsIdWalletEmbedKeysKeyIdOriginsPutRequest';
+import {
+    type V1AdminTenantsIdWalletEmbedKeysPost201Response,
+    V1AdminTenantsIdWalletEmbedKeysPost201ResponseFromJSON,
+    V1AdminTenantsIdWalletEmbedKeysPost201ResponseToJSON,
+} from '../models/V1AdminTenantsIdWalletEmbedKeysPost201Response';
+import {
+    type V1AdminTenantsIdWalletEmbedKeysPostRequest,
+    V1AdminTenantsIdWalletEmbedKeysPostRequestFromJSON,
+    V1AdminTenantsIdWalletEmbedKeysPostRequestToJSON,
+} from '../models/V1AdminTenantsIdWalletEmbedKeysPostRequest';
 import {
     type V1AdminTenantsIdWebhookAttemptsGet200Response,
     V1AdminTenantsIdWebhookAttemptsGet200ResponseFromJSON,
@@ -216,6 +241,54 @@ export interface V1AdminTenantsIdMpcCosignerPutOperationRequest {
      * 
      */
     v1AdminTenantsIdMpcCosignerPutRequest: V1AdminTenantsIdMpcCosignerPutRequest;
+}
+
+export interface V1AdminTenantsIdWalletEmbedKeysGetRequest {
+    /**
+     * Tenant id
+     */
+    id: string;
+}
+
+export interface V1AdminTenantsIdWalletEmbedKeysKeyIdOriginsPutOperationRequest {
+    /**
+     * Tenant id
+     */
+    id: string;
+    /**
+     * The embedded wallet key's id
+     */
+    keyId: string | null;
+    /**
+     * 
+     */
+    v1AdminTenantsIdWalletEmbedKeysKeyIdOriginsPutRequest: V1AdminTenantsIdWalletEmbedKeysKeyIdOriginsPutRequest;
+}
+
+export interface V1AdminTenantsIdWalletEmbedKeysKeyIdRevokePostRequest {
+    /**
+     * Tenant id
+     */
+    id: string;
+    /**
+     * The embedded wallet key's id
+     */
+    keyId: string;
+    /**
+     * 
+     */
+    v1AdminTenantsIdFreezesFreezeIdLiftPostRequest: V1AdminTenantsIdFreezesFreezeIdLiftPostRequest;
+}
+
+export interface V1AdminTenantsIdWalletEmbedKeysPostOperationRequest {
+    /**
+     * Tenant id
+     */
+    id: string;
+    /**
+     * 
+     */
+    v1AdminTenantsIdWalletEmbedKeysPostRequest: V1AdminTenantsIdWalletEmbedKeysPostRequest;
 }
 
 export interface V1AdminTenantsIdWebhookAttemptsGetRequest {
@@ -824,6 +897,240 @@ export class AdminApi extends runtime.BaseAPI {
      */
     async v1AdminTenantsIdMpcCosignerPut(requestParameters: V1AdminTenantsIdMpcCosignerPutOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AdminTenantsIdMpcCosignerPut200Response> {
         const response = await this.v1AdminTenantsIdMpcCosignerPutRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1AdminTenantsIdWalletEmbedKeysGet without sending the request
+     */
+    async v1AdminTenantsIdWalletEmbedKeysGetRequestOpts(requestParameters: V1AdminTenantsIdWalletEmbedKeysGetRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling v1AdminTenantsIdWalletEmbedKeysGet().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/v1/admin/tenants/{id}/wallet-embed/keys`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * The tenant\'s public keys for embedding the wallet in its own pages, each with the origins allowed to frame it, revoked ones included.
+     * List a tenant\'s embedded wallet keys
+     */
+    async v1AdminTenantsIdWalletEmbedKeysGetRaw(requestParameters: V1AdminTenantsIdWalletEmbedKeysGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AdminTenantsIdWalletEmbedKeysGet200Response>> {
+        const requestOptions = await this.v1AdminTenantsIdWalletEmbedKeysGetRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1AdminTenantsIdWalletEmbedKeysGet200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * The tenant\'s public keys for embedding the wallet in its own pages, each with the origins allowed to frame it, revoked ones included.
+     * List a tenant\'s embedded wallet keys
+     */
+    async v1AdminTenantsIdWalletEmbedKeysGet(requestParameters: V1AdminTenantsIdWalletEmbedKeysGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AdminTenantsIdWalletEmbedKeysGet200Response> {
+        const response = await this.v1AdminTenantsIdWalletEmbedKeysGetRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1AdminTenantsIdWalletEmbedKeysKeyIdOriginsPut without sending the request
+     */
+    async v1AdminTenantsIdWalletEmbedKeysKeyIdOriginsPutRequestOpts(requestParameters: V1AdminTenantsIdWalletEmbedKeysKeyIdOriginsPutOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling v1AdminTenantsIdWalletEmbedKeysKeyIdOriginsPut().'
+            );
+        }
+
+        if (requestParameters['keyId'] == null) {
+            throw new runtime.RequiredError(
+                'keyId',
+                'Required parameter "keyId" was null or undefined when calling v1AdminTenantsIdWalletEmbedKeysKeyIdOriginsPut().'
+            );
+        }
+
+        if (requestParameters['v1AdminTenantsIdWalletEmbedKeysKeyIdOriginsPutRequest'] == null) {
+            throw new runtime.RequiredError(
+                'v1AdminTenantsIdWalletEmbedKeysKeyIdOriginsPutRequest',
+                'Required parameter "v1AdminTenantsIdWalletEmbedKeysKeyIdOriginsPutRequest" was null or undefined when calling v1AdminTenantsIdWalletEmbedKeysKeyIdOriginsPut().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/v1/admin/tenants/{id}/wallet-embed/keys/{keyId}/origins`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+        urlPath = urlPath.replace('{keyId}', encodeURIComponent(String(requestParameters['keyId'])));
+
+        return {
+            path: urlPath,
+            method: 'PUT',
+            headers: headerParameters,
+            query: queryParameters,
+            body: V1AdminTenantsIdWalletEmbedKeysKeyIdOriginsPutRequestToJSON(requestParameters['v1AdminTenantsIdWalletEmbedKeysKeyIdOriginsPutRequest']),
+        };
+    }
+
+    /**
+     * Each origin is exact (scheme://host[:port], nothing after it), https (http only for localhost, *.localhost and *.test on a sandbox key), never a wildcard and never one of Aurea\'s own hosts; at least one, at most 10. A refused origin answers 400 with `details.code` WALLET_EMBED_ORIGIN_INVALID, `details.origin` and `details.reason`; more than 10 answers 400 WALLET_EMBED_ORIGINS_TOO_MANY. 404 WALLET_EMBED_KEY_NOT_FOUND for a key the tenant does not have, 409 WALLET_EMBED_KEY_REVOKED for a revoked one, 403 WALLET_EMBED_NOT_ENABLED while the embedded wallet is not turned on for the tenant.
+     * Replace an embedded wallet key\'s allowed origins
+     */
+    async v1AdminTenantsIdWalletEmbedKeysKeyIdOriginsPutRaw(requestParameters: V1AdminTenantsIdWalletEmbedKeysKeyIdOriginsPutOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AdminTenantsIdWalletEmbedKeysPost201Response>> {
+        const requestOptions = await this.v1AdminTenantsIdWalletEmbedKeysKeyIdOriginsPutRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1AdminTenantsIdWalletEmbedKeysPost201ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Each origin is exact (scheme://host[:port], nothing after it), https (http only for localhost, *.localhost and *.test on a sandbox key), never a wildcard and never one of Aurea\'s own hosts; at least one, at most 10. A refused origin answers 400 with `details.code` WALLET_EMBED_ORIGIN_INVALID, `details.origin` and `details.reason`; more than 10 answers 400 WALLET_EMBED_ORIGINS_TOO_MANY. 404 WALLET_EMBED_KEY_NOT_FOUND for a key the tenant does not have, 409 WALLET_EMBED_KEY_REVOKED for a revoked one, 403 WALLET_EMBED_NOT_ENABLED while the embedded wallet is not turned on for the tenant.
+     * Replace an embedded wallet key\'s allowed origins
+     */
+    async v1AdminTenantsIdWalletEmbedKeysKeyIdOriginsPut(requestParameters: V1AdminTenantsIdWalletEmbedKeysKeyIdOriginsPutOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AdminTenantsIdWalletEmbedKeysPost201Response> {
+        const response = await this.v1AdminTenantsIdWalletEmbedKeysKeyIdOriginsPutRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1AdminTenantsIdWalletEmbedKeysKeyIdRevokePost without sending the request
+     */
+    async v1AdminTenantsIdWalletEmbedKeysKeyIdRevokePostRequestOpts(requestParameters: V1AdminTenantsIdWalletEmbedKeysKeyIdRevokePostRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling v1AdminTenantsIdWalletEmbedKeysKeyIdRevokePost().'
+            );
+        }
+
+        if (requestParameters['keyId'] == null) {
+            throw new runtime.RequiredError(
+                'keyId',
+                'Required parameter "keyId" was null or undefined when calling v1AdminTenantsIdWalletEmbedKeysKeyIdRevokePost().'
+            );
+        }
+
+        if (requestParameters['v1AdminTenantsIdFreezesFreezeIdLiftPostRequest'] == null) {
+            throw new runtime.RequiredError(
+                'v1AdminTenantsIdFreezesFreezeIdLiftPostRequest',
+                'Required parameter "v1AdminTenantsIdFreezesFreezeIdLiftPostRequest" was null or undefined when calling v1AdminTenantsIdWalletEmbedKeysKeyIdRevokePost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/v1/admin/tenants/{id}/wallet-embed/keys/{keyId}/revoke`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+        urlPath = urlPath.replace('{keyId}', encodeURIComponent(String(requestParameters['keyId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: V1AdminTenantsIdFreezesFreezeIdLiftPostRequestToJSON(requestParameters['v1AdminTenantsIdFreezesFreezeIdLiftPostRequest']),
+        };
+    }
+
+    /**
+     * The key frames nothing from the next release of the wallet on; a revoked key is never active again. 404 WALLET_EMBED_KEY_NOT_FOUND for a key the tenant does not have, 409 WALLET_EMBED_KEY_REVOKED for one already revoked.
+     * Revoke an embedded wallet key
+     */
+    async v1AdminTenantsIdWalletEmbedKeysKeyIdRevokePostRaw(requestParameters: V1AdminTenantsIdWalletEmbedKeysKeyIdRevokePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AdminTenantsIdWalletEmbedKeysPost201Response>> {
+        const requestOptions = await this.v1AdminTenantsIdWalletEmbedKeysKeyIdRevokePostRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1AdminTenantsIdWalletEmbedKeysPost201ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * The key frames nothing from the next release of the wallet on; a revoked key is never active again. 404 WALLET_EMBED_KEY_NOT_FOUND for a key the tenant does not have, 409 WALLET_EMBED_KEY_REVOKED for one already revoked.
+     * Revoke an embedded wallet key
+     */
+    async v1AdminTenantsIdWalletEmbedKeysKeyIdRevokePost(requestParameters: V1AdminTenantsIdWalletEmbedKeysKeyIdRevokePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AdminTenantsIdWalletEmbedKeysPost201Response> {
+        const response = await this.v1AdminTenantsIdWalletEmbedKeysKeyIdRevokePostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1AdminTenantsIdWalletEmbedKeysPost without sending the request
+     */
+    async v1AdminTenantsIdWalletEmbedKeysPostRequestOpts(requestParameters: V1AdminTenantsIdWalletEmbedKeysPostOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling v1AdminTenantsIdWalletEmbedKeysPost().'
+            );
+        }
+
+        if (requestParameters['v1AdminTenantsIdWalletEmbedKeysPostRequest'] == null) {
+            throw new runtime.RequiredError(
+                'v1AdminTenantsIdWalletEmbedKeysPostRequest',
+                'Required parameter "v1AdminTenantsIdWalletEmbedKeysPostRequest" was null or undefined when calling v1AdminTenantsIdWalletEmbedKeysPost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/v1/admin/tenants/{id}/wallet-embed/keys`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: V1AdminTenantsIdWalletEmbedKeysPostRequestToJSON(requestParameters['v1AdminTenantsIdWalletEmbedKeysPostRequest']),
+        };
+    }
+
+    /**
+     * 201 with the new key. Each origin is exact (scheme://host[:port], nothing after it), https (http only for localhost, *.localhost and *.test on a sandbox key), never a wildcard and never one of Aurea\'s own hosts; at least one, at most 10. A refused origin answers 400 with `details.code` WALLET_EMBED_ORIGIN_INVALID, `details.origin` and `details.reason`; more than 10 answers 400 WALLET_EMBED_ORIGINS_TOO_MANY. Any other refused field answers 400 WALLET_EMBED_KEY_INVALID with `details.field`. 403 WALLET_EMBED_NOT_ENABLED while the embedded wallet is not turned on for the tenant (its wallets are integrated through the API; Aurea turns it on, on request).
+     * Add an embedded wallet key
+     */
+    async v1AdminTenantsIdWalletEmbedKeysPostRaw(requestParameters: V1AdminTenantsIdWalletEmbedKeysPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AdminTenantsIdWalletEmbedKeysPost201Response>> {
+        const requestOptions = await this.v1AdminTenantsIdWalletEmbedKeysPostRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1AdminTenantsIdWalletEmbedKeysPost201ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * 201 with the new key. Each origin is exact (scheme://host[:port], nothing after it), https (http only for localhost, *.localhost and *.test on a sandbox key), never a wildcard and never one of Aurea\'s own hosts; at least one, at most 10. A refused origin answers 400 with `details.code` WALLET_EMBED_ORIGIN_INVALID, `details.origin` and `details.reason`; more than 10 answers 400 WALLET_EMBED_ORIGINS_TOO_MANY. Any other refused field answers 400 WALLET_EMBED_KEY_INVALID with `details.field`. 403 WALLET_EMBED_NOT_ENABLED while the embedded wallet is not turned on for the tenant (its wallets are integrated through the API; Aurea turns it on, on request).
+     * Add an embedded wallet key
+     */
+    async v1AdminTenantsIdWalletEmbedKeysPost(requestParameters: V1AdminTenantsIdWalletEmbedKeysPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AdminTenantsIdWalletEmbedKeysPost201Response> {
+        const response = await this.v1AdminTenantsIdWalletEmbedKeysPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

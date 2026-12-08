@@ -24,6 +24,11 @@ import {
     V1AuthLoginPost400ResponseToJSON,
 } from '../models/V1AuthLoginPost400Response';
 import {
+    type V1AuthPasskeysGet401Response,
+    V1AuthPasskeysGet401ResponseFromJSON,
+    V1AuthPasskeysGet401ResponseToJSON,
+} from '../models/V1AuthPasskeysGet401Response';
+import {
     type V1MpcPreparationsIdGet400Response,
     V1MpcPreparationsIdGet400ResponseFromJSON,
     V1MpcPreparationsIdGet400ResponseToJSON,
@@ -128,6 +133,16 @@ import {
     V1TransactionsQuotePostRequestFromJSON,
     V1TransactionsQuotePostRequestToJSON,
 } from '../models/V1TransactionsQuotePostRequest';
+import {
+    type V1TransactionsSimulatePost200Response,
+    V1TransactionsSimulatePost200ResponseFromJSON,
+    V1TransactionsSimulatePost200ResponseToJSON,
+} from '../models/V1TransactionsSimulatePost200Response';
+import {
+    type V1TransactionsSimulatePostRequest,
+    V1TransactionsSimulatePostRequestFromJSON,
+    V1TransactionsSimulatePostRequestToJSON,
+} from '../models/V1TransactionsSimulatePostRequest';
 
 export interface V1TransactionsAggregatedIdGetRequest {
     /**
@@ -227,6 +242,13 @@ export interface V1TransactionsQuotePostOperationRequest {
      * 
      */
     v1TransactionsQuotePostRequest: V1TransactionsQuotePostRequest;
+}
+
+export interface V1TransactionsSimulatePostOperationRequest {
+    /**
+     * 
+     */
+    v1TransactionsSimulatePostRequest: V1TransactionsSimulatePostRequest;
 }
 
 /**
@@ -705,6 +727,63 @@ export class TransactionsApi extends runtime.BaseAPI {
      */
     async v1TransactionsQuotePost(requestParameters: V1TransactionsQuotePostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1TransactionsQuotePost200Response> {
         const response = await this.v1TransactionsQuotePostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1TransactionsSimulatePost without sending the request
+     */
+    async v1TransactionsSimulatePostRequestOpts(requestParameters: V1TransactionsSimulatePostOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['v1TransactionsSimulatePostRequest'] == null) {
+            throw new runtime.RequiredError(
+                'v1TransactionsSimulatePostRequest',
+                'Required parameter "v1TransactionsSimulatePostRequest" was null or undefined when calling v1TransactionsSimulatePost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/transactions/simulate`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: V1TransactionsSimulatePostRequestToJSON(requestParameters['v1TransactionsSimulatePostRequest']),
+        };
+    }
+
+    /**
+     * Decodes and simulates an intent (an EIP-1559 transaction or EIP-712 typed data) of one of the caller\'s MPC wallets on the platform\'s own node, and answers its expected asset changes, approvals, ownership changes and risk flags, to show inside the confirmation screen before the passkey. A signature of the same digest within `expiresAt` uses this preview. Exists where the platform has switched the transaction risk preview on; otherwise answers 404 as a route that does not exist.
+     * Preview what a wallet is about to sign: expected effects and risk flags
+     */
+    async v1TransactionsSimulatePostRaw(requestParameters: V1TransactionsSimulatePostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1TransactionsSimulatePost200Response>> {
+        const requestOptions = await this.v1TransactionsSimulatePostRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1TransactionsSimulatePost200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Decodes and simulates an intent (an EIP-1559 transaction or EIP-712 typed data) of one of the caller\'s MPC wallets on the platform\'s own node, and answers its expected asset changes, approvals, ownership changes and risk flags, to show inside the confirmation screen before the passkey. A signature of the same digest within `expiresAt` uses this preview. Exists where the platform has switched the transaction risk preview on; otherwise answers 404 as a route that does not exist.
+     * Preview what a wallet is about to sign: expected effects and risk flags
+     */
+    async v1TransactionsSimulatePost(requestParameters: V1TransactionsSimulatePostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1TransactionsSimulatePost200Response> {
+        const response = await this.v1TransactionsSimulatePostRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

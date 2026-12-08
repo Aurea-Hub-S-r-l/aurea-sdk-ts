@@ -14,10 +14,25 @@
 
 import * as runtime from '../runtime';
 import {
+    type V1AuthAdminSendResetPost401Response,
+    V1AuthAdminSendResetPost401ResponseFromJSON,
+    V1AuthAdminSendResetPost401ResponseToJSON,
+} from '../models/V1AuthAdminSendResetPost401Response';
+import {
+    type V1AuthForgotPasswordPost400Response,
+    V1AuthForgotPasswordPost400ResponseFromJSON,
+    V1AuthForgotPasswordPost400ResponseToJSON,
+} from '../models/V1AuthForgotPasswordPost400Response';
+import {
     type V1AuthPasskeysGet401Response,
     V1AuthPasskeysGet401ResponseFromJSON,
     V1AuthPasskeysGet401ResponseToJSON,
 } from '../models/V1AuthPasskeysGet401Response';
+import {
+    type V1MpcWalletsWalletIdStepUpOptionsPost409Response,
+    V1MpcWalletsWalletIdStepUpOptionsPost409ResponseFromJSON,
+    V1MpcWalletsWalletIdStepUpOptionsPost409ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdStepUpOptionsPost409Response';
 import {
     type V1QuorumRequestsGet200Response,
     V1QuorumRequestsGet200ResponseFromJSON,
@@ -43,6 +58,46 @@ import {
     V1QuorumRequestsIdResultPost200ResponseFromJSON,
     V1QuorumRequestsIdResultPost200ResponseToJSON,
 } from '../models/V1QuorumRequestsIdResultPost200Response';
+import {
+    type V1QuorumRequestsIdStepUpOptionsPost200Response,
+    V1QuorumRequestsIdStepUpOptionsPost200ResponseFromJSON,
+    V1QuorumRequestsIdStepUpOptionsPost200ResponseToJSON,
+} from '../models/V1QuorumRequestsIdStepUpOptionsPost200Response';
+import {
+    type V1QuorumRequestsIdStepUpOptionsPost400Response,
+    V1QuorumRequestsIdStepUpOptionsPost400ResponseFromJSON,
+    V1QuorumRequestsIdStepUpOptionsPost400ResponseToJSON,
+} from '../models/V1QuorumRequestsIdStepUpOptionsPost400Response';
+import {
+    type V1QuorumRequestsIdStepUpOptionsPost403Response,
+    V1QuorumRequestsIdStepUpOptionsPost403ResponseFromJSON,
+    V1QuorumRequestsIdStepUpOptionsPost403ResponseToJSON,
+} from '../models/V1QuorumRequestsIdStepUpOptionsPost403Response';
+import {
+    type V1QuorumRequestsIdStepUpOptionsPost404Response,
+    V1QuorumRequestsIdStepUpOptionsPost404ResponseFromJSON,
+    V1QuorumRequestsIdStepUpOptionsPost404ResponseToJSON,
+} from '../models/V1QuorumRequestsIdStepUpOptionsPost404Response';
+import {
+    type V1QuorumRequestsIdStepUpOptionsPostRequest,
+    V1QuorumRequestsIdStepUpOptionsPostRequestFromJSON,
+    V1QuorumRequestsIdStepUpOptionsPostRequestToJSON,
+} from '../models/V1QuorumRequestsIdStepUpOptionsPostRequest';
+import {
+    type V1QuorumStepUpPost200Response,
+    V1QuorumStepUpPost200ResponseFromJSON,
+    V1QuorumStepUpPost200ResponseToJSON,
+} from '../models/V1QuorumStepUpPost200Response';
+import {
+    type V1QuorumStepUpPost403Response,
+    V1QuorumStepUpPost403ResponseFromJSON,
+    V1QuorumStepUpPost403ResponseToJSON,
+} from '../models/V1QuorumStepUpPost403Response';
+import {
+    type V1QuorumStepUpPostRequest,
+    V1QuorumStepUpPostRequestFromJSON,
+    V1QuorumStepUpPostRequestToJSON,
+} from '../models/V1QuorumStepUpPostRequest';
 
 export interface V1QuorumRequestsGetRequest {
     /**
@@ -112,6 +167,24 @@ export interface V1QuorumRequestsIdResultPostRequest {
      * 
      */
     id: string;
+}
+
+export interface V1QuorumRequestsIdStepUpOptionsPostOperationRequest {
+    /**
+     * 
+     */
+    id: string;
+    /**
+     * 
+     */
+    v1QuorumRequestsIdStepUpOptionsPostRequest: V1QuorumRequestsIdStepUpOptionsPostRequest;
+}
+
+export interface V1QuorumStepUpPostOperationRequest {
+    /**
+     * 
+     */
+    v1QuorumStepUpPostRequest: V1QuorumStepUpPostRequest;
 }
 
 /**
@@ -417,6 +490,128 @@ export class QuorumApi extends runtime.BaseAPI {
      */
     async v1QuorumRequestsIdResultPost(requestParameters: V1QuorumRequestsIdResultPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1QuorumRequestsIdResultPost200Response> {
         const response = await this.v1QuorumRequestsIdResultPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1QuorumRequestsIdStepUpOptionsPost without sending the request
+     */
+    async v1QuorumRequestsIdStepUpOptionsPostRequestOpts(requestParameters: V1QuorumRequestsIdStepUpOptionsPostOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling v1QuorumRequestsIdStepUpOptionsPost().'
+            );
+        }
+
+        if (requestParameters['v1QuorumRequestsIdStepUpOptionsPostRequest'] == null) {
+            throw new runtime.RequiredError(
+                'v1QuorumRequestsIdStepUpOptionsPostRequest',
+                'Required parameter "v1QuorumRequestsIdStepUpOptionsPostRequest" was null or undefined when calling v1QuorumRequestsIdStepUpOptionsPost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/quorum/requests/{id}/step-up/options`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: V1QuorumRequestsIdStepUpOptionsPostRequestToJSON(requestParameters['v1QuorumRequestsIdStepUpOptionsPostRequest']),
+        };
+    }
+
+    /**
+     * Asks the caller\'s passkey to confirm one decision (approve or reject) of this one item, instead of the password. Send the passkey\'s answer to the step-up route and the token it gives to the decision. 409 STEP_UP_NO_PASSKEY: no passkey to confirm with — decide with the password, or add a passkey.
+     * A passkey step-up\'s options for a decision on a quorum request
+     */
+    async v1QuorumRequestsIdStepUpOptionsPostRaw(requestParameters: V1QuorumRequestsIdStepUpOptionsPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1QuorumRequestsIdStepUpOptionsPost200Response>> {
+        const requestOptions = await this.v1QuorumRequestsIdStepUpOptionsPostRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1QuorumRequestsIdStepUpOptionsPost200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Asks the caller\'s passkey to confirm one decision (approve or reject) of this one item, instead of the password. Send the passkey\'s answer to the step-up route and the token it gives to the decision. 409 STEP_UP_NO_PASSKEY: no passkey to confirm with — decide with the password, or add a passkey.
+     * A passkey step-up\'s options for a decision on a quorum request
+     */
+    async v1QuorumRequestsIdStepUpOptionsPost(requestParameters: V1QuorumRequestsIdStepUpOptionsPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1QuorumRequestsIdStepUpOptionsPost200Response> {
+        const response = await this.v1QuorumRequestsIdStepUpOptionsPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for v1QuorumStepUpPost without sending the request
+     */
+    async v1QuorumStepUpPostRequestOpts(requestParameters: V1QuorumStepUpPostOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['v1QuorumStepUpPostRequest'] == null) {
+            throw new runtime.RequiredError(
+                'v1QuorumStepUpPostRequest',
+                'Required parameter "v1QuorumStepUpPostRequest" was null or undefined when calling v1QuorumStepUpPost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/quorum/step-up`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: V1QuorumStepUpPostRequestToJSON(requestParameters['v1QuorumStepUpPostRequest']),
+        };
+    }
+
+    /**
+     * The passkey\'s answer to the options: a token, valid two minutes, that the decision\'s route takes as `stepUpToken` in place of the password.
+     * Confirm a decision on a quorum request with a passkey
+     */
+    async v1QuorumStepUpPostRaw(requestParameters: V1QuorumStepUpPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1QuorumStepUpPost200Response>> {
+        const requestOptions = await this.v1QuorumStepUpPostRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1QuorumStepUpPost200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * The passkey\'s answer to the options: a token, valid two minutes, that the decision\'s route takes as `stepUpToken` in place of the password.
+     * Confirm a decision on a quorum request with a passkey
+     */
+    async v1QuorumStepUpPost(requestParameters: V1QuorumStepUpPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1QuorumStepUpPost200Response> {
+        const response = await this.v1QuorumStepUpPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
