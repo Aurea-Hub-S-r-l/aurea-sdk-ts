@@ -28,7 +28,7 @@ import {
  */
 export interface V1EarnOperationsOperationIdBroadcastPostRequest {
     /**
-     * One signature per step, in the order of the steps.
+     * One signature per step of the round under way (`signing.steps`), in their order. v is the y parity for every step, typed data included.
      */
     signatures: Array<V1EarnOperationsOperationIdBroadcastPostRequestSignaturesInner>;
 }

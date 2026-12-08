@@ -21,13 +21,13 @@ import { mapValues, parseDate, parseDateTime, serializeDate, serializeDateTime }
 export interface V1MpcWalletsWalletIdSuccessorPost200Response {
     [key: string]: any | any;
     /**
-     * Aurea's id of the deposit that paid for it: the deposit the transaction names by the bank ramp's deposit id or, for an on-ramp's on-chain delivery, which names none, the deposit of another transaction of the same rule execution. null when Aurea has none.
+     * 
      */
-    walletId?: string | null;
+    walletId?: string;
     /**
-     * Aurea's id of the deposit that paid for it: the deposit the transaction names by the bank ramp's deposit id or, for an on-ramp's on-chain delivery, which names none, the deposit of another transaction of the same rule execution. null when Aurea has none.
+     * 
      */
-    successorWalletId?: string | null;
+    successorWalletId?: string;
     /**
      * 
      */
@@ -52,8 +52,8 @@ export function V1MpcWalletsWalletIdSuccessorPost200ResponseFromJSONTyped(json: 
     return {
         
             ...json,
-        'walletId': json['walletId'] === undefined ? undefined : json['walletId'] === null ? null : json['walletId'],
-        'successorWalletId': json['successorWalletId'] === undefined ? undefined : json['successorWalletId'] === null ? null : json['successorWalletId'],
+        'walletId': json['walletId'] == null ? undefined : json['walletId'],
+        'successorWalletId': json['successorWalletId'] == null ? undefined : json['successorWalletId'],
         'setAt': json['setAt'] == null ? undefined : (parseDateTime(json['setAt'])),
     };
 }

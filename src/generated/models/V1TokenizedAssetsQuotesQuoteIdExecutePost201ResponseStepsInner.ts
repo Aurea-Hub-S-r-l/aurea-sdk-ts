@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { V1EarnDepositsPost201ResponseSigningStepsInnerSignIntent } from './V1EarnDepositsPost201ResponseSigningStepsInnerSignIntent';
+import type { V1EarnWithdrawalsPost201ResponseSigningStepsInnerSignIntentAnyOf } from './V1EarnWithdrawalsPost201ResponseSigningStepsInnerSignIntentAnyOf';
 import {
-    V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentFromJSON,
-    V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentFromJSONTyped,
-    V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentToJSON,
-    V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentToJSONTyped,
-} from './V1EarnDepositsPost201ResponseSigningStepsInnerSignIntent';
+    V1EarnWithdrawalsPost201ResponseSigningStepsInnerSignIntentAnyOfFromJSON,
+    V1EarnWithdrawalsPost201ResponseSigningStepsInnerSignIntentAnyOfFromJSONTyped,
+    V1EarnWithdrawalsPost201ResponseSigningStepsInnerSignIntentAnyOfToJSON,
+    V1EarnWithdrawalsPost201ResponseSigningStepsInnerSignIntentAnyOfToJSONTyped,
+} from './V1EarnWithdrawalsPost201ResponseSigningStepsInnerSignIntentAnyOf';
 
 /**
  * 
@@ -74,7 +74,7 @@ export interface V1TokenizedAssetsQuotesQuoteIdExecutePost201ResponseStepsInner 
     /**
      * 
      */
-    signIntent?: V1EarnDepositsPost201ResponseSigningStepsInnerSignIntent;
+    signIntent?: V1EarnWithdrawalsPost201ResponseSigningStepsInnerSignIntentAnyOf;
 }
 
 /**
@@ -116,7 +116,7 @@ export function V1TokenizedAssetsQuotesQuoteIdExecutePost201ResponseStepsInnerFr
         'gasLimit': json['gasLimit'],
         'maxFeePerGas': json['maxFeePerGas'],
         'maxPriorityFeePerGas': json['maxPriorityFeePerGas'],
-        'signIntent': json['signIntent'] == null ? undefined : V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentFromJSON(json['signIntent']),
+        'signIntent': json['signIntent'] == null ? undefined : V1EarnWithdrawalsPost201ResponseSigningStepsInnerSignIntentAnyOfFromJSON(json['signIntent']),
     };
 }
 
@@ -142,7 +142,7 @@ export function V1TokenizedAssetsQuotesQuoteIdExecutePost201ResponseStepsInnerTo
         'gasLimit': value['gasLimit'],
         'maxFeePerGas': value['maxFeePerGas'],
         'maxPriorityFeePerGas': value['maxPriorityFeePerGas'],
-        'signIntent': V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentToJSON(value['signIntent']),
+        'signIntent': V1EarnWithdrawalsPost201ResponseSigningStepsInnerSignIntentAnyOfToJSON(value['signIntent']),
     };
 }
 

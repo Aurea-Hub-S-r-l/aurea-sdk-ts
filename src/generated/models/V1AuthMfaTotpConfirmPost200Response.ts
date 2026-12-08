@@ -26,7 +26,7 @@ export interface V1AuthMfaTotpConfirmPost200Response {
     /**
      * Ten recovery codes, each usable once instead of a code: shown only now, store them safely
      */
-    recoveryCodes: Array<string | null>;
+    recoveryCodes: Array<string>;
 }
 
 /**

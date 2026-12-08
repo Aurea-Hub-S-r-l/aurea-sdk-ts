@@ -24,9 +24,9 @@ export interface V1AdminTenantsIdRotateKeyPost202Response {
      */
     state?: V1AdminTenantsIdRotateKeyPost202ResponseStateEnum;
     /**
-     * Aurea's id of the deposit that paid for it: the deposit the transaction names by the bank ramp's deposit id or, for an on-ramp's on-chain delivery, which names none, the deposit of another transaction of the same rule execution. null when Aurea has none.
+     * 
      */
-    requestId?: string | null;
+    requestId?: string;
 }
 
 
@@ -57,7 +57,7 @@ export function V1AdminTenantsIdRotateKeyPost202ResponseFromJSONTyped(json: any,
     return {
         
         'state': json['state'] == null ? undefined : json['state'],
-        'requestId': json['requestId'] === undefined ? undefined : json['requestId'] === null ? null : json['requestId'],
+        'requestId': json['requestId'] == null ? undefined : json['requestId'],
     };
 }
 

@@ -35,7 +35,7 @@ export interface V1QuorumRequestsIdStepUpOptionsPost200Response {
     /**
      * 
      */
-    publicKey?: { [key: string]: any | null; };
+    publicKey?: { [key: string]: any; };
 }
 
 

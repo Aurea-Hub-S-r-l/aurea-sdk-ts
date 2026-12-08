@@ -14,15 +14,15 @@
 
 import * as runtime from '../runtime';
 import {
-    type V1AuthPasskeysGet401Response,
-    V1AuthPasskeysGet401ResponseFromJSON,
-    V1AuthPasskeysGet401ResponseToJSON,
-} from '../models/V1AuthPasskeysGet401Response';
-import {
     type V1InstitutionCallbacksJwksJsonGet200Response,
     V1InstitutionCallbacksJwksJsonGet200ResponseFromJSON,
     V1InstitutionCallbacksJwksJsonGet200ResponseToJSON,
 } from '../models/V1InstitutionCallbacksJwksJsonGet200Response';
+import {
+    type V1TransactionsSimulatePost400Response,
+    V1TransactionsSimulatePost400ResponseFromJSON,
+    V1TransactionsSimulatePost400ResponseToJSON,
+} from '../models/V1TransactionsSimulatePost400Response';
 import {
     type V1WebhooksClientCertificateGet200Response,
     V1WebhooksClientCertificateGet200ResponseFromJSON,

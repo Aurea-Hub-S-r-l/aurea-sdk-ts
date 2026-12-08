@@ -14,10 +14,10 @@
 
 import * as runtime from '../runtime';
 import {
-    type V1AuthForgotPasswordPost400Response,
-    V1AuthForgotPasswordPost400ResponseFromJSON,
-    V1AuthForgotPasswordPost400ResponseToJSON,
-} from '../models/V1AuthForgotPasswordPost400Response';
+    type V1MpcConfigGet422Response,
+    V1MpcConfigGet422ResponseFromJSON,
+    V1MpcConfigGet422ResponseToJSON,
+} from '../models/V1MpcConfigGet422Response';
 import {
     type V1RampBankCustomerAddressesChallengePost201Response,
     V1RampBankCustomerAddressesChallengePost201ResponseFromJSON,
@@ -84,6 +84,11 @@ import {
     V1RampBankCustomerAddressesVerifyPost400ResponseToJSON,
 } from '../models/V1RampBankCustomerAddressesVerifyPost400Response';
 import {
+    type V1RampBankCustomerAddressesVerifyPost403Response,
+    V1RampBankCustomerAddressesVerifyPost403ResponseFromJSON,
+    V1RampBankCustomerAddressesVerifyPost403ResponseToJSON,
+} from '../models/V1RampBankCustomerAddressesVerifyPost403Response';
+import {
     type V1RampBankCustomerAddressesVerifyPost404Response,
     V1RampBankCustomerAddressesVerifyPost404ResponseFromJSON,
     V1RampBankCustomerAddressesVerifyPost404ResponseToJSON,
@@ -134,6 +139,11 @@ import {
     V1RampBankCustomerAuthorizeGet200ResponseToJSON,
 } from '../models/V1RampBankCustomerAuthorizeGet200Response';
 import {
+    type V1RampBankCustomerAuthorizeGet403Response,
+    V1RampBankCustomerAuthorizeGet403ResponseFromJSON,
+    V1RampBankCustomerAuthorizeGet403ResponseToJSON,
+} from '../models/V1RampBankCustomerAuthorizeGet403Response';
+import {
     type V1RampBankCustomerAuthorizePost201Response,
     V1RampBankCustomerAuthorizePost201ResponseFromJSON,
     V1RampBankCustomerAuthorizePost201ResponseToJSON,
@@ -168,6 +178,16 @@ import {
     V1RampBankCustomerDetailsPatch400ResponseFromJSON,
     V1RampBankCustomerDetailsPatch400ResponseToJSON,
 } from '../models/V1RampBankCustomerDetailsPatch400Response';
+import {
+    type V1RampBankCustomerDetailsPatch403Response,
+    V1RampBankCustomerDetailsPatch403ResponseFromJSON,
+    V1RampBankCustomerDetailsPatch403ResponseToJSON,
+} from '../models/V1RampBankCustomerDetailsPatch403Response';
+import {
+    type V1RampBankCustomerDetailsPatch404Response,
+    V1RampBankCustomerDetailsPatch404ResponseFromJSON,
+    V1RampBankCustomerDetailsPatch404ResponseToJSON,
+} from '../models/V1RampBankCustomerDetailsPatch404Response';
 import {
     type V1RampBankCustomerDetailsPatch409Response,
     V1RampBankCustomerDetailsPatch409ResponseFromJSON,
@@ -208,6 +228,16 @@ import {
     V1RampBankCustomerFilesPost413ResponseFromJSON,
     V1RampBankCustomerFilesPost413ResponseToJSON,
 } from '../models/V1RampBankCustomerFilesPost413Response';
+import {
+    type V1RampBankCustomerFormPatch400Response,
+    V1RampBankCustomerFormPatch400ResponseFromJSON,
+    V1RampBankCustomerFormPatch400ResponseToJSON,
+} from '../models/V1RampBankCustomerFormPatch400Response';
+import {
+    type V1RampBankCustomerFormPatch409Response,
+    V1RampBankCustomerFormPatch409ResponseFromJSON,
+    V1RampBankCustomerFormPatch409ResponseToJSON,
+} from '../models/V1RampBankCustomerFormPatch409Response';
 import {
     type V1RampBankCustomerFormPatchRequest,
     V1RampBankCustomerFormPatchRequestFromJSON,
@@ -273,6 +303,16 @@ import {
     V1RampBankCustomerSyncPost404ResponseFromJSON,
     V1RampBankCustomerSyncPost404ResponseToJSON,
 } from '../models/V1RampBankCustomerSyncPost404Response';
+import {
+    type V1RampBankCustomerSyncPost502Response,
+    V1RampBankCustomerSyncPost502ResponseFromJSON,
+    V1RampBankCustomerSyncPost502ResponseToJSON,
+} from '../models/V1RampBankCustomerSyncPost502Response';
+import {
+    type V1RampBankCustomerSyncPost503Response,
+    V1RampBankCustomerSyncPost503ResponseFromJSON,
+    V1RampBankCustomerSyncPost503ResponseToJSON,
+} from '../models/V1RampBankCustomerSyncPost503Response';
 import {
     type V1RampBankCustomerSyncPostRequest,
     V1RampBankCustomerSyncPostRequestFromJSON,

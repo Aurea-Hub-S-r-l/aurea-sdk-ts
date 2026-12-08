@@ -24,6 +24,16 @@ import {
     V1IdentitySubjectsUserIdVerificationsGet400ResponseToJSON,
 } from '../models/V1IdentitySubjectsUserIdVerificationsGet400Response';
 import {
+    type V1IdentitySubjectsUserIdVerificationsGet403Response,
+    V1IdentitySubjectsUserIdVerificationsGet403ResponseFromJSON,
+    V1IdentitySubjectsUserIdVerificationsGet403ResponseToJSON,
+} from '../models/V1IdentitySubjectsUserIdVerificationsGet403Response';
+import {
+    type V1IdentitySubjectsUserIdVerificationsGet404Response,
+    V1IdentitySubjectsUserIdVerificationsGet404ResponseFromJSON,
+    V1IdentitySubjectsUserIdVerificationsGet404ResponseToJSON,
+} from '../models/V1IdentitySubjectsUserIdVerificationsGet404Response';
+import {
     type V1IdentityVerificationsIdGet200Response,
     V1IdentityVerificationsIdGet200ResponseFromJSON,
     V1IdentityVerificationsIdGet200ResponseToJSON,
@@ -33,6 +43,11 @@ import {
     V1IdentityVerificationsIdGet400ResponseFromJSON,
     V1IdentityVerificationsIdGet400ResponseToJSON,
 } from '../models/V1IdentityVerificationsIdGet400Response';
+import {
+    type V1IdentityVerificationsIdGet401Response,
+    V1IdentityVerificationsIdGet401ResponseFromJSON,
+    V1IdentityVerificationsIdGet401ResponseToJSON,
+} from '../models/V1IdentityVerificationsIdGet401Response';
 import {
     type V1IdentityVerificationsIdGet403Response,
     V1IdentityVerificationsIdGet403ResponseFromJSON,

@@ -24,6 +24,11 @@ import {
     V1AuthPasskeysGet401ResponseToJSON,
 } from '../models/V1AuthPasskeysGet401Response';
 import {
+    type V1TransactionsSimulatePost400Response,
+    V1TransactionsSimulatePost400ResponseFromJSON,
+    V1TransactionsSimulatePost400ResponseToJSON,
+} from '../models/V1TransactionsSimulatePost400Response';
+import {
     type V1WalletsBalancesAggregateGet200Response,
     V1WalletsBalancesAggregateGet200ResponseFromJSON,
     V1WalletsBalancesAggregateGet200ResponseToJSON,
@@ -260,7 +265,7 @@ export interface V1WalletsCustodialMigrationWalletIdRetirePostOperationRequest {
     /**
      * 
      */
-    walletId: string | null;
+    walletId: string;
     /**
      * 
      */
@@ -271,7 +276,7 @@ export interface V1WalletsExportKeyPostOperationRequest {
     /**
      * Raw hex export token from POST /request-export-token
      */
-    xExportToken: string | null;
+    xExportToken: string;
     /**
      * 
      */
@@ -282,7 +287,7 @@ export interface V1WalletsGetRequest {
     /**
      * Filter by chain: a family slug, or a testnet's chains row id (polygon-amoy), which also selects the testnet
      */
-    chain?: string | null;
+    chain?: string;
     /**
      * Number of items per page
      */
@@ -305,7 +310,7 @@ export interface V1WalletsIdBalanceGetRequest {
     /**
      * Query the wallet's address on another chain of the same network: a family slug, or a testnet's chains row id (polygon-amoy). A chain on the other network returns 400.
      */
-    chain?: string | null;
+    chain?: string;
     /**
      * 
      */
@@ -355,7 +360,7 @@ export interface V1WalletsMigrationChallengeGetRequest {
     /**
      * 
      */
-    walletId: string | null;
+    walletId: string;
 }
 
 export interface V1WalletsPostOperationRequest {

@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsPrepared } from './V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsPrepared';
+import {
+    V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsPreparedFromJSON,
+    V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsPreparedFromJSONTyped,
+    V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsPreparedToJSON,
+    V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsPreparedToJSONTyped,
+} from './V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsPrepared';
 import type { V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsErrorsInner } from './V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsErrorsInner';
 import {
     V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsErrorsInnerFromJSON,
@@ -49,11 +56,11 @@ export interface V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetrics {
     /**
      * 
      */
-    prepared: V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsAll;
+    prepared: V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsPrepared;
     /**
      * 
      */
-    notPrepared: V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsAll;
+    notPrepared: V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsPrepared;
     /**
      * 
      */
@@ -86,8 +93,8 @@ export function V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsFromJSONT
         'tenantId': json['tenantId'],
         'startRefused': json['startRefused'],
         'all': V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsAllFromJSON(json['all']),
-        'prepared': V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsAllFromJSON(json['prepared']),
-        'notPrepared': V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsAllFromJSON(json['notPrepared']),
+        'prepared': V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsPreparedFromJSON(json['prepared']),
+        'notPrepared': V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsPreparedFromJSON(json['notPrepared']),
         'errors': ((json['errors'] as Array<any>).map(V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsErrorsInnerFromJSON)),
     };
 }
@@ -106,8 +113,8 @@ export function V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsToJSONTyp
         'tenantId': value['tenantId'],
         'startRefused': value['startRefused'],
         'all': V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsAllToJSON(value['all']),
-        'prepared': V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsAllToJSON(value['prepared']),
-        'notPrepared': V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsAllToJSON(value['notPrepared']),
+        'prepared': V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsPreparedToJSON(value['prepared']),
+        'notPrepared': V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsPreparedToJSON(value['notPrepared']),
         'errors': ((value['errors'] as Array<any>).map(V1AdminTenantsIdMpcCreationMetricsGet200ResponseMetricsErrorsInnerToJSON)),
     };
 }

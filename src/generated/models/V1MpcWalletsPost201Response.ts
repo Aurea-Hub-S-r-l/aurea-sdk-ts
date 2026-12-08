@@ -13,6 +13,14 @@
  */
 
 import { mapValues, parseDate, parseDateTime, serializeDate, serializeDateTime } from '../runtime';
+import type { V1MpcWalletsPost201ResponseKeyLifecycle } from './V1MpcWalletsPost201ResponseKeyLifecycle';
+import {
+    V1MpcWalletsPost201ResponseKeyLifecycleFromJSON,
+    V1MpcWalletsPost201ResponseKeyLifecycleFromJSONTyped,
+    V1MpcWalletsPost201ResponseKeyLifecycleToJSON,
+    V1MpcWalletsPost201ResponseKeyLifecycleToJSONTyped,
+} from './V1MpcWalletsPost201ResponseKeyLifecycle';
+
 /**
  * The wallet registered
  * @export
@@ -21,21 +29,21 @@ import { mapValues, parseDate, parseDateTime, serializeDate, serializeDateTime }
 export interface V1MpcWalletsPost201Response {
     [key: string]: any | any;
     /**
-     * Aurea's id of the deposit that paid for it: the deposit the transaction names by the bank ramp's deposit id or, for an on-ramp's on-chain delivery, which names none, the deposit of another transaction of the same rule execution. null when Aurea has none.
+     * 
      */
-    id?: string | null;
+    id?: string;
     /**
      * The wallet it is (GET /v1/wallets)
      */
     walletId?: string;
     /**
-     * Aurea's id of the deposit that paid for it: the deposit the transaction names by the bank ramp's deposit id or, for an on-ramp's on-chain delivery, which names none, the deposit of another transaction of the same rule execution. null when Aurea has none.
+     * 
      */
-    tenantId?: string | null;
+    tenantId?: string;
     /**
-     * Aurea's id of the deposit that paid for it: the deposit the transaction names by the bank ramp's deposit id or, for an on-ramp's on-chain delivery, which names none, the deposit of another transaction of the same rule execution. null when Aurea has none.
+     * 
      */
-    userId?: string | null;
+    userId?: string;
     /**
      * secp256k1 or ed25519
      */
@@ -47,7 +55,7 @@ export interface V1MpcWalletsPost201Response {
     /**
      * 
      */
-    address?: string | null;
+    address?: string;
     /**
      * Where the cosigner keeps the AUREA share (a reference, never the share)
      */
@@ -63,7 +71,7 @@ export interface V1MpcWalletsPost201Response {
     /**
      * 
      */
-    status?: string | null;
+    status?: string;
     /**
      * 
      */
@@ -80,6 +88,10 @@ export interface V1MpcWalletsPost201Response {
      * Whether to ask for a backup proof: never proven, or proven too long ago. Present once the platform answers the backup fields
      */
     backupReconfirmDue?: boolean;
+    /**
+     * 
+     */
+    keyLifecycle?: V1MpcWalletsPost201ResponseKeyLifecycle;
 }
 
 /**
@@ -100,21 +112,22 @@ export function V1MpcWalletsPost201ResponseFromJSONTyped(json: any, ignoreDiscri
     return {
         
             ...json,
-        'id': json['id'] === undefined ? undefined : json['id'] === null ? null : json['id'],
+        'id': json['id'] == null ? undefined : json['id'],
         'walletId': json['walletId'] == null ? undefined : json['walletId'],
-        'tenantId': json['tenantId'] === undefined ? undefined : json['tenantId'] === null ? null : json['tenantId'],
-        'userId': json['userId'] === undefined ? undefined : json['userId'] === null ? null : json['userId'],
+        'tenantId': json['tenantId'] == null ? undefined : json['tenantId'],
+        'userId': json['userId'] == null ? undefined : json['userId'],
         'curve': json['curve'] == null ? undefined : json['curve'],
         'scheme': json['scheme'] == null ? undefined : json['scheme'],
-        'address': json['address'] === undefined ? undefined : json['address'] === null ? null : json['address'],
+        'address': json['address'] == null ? undefined : json['address'],
         'aureaShareRef': json['aureaShareRef'] == null ? undefined : json['aureaShareRef'],
         'devicePresent': json['devicePresent'] == null ? undefined : json['devicePresent'],
         'backupPresent': json['backupPresent'] == null ? undefined : json['backupPresent'],
-        'status': json['status'] === undefined ? undefined : json['status'] === null ? null : json['status'],
+        'status': json['status'] == null ? undefined : json['status'],
         'createdAt': json['createdAt'] == null ? undefined : (parseDateTime(json['createdAt'])),
         'updatedAt': json['updatedAt'] == null ? undefined : (parseDateTime(json['updatedAt'])),
         'backupConfirmedAt': json['backupConfirmedAt'] === undefined ? undefined : json['backupConfirmedAt'] === null ? null : (parseDateTime(json['backupConfirmedAt'])),
         'backupReconfirmDue': json['backupReconfirmDue'] == null ? undefined : json['backupReconfirmDue'],
+        'keyLifecycle': json['keyLifecycle'] == null ? undefined : V1MpcWalletsPost201ResponseKeyLifecycleFromJSON(json['keyLifecycle']),
     };
 }
 
@@ -145,6 +158,7 @@ export function V1MpcWalletsPost201ResponseToJSONTyped(value?: V1MpcWalletsPost2
         'updatedAt': value['updatedAt'] == null ? value['updatedAt'] : serializeDateTime(value['updatedAt']),
         'backupConfirmedAt': value['backupConfirmedAt'] == null ? value['backupConfirmedAt'] : serializeDateTime(value['backupConfirmedAt']),
         'backupReconfirmDue': value['backupReconfirmDue'],
+        'keyLifecycle': V1MpcWalletsPost201ResponseKeyLifecycleToJSON(value['keyLifecycle']),
     };
 }
 

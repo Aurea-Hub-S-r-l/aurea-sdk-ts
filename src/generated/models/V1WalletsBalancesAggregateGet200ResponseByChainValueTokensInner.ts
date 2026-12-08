@@ -22,7 +22,7 @@ export interface V1WalletsBalancesAggregateGet200ResponseByChainValueTokensInner
     /**
      * 
      */
-    symbol: string | null;
+    symbol: string;
     /**
      * 
      */
@@ -34,15 +34,15 @@ export interface V1WalletsBalancesAggregateGet200ResponseByChainValueTokensInner
     /**
      * 
      */
-    balance: string | null;
+    balance: string;
     /**
      * 
      */
-    formattedBalance: string | null;
+    formattedBalance: string;
     /**
-     * The EVM chain id; null on Solana.
+     * 
      */
-    decimals: number | null;
+    decimals: number;
 }
 
 /**

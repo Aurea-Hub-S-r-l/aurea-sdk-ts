@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { V1MpcSolanaWalletsDkgStartPostRequestApprovalKey } from './V1MpcSolanaWalletsDkgStartPostRequestApprovalKey';
+import type { SolanaMpcApprovalKey } from './SolanaMpcApprovalKey';
 import {
-    V1MpcSolanaWalletsDkgStartPostRequestApprovalKeyFromJSON,
-    V1MpcSolanaWalletsDkgStartPostRequestApprovalKeyFromJSONTyped,
-    V1MpcSolanaWalletsDkgStartPostRequestApprovalKeyToJSON,
-    V1MpcSolanaWalletsDkgStartPostRequestApprovalKeyToJSONTyped,
-} from './V1MpcSolanaWalletsDkgStartPostRequestApprovalKey';
+    SolanaMpcApprovalKeyFromJSON,
+    SolanaMpcApprovalKeyFromJSONTyped,
+    SolanaMpcApprovalKeyToJSON,
+    SolanaMpcApprovalKeyToJSONTyped,
+} from './SolanaMpcApprovalKey';
 
 /**
  * 
@@ -62,7 +62,7 @@ export interface V1MpcSolanaWalletsDkgStartPostRequest {
     /**
      * 
      */
-    approvalKey?: V1MpcSolanaWalletsDkgStartPostRequestApprovalKey;
+    approvalKey?: SolanaMpcApprovalKey;
     /**
      * The user's EVM MPC wallet whose approval key the Solana wallet binds; omitted, the Hub names the user's own when it has a bound key
      */
@@ -152,7 +152,7 @@ export function V1MpcSolanaWalletsDkgStartPostRequestFromJSONTyped(json: any, ig
         'wireVersion': json['wireVersion'],
         'rosterStatement': json['rosterStatement'],
         'approvalBinding': json['approvalBinding'] == null ? undefined : json['approvalBinding'],
-        'approvalKey': json['approvalKey'] == null ? undefined : V1MpcSolanaWalletsDkgStartPostRequestApprovalKeyFromJSON(json['approvalKey']),
+        'approvalKey': json['approvalKey'] == null ? undefined : SolanaMpcApprovalKeyFromJSON(json['approvalKey']),
         'siblingWalletId': json['siblingWalletId'] == null ? undefined : json['siblingWalletId'],
     };
 }
@@ -176,7 +176,7 @@ export function V1MpcSolanaWalletsDkgStartPostRequestToJSONTyped(value?: V1MpcSo
         'wireVersion': value['wireVersion'],
         'rosterStatement': value['rosterStatement'],
         'approvalBinding': value['approvalBinding'],
-        'approvalKey': V1MpcSolanaWalletsDkgStartPostRequestApprovalKeyToJSON(value['approvalKey']),
+        'approvalKey': SolanaMpcApprovalKeyToJSON(value['approvalKey']),
         'siblingWalletId': value['siblingWalletId'],
     };
 }

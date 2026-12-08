@@ -21,9 +21,9 @@ import { mapValues, parseDate, parseDateTime, serializeDate, serializeDateTime }
 export interface V1MpcWalletsWalletIdApprovalKeyRebindGet200Response {
     [key: string]: any | any;
     /**
-     * Aurea's id of the deposit that paid for it: the deposit the transaction names by the bank ramp's deposit id or, for an on-ramp's on-chain delivery, which names none, the deposit of another transaction of the same rule execution. null when Aurea has none.
+     * 
      */
-    walletId?: string | null;
+    walletId?: string;
     /**
      * 
      */
@@ -104,7 +104,7 @@ export function V1MpcWalletsWalletIdApprovalKeyRebindGet200ResponseFromJSONTyped
     return {
         
             ...json,
-        'walletId': json['walletId'] === undefined ? undefined : json['walletId'] === null ? null : json['walletId'],
+        'walletId': json['walletId'] == null ? undefined : json['walletId'],
         'requestId': json['requestId'] === undefined ? undefined : json['requestId'] === null ? null : json['requestId'],
         'state': json['state'] == null ? undefined : json['state'],
         'fingerprint': json['fingerprint'] === undefined ? undefined : json['fingerprint'] === null ? null : json['fingerprint'],

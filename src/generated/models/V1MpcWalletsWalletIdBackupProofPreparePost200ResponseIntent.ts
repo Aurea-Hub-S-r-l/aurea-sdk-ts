@@ -21,13 +21,13 @@ import { mapValues } from '../runtime';
 export interface V1MpcWalletsWalletIdBackupProofPreparePost200ResponseIntent {
     [key: string]: any | any;
     /**
-     * The EVM chain id; null on Solana.
+     * 
      */
-    v?: number | null;
+    v?: number;
     /**
      * 
      */
-    kind?: string | null;
+    kind?: string;
 }
 
 /**
@@ -48,8 +48,8 @@ export function V1MpcWalletsWalletIdBackupProofPreparePost200ResponseIntentFromJ
     return {
         
             ...json,
-        'v': json['v'] === undefined ? undefined : json['v'] === null ? null : json['v'],
-        'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : json['kind'],
+        'v': json['v'] == null ? undefined : json['v'],
+        'kind': json['kind'] == null ? undefined : json['kind'],
     };
 }
 

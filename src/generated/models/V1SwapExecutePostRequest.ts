@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { V1SwapExecutePostRequestTransactionData } from './V1SwapExecutePostRequestTransactionData';
+import type { V1SwapExecuteSolanaPostRequestTransactionData } from './V1SwapExecuteSolanaPostRequestTransactionData';
 import {
-    V1SwapExecutePostRequestTransactionDataFromJSON,
-    V1SwapExecutePostRequestTransactionDataFromJSONTyped,
-    V1SwapExecutePostRequestTransactionDataToJSON,
-    V1SwapExecutePostRequestTransactionDataToJSONTyped,
-} from './V1SwapExecutePostRequestTransactionData';
+    V1SwapExecuteSolanaPostRequestTransactionDataFromJSON,
+    V1SwapExecuteSolanaPostRequestTransactionDataFromJSONTyped,
+    V1SwapExecuteSolanaPostRequestTransactionDataToJSON,
+    V1SwapExecuteSolanaPostRequestTransactionDataToJSONTyped,
+} from './V1SwapExecuteSolanaPostRequestTransactionData';
 
 /**
  * 
@@ -28,17 +28,17 @@ import {
  */
 export interface V1SwapExecutePostRequest {
     /**
-     * Aurea's id of the deposit that paid for it: the deposit the transaction names by the bank ramp's deposit id or, for an on-ramp's on-chain delivery, which names none, the deposit of another transaction of the same rule execution. null when Aurea has none.
+     * 
      */
-    walletId: string | null;
+    walletId: string;
     /**
      * 
      */
-    quoteId: string | null;
+    quoteId: string;
     /**
      * 
      */
-    transactionData: V1SwapExecutePostRequestTransactionData;
+    transactionData: V1SwapExecuteSolanaPostRequestTransactionData;
     /**
      * 
      */
@@ -54,19 +54,19 @@ export interface V1SwapExecutePostRequest {
     /**
      * 
      */
-    fromAmount?: string | null;
+    fromAmount?: string;
     /**
      * 
      */
-    toAmount?: string | null;
+    toAmount?: string;
     /**
      * 
      */
-    fromTokenSymbol?: string | null;
+    fromTokenSymbol?: string;
     /**
      * 
      */
-    toTokenSymbol?: string | null;
+    toTokenSymbol?: string;
     /**
      * 
      */
@@ -78,15 +78,15 @@ export interface V1SwapExecutePostRequest {
     /**
      * 
      */
-    fromTokenAddress?: string | null;
+    fromTokenAddress?: string;
     /**
      * 
      */
-    toTokenAddress?: string | null;
+    toTokenAddress?: string;
     /**
      * 
      */
-    quoteExpiry?: string | null;
+    quoteExpiry?: string;
 }
 
 /**
@@ -111,19 +111,19 @@ export function V1SwapExecutePostRequestFromJSONTyped(json: any, ignoreDiscrimin
         
         'walletId': json['walletId'],
         'quoteId': json['quoteId'],
-        'transactionData': V1SwapExecutePostRequestTransactionDataFromJSON(json['transactionData']),
+        'transactionData': V1SwapExecuteSolanaPostRequestTransactionDataFromJSON(json['transactionData']),
         'gasless': json['gasless'] == null ? undefined : json['gasless'],
         'chain': json['chain'] == null ? undefined : json['chain'],
         'isTestnet': json['isTestnet'] == null ? undefined : json['isTestnet'],
-        'fromAmount': json['fromAmount'] === undefined ? undefined : json['fromAmount'] === null ? null : json['fromAmount'],
-        'toAmount': json['toAmount'] === undefined ? undefined : json['toAmount'] === null ? null : json['toAmount'],
-        'fromTokenSymbol': json['fromTokenSymbol'] === undefined ? undefined : json['fromTokenSymbol'] === null ? null : json['fromTokenSymbol'],
-        'toTokenSymbol': json['toTokenSymbol'] === undefined ? undefined : json['toTokenSymbol'] === null ? null : json['toTokenSymbol'],
+        'fromAmount': json['fromAmount'] == null ? undefined : json['fromAmount'],
+        'toAmount': json['toAmount'] == null ? undefined : json['toAmount'],
+        'fromTokenSymbol': json['fromTokenSymbol'] == null ? undefined : json['fromTokenSymbol'],
+        'toTokenSymbol': json['toTokenSymbol'] == null ? undefined : json['toTokenSymbol'],
         'fromTokenDecimals': json['fromTokenDecimals'] == null ? undefined : json['fromTokenDecimals'],
         'toTokenDecimals': json['toTokenDecimals'] == null ? undefined : json['toTokenDecimals'],
-        'fromTokenAddress': json['fromTokenAddress'] === undefined ? undefined : json['fromTokenAddress'] === null ? null : json['fromTokenAddress'],
-        'toTokenAddress': json['toTokenAddress'] === undefined ? undefined : json['toTokenAddress'] === null ? null : json['toTokenAddress'],
-        'quoteExpiry': json['quoteExpiry'] === undefined ? undefined : json['quoteExpiry'] === null ? null : json['quoteExpiry'],
+        'fromTokenAddress': json['fromTokenAddress'] == null ? undefined : json['fromTokenAddress'],
+        'toTokenAddress': json['toTokenAddress'] == null ? undefined : json['toTokenAddress'],
+        'quoteExpiry': json['quoteExpiry'] == null ? undefined : json['quoteExpiry'],
     };
 }
 
@@ -140,7 +140,7 @@ export function V1SwapExecutePostRequestToJSONTyped(value?: V1SwapExecutePostReq
         
         'walletId': value['walletId'],
         'quoteId': value['quoteId'],
-        'transactionData': V1SwapExecutePostRequestTransactionDataToJSON(value['transactionData']),
+        'transactionData': V1SwapExecuteSolanaPostRequestTransactionDataToJSON(value['transactionData']),
         'gasless': value['gasless'],
         'chain': value['chain'],
         'isTestnet': value['isTestnet'],

@@ -22,15 +22,15 @@ export interface V1MpcWalletsWalletIdConfirmFactorsTypePostRequest {
     /**
      * 
      */
-    enrolNonce: string | null;
+    enrolNonce: string;
     /**
      * 
      */
-    approval: { [key: string]: any | null; };
+    approval: { [key: string]: any; };
     /**
      * 
      */
-    clientPub?: string | null;
+    clientPub?: string;
     /**
      * 
      */
@@ -58,7 +58,7 @@ export function V1MpcWalletsWalletIdConfirmFactorsTypePostRequestFromJSONTyped(j
         
         'enrolNonce': json['enrolNonce'],
         'approval': json['approval'],
-        'clientPub': json['clientPub'] === undefined ? undefined : json['clientPub'] === null ? null : json['clientPub'],
+        'clientPub': json['clientPub'] == null ? undefined : json['clientPub'],
         'email': json['email'] == null ? undefined : json['email'],
     };
 }

@@ -21,9 +21,9 @@ import { mapValues, parseDate, parseDateTime, serializeDate, serializeDateTime }
 export interface V1MpcWalletsWalletIdBackupProofStartPost200Response {
     [key: string]: any | any;
     /**
-     * Aurea's id of the deposit that paid for it: the deposit the transaction names by the bank ramp's deposit id or, for an on-ramp's on-chain delivery, which names none, the deposit of another transaction of the same rule execution. null when Aurea has none.
+     * 
      */
-    challengeId?: string | null;
+    challengeId?: string;
     /**
      * The relay session: bkp- followed by a UUID (a v3 wallet's: v3bkp-)
      */
@@ -31,7 +31,7 @@ export interface V1MpcWalletsWalletIdBackupProofStartPost200Response {
     /**
      * BACKUP and AUREA; for a v3 wallet BACKUP_A, BACKUP_B and the two cosigners that sign with them
      */
-    committee?: Array<string | null>;
+    committee?: Array<string>;
     /**
      * A v3 wallet's proof only: 1
      */
@@ -39,7 +39,7 @@ export interface V1MpcWalletsWalletIdBackupProofStartPost200Response {
     /**
      * A v3 wallet's proof only: the committee's keygen indices, ascending
      */
-    signers?: Array<number | null>;
+    signers?: Array<number>;
     /**
      * The exact text proven: its purpose, the wallet, its address and curve, the tenant, the user, a challenge, when it was issued and when it expires
      */
@@ -72,7 +72,7 @@ export function V1MpcWalletsWalletIdBackupProofStartPost200ResponseFromJSONTyped
     return {
         
             ...json,
-        'challengeId': json['challengeId'] === undefined ? undefined : json['challengeId'] === null ? null : json['challengeId'],
+        'challengeId': json['challengeId'] == null ? undefined : json['challengeId'],
         'sessionId': json['sessionId'] == null ? undefined : json['sessionId'],
         'committee': json['committee'] == null ? undefined : json['committee'],
         'committeeAttempt': json['committeeAttempt'] == null ? undefined : json['committeeAttempt'],

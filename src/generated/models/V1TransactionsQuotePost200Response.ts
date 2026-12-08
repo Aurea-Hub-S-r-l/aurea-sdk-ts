@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { V1TransactionsQuotePost200ResponseNetworkFee } from './V1TransactionsQuotePost200ResponseNetworkFee';
+import {
+    V1TransactionsQuotePost200ResponseNetworkFeeFromJSON,
+    V1TransactionsQuotePost200ResponseNetworkFeeFromJSONTyped,
+    V1TransactionsQuotePost200ResponseNetworkFeeToJSON,
+    V1TransactionsQuotePost200ResponseNetworkFeeToJSONTyped,
+} from './V1TransactionsQuotePost200ResponseNetworkFee';
+
 /**
  * Fee quote for the requested send
  * @export
@@ -39,6 +47,10 @@ export interface V1TransactionsQuotePost200Response {
      * 
      */
     estimatedArrival: string | null;
+    /**
+     * 
+     */
+    networkFee?: V1TransactionsQuotePost200ResponseNetworkFee;
 }
 
 /**
@@ -68,6 +80,7 @@ export function V1TransactionsQuotePost200ResponseFromJSONTyped(json: any, ignor
         'feeNativeSymbol': json['feeNativeSymbol'],
         'isFree': json['isFree'],
         'estimatedArrival': json['estimatedArrival'],
+        'networkFee': json['networkFee'] == null ? undefined : V1TransactionsQuotePost200ResponseNetworkFeeFromJSON(json['networkFee']),
     };
 }
 
@@ -87,6 +100,7 @@ export function V1TransactionsQuotePost200ResponseToJSONTyped(value?: V1Transact
         'feeNativeSymbol': value['feeNativeSymbol'],
         'isFree': value['isFree'],
         'estimatedArrival': value['estimatedArrival'],
+        'networkFee': V1TransactionsQuotePost200ResponseNetworkFeeToJSON(value['networkFee']),
     };
 }
 

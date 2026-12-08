@@ -34,7 +34,7 @@ export interface V1TokenizedAssetsQuotesIndicativePostRequest {
     /**
      * 
      */
-    side: V1TokenizedAssetsQuotesIndicativePostRequestSideEnum | null;
+    side: V1TokenizedAssetsQuotesIndicativePostRequestSideEnum;
     /**
      * How many tokens, as a decimal of at most 18 digits after the point. Give this or notionalValue.
      */

@@ -13,6 +13,13 @@
  */
 
 import { mapValues, parseDate, parseDateTime, serializeDate, serializeDateTime } from '../runtime';
+import type { V1RampBankCustomerProfilePutRequestOneOf1TaxId } from './V1RampBankCustomerProfilePutRequestOneOf1TaxId';
+import {
+    V1RampBankCustomerProfilePutRequestOneOf1TaxIdFromJSON,
+    V1RampBankCustomerProfilePutRequestOneOf1TaxIdFromJSONTyped,
+    V1RampBankCustomerProfilePutRequestOneOf1TaxIdToJSON,
+    V1RampBankCustomerProfilePutRequestOneOf1TaxIdToJSONTyped,
+} from './V1RampBankCustomerProfilePutRequestOneOf1TaxId';
 import type { V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOf1IdentityDocument } from './V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOf1IdentityDocument';
 import {
     V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOf1IdentityDocumentFromJSON,
@@ -20,27 +27,20 @@ import {
     V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOf1IdentityDocumentToJSON,
     V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOf1IdentityDocumentToJSONTyped,
 } from './V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOf1IdentityDocument';
-import type { V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOfOwnership } from './V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOfOwnership';
+import type { V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOf1Ownership } from './V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOf1Ownership';
 import {
-    V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOfOwnershipFromJSON,
-    V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOfOwnershipFromJSONTyped,
-    V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOfOwnershipToJSON,
-    V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOfOwnershipToJSONTyped,
-} from './V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOfOwnership';
-import type { V1RampBankCustomerProfilePutRequestOneOfConfirmationsAddress } from './V1RampBankCustomerProfilePutRequestOneOfConfirmationsAddress';
+    V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOf1OwnershipFromJSON,
+    V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOf1OwnershipFromJSONTyped,
+    V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOf1OwnershipToJSON,
+    V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOf1OwnershipToJSONTyped,
+} from './V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOf1Ownership';
+import type { V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOfConfirmationsAddress } from './V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOfConfirmationsAddress';
 import {
-    V1RampBankCustomerProfilePutRequestOneOfConfirmationsAddressFromJSON,
-    V1RampBankCustomerProfilePutRequestOneOfConfirmationsAddressFromJSONTyped,
-    V1RampBankCustomerProfilePutRequestOneOfConfirmationsAddressToJSON,
-    V1RampBankCustomerProfilePutRequestOneOfConfirmationsAddressToJSONTyped,
-} from './V1RampBankCustomerProfilePutRequestOneOfConfirmationsAddress';
-import type { V1RampBankCustomerProfilePutRequestOneOfConfirmationsTaxId } from './V1RampBankCustomerProfilePutRequestOneOfConfirmationsTaxId';
-import {
-    V1RampBankCustomerProfilePutRequestOneOfConfirmationsTaxIdFromJSON,
-    V1RampBankCustomerProfilePutRequestOneOfConfirmationsTaxIdFromJSONTyped,
-    V1RampBankCustomerProfilePutRequestOneOfConfirmationsTaxIdToJSON,
-    V1RampBankCustomerProfilePutRequestOneOfConfirmationsTaxIdToJSONTyped,
-} from './V1RampBankCustomerProfilePutRequestOneOfConfirmationsTaxId';
+    V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOfConfirmationsAddressFromJSON,
+    V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOfConfirmationsAddressFromJSONTyped,
+    V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOfConfirmationsAddressToJSON,
+    V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOfConfirmationsAddressToJSONTyped,
+} from './V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOfConfirmationsAddress';
 
 /**
  * 
@@ -59,7 +59,7 @@ export interface V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOf1 {
     /**
      * 
      */
-    ownership: V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOfOwnership;
+    ownership: V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOf1Ownership;
     /**
      * 
      */
@@ -91,7 +91,7 @@ export interface V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOf1 {
     /**
      * 
      */
-    address: V1RampBankCustomerProfilePutRequestOneOfConfirmationsAddress;
+    address: V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOfConfirmationsAddress;
     /**
      * 
      */
@@ -99,7 +99,7 @@ export interface V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOf1 {
     /**
      * 
      */
-    taxId?: V1RampBankCustomerProfilePutRequestOneOfConfirmationsTaxId;
+    taxId?: V1RampBankCustomerProfilePutRequestOneOf1TaxId;
 }
 
 
@@ -145,7 +145,7 @@ export function V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOf1FromJ
         
         'kind': json['kind'],
         'key': json['key'],
-        'ownership': V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOfOwnershipFromJSON(json['ownership']),
+        'ownership': V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOf1OwnershipFromJSON(json['ownership']),
         'firstName': json['firstName'],
         'lastName': json['lastName'],
         'dateOfBirth': (json['dateOfBirth'] == null ? json['dateOfBirth'] : parseDate(json['dateOfBirth'])),
@@ -153,9 +153,9 @@ export function V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOf1FromJ
         'phone': json['phone'],
         'countryOfResidence': json['countryOfResidence'],
         'nationality': json['nationality'],
-        'address': V1RampBankCustomerProfilePutRequestOneOfConfirmationsAddressFromJSON(json['address']),
+        'address': V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOfConfirmationsAddressFromJSON(json['address']),
         'identityDocument': V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOf1IdentityDocumentFromJSON(json['identityDocument']),
-        'taxId': json['taxId'] == null ? undefined : V1RampBankCustomerProfilePutRequestOneOfConfirmationsTaxIdFromJSON(json['taxId']),
+        'taxId': json['taxId'] == null ? undefined : V1RampBankCustomerProfilePutRequestOneOf1TaxIdFromJSON(json['taxId']),
     };
 }
 
@@ -172,7 +172,7 @@ export function V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOf1ToJSO
         
         'kind': value['kind'],
         'key': value['key'],
-        'ownership': V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOfOwnershipToJSON(value['ownership']),
+        'ownership': V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOf1OwnershipToJSON(value['ownership']),
         'firstName': value['firstName'],
         'lastName': value['lastName'],
         'dateOfBirth': value['dateOfBirth'] == null ? value['dateOfBirth'] : serializeDate(value['dateOfBirth']),
@@ -180,9 +180,9 @@ export function V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOf1ToJSO
         'phone': value['phone'],
         'countryOfResidence': value['countryOfResidence'],
         'nationality': value['nationality'],
-        'address': V1RampBankCustomerProfilePutRequestOneOfConfirmationsAddressToJSON(value['address']),
+        'address': V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOfConfirmationsAddressToJSON(value['address']),
         'identityDocument': V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerOneOf1IdentityDocumentToJSON(value['identityDocument']),
-        'taxId': V1RampBankCustomerProfilePutRequestOneOfConfirmationsTaxIdToJSON(value['taxId']),
+        'taxId': V1RampBankCustomerProfilePutRequestOneOf1TaxIdToJSON(value['taxId']),
     };
 }
 

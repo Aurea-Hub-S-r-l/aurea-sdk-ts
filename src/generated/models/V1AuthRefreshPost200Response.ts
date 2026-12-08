@@ -22,7 +22,7 @@ export interface V1AuthRefreshPost200Response {
     /**
      * 
      */
-    accessToken?: string | null;
+    accessToken?: string;
     /**
      * 
      */
@@ -30,7 +30,7 @@ export interface V1AuthRefreshPost200Response {
     /**
      * 
      */
-    refreshToken?: string | null;
+    refreshToken?: string;
 }
 
 /**
@@ -50,9 +50,9 @@ export function V1AuthRefreshPost200ResponseFromJSONTyped(json: any, ignoreDiscr
     }
     return {
         
-        'accessToken': json['accessToken'] === undefined ? undefined : json['accessToken'] === null ? null : json['accessToken'],
+        'accessToken': json['accessToken'] == null ? undefined : json['accessToken'],
         'expiresIn': json['expiresIn'] == null ? undefined : json['expiresIn'],
-        'refreshToken': json['refreshToken'] === undefined ? undefined : json['refreshToken'] === null ? null : json['refreshToken'],
+        'refreshToken': json['refreshToken'] == null ? undefined : json['refreshToken'],
     };
 }
 

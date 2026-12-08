@@ -37,11 +37,11 @@ export interface V1AuthRegisterPost201Response {
     /**
      * 
      */
-    accessToken?: string | null;
+    accessToken?: string;
     /**
      * 
      */
-    refreshToken?: string | null;
+    refreshToken?: string;
     /**
      * 
      */
@@ -73,8 +73,8 @@ export function V1AuthRegisterPost201ResponseFromJSONTyped(json: any, ignoreDisc
     }
     return {
         
-        'accessToken': json['accessToken'] === undefined ? undefined : json['accessToken'] === null ? null : json['accessToken'],
-        'refreshToken': json['refreshToken'] === undefined ? undefined : json['refreshToken'] === null ? null : json['refreshToken'],
+        'accessToken': json['accessToken'] == null ? undefined : json['accessToken'],
+        'refreshToken': json['refreshToken'] == null ? undefined : json['refreshToken'],
         'expiresIn': json['expiresIn'] == null ? undefined : json['expiresIn'],
         'user': json['user'] == null ? undefined : V1AuthRegisterPost201ResponseUserFromJSON(json['user']),
         'wallet': json['wallet'] === undefined ? undefined : json['wallet'] === null ? null : V1AuthRegisterPost201ResponseWalletFromJSON(json['wallet']),

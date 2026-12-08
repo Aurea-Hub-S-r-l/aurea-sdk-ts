@@ -82,7 +82,7 @@ export interface V1TransactionsAggregatedGet200ResponseDataInner {
     /**
      * 
      */
-    metadata?: { [key: string]: any | null; } | null;
+    metadata?: { [key: string]: any; } | null;
     /**
      * 
      */

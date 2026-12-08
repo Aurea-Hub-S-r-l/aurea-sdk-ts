@@ -21,9 +21,9 @@ import { mapValues, parseDate, parseDateTime, serializeDate, serializeDateTime }
 export interface V1MpcWalletsWalletIdBackupProofCompletePost200Response {
     [key: string]: any | any;
     /**
-     * Aurea's id of the deposit that paid for it: the deposit the transaction names by the bank ramp's deposit id or, for an on-ramp's on-chain delivery, which names none, the deposit of another transaction of the same rule execution. null when Aurea has none.
+     * 
      */
-    walletId?: string | null;
+    walletId?: string;
     /**
      * 
      */
@@ -40,7 +40,21 @@ export interface V1MpcWalletsWalletIdBackupProofCompletePost200Response {
      * After how many days a proof is asked again
      */
     reconfirmDays?: number;
+    /**
+     * Only when the proof committed the wallet's aux refresh: the new backup is the kept one (the old backup file no longer opens the wallet's signing share)
+     */
+    auxRefresh?: V1MpcWalletsWalletIdBackupProofCompletePost200ResponseAuxRefreshEnum;
 }
+
+
+/**
+ * @export
+ */
+export const V1MpcWalletsWalletIdBackupProofCompletePost200ResponseAuxRefreshEnum = {
+    BackupConfirmed: 'backup_confirmed',
+} as const;
+export type V1MpcWalletsWalletIdBackupProofCompletePost200ResponseAuxRefreshEnum = typeof V1MpcWalletsWalletIdBackupProofCompletePost200ResponseAuxRefreshEnum[keyof typeof V1MpcWalletsWalletIdBackupProofCompletePost200ResponseAuxRefreshEnum];
+
 
 /**
  * Check if a given object implements the V1MpcWalletsWalletIdBackupProofCompletePost200Response interface.
@@ -60,11 +74,12 @@ export function V1MpcWalletsWalletIdBackupProofCompletePost200ResponseFromJSONTy
     return {
         
             ...json,
-        'walletId': json['walletId'] === undefined ? undefined : json['walletId'] === null ? null : json['walletId'],
+        'walletId': json['walletId'] == null ? undefined : json['walletId'],
         'backupPresent': json['backupPresent'] == null ? undefined : json['backupPresent'],
         'backupConfirmedAt': json['backupConfirmedAt'] === undefined ? undefined : json['backupConfirmedAt'] === null ? null : (parseDateTime(json['backupConfirmedAt'])),
         'backupReconfirmDue': json['backupReconfirmDue'] == null ? undefined : json['backupReconfirmDue'],
         'reconfirmDays': json['reconfirmDays'] == null ? undefined : json['reconfirmDays'],
+        'auxRefresh': json['auxRefresh'] == null ? undefined : json['auxRefresh'],
     };
 }
 
@@ -85,6 +100,7 @@ export function V1MpcWalletsWalletIdBackupProofCompletePost200ResponseToJSONType
         'backupConfirmedAt': value['backupConfirmedAt'] == null ? value['backupConfirmedAt'] : serializeDateTime(value['backupConfirmedAt']),
         'backupReconfirmDue': value['backupReconfirmDue'],
         'reconfirmDays': value['reconfirmDays'],
+        'auxRefresh': value['auxRefresh'],
     };
 }
 

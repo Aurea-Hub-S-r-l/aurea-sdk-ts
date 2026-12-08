@@ -22,7 +22,7 @@ export interface V1TradingSolanaOrdersQuotePostRequest {
     /**
      * 
      */
-    side: V1TradingSolanaOrdersQuotePostRequestSideEnum | null;
+    side: V1TradingSolanaOrdersQuotePostRequestSideEnum;
     /**
      * The stock's mint (GET /v1/trading/solana/assets); on a sell, the USDC mint sells USDC back to EURe (a refunded sell's `retry`)
      */

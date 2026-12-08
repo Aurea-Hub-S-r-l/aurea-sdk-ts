@@ -101,6 +101,9 @@ export type V1MpcWalletsWalletIdSignStartPostRequestIntentVEnum = typeof V1MpcWa
  * @export
  */
 export const V1MpcWalletsWalletIdSignStartPostRequestIntentKindEnum = {
+    Eip1559: 'eip1559',
+    Eip712: 'eip712',
+    Eip191: 'eip191',
     BackupProof: 'backup_proof',
 } as const;
 export type V1MpcWalletsWalletIdSignStartPostRequestIntentKindEnum = typeof V1MpcWalletsWalletIdSignStartPostRequestIntentKindEnum[keyof typeof V1MpcWalletsWalletIdSignStartPostRequestIntentKindEnum];

@@ -29,10 +29,10 @@ import {
     V1AdminTenantsIdReportsPostRequestToJSON,
 } from '../models/V1AdminTenantsIdReportsPostRequest';
 import {
-    type V1AuthPasskeysGet401Response,
-    V1AuthPasskeysGet401ResponseFromJSON,
-    V1AuthPasskeysGet401ResponseToJSON,
-} from '../models/V1AuthPasskeysGet401Response';
+    type V1TransactionsSimulatePost400Response,
+    V1TransactionsSimulatePost400ResponseFromJSON,
+    V1TransactionsSimulatePost400ResponseToJSON,
+} from '../models/V1TransactionsSimulatePost400Response';
 
 export interface V1AdminTenantsIdReportsGetRequest {
     /**

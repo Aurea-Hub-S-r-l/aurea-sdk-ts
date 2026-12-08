@@ -30,7 +30,7 @@ export interface V1GasStationAlarmsGet200ResponseAlarmsInner {
     /**
      * 
      */
-    detail: { [key: string]: any | null; };
+    detail: { [key: string]: any; };
     /**
      * The EVM chain id; null on Solana.
      */

@@ -19,10 +19,30 @@ import {
     V1AgentPaymentsAgentRequestsGet200ResponseToJSON,
 } from '../models/V1AgentPaymentsAgentRequestsGet200Response';
 import {
-    type V1AgentPaymentsAgentRequestsGet200ResponseDataInner,
-    V1AgentPaymentsAgentRequestsGet200ResponseDataInnerFromJSON,
-    V1AgentPaymentsAgentRequestsGet200ResponseDataInnerToJSON,
-} from '../models/V1AgentPaymentsAgentRequestsGet200ResponseDataInner';
+    type V1AgentPaymentsAgentRequestsIdApprovePost200Response,
+    V1AgentPaymentsAgentRequestsIdApprovePost200ResponseFromJSON,
+    V1AgentPaymentsAgentRequestsIdApprovePost200ResponseToJSON,
+} from '../models/V1AgentPaymentsAgentRequestsIdApprovePost200Response';
+import {
+    type V1AgentPaymentsAgentRequestsIdApprovePost404Response,
+    V1AgentPaymentsAgentRequestsIdApprovePost404ResponseFromJSON,
+    V1AgentPaymentsAgentRequestsIdApprovePost404ResponseToJSON,
+} from '../models/V1AgentPaymentsAgentRequestsIdApprovePost404Response';
+import {
+    type V1AgentPaymentsAgentRequestsIdApprovePost423Response,
+    V1AgentPaymentsAgentRequestsIdApprovePost423ResponseFromJSON,
+    V1AgentPaymentsAgentRequestsIdApprovePost423ResponseToJSON,
+} from '../models/V1AgentPaymentsAgentRequestsIdApprovePost423Response';
+import {
+    type V1AgentPaymentsAgentRequestsIdApprovePost503Response,
+    V1AgentPaymentsAgentRequestsIdApprovePost503ResponseFromJSON,
+    V1AgentPaymentsAgentRequestsIdApprovePost503ResponseToJSON,
+} from '../models/V1AgentPaymentsAgentRequestsIdApprovePost503Response';
+import {
+    type V1AgentPaymentsAgentRequestsIdGet200Response,
+    V1AgentPaymentsAgentRequestsIdGet200ResponseFromJSON,
+    V1AgentPaymentsAgentRequestsIdGet200ResponseToJSON,
+} from '../models/V1AgentPaymentsAgentRequestsIdGet200Response';
 import {
     type V1AgentPaymentsAgentRequestsIdGet404Response,
     V1AgentPaymentsAgentRequestsIdGet404ResponseFromJSON,
@@ -34,15 +54,15 @@ import {
     V1AgentPaymentsAgentsGet200ResponseToJSON,
 } from '../models/V1AgentPaymentsAgentsGet200Response';
 import {
-    type V1AgentPaymentsAgentsGet200ResponseDataInner,
-    V1AgentPaymentsAgentsGet200ResponseDataInnerFromJSON,
-    V1AgentPaymentsAgentsGet200ResponseDataInnerToJSON,
-} from '../models/V1AgentPaymentsAgentsGet200ResponseDataInner';
-import {
     type V1AgentPaymentsAgentsGet400Response,
     V1AgentPaymentsAgentsGet400ResponseFromJSON,
     V1AgentPaymentsAgentsGet400ResponseToJSON,
 } from '../models/V1AgentPaymentsAgentsGet400Response';
+import {
+    type V1AgentPaymentsAgentsGet403Response,
+    V1AgentPaymentsAgentsGet403ResponseFromJSON,
+    V1AgentPaymentsAgentsGet403ResponseToJSON,
+} from '../models/V1AgentPaymentsAgentsGet403Response';
 import {
     type V1AgentPaymentsAgentsGet404Response,
     V1AgentPaymentsAgentsGet404ResponseFromJSON,
@@ -59,6 +79,11 @@ import {
     V1AgentPaymentsAgentsIdApiKeysGet200ResponseToJSON,
 } from '../models/V1AgentPaymentsAgentsIdApiKeysGet200Response';
 import {
+    type V1AgentPaymentsAgentsIdApiKeysPost201Response,
+    V1AgentPaymentsAgentsIdApiKeysPost201ResponseFromJSON,
+    V1AgentPaymentsAgentsIdApiKeysPost201ResponseToJSON,
+} from '../models/V1AgentPaymentsAgentsIdApiKeysPost201Response';
+import {
     type V1AgentPaymentsAgentsIdCredentialRevokePost200Response,
     V1AgentPaymentsAgentsIdCredentialRevokePost200ResponseFromJSON,
     V1AgentPaymentsAgentsIdCredentialRevokePost200ResponseToJSON,
@@ -69,10 +94,25 @@ import {
     V1AgentPaymentsAgentsIdDelete404ResponseToJSON,
 } from '../models/V1AgentPaymentsAgentsIdDelete404Response';
 import {
+    type V1AgentPaymentsAgentsIdGet200Response,
+    V1AgentPaymentsAgentsIdGet200ResponseFromJSON,
+    V1AgentPaymentsAgentsIdGet200ResponseToJSON,
+} from '../models/V1AgentPaymentsAgentsIdGet200Response';
+import {
+    type V1AgentPaymentsAgentsIdGet400Response,
+    V1AgentPaymentsAgentsIdGet400ResponseFromJSON,
+    V1AgentPaymentsAgentsIdGet400ResponseToJSON,
+} from '../models/V1AgentPaymentsAgentsIdGet400Response';
+import {
     type V1AgentPaymentsAgentsIdGet404Response,
     V1AgentPaymentsAgentsIdGet404ResponseFromJSON,
     V1AgentPaymentsAgentsIdGet404ResponseToJSON,
 } from '../models/V1AgentPaymentsAgentsIdGet404Response';
+import {
+    type V1AgentPaymentsAgentsIdKyaGet200Response,
+    V1AgentPaymentsAgentsIdKyaGet200ResponseFromJSON,
+    V1AgentPaymentsAgentsIdKyaGet200ResponseToJSON,
+} from '../models/V1AgentPaymentsAgentsIdKyaGet200Response';
 import {
     type V1AgentPaymentsAgentsIdKyaVerifyPost200Response,
     V1AgentPaymentsAgentsIdKyaVerifyPost200ResponseFromJSON,
@@ -89,6 +129,11 @@ import {
     V1AgentPaymentsAgentsIdStandingGet200ResponseToJSON,
 } from '../models/V1AgentPaymentsAgentsIdStandingGet200Response';
 import {
+    type V1AgentPaymentsAgentsIdStatusPost404Response,
+    V1AgentPaymentsAgentsIdStatusPost404ResponseFromJSON,
+    V1AgentPaymentsAgentsIdStatusPost404ResponseToJSON,
+} from '../models/V1AgentPaymentsAgentsIdStatusPost404Response';
+import {
     type V1AgentPaymentsAgentsIdUtilizationGet200Response,
     V1AgentPaymentsAgentsIdUtilizationGet200ResponseFromJSON,
     V1AgentPaymentsAgentsIdUtilizationGet200ResponseToJSON,
@@ -104,20 +149,25 @@ import {
     V1AgentPaymentsAgentsPost400ResponseToJSON,
 } from '../models/V1AgentPaymentsAgentsPost400Response';
 import {
+    type V1AgentPaymentsAgentsPost404Response,
+    V1AgentPaymentsAgentsPost404ResponseFromJSON,
+    V1AgentPaymentsAgentsPost404ResponseToJSON,
+} from '../models/V1AgentPaymentsAgentsPost404Response';
+import {
     type V1AgentPaymentsAgentsPost409Response,
     V1AgentPaymentsAgentsPost409ResponseFromJSON,
     V1AgentPaymentsAgentsPost409ResponseToJSON,
 } from '../models/V1AgentPaymentsAgentsPost409Response';
 import {
+    type V1AgentPaymentsAgentsPost422Response,
+    V1AgentPaymentsAgentsPost422ResponseFromJSON,
+    V1AgentPaymentsAgentsPost422ResponseToJSON,
+} from '../models/V1AgentPaymentsAgentsPost422Response';
+import {
     type V1AgentPaymentsAgentsProvisionMerchantPost201Response,
     V1AgentPaymentsAgentsProvisionMerchantPost201ResponseFromJSON,
     V1AgentPaymentsAgentsProvisionMerchantPost201ResponseToJSON,
 } from '../models/V1AgentPaymentsAgentsProvisionMerchantPost201Response';
-import {
-    type V1AgentPaymentsAgentsProvisionMerchantPost201ResponsePublishableKey,
-    V1AgentPaymentsAgentsProvisionMerchantPost201ResponsePublishableKeyFromJSON,
-    V1AgentPaymentsAgentsProvisionMerchantPost201ResponsePublishableKeyToJSON,
-} from '../models/V1AgentPaymentsAgentsProvisionMerchantPost201ResponsePublishableKey';
 import {
     type V1AgentPaymentsAnalyticsExecutionsGet200Response,
     V1AgentPaymentsAnalyticsExecutionsGet200ResponseFromJSON,
@@ -204,6 +254,11 @@ import {
     V1AgentPaymentsCommerceCheckoutIdGet200ResponseToJSON,
 } from '../models/V1AgentPaymentsCommerceCheckoutIdGet200Response';
 import {
+    type V1AgentPaymentsCommerceCheckoutIdGet404Response,
+    V1AgentPaymentsCommerceCheckoutIdGet404ResponseFromJSON,
+    V1AgentPaymentsCommerceCheckoutIdGet404ResponseToJSON,
+} from '../models/V1AgentPaymentsCommerceCheckoutIdGet404Response';
+import {
     type V1AgentPaymentsCommerceCheckoutIdRefundPost200Response,
     V1AgentPaymentsCommerceCheckoutIdRefundPost200ResponseFromJSON,
     V1AgentPaymentsCommerceCheckoutIdRefundPost200ResponseToJSON,
@@ -228,6 +283,16 @@ import {
     V1AgentPaymentsCommerceCheckoutPost400ResponseFromJSON,
     V1AgentPaymentsCommerceCheckoutPost400ResponseToJSON,
 } from '../models/V1AgentPaymentsCommerceCheckoutPost400Response';
+import {
+    type V1AgentPaymentsCommerceCheckoutPost401Response,
+    V1AgentPaymentsCommerceCheckoutPost401ResponseFromJSON,
+    V1AgentPaymentsCommerceCheckoutPost401ResponseToJSON,
+} from '../models/V1AgentPaymentsCommerceCheckoutPost401Response';
+import {
+    type V1AgentPaymentsCommerceCheckoutPost403Response,
+    V1AgentPaymentsCommerceCheckoutPost403ResponseFromJSON,
+    V1AgentPaymentsCommerceCheckoutPost403ResponseToJSON,
+} from '../models/V1AgentPaymentsCommerceCheckoutPost403Response';
 import {
     type V1AgentPaymentsCommerceDisputesGet200Response,
     V1AgentPaymentsCommerceDisputesGet200ResponseFromJSON,
@@ -314,11 +379,6 @@ import {
     V1AgentPaymentsCredentialsGet200ResponseToJSON,
 } from '../models/V1AgentPaymentsCredentialsGet200Response';
 import {
-    type V1AgentPaymentsCredentialsGet200ResponseDataInner,
-    V1AgentPaymentsCredentialsGet200ResponseDataInnerFromJSON,
-    V1AgentPaymentsCredentialsGet200ResponseDataInnerToJSON,
-} from '../models/V1AgentPaymentsCredentialsGet200ResponseDataInner';
-import {
     type V1AgentPaymentsCredentialsIdRevokePost404Response,
     V1AgentPaymentsCredentialsIdRevokePost404ResponseFromJSON,
     V1AgentPaymentsCredentialsIdRevokePost404ResponseToJSON,
@@ -328,6 +388,11 @@ import {
     V1AgentPaymentsCredentialsPost201ResponseFromJSON,
     V1AgentPaymentsCredentialsPost201ResponseToJSON,
 } from '../models/V1AgentPaymentsCredentialsPost201Response';
+import {
+    type V1AgentPaymentsCredentialsPost201ResponseCredential,
+    V1AgentPaymentsCredentialsPost201ResponseCredentialFromJSON,
+    V1AgentPaymentsCredentialsPost201ResponseCredentialToJSON,
+} from '../models/V1AgentPaymentsCredentialsPost201ResponseCredential';
 import {
     type V1AgentPaymentsCredentialsPost400Response,
     V1AgentPaymentsCredentialsPost400ResponseFromJSON,
@@ -339,15 +404,40 @@ import {
     V1AgentPaymentsDelegationsGet200ResponseToJSON,
 } from '../models/V1AgentPaymentsDelegationsGet200Response';
 import {
+    type V1AgentPaymentsDelegationsIdConfirmPost200Response,
+    V1AgentPaymentsDelegationsIdConfirmPost200ResponseFromJSON,
+    V1AgentPaymentsDelegationsIdConfirmPost200ResponseToJSON,
+} from '../models/V1AgentPaymentsDelegationsIdConfirmPost200Response';
+import {
     type V1AgentPaymentsDelegationsIdConfirmPost400Response,
     V1AgentPaymentsDelegationsIdConfirmPost400ResponseFromJSON,
     V1AgentPaymentsDelegationsIdConfirmPost400ResponseToJSON,
 } from '../models/V1AgentPaymentsDelegationsIdConfirmPost400Response';
 import {
+    type V1AgentPaymentsDelegationsIdConfirmPost403Response,
+    V1AgentPaymentsDelegationsIdConfirmPost403ResponseFromJSON,
+    V1AgentPaymentsDelegationsIdConfirmPost403ResponseToJSON,
+} from '../models/V1AgentPaymentsDelegationsIdConfirmPost403Response';
+import {
+    type V1AgentPaymentsDelegationsIdConfirmPost404Response,
+    V1AgentPaymentsDelegationsIdConfirmPost404ResponseFromJSON,
+    V1AgentPaymentsDelegationsIdConfirmPost404ResponseToJSON,
+} from '../models/V1AgentPaymentsDelegationsIdConfirmPost404Response';
+import {
+    type V1AgentPaymentsDelegationsIdConfirmPost409Response,
+    V1AgentPaymentsDelegationsIdConfirmPost409ResponseFromJSON,
+    V1AgentPaymentsDelegationsIdConfirmPost409ResponseToJSON,
+} from '../models/V1AgentPaymentsDelegationsIdConfirmPost409Response';
+import {
     type V1AgentPaymentsDelegationsIdConfirmPost410Response,
     V1AgentPaymentsDelegationsIdConfirmPost410ResponseFromJSON,
     V1AgentPaymentsDelegationsIdConfirmPost410ResponseToJSON,
 } from '../models/V1AgentPaymentsDelegationsIdConfirmPost410Response';
+import {
+    type V1AgentPaymentsDelegationsIdConfirmPost503Response,
+    V1AgentPaymentsDelegationsIdConfirmPost503ResponseFromJSON,
+    V1AgentPaymentsDelegationsIdConfirmPost503ResponseToJSON,
+} from '../models/V1AgentPaymentsDelegationsIdConfirmPost503Response';
 import {
     type V1AgentPaymentsExecutionsByKeyKeyGet404Response,
     V1AgentPaymentsExecutionsByKeyKeyGet404ResponseFromJSON,
@@ -404,20 +494,15 @@ import {
     V1AgentPaymentsMandatesGet200ResponseToJSON,
 } from '../models/V1AgentPaymentsMandatesGet200Response';
 import {
-    type V1AgentPaymentsMandatesGet200ResponseMandatesInner,
-    V1AgentPaymentsMandatesGet200ResponseMandatesInnerFromJSON,
-    V1AgentPaymentsMandatesGet200ResponseMandatesInnerToJSON,
-} from '../models/V1AgentPaymentsMandatesGet200ResponseMandatesInner';
+    type V1AgentPaymentsMandatesGet404Response,
+    V1AgentPaymentsMandatesGet404ResponseFromJSON,
+    V1AgentPaymentsMandatesGet404ResponseToJSON,
+} from '../models/V1AgentPaymentsMandatesGet404Response';
 import {
     type V1AgentPaymentsMandatesIdDelegationPost201Response,
     V1AgentPaymentsMandatesIdDelegationPost201ResponseFromJSON,
     V1AgentPaymentsMandatesIdDelegationPost201ResponseToJSON,
 } from '../models/V1AgentPaymentsMandatesIdDelegationPost201Response';
-import {
-    type V1AgentPaymentsMandatesIdDelegationPost201ResponseDelegation,
-    V1AgentPaymentsMandatesIdDelegationPost201ResponseDelegationFromJSON,
-    V1AgentPaymentsMandatesIdDelegationPost201ResponseDelegationToJSON,
-} from '../models/V1AgentPaymentsMandatesIdDelegationPost201ResponseDelegation';
 import {
     type V1AgentPaymentsMandatesIdDelegationPost400Response,
     V1AgentPaymentsMandatesIdDelegationPost400ResponseFromJSON,
@@ -444,10 +529,20 @@ import {
     V1AgentPaymentsMandatesIdDelegationPost503ResponseToJSON,
 } from '../models/V1AgentPaymentsMandatesIdDelegationPost503Response';
 import {
+    type V1AgentPaymentsMandatesIdGet200Response,
+    V1AgentPaymentsMandatesIdGet200ResponseFromJSON,
+    V1AgentPaymentsMandatesIdGet200ResponseToJSON,
+} from '../models/V1AgentPaymentsMandatesIdGet200Response';
+import {
     type V1AgentPaymentsMandatesIdGet404Response,
     V1AgentPaymentsMandatesIdGet404ResponseFromJSON,
     V1AgentPaymentsMandatesIdGet404ResponseToJSON,
 } from '../models/V1AgentPaymentsMandatesIdGet404Response';
+import {
+    type V1AgentPaymentsMandatesIdRevokePost404Response,
+    V1AgentPaymentsMandatesIdRevokePost404ResponseFromJSON,
+    V1AgentPaymentsMandatesIdRevokePost404ResponseToJSON,
+} from '../models/V1AgentPaymentsMandatesIdRevokePost404Response';
 import {
     type V1AgentPaymentsMandatesIdVerifyPost200Response,
     V1AgentPaymentsMandatesIdVerifyPost200ResponseFromJSON,
@@ -489,11 +584,6 @@ import {
     V1AgentPaymentsMcpGrantsGet200ResponseToJSON,
 } from '../models/V1AgentPaymentsMcpGrantsGet200Response';
 import {
-    type V1AgentPaymentsMcpGrantsGet200ResponseDataInner,
-    V1AgentPaymentsMcpGrantsGet200ResponseDataInnerFromJSON,
-    V1AgentPaymentsMcpGrantsGet200ResponseDataInnerToJSON,
-} from '../models/V1AgentPaymentsMcpGrantsGet200ResponseDataInner';
-import {
     type V1AgentPaymentsMcpGrantsIdCallsGet200Response,
     V1AgentPaymentsMcpGrantsIdCallsGet200ResponseFromJSON,
     V1AgentPaymentsMcpGrantsIdCallsGet200ResponseToJSON,
@@ -504,10 +594,20 @@ import {
     V1AgentPaymentsMcpGrantsIdCallsGet404ResponseToJSON,
 } from '../models/V1AgentPaymentsMcpGrantsIdCallsGet404Response';
 import {
+    type V1AgentPaymentsMcpGrantsIdRevokePost404Response,
+    V1AgentPaymentsMcpGrantsIdRevokePost404ResponseFromJSON,
+    V1AgentPaymentsMcpGrantsIdRevokePost404ResponseToJSON,
+} from '../models/V1AgentPaymentsMcpGrantsIdRevokePost404Response';
+import {
     type V1AgentPaymentsMcpGrantsPost201Response,
     V1AgentPaymentsMcpGrantsPost201ResponseFromJSON,
     V1AgentPaymentsMcpGrantsPost201ResponseToJSON,
 } from '../models/V1AgentPaymentsMcpGrantsPost201Response';
+import {
+    type V1AgentPaymentsMcpGrantsPost201ResponseGrant,
+    V1AgentPaymentsMcpGrantsPost201ResponseGrantFromJSON,
+    V1AgentPaymentsMcpGrantsPost201ResponseGrantToJSON,
+} from '../models/V1AgentPaymentsMcpGrantsPost201ResponseGrant';
 import {
     type V1AgentPaymentsMcpGrantsPost403Response,
     V1AgentPaymentsMcpGrantsPost403ResponseFromJSON,
@@ -549,15 +649,20 @@ import {
     V1AgentPaymentsMcpToolsGet200ResponseToJSON,
 } from '../models/V1AgentPaymentsMcpToolsGet200Response';
 import {
-    type V1AgentPaymentsMcpToolsGet200ResponseToolsInner,
-    V1AgentPaymentsMcpToolsGet200ResponseToolsInnerFromJSON,
-    V1AgentPaymentsMcpToolsGet200ResponseToolsInnerToJSON,
-} from '../models/V1AgentPaymentsMcpToolsGet200ResponseToolsInner';
-import {
     type V1AgentPaymentsMcpToolsGet401Response,
     V1AgentPaymentsMcpToolsGet401ResponseFromJSON,
     V1AgentPaymentsMcpToolsGet401ResponseToJSON,
 } from '../models/V1AgentPaymentsMcpToolsGet401Response';
+import {
+    type V1AgentPaymentsMcpToolsNameGet200Response,
+    V1AgentPaymentsMcpToolsNameGet200ResponseFromJSON,
+    V1AgentPaymentsMcpToolsNameGet200ResponseToJSON,
+} from '../models/V1AgentPaymentsMcpToolsNameGet200Response';
+import {
+    type V1AgentPaymentsMcpToolsNameGet401Response,
+    V1AgentPaymentsMcpToolsNameGet401ResponseFromJSON,
+    V1AgentPaymentsMcpToolsNameGet401ResponseToJSON,
+} from '../models/V1AgentPaymentsMcpToolsNameGet401Response';
 import {
     type V1AgentPaymentsMcpToolsNameGet404Response,
     V1AgentPaymentsMcpToolsNameGet404ResponseFromJSON,
@@ -588,6 +693,11 @@ import {
     V1AgentPaymentsSessionsGet200ResponseFromJSON,
     V1AgentPaymentsSessionsGet200ResponseToJSON,
 } from '../models/V1AgentPaymentsSessionsGet200Response';
+import {
+    type V1AgentPaymentsSessionsGet404Response,
+    V1AgentPaymentsSessionsGet404ResponseFromJSON,
+    V1AgentPaymentsSessionsGet404ResponseToJSON,
+} from '../models/V1AgentPaymentsSessionsGet404Response';
 import {
     type V1AgentPaymentsSessionsKeysPost201Response,
     V1AgentPaymentsSessionsKeysPost201ResponseFromJSON,
@@ -629,6 +739,11 @@ import {
     V1AgentPaymentsStatusGet403ResponseToJSON,
 } from '../models/V1AgentPaymentsStatusGet403Response';
 import {
+    type V1AgentPaymentsStatusGet423Response,
+    V1AgentPaymentsStatusGet423ResponseFromJSON,
+    V1AgentPaymentsStatusGet423ResponseToJSON,
+} from '../models/V1AgentPaymentsStatusGet423Response';
+import {
     type V1AgentPaymentsTenantSettingsGet200Response,
     V1AgentPaymentsTenantSettingsGet200ResponseFromJSON,
     V1AgentPaymentsTenantSettingsGet200ResponseToJSON,
@@ -649,15 +764,20 @@ import {
     V1AgentPaymentsWebhooksEndpointsGet200ResponseToJSON,
 } from '../models/V1AgentPaymentsWebhooksEndpointsGet200Response';
 import {
-    type V1AgentPaymentsWebhooksEndpointsGet200ResponseDataInner,
-    V1AgentPaymentsWebhooksEndpointsGet200ResponseDataInnerFromJSON,
-    V1AgentPaymentsWebhooksEndpointsGet200ResponseDataInnerToJSON,
-} from '../models/V1AgentPaymentsWebhooksEndpointsGet200ResponseDataInner';
-import {
     type V1AgentPaymentsWebhooksEndpointsIdRotateSecretPost200Response,
     V1AgentPaymentsWebhooksEndpointsIdRotateSecretPost200ResponseFromJSON,
     V1AgentPaymentsWebhooksEndpointsIdRotateSecretPost200ResponseToJSON,
 } from '../models/V1AgentPaymentsWebhooksEndpointsIdRotateSecretPost200Response';
+import {
+    type V1AgentPaymentsWebhooksEndpointsIdRotateSecretPost404Response,
+    V1AgentPaymentsWebhooksEndpointsIdRotateSecretPost404ResponseFromJSON,
+    V1AgentPaymentsWebhooksEndpointsIdRotateSecretPost404ResponseToJSON,
+} from '../models/V1AgentPaymentsWebhooksEndpointsIdRotateSecretPost404Response';
+import {
+    type V1AgentPaymentsWebhooksEndpointsIdStatusPost200Response,
+    V1AgentPaymentsWebhooksEndpointsIdStatusPost200ResponseFromJSON,
+    V1AgentPaymentsWebhooksEndpointsIdStatusPost200ResponseToJSON,
+} from '../models/V1AgentPaymentsWebhooksEndpointsIdStatusPost200Response';
 import {
     type V1AgentPaymentsWebhooksEndpointsIdStatusPost404Response,
     V1AgentPaymentsWebhooksEndpointsIdStatusPost404ResponseFromJSON,
@@ -679,20 +799,15 @@ import {
     V1AgentPaymentsWebhooksEventsGet200ResponseToJSON,
 } from '../models/V1AgentPaymentsWebhooksEventsGet200Response';
 import {
-    type V1AuthAdminSendResetPost401Response,
-    V1AuthAdminSendResetPost401ResponseFromJSON,
-    V1AuthAdminSendResetPost401ResponseToJSON,
-} from '../models/V1AuthAdminSendResetPost401Response';
+    type V1MpcConfigGet401Response,
+    V1MpcConfigGet401ResponseFromJSON,
+    V1MpcConfigGet401ResponseToJSON,
+} from '../models/V1MpcConfigGet401Response';
 import {
-    type V1AuthForgotPasswordPost400Response,
-    V1AuthForgotPasswordPost400ResponseFromJSON,
-    V1AuthForgotPasswordPost400ResponseToJSON,
-} from '../models/V1AuthForgotPasswordPost400Response';
-import {
-    type V1MpcPreparationsPost423Response,
-    V1MpcPreparationsPost423ResponseFromJSON,
-    V1MpcPreparationsPost423ResponseToJSON,
-} from '../models/V1MpcPreparationsPost423Response';
+    type V1MpcConfigGet422Response,
+    V1MpcConfigGet422ResponseFromJSON,
+    V1MpcConfigGet422ResponseToJSON,
+} from '../models/V1MpcConfigGet422Response';
 
 export interface V1AgentPaymentsAgentRequestsIdApprovePostRequest {
     /**
@@ -1196,18 +1311,18 @@ export class AgentPaymentsApi extends runtime.BaseAPI {
      * Approves a deferred-approval request, releasing the underlying execution to complete on the rail with the user who asked for the payment (held reservation is settled). Returns the updated execution. With the tenant\'s passkey step-up enforced, send `stepUpToken`: the token of POST /v1/auth/step-up/options and POST /v1/auth/step-up for `agent_execution.approve` on this execution (`executionId`); 403 STEP_UP_REQUIRED or STEP_UP_INVALID otherwise.
      * Approve an agent request
      */
-    async v1AgentPaymentsAgentRequestsIdApprovePostRaw(requestParameters: V1AgentPaymentsAgentRequestsIdApprovePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AgentPaymentsExecutionsIdApprovePost200Response>> {
+    async v1AgentPaymentsAgentRequestsIdApprovePostRaw(requestParameters: V1AgentPaymentsAgentRequestsIdApprovePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AgentPaymentsAgentRequestsIdApprovePost200Response>> {
         const requestOptions = await this.v1AgentPaymentsAgentRequestsIdApprovePostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1AgentPaymentsExecutionsIdApprovePost200ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1AgentPaymentsAgentRequestsIdApprovePost200ResponseFromJSON(jsonValue));
     }
 
     /**
      * Approves a deferred-approval request, releasing the underlying execution to complete on the rail with the user who asked for the payment (held reservation is settled). Returns the updated execution. With the tenant\'s passkey step-up enforced, send `stepUpToken`: the token of POST /v1/auth/step-up/options and POST /v1/auth/step-up for `agent_execution.approve` on this execution (`executionId`); 403 STEP_UP_REQUIRED or STEP_UP_INVALID otherwise.
      * Approve an agent request
      */
-    async v1AgentPaymentsAgentRequestsIdApprovePost(requestParameters: V1AgentPaymentsAgentRequestsIdApprovePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AgentPaymentsExecutionsIdApprovePost200Response> {
+    async v1AgentPaymentsAgentRequestsIdApprovePost(requestParameters: V1AgentPaymentsAgentRequestsIdApprovePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AgentPaymentsAgentRequestsIdApprovePost200Response> {
         const response = await this.v1AgentPaymentsAgentRequestsIdApprovePostRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -1243,18 +1358,18 @@ export class AgentPaymentsApi extends runtime.BaseAPI {
      * Fetches a single deferred-approval request by id for the tenant. Returns 404 if not found. Read-only.
      * Get an agent request by id
      */
-    async v1AgentPaymentsAgentRequestsIdGetRaw(requestParameters: V1AgentPaymentsAgentRequestsIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AgentPaymentsAgentRequestsGet200ResponseDataInner>> {
+    async v1AgentPaymentsAgentRequestsIdGetRaw(requestParameters: V1AgentPaymentsAgentRequestsIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AgentPaymentsAgentRequestsIdGet200Response>> {
         const requestOptions = await this.v1AgentPaymentsAgentRequestsIdGetRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1AgentPaymentsAgentRequestsGet200ResponseDataInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1AgentPaymentsAgentRequestsIdGet200ResponseFromJSON(jsonValue));
     }
 
     /**
      * Fetches a single deferred-approval request by id for the tenant. Returns 404 if not found. Read-only.
      * Get an agent request by id
      */
-    async v1AgentPaymentsAgentRequestsIdGet(requestParameters: V1AgentPaymentsAgentRequestsIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AgentPaymentsAgentRequestsGet200ResponseDataInner> {
+    async v1AgentPaymentsAgentRequestsIdGet(requestParameters: V1AgentPaymentsAgentRequestsIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AgentPaymentsAgentRequestsIdGet200Response> {
         const response = await this.v1AgentPaymentsAgentRequestsIdGetRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -1290,18 +1405,18 @@ export class AgentPaymentsApi extends runtime.BaseAPI {
      * Rejects a deferred-approval request with an optional reason; the underlying execution is declined and its held spend reservation released. Returns the updated execution. With the tenant\'s passkey step-up enforced, send `stepUpToken`: the token of POST /v1/auth/step-up/options and POST /v1/auth/step-up for `agent_execution.reject` on this execution (`executionId`); 403 STEP_UP_REQUIRED or STEP_UP_INVALID otherwise.
      * Reject an agent request
      */
-    async v1AgentPaymentsAgentRequestsIdRejectPostRaw(requestParameters: V1AgentPaymentsAgentRequestsIdRejectPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AgentPaymentsExecutionsIdApprovePost200Response>> {
+    async v1AgentPaymentsAgentRequestsIdRejectPostRaw(requestParameters: V1AgentPaymentsAgentRequestsIdRejectPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AgentPaymentsAgentRequestsIdApprovePost200Response>> {
         const requestOptions = await this.v1AgentPaymentsAgentRequestsIdRejectPostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1AgentPaymentsExecutionsIdApprovePost200ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1AgentPaymentsAgentRequestsIdApprovePost200ResponseFromJSON(jsonValue));
     }
 
     /**
      * Rejects a deferred-approval request with an optional reason; the underlying execution is declined and its held spend reservation released. Returns the updated execution. With the tenant\'s passkey step-up enforced, send `stepUpToken`: the token of POST /v1/auth/step-up/options and POST /v1/auth/step-up for `agent_execution.reject` on this execution (`executionId`); 403 STEP_UP_REQUIRED or STEP_UP_INVALID otherwise.
      * Reject an agent request
      */
-    async v1AgentPaymentsAgentRequestsIdRejectPost(requestParameters: V1AgentPaymentsAgentRequestsIdRejectPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AgentPaymentsExecutionsIdApprovePost200Response> {
+    async v1AgentPaymentsAgentRequestsIdRejectPost(requestParameters: V1AgentPaymentsAgentRequestsIdRejectPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AgentPaymentsAgentRequestsIdApprovePost200Response> {
         const response = await this.v1AgentPaymentsAgentRequestsIdRejectPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -1435,18 +1550,18 @@ export class AgentPaymentsApi extends runtime.BaseAPI {
      * Issues a scoped API key (publishable or secret) bound to the agent. The full key is returned exactly once (201) and cannot be retrieved again.
      * Issue an API key for an agent
      */
-    async v1AgentPaymentsAgentsIdApiKeysPostRaw(requestParameters: V1AgentPaymentsAgentsIdApiKeysPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AgentPaymentsAgentsProvisionMerchantPost201ResponsePublishableKey>> {
+    async v1AgentPaymentsAgentsIdApiKeysPostRaw(requestParameters: V1AgentPaymentsAgentsIdApiKeysPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AgentPaymentsAgentsIdApiKeysPost201Response>> {
         const requestOptions = await this.v1AgentPaymentsAgentsIdApiKeysPostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1AgentPaymentsAgentsProvisionMerchantPost201ResponsePublishableKeyFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1AgentPaymentsAgentsIdApiKeysPost201ResponseFromJSON(jsonValue));
     }
 
     /**
      * Issues a scoped API key (publishable or secret) bound to the agent. The full key is returned exactly once (201) and cannot be retrieved again.
      * Issue an API key for an agent
      */
-    async v1AgentPaymentsAgentsIdApiKeysPost(requestParameters: V1AgentPaymentsAgentsIdApiKeysPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AgentPaymentsAgentsProvisionMerchantPost201ResponsePublishableKey> {
+    async v1AgentPaymentsAgentsIdApiKeysPost(requestParameters: V1AgentPaymentsAgentsIdApiKeysPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AgentPaymentsAgentsIdApiKeysPost201Response> {
         const response = await this.v1AgentPaymentsAgentsIdApiKeysPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -1482,18 +1597,18 @@ export class AgentPaymentsApi extends runtime.BaseAPI {
      * Sets (or clears, when null) the merchant agent\'s connected account id at the card payment provider (acct_…), so hosted card checkouts are charged to the merchant\'s connected account. Body: { connectedAccountId }. Returns the updated agent; 404 if not found.
      * Set an agent\'s connected account
      */
-    async v1AgentPaymentsAgentsIdConnectedAccountPostRaw(requestParameters: V1AgentPaymentsAgentsIdConnectedAccountPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AgentPaymentsAgentsGet200ResponseDataInner>> {
+    async v1AgentPaymentsAgentsIdConnectedAccountPostRaw(requestParameters: V1AgentPaymentsAgentsIdConnectedAccountPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AgentPaymentsAgentsIdGet200Response>> {
         const requestOptions = await this.v1AgentPaymentsAgentsIdConnectedAccountPostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1AgentPaymentsAgentsGet200ResponseDataInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1AgentPaymentsAgentsIdGet200ResponseFromJSON(jsonValue));
     }
 
     /**
      * Sets (or clears, when null) the merchant agent\'s connected account id at the card payment provider (acct_…), so hosted card checkouts are charged to the merchant\'s connected account. Body: { connectedAccountId }. Returns the updated agent; 404 if not found.
      * Set an agent\'s connected account
      */
-    async v1AgentPaymentsAgentsIdConnectedAccountPost(requestParameters: V1AgentPaymentsAgentsIdConnectedAccountPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AgentPaymentsAgentsGet200ResponseDataInner> {
+    async v1AgentPaymentsAgentsIdConnectedAccountPost(requestParameters: V1AgentPaymentsAgentsIdConnectedAccountPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AgentPaymentsAgentsIdGet200Response> {
         const response = await this.v1AgentPaymentsAgentsIdConnectedAccountPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -1576,18 +1691,18 @@ export class AgentPaymentsApi extends runtime.BaseAPI {
      * Soft-deletes an agent: revokes its active API keys so it can no longer authenticate, then marks it revoked. Execution/audit history is preserved. An agent already revoked answers 404 and nothing changes.
      * Delete (soft-delete) an agent
      */
-    async v1AgentPaymentsAgentsIdDeleteRaw(requestParameters: V1AgentPaymentsAgentsIdDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AgentPaymentsAgentsGet200ResponseDataInner>> {
+    async v1AgentPaymentsAgentsIdDeleteRaw(requestParameters: V1AgentPaymentsAgentsIdDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AgentPaymentsAgentsIdGet200Response>> {
         const requestOptions = await this.v1AgentPaymentsAgentsIdDeleteRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1AgentPaymentsAgentsGet200ResponseDataInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1AgentPaymentsAgentsIdGet200ResponseFromJSON(jsonValue));
     }
 
     /**
      * Soft-deletes an agent: revokes its active API keys so it can no longer authenticate, then marks it revoked. Execution/audit history is preserved. An agent already revoked answers 404 and nothing changes.
      * Delete (soft-delete) an agent
      */
-    async v1AgentPaymentsAgentsIdDelete(requestParameters: V1AgentPaymentsAgentsIdDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AgentPaymentsAgentsGet200ResponseDataInner> {
+    async v1AgentPaymentsAgentsIdDelete(requestParameters: V1AgentPaymentsAgentsIdDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AgentPaymentsAgentsIdGet200Response> {
         const response = await this.v1AgentPaymentsAgentsIdDeleteRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -1623,18 +1738,18 @@ export class AgentPaymentsApi extends runtime.BaseAPI {
      * Fetches a single agent by id within the caller\'s tenant. Returns 404 if the agent does not exist. Read-only.
      * Get an agent by id
      */
-    async v1AgentPaymentsAgentsIdGetRaw(requestParameters: V1AgentPaymentsAgentsIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AgentPaymentsAgentsGet200ResponseDataInner>> {
+    async v1AgentPaymentsAgentsIdGetRaw(requestParameters: V1AgentPaymentsAgentsIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AgentPaymentsAgentsIdGet200Response>> {
         const requestOptions = await this.v1AgentPaymentsAgentsIdGetRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1AgentPaymentsAgentsGet200ResponseDataInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1AgentPaymentsAgentsIdGet200ResponseFromJSON(jsonValue));
     }
 
     /**
      * Fetches a single agent by id within the caller\'s tenant. Returns 404 if the agent does not exist. Read-only.
      * Get an agent by id
      */
-    async v1AgentPaymentsAgentsIdGet(requestParameters: V1AgentPaymentsAgentsIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AgentPaymentsAgentsGet200ResponseDataInner> {
+    async v1AgentPaymentsAgentsIdGet(requestParameters: V1AgentPaymentsAgentsIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AgentPaymentsAgentsIdGet200Response> {
         const response = await this.v1AgentPaymentsAgentsIdGetRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -1670,18 +1785,18 @@ export class AgentPaymentsApi extends runtime.BaseAPI {
      * Returns the agent\'s latest Know-Your-Agent record, or `{ status: \'none\' }` if it has never been verified. Read-only.
      * Get an agent\'s KYA record
      */
-    async v1AgentPaymentsAgentsIdKyaGetRaw(requestParameters: V1AgentPaymentsAgentsIdKyaGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AgentPaymentsAgentsIdKyaVerifyPost200Response>> {
+    async v1AgentPaymentsAgentsIdKyaGetRaw(requestParameters: V1AgentPaymentsAgentsIdKyaGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AgentPaymentsAgentsIdKyaGet200Response>> {
         const requestOptions = await this.v1AgentPaymentsAgentsIdKyaGetRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1AgentPaymentsAgentsIdKyaVerifyPost200ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1AgentPaymentsAgentsIdKyaGet200ResponseFromJSON(jsonValue));
     }
 
     /**
      * Returns the agent\'s latest Know-Your-Agent record, or `{ status: \'none\' }` if it has never been verified. Read-only.
      * Get an agent\'s KYA record
      */
-    async v1AgentPaymentsAgentsIdKyaGet(requestParameters: V1AgentPaymentsAgentsIdKyaGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AgentPaymentsAgentsIdKyaVerifyPost200Response> {
+    async v1AgentPaymentsAgentsIdKyaGet(requestParameters: V1AgentPaymentsAgentsIdKyaGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AgentPaymentsAgentsIdKyaGet200Response> {
         const response = await this.v1AgentPaymentsAgentsIdKyaGetRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -1811,18 +1926,18 @@ export class AgentPaymentsApi extends runtime.BaseAPI {
      * Admin status control: activate a pending/suspended agent, or suspend an active one. Only \'active\' agents can move money (enforced by the policy engine). Returns the updated agent; 404 if not found.
      * Set an agent\'s status
      */
-    async v1AgentPaymentsAgentsIdStatusPostRaw(requestParameters: V1AgentPaymentsAgentsIdStatusPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AgentPaymentsAgentsGet200ResponseDataInner>> {
+    async v1AgentPaymentsAgentsIdStatusPostRaw(requestParameters: V1AgentPaymentsAgentsIdStatusPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AgentPaymentsAgentsIdGet200Response>> {
         const requestOptions = await this.v1AgentPaymentsAgentsIdStatusPostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1AgentPaymentsAgentsGet200ResponseDataInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1AgentPaymentsAgentsIdGet200ResponseFromJSON(jsonValue));
     }
 
     /**
      * Admin status control: activate a pending/suspended agent, or suspend an active one. Only \'active\' agents can move money (enforced by the policy engine). Returns the updated agent; 404 if not found.
      * Set an agent\'s status
      */
-    async v1AgentPaymentsAgentsIdStatusPost(requestParameters: V1AgentPaymentsAgentsIdStatusPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AgentPaymentsAgentsGet200ResponseDataInner> {
+    async v1AgentPaymentsAgentsIdStatusPost(requestParameters: V1AgentPaymentsAgentsIdStatusPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AgentPaymentsAgentsIdGet200Response> {
         const response = await this.v1AgentPaymentsAgentsIdStatusPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -2167,18 +2282,18 @@ export class AgentPaymentsApi extends runtime.BaseAPI {
      * Rotates an API key: revokes the old secret and issues a fresh one. The new key is returned exactly once and cannot be retrieved again.
      * Rotate an API key
      */
-    async v1AgentPaymentsApiKeysIdRotatePostRaw(requestParameters: V1AgentPaymentsApiKeysIdRotatePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AgentPaymentsAgentsProvisionMerchantPost201ResponsePublishableKey>> {
+    async v1AgentPaymentsApiKeysIdRotatePostRaw(requestParameters: V1AgentPaymentsApiKeysIdRotatePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AgentPaymentsAgentsIdApiKeysPost201Response>> {
         const requestOptions = await this.v1AgentPaymentsApiKeysIdRotatePostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1AgentPaymentsAgentsProvisionMerchantPost201ResponsePublishableKeyFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1AgentPaymentsAgentsIdApiKeysPost201ResponseFromJSON(jsonValue));
     }
 
     /**
      * Rotates an API key: revokes the old secret and issues a fresh one. The new key is returned exactly once and cannot be retrieved again.
      * Rotate an API key
      */
-    async v1AgentPaymentsApiKeysIdRotatePost(requestParameters: V1AgentPaymentsApiKeysIdRotatePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AgentPaymentsAgentsProvisionMerchantPost201ResponsePublishableKey> {
+    async v1AgentPaymentsApiKeysIdRotatePost(requestParameters: V1AgentPaymentsApiKeysIdRotatePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AgentPaymentsAgentsIdApiKeysPost201Response> {
         const response = await this.v1AgentPaymentsApiKeysIdRotatePostRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -3012,18 +3127,18 @@ export class AgentPaymentsApi extends runtime.BaseAPI {
      * Revokes a delegated credential (with an optional reason) so it can no longer be used. Returns the updated credential.
      * Revoke a delegated credential
      */
-    async v1AgentPaymentsCredentialsIdRevokePostRaw(requestParameters: V1AgentPaymentsCredentialsIdRevokePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AgentPaymentsCredentialsGet200ResponseDataInner>> {
+    async v1AgentPaymentsCredentialsIdRevokePostRaw(requestParameters: V1AgentPaymentsCredentialsIdRevokePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AgentPaymentsCredentialsPost201ResponseCredential>> {
         const requestOptions = await this.v1AgentPaymentsCredentialsIdRevokePostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1AgentPaymentsCredentialsGet200ResponseDataInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1AgentPaymentsCredentialsPost201ResponseCredentialFromJSON(jsonValue));
     }
 
     /**
      * Revokes a delegated credential (with an optional reason) so it can no longer be used. Returns the updated credential.
      * Revoke a delegated credential
      */
-    async v1AgentPaymentsCredentialsIdRevokePost(requestParameters: V1AgentPaymentsCredentialsIdRevokePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AgentPaymentsCredentialsGet200ResponseDataInner> {
+    async v1AgentPaymentsCredentialsIdRevokePost(requestParameters: V1AgentPaymentsCredentialsIdRevokePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AgentPaymentsCredentialsPost201ResponseCredential> {
         const response = await this.v1AgentPaymentsCredentialsIdRevokePostRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -3141,18 +3256,18 @@ export class AgentPaymentsApi extends runtime.BaseAPI {
      * Checks that both signatures are the wallet\'s own for exactly the prepared terms and submits them to the agent allowance router. Answers the delegation: active once the router recorded it, still prepared with its transaction while the receipt is not read (GET it again).
      * Confirm a delegation with the wallet\'s two signatures
      */
-    async v1AgentPaymentsDelegationsIdConfirmPostRaw(requestParameters: V1AgentPaymentsDelegationsIdConfirmPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AgentPaymentsMandatesIdDelegationPost201ResponseDelegation>> {
+    async v1AgentPaymentsDelegationsIdConfirmPostRaw(requestParameters: V1AgentPaymentsDelegationsIdConfirmPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AgentPaymentsDelegationsIdConfirmPost200Response>> {
         const requestOptions = await this.v1AgentPaymentsDelegationsIdConfirmPostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1AgentPaymentsMandatesIdDelegationPost201ResponseDelegationFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1AgentPaymentsDelegationsIdConfirmPost200ResponseFromJSON(jsonValue));
     }
 
     /**
      * Checks that both signatures are the wallet\'s own for exactly the prepared terms and submits them to the agent allowance router. Answers the delegation: active once the router recorded it, still prepared with its transaction while the receipt is not read (GET it again).
      * Confirm a delegation with the wallet\'s two signatures
      */
-    async v1AgentPaymentsDelegationsIdConfirmPost(requestParameters: V1AgentPaymentsDelegationsIdConfirmPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AgentPaymentsMandatesIdDelegationPost201ResponseDelegation> {
+    async v1AgentPaymentsDelegationsIdConfirmPost(requestParameters: V1AgentPaymentsDelegationsIdConfirmPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AgentPaymentsDelegationsIdConfirmPost200Response> {
         const response = await this.v1AgentPaymentsDelegationsIdConfirmPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -3188,18 +3303,18 @@ export class AgentPaymentsApi extends runtime.BaseAPI {
      * The caller\'s own delegation (its wallet\'s user), with what the agent allowance router says of it now (spent, remaining, revoked) while it is active. A tenant\'s administrators list them with GET /delegations.
      * Get one\'s own delegation
      */
-    async v1AgentPaymentsDelegationsIdGetRaw(requestParameters: V1AgentPaymentsDelegationsIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AgentPaymentsMandatesIdDelegationPost201ResponseDelegation>> {
+    async v1AgentPaymentsDelegationsIdGetRaw(requestParameters: V1AgentPaymentsDelegationsIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AgentPaymentsDelegationsIdConfirmPost200Response>> {
         const requestOptions = await this.v1AgentPaymentsDelegationsIdGetRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1AgentPaymentsMandatesIdDelegationPost201ResponseDelegationFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1AgentPaymentsDelegationsIdConfirmPost200ResponseFromJSON(jsonValue));
     }
 
     /**
      * The caller\'s own delegation (its wallet\'s user), with what the agent allowance router says of it now (spent, remaining, revoked) while it is active. A tenant\'s administrators list them with GET /delegations.
      * Get one\'s own delegation
      */
-    async v1AgentPaymentsDelegationsIdGet(requestParameters: V1AgentPaymentsDelegationsIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AgentPaymentsMandatesIdDelegationPost201ResponseDelegation> {
+    async v1AgentPaymentsDelegationsIdGet(requestParameters: V1AgentPaymentsDelegationsIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AgentPaymentsDelegationsIdConfirmPost200Response> {
         const response = await this.v1AgentPaymentsDelegationsIdGetRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -3235,18 +3350,18 @@ export class AgentPaymentsApi extends runtime.BaseAPI {
      * The wallet\'s user revokes its delegation in the agent allowance router: nothing moves under it afterwards. The wallet\'s owner can always revoke it on-chain itself as well; a tenant\'s administrators revoke the mandate, and the delegation is revoked on-chain within 15 minutes.
      * Revoke a delegation
      */
-    async v1AgentPaymentsDelegationsIdRevokePostRaw(requestParameters: V1AgentPaymentsDelegationsIdRevokePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AgentPaymentsMandatesIdDelegationPost201ResponseDelegation>> {
+    async v1AgentPaymentsDelegationsIdRevokePostRaw(requestParameters: V1AgentPaymentsDelegationsIdRevokePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AgentPaymentsDelegationsIdConfirmPost200Response>> {
         const requestOptions = await this.v1AgentPaymentsDelegationsIdRevokePostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1AgentPaymentsMandatesIdDelegationPost201ResponseDelegationFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1AgentPaymentsDelegationsIdConfirmPost200ResponseFromJSON(jsonValue));
     }
 
     /**
      * The wallet\'s user revokes its delegation in the agent allowance router: nothing moves under it afterwards. The wallet\'s owner can always revoke it on-chain itself as well; a tenant\'s administrators revoke the mandate, and the delegation is revoked on-chain within 15 minutes.
      * Revoke a delegation
      */
-    async v1AgentPaymentsDelegationsIdRevokePost(requestParameters: V1AgentPaymentsDelegationsIdRevokePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AgentPaymentsMandatesIdDelegationPost201ResponseDelegation> {
+    async v1AgentPaymentsDelegationsIdRevokePost(requestParameters: V1AgentPaymentsDelegationsIdRevokePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AgentPaymentsDelegationsIdConfirmPost200Response> {
         const response = await this.v1AgentPaymentsDelegationsIdRevokePostRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -3282,18 +3397,18 @@ export class AgentPaymentsApi extends runtime.BaseAPI {
      * The execution POST /executions made with this idempotency key: how a payment already sent turned out. 404 when no execution was made with it. Read-only.
      * Get the execution an idempotency key made
      */
-    async v1AgentPaymentsExecutionsByKeyKeyGetRaw(requestParameters: V1AgentPaymentsExecutionsByKeyKeyGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AgentPaymentsExecutionsIdApprovePost200Response>> {
+    async v1AgentPaymentsExecutionsByKeyKeyGetRaw(requestParameters: V1AgentPaymentsExecutionsByKeyKeyGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AgentPaymentsAgentRequestsIdApprovePost200Response>> {
         const requestOptions = await this.v1AgentPaymentsExecutionsByKeyKeyGetRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1AgentPaymentsExecutionsIdApprovePost200ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1AgentPaymentsAgentRequestsIdApprovePost200ResponseFromJSON(jsonValue));
     }
 
     /**
      * The execution POST /executions made with this idempotency key: how a payment already sent turned out. 404 when no execution was made with it. Read-only.
      * Get the execution an idempotency key made
      */
-    async v1AgentPaymentsExecutionsByKeyKeyGet(requestParameters: V1AgentPaymentsExecutionsByKeyKeyGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AgentPaymentsExecutionsIdApprovePost200Response> {
+    async v1AgentPaymentsExecutionsByKeyKeyGet(requestParameters: V1AgentPaymentsExecutionsByKeyKeyGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AgentPaymentsAgentRequestsIdApprovePost200Response> {
         const response = await this.v1AgentPaymentsExecutionsByKeyKeyGetRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -3614,18 +3729,18 @@ export class AgentPaymentsApi extends runtime.BaseAPI {
      * Fetches a single mandate by id within the caller\'s tenant. Read-only.
      * Get a mandate by id
      */
-    async v1AgentPaymentsMandatesIdGetRaw(requestParameters: V1AgentPaymentsMandatesIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AgentPaymentsMandatesGet200ResponseMandatesInner>> {
+    async v1AgentPaymentsMandatesIdGetRaw(requestParameters: V1AgentPaymentsMandatesIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AgentPaymentsMandatesIdGet200Response>> {
         const requestOptions = await this.v1AgentPaymentsMandatesIdGetRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1AgentPaymentsMandatesGet200ResponseMandatesInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1AgentPaymentsMandatesIdGet200ResponseFromJSON(jsonValue));
     }
 
     /**
      * Fetches a single mandate by id within the caller\'s tenant. Read-only.
      * Get a mandate by id
      */
-    async v1AgentPaymentsMandatesIdGet(requestParameters: V1AgentPaymentsMandatesIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AgentPaymentsMandatesGet200ResponseMandatesInner> {
+    async v1AgentPaymentsMandatesIdGet(requestParameters: V1AgentPaymentsMandatesIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AgentPaymentsMandatesIdGet200Response> {
         const response = await this.v1AgentPaymentsMandatesIdGetRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -3661,18 +3776,18 @@ export class AgentPaymentsApi extends runtime.BaseAPI {
      * Revokes a mandate so the agent can no longer act under it. Returns the updated mandate.
      * Revoke a mandate
      */
-    async v1AgentPaymentsMandatesIdRevokePostRaw(requestParameters: V1AgentPaymentsMandatesIdRevokePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AgentPaymentsMandatesGet200ResponseMandatesInner>> {
+    async v1AgentPaymentsMandatesIdRevokePostRaw(requestParameters: V1AgentPaymentsMandatesIdRevokePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AgentPaymentsMandatesIdGet200Response>> {
         const requestOptions = await this.v1AgentPaymentsMandatesIdRevokePostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1AgentPaymentsMandatesGet200ResponseMandatesInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1AgentPaymentsMandatesIdGet200ResponseFromJSON(jsonValue));
     }
 
     /**
      * Revokes a mandate so the agent can no longer act under it. Returns the updated mandate.
      * Revoke a mandate
      */
-    async v1AgentPaymentsMandatesIdRevokePost(requestParameters: V1AgentPaymentsMandatesIdRevokePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AgentPaymentsMandatesGet200ResponseMandatesInner> {
+    async v1AgentPaymentsMandatesIdRevokePost(requestParameters: V1AgentPaymentsMandatesIdRevokePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AgentPaymentsMandatesIdGet200Response> {
         const response = await this.v1AgentPaymentsMandatesIdRevokePostRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -3927,18 +4042,18 @@ export class AgentPaymentsApi extends runtime.BaseAPI {
      * Revokes a grant at once: its token and any pending code stop working. Its user revokes their own; a role that configures agent payments revokes any. Revoking a revoked grant answers it as it is. Returns the grant.
      * Revoke an external AI agent\'s grant
      */
-    async v1AgentPaymentsMcpGrantsIdRevokePostRaw(requestParameters: V1AgentPaymentsMcpGrantsIdRevokePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AgentPaymentsMcpGrantsGet200ResponseDataInner>> {
+    async v1AgentPaymentsMcpGrantsIdRevokePostRaw(requestParameters: V1AgentPaymentsMcpGrantsIdRevokePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AgentPaymentsMcpGrantsPost201ResponseGrant>> {
         const requestOptions = await this.v1AgentPaymentsMcpGrantsIdRevokePostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1AgentPaymentsMcpGrantsGet200ResponseDataInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1AgentPaymentsMcpGrantsPost201ResponseGrantFromJSON(jsonValue));
     }
 
     /**
      * Revokes a grant at once: its token and any pending code stop working. Its user revokes their own; a role that configures agent payments revokes any. Revoking a revoked grant answers it as it is. Returns the grant.
      * Revoke an external AI agent\'s grant
      */
-    async v1AgentPaymentsMcpGrantsIdRevokePost(requestParameters: V1AgentPaymentsMcpGrantsIdRevokePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AgentPaymentsMcpGrantsGet200ResponseDataInner> {
+    async v1AgentPaymentsMcpGrantsIdRevokePost(requestParameters: V1AgentPaymentsMcpGrantsIdRevokePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AgentPaymentsMcpGrantsPost201ResponseGrant> {
         const response = await this.v1AgentPaymentsMcpGrantsIdRevokePostRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -4137,18 +4252,18 @@ export class AgentPaymentsApi extends runtime.BaseAPI {
      * Returns the definition (input schema, scope, hints) of a single MCP tool by name. Returns 404 for an unknown tool, or one the grant\'s scopes do not reach. Read-only.
      * Get an MCP tool by name
      */
-    async v1AgentPaymentsMcpToolsNameGetRaw(requestParameters: V1AgentPaymentsMcpToolsNameGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AgentPaymentsMcpToolsGet200ResponseToolsInner>> {
+    async v1AgentPaymentsMcpToolsNameGetRaw(requestParameters: V1AgentPaymentsMcpToolsNameGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AgentPaymentsMcpToolsNameGet200Response>> {
         const requestOptions = await this.v1AgentPaymentsMcpToolsNameGetRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1AgentPaymentsMcpToolsGet200ResponseToolsInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1AgentPaymentsMcpToolsNameGet200ResponseFromJSON(jsonValue));
     }
 
     /**
      * Returns the definition (input schema, scope, hints) of a single MCP tool by name. Returns 404 for an unknown tool, or one the grant\'s scopes do not reach. Read-only.
      * Get an MCP tool by name
      */
-    async v1AgentPaymentsMcpToolsNameGet(requestParameters: V1AgentPaymentsMcpToolsNameGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AgentPaymentsMcpToolsGet200ResponseToolsInner> {
+    async v1AgentPaymentsMcpToolsNameGet(requestParameters: V1AgentPaymentsMcpToolsNameGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AgentPaymentsMcpToolsNameGet200Response> {
         const response = await this.v1AgentPaymentsMcpToolsNameGetRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -4706,18 +4821,18 @@ export class AgentPaymentsApi extends runtime.BaseAPI {
      * Sets an endpoint `active` or `disabled`. A disabled endpoint receives nothing and gets no new events; its queued deliveries wait and go once it is active again. Returns the endpoint.
      * Turn a webhook endpoint on or off
      */
-    async v1AgentPaymentsWebhooksEndpointsIdStatusPostRaw(requestParameters: V1AgentPaymentsWebhooksEndpointsIdStatusPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AgentPaymentsWebhooksEndpointsGet200ResponseDataInner>> {
+    async v1AgentPaymentsWebhooksEndpointsIdStatusPostRaw(requestParameters: V1AgentPaymentsWebhooksEndpointsIdStatusPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AgentPaymentsWebhooksEndpointsIdStatusPost200Response>> {
         const requestOptions = await this.v1AgentPaymentsWebhooksEndpointsIdStatusPostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1AgentPaymentsWebhooksEndpointsGet200ResponseDataInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1AgentPaymentsWebhooksEndpointsIdStatusPost200ResponseFromJSON(jsonValue));
     }
 
     /**
      * Sets an endpoint `active` or `disabled`. A disabled endpoint receives nothing and gets no new events; its queued deliveries wait and go once it is active again. Returns the endpoint.
      * Turn a webhook endpoint on or off
      */
-    async v1AgentPaymentsWebhooksEndpointsIdStatusPost(requestParameters: V1AgentPaymentsWebhooksEndpointsIdStatusPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AgentPaymentsWebhooksEndpointsGet200ResponseDataInner> {
+    async v1AgentPaymentsWebhooksEndpointsIdStatusPost(requestParameters: V1AgentPaymentsWebhooksEndpointsIdStatusPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AgentPaymentsWebhooksEndpointsIdStatusPost200Response> {
         const response = await this.v1AgentPaymentsWebhooksEndpointsIdStatusPostRaw(requestParameters, initOverrides);
         return await response.value();
     }

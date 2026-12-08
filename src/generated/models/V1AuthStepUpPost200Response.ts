@@ -22,7 +22,7 @@ export interface V1AuthStepUpPost200Response {
     /**
      * 
      */
-    stepUpToken: string | null;
+    stepUpToken: string;
     /**
      * 
      */

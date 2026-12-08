@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { V1MpcWalletsSetupGet200ResponseDataInner } from './V1MpcWalletsSetupGet200ResponseDataInner';
+import type { V1MpcWalletsWalletIdSetupPost200ResponseSetup } from './V1MpcWalletsWalletIdSetupPost200ResponseSetup';
 import {
-    V1MpcWalletsSetupGet200ResponseDataInnerFromJSON,
-    V1MpcWalletsSetupGet200ResponseDataInnerFromJSONTyped,
-    V1MpcWalletsSetupGet200ResponseDataInnerToJSON,
-    V1MpcWalletsSetupGet200ResponseDataInnerToJSONTyped,
-} from './V1MpcWalletsSetupGet200ResponseDataInner';
+    V1MpcWalletsWalletIdSetupPost200ResponseSetupFromJSON,
+    V1MpcWalletsWalletIdSetupPost200ResponseSetupFromJSONTyped,
+    V1MpcWalletsWalletIdSetupPost200ResponseSetupToJSON,
+    V1MpcWalletsWalletIdSetupPost200ResponseSetupToJSONTyped,
+} from './V1MpcWalletsWalletIdSetupPost200ResponseSetup';
 
 /**
  * The pending wallet is retired (never deleted): start a new DKG (POST /v1/mpc/wallets/dkg/start).
@@ -31,7 +31,7 @@ export interface V1MpcWalletsWalletIdRestartPost200Response {
     /**
      * 
      */
-    setup?: V1MpcWalletsSetupGet200ResponseDataInner;
+    setup?: V1MpcWalletsWalletIdSetupPost200ResponseSetup;
     /**
      * How many more restarts the user has in the last 24 hours
      */
@@ -56,7 +56,7 @@ export function V1MpcWalletsWalletIdRestartPost200ResponseFromJSONTyped(json: an
     return {
         
             ...json,
-        'setup': json['setup'] == null ? undefined : V1MpcWalletsSetupGet200ResponseDataInnerFromJSON(json['setup']),
+        'setup': json['setup'] == null ? undefined : V1MpcWalletsWalletIdSetupPost200ResponseSetupFromJSON(json['setup']),
         'restartsLeft': json['restartsLeft'] == null ? undefined : json['restartsLeft'],
     };
 }
@@ -73,7 +73,7 @@ export function V1MpcWalletsWalletIdRestartPost200ResponseToJSONTyped(value?: V1
     return {
         
             ...value,
-        'setup': V1MpcWalletsSetupGet200ResponseDataInnerToJSON(value['setup']),
+        'setup': V1MpcWalletsWalletIdSetupPost200ResponseSetupToJSON(value['setup']),
         'restartsLeft': value['restartsLeft'],
     };
 }

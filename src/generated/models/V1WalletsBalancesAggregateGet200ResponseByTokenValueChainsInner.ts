@@ -22,15 +22,15 @@ export interface V1WalletsBalancesAggregateGet200ResponseByTokenValueChainsInner
     /**
      * 
      */
-    chain: string | null;
+    chain: string;
     /**
      * 
      */
-    balance: string | null;
+    balance: string;
     /**
      * 
      */
-    formattedBalance: string | null;
+    formattedBalance: string;
     /**
      * 
      */

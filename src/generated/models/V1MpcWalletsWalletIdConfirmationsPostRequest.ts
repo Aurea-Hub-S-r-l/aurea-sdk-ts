@@ -20,6 +20,13 @@ import {
     V1MpcWalletsWalletIdConfirmationsPostRequestRebindToJSON,
     V1MpcWalletsWalletIdConfirmationsPostRequestRebindToJSONTyped,
 } from './V1MpcWalletsWalletIdConfirmationsPostRequestRebind';
+import type { V1MpcWalletsWalletIdConfirmationsPostRequestRefresh } from './V1MpcWalletsWalletIdConfirmationsPostRequestRefresh';
+import {
+    V1MpcWalletsWalletIdConfirmationsPostRequestRefreshFromJSON,
+    V1MpcWalletsWalletIdConfirmationsPostRequestRefreshFromJSONTyped,
+    V1MpcWalletsWalletIdConfirmationsPostRequestRefreshToJSON,
+    V1MpcWalletsWalletIdConfirmationsPostRequestRefreshToJSONTyped,
+} from './V1MpcWalletsWalletIdConfirmationsPostRequestRefresh';
 
 /**
  * 
@@ -38,15 +45,19 @@ export interface V1MpcWalletsWalletIdConfirmationsPostRequest {
     /**
      * 
      */
-    intent?: { [key: string]: any | null; };
+    intent?: { [key: string]: any; };
     /**
      * 
      */
     rebind?: V1MpcWalletsWalletIdConfirmationsPostRequestRebind;
     /**
-     * Aurea's id of the deposit that paid for it: the deposit the transaction names by the bank ramp's deposit id or, for an on-ramp's on-chain delivery, which names none, the deposit of another transaction of the same rule execution. null when Aurea has none.
+     * 
      */
-    probeNonce?: string | null;
+    probeNonce?: string;
+    /**
+     * 
+     */
+    refresh?: V1MpcWalletsWalletIdConfirmationsPostRequestRefresh;
 }
 
 
@@ -57,6 +68,8 @@ export const V1MpcWalletsWalletIdConfirmationsPostRequestPurposeEnum = {
     Sign: 'sign',
     Rebind: 'rebind',
     Probe: 'probe',
+    Repair: 'repair',
+    Refresh: 'refresh',
 } as const;
 export type V1MpcWalletsWalletIdConfirmationsPostRequestPurposeEnum = typeof V1MpcWalletsWalletIdConfirmationsPostRequestPurposeEnum[keyof typeof V1MpcWalletsWalletIdConfirmationsPostRequestPurposeEnum];
 
@@ -84,7 +97,8 @@ export function V1MpcWalletsWalletIdConfirmationsPostRequestFromJSONTyped(json: 
         'digestHex': json['digestHex'],
         'intent': json['intent'] == null ? undefined : json['intent'],
         'rebind': json['rebind'] == null ? undefined : V1MpcWalletsWalletIdConfirmationsPostRequestRebindFromJSON(json['rebind']),
-        'probeNonce': json['probeNonce'] === undefined ? undefined : json['probeNonce'] === null ? null : json['probeNonce'],
+        'probeNonce': json['probeNonce'] == null ? undefined : json['probeNonce'],
+        'refresh': json['refresh'] == null ? undefined : V1MpcWalletsWalletIdConfirmationsPostRequestRefreshFromJSON(json['refresh']),
     };
 }
 
@@ -104,6 +118,7 @@ export function V1MpcWalletsWalletIdConfirmationsPostRequestToJSONTyped(value?: 
         'intent': value['intent'],
         'rebind': V1MpcWalletsWalletIdConfirmationsPostRequestRebindToJSON(value['rebind']),
         'probeNonce': value['probeNonce'],
+        'refresh': V1MpcWalletsWalletIdConfirmationsPostRequestRefreshToJSON(value['refresh']),
     };
 }
 

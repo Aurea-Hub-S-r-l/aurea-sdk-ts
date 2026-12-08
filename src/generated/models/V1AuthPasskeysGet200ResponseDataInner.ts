@@ -26,7 +26,7 @@ export interface V1AuthPasskeysGet200ResponseDataInner {
     /**
      * 
      */
-    name: string | null;
+    name: string;
     /**
      * 
      */

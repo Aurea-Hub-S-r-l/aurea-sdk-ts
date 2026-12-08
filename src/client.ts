@@ -5,6 +5,7 @@ import { Services } from "./services";
 import { createTransport, type FetchLike } from "./transport";
 import { pathWithQuery, takesNoAccessToken } from "./signing";
 import { SolanaMpcClient, SolanaOrdersClient } from "./solana";
+import { EarnClient } from "./earn";
 import { createServerTokenSigner, type ServerTokenSigner, type ServerTokenSignerOptions } from "./server-token";
 
 export const DEFAULT_BASE_URL = "https://api.aureahub.com";
@@ -152,7 +153,17 @@ export class Aurea extends Services {
     this.#fetch = transport;
   }
 
+  #earn?: EarnClient;
   #solanaMpc?: SolanaMpcClient;
+
+  /**
+   * Earn: the generated EarnApi plus typed calls for the savings vault (earnOperationContinue, earnRedemptionCancel,
+   * earnPositionHistory, earnEligibilityGet/Put, earnSandboxSimulate…) and depositAndWait() (see src/earn.ts).
+   */
+  override get earn(): EarnClient {
+    return (this.#earn ??= new EarnClient(this.configuration, this));
+  }
+
   #solanaOrders?: SolanaOrdersClient;
 
   /** The user's Solana MPC wallet: status, key generation, signatures (typed; see src/solana.ts). */

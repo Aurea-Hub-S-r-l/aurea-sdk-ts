@@ -23,15 +23,15 @@ export interface V1MpcWalletsWalletIdPreparationPost200Response {
     /**
      * 
      */
-    address?: string | null;
+    address?: string;
     /**
-     * Aurea's id of the deposit that paid for it: the deposit the transaction names by the bank ramp's deposit id or, for an on-ramp's on-chain delivery, which names none, the deposit of another transaction of the same rule execution. null when Aurea has none.
+     * 
      */
-    walletId?: string | null;
+    walletId?: string;
     /**
-     * Aurea's id of the deposit that paid for it: the deposit the transaction names by the bank ramp's deposit id or, for an on-ramp's on-chain delivery, which names none, the deposit of another transaction of the same rule execution. null when Aurea has none.
+     * 
      */
-    preparationId?: string | null;
+    preparationId?: string;
     /**
      * 
      */
@@ -39,7 +39,7 @@ export interface V1MpcWalletsWalletIdPreparationPost200Response {
     /**
      * 
      */
-    auxDigest?: string | null;
+    auxDigest?: string;
 }
 
 
@@ -70,11 +70,11 @@ export function V1MpcWalletsWalletIdPreparationPost200ResponseFromJSONTyped(json
     return {
         
             ...json,
-        'address': json['address'] === undefined ? undefined : json['address'] === null ? null : json['address'],
-        'walletId': json['walletId'] === undefined ? undefined : json['walletId'] === null ? null : json['walletId'],
-        'preparationId': json['preparationId'] === undefined ? undefined : json['preparationId'] === null ? null : json['preparationId'],
+        'address': json['address'] == null ? undefined : json['address'],
+        'walletId': json['walletId'] == null ? undefined : json['walletId'],
+        'preparationId': json['preparationId'] == null ? undefined : json['preparationId'],
         'auxComplete': json['auxComplete'] == null ? undefined : json['auxComplete'],
-        'auxDigest': json['auxDigest'] === undefined ? undefined : json['auxDigest'] === null ? null : json['auxDigest'],
+        'auxDigest': json['auxDigest'] == null ? undefined : json['auxDigest'],
     };
 }
 

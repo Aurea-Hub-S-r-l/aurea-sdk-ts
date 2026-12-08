@@ -36,17 +36,17 @@ import {
 export interface V1MpcWalletsSetupGet200ResponseDataInner {
     [key: string]: any | any;
     /**
-     * Aurea's id of the deposit that paid for it: the deposit the transaction names by the bank ramp's deposit id or, for an on-ramp's on-chain delivery, which names none, the deposit of another transaction of the same rule execution. null when Aurea has none.
+     * 
      */
-    walletId?: string | null;
+    walletId?: string;
     /**
      * 
      */
-    address?: string | null;
+    address?: string;
     /**
      * 
      */
-    chain?: string | null;
+    chain?: string;
     /**
      * 
      */
@@ -183,9 +183,9 @@ export function V1MpcWalletsSetupGet200ResponseDataInnerFromJSONTyped(json: any,
     return {
         
             ...json,
-        'walletId': json['walletId'] === undefined ? undefined : json['walletId'] === null ? null : json['walletId'],
-        'address': json['address'] === undefined ? undefined : json['address'] === null ? null : json['address'],
-        'chain': json['chain'] === undefined ? undefined : json['chain'] === null ? null : json['chain'],
+        'walletId': json['walletId'] == null ? undefined : json['walletId'],
+        'address': json['address'] == null ? undefined : json['address'],
+        'chain': json['chain'] == null ? undefined : json['chain'],
         'isTestnet': json['isTestnet'] == null ? undefined : json['isTestnet'],
         'curve': json['curve'] == null ? undefined : json['curve'],
         'scheme': json['scheme'] == null ? undefined : json['scheme'],

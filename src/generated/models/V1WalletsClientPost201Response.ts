@@ -22,19 +22,19 @@ export interface V1WalletsClientPost201Response {
     /**
      * 
      */
-    id?: string | null;
+    id?: string;
     /**
      * 
      */
-    chain?: string | null;
+    chain?: string;
     /**
      * 
      */
-    address?: string | null;
+    address?: string;
     /**
      * 
      */
-    walletType?: string | null;
+    walletType?: string;
     /**
      * 
      */
@@ -54,15 +54,15 @@ export interface V1WalletsClientPost201Response {
     /**
      * 
      */
-    keyManagementScheme?: string | null;
+    keyManagementScheme?: string;
     /**
      * 
      */
-    createdAt?: string | null;
+    createdAt?: string;
     /**
      * 
      */
-    updatedAt?: string | null;
+    updatedAt?: string;
 }
 
 /**
@@ -82,17 +82,17 @@ export function V1WalletsClientPost201ResponseFromJSONTyped(json: any, ignoreDis
     }
     return {
         
-        'id': json['id'] === undefined ? undefined : json['id'] === null ? null : json['id'],
-        'chain': json['chain'] === undefined ? undefined : json['chain'] === null ? null : json['chain'],
-        'address': json['address'] === undefined ? undefined : json['address'] === null ? null : json['address'],
-        'walletType': json['walletType'] === undefined ? undefined : json['walletType'] === null ? null : json['walletType'],
+        'id': json['id'] == null ? undefined : json['id'],
+        'chain': json['chain'] == null ? undefined : json['chain'],
+        'address': json['address'] == null ? undefined : json['address'],
+        'walletType': json['walletType'] == null ? undefined : json['walletType'],
         'isPrimary': json['isPrimary'] == null ? undefined : json['isPrimary'],
         'isTestnet': json['isTestnet'] == null ? undefined : json['isTestnet'],
         'label': json['label'] === undefined ? undefined : json['label'] === null ? null : json['label'],
         'isWatchOnly': json['isWatchOnly'] == null ? undefined : json['isWatchOnly'],
-        'keyManagementScheme': json['keyManagementScheme'] === undefined ? undefined : json['keyManagementScheme'] === null ? null : json['keyManagementScheme'],
-        'createdAt': json['createdAt'] === undefined ? undefined : json['createdAt'] === null ? null : json['createdAt'],
-        'updatedAt': json['updatedAt'] === undefined ? undefined : json['updatedAt'] === null ? null : json['updatedAt'],
+        'keyManagementScheme': json['keyManagementScheme'] == null ? undefined : json['keyManagementScheme'],
+        'createdAt': json['createdAt'] == null ? undefined : json['createdAt'],
+        'updatedAt': json['updatedAt'] == null ? undefined : json['updatedAt'],
     };
 }
 

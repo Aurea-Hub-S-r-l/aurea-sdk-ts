@@ -14,11 +14,6 @@
 
 import * as runtime from '../runtime';
 import {
-    type V1AuthAdminSendResetPost401Response,
-    V1AuthAdminSendResetPost401ResponseFromJSON,
-    V1AuthAdminSendResetPost401ResponseToJSON,
-} from '../models/V1AuthAdminSendResetPost401Response';
-import {
     type V1CardsEphemeralTokenGet200Response,
     V1CardsEphemeralTokenGet200ResponseFromJSON,
     V1CardsEphemeralTokenGet200ResponseToJSON,
@@ -48,6 +43,16 @@ import {
     V1CardsVirtualPost400ResponseFromJSON,
     V1CardsVirtualPost400ResponseToJSON,
 } from '../models/V1CardsVirtualPost400Response';
+import {
+    type V1CardsVirtualPost403Response,
+    V1CardsVirtualPost403ResponseFromJSON,
+    V1CardsVirtualPost403ResponseToJSON,
+} from '../models/V1CardsVirtualPost403Response';
+import {
+    type V1MpcConfigGet401Response,
+    V1MpcConfigGet401ResponseFromJSON,
+    V1MpcConfigGet401ResponseToJSON,
+} from '../models/V1MpcConfigGet401Response';
 
 export interface V1CardsCardIdActivatePostRequest {
     /**

@@ -20,13 +20,13 @@ import {
     V1RampBankPayinPaymentMethodsGet200ResponsePaymentMethodsInnerBankAddressToJSON,
     V1RampBankPayinPaymentMethodsGet200ResponsePaymentMethodsInnerBankAddressToJSONTyped,
 } from './V1RampBankPayinPaymentMethodsGet200ResponsePaymentMethodsInnerBankAddress';
-import type { V1RampBankPayinInitiatePost201ResponseFee } from './V1RampBankPayinInitiatePost201ResponseFee';
+import type { V1RampBankPayinInitiatePost201ResponseRelatedPaymentMethodsInnerFee } from './V1RampBankPayinInitiatePost201ResponseRelatedPaymentMethodsInnerFee';
 import {
-    V1RampBankPayinInitiatePost201ResponseFeeFromJSON,
-    V1RampBankPayinInitiatePost201ResponseFeeFromJSONTyped,
-    V1RampBankPayinInitiatePost201ResponseFeeToJSON,
-    V1RampBankPayinInitiatePost201ResponseFeeToJSONTyped,
-} from './V1RampBankPayinInitiatePost201ResponseFee';
+    V1RampBankPayinInitiatePost201ResponseRelatedPaymentMethodsInnerFeeFromJSON,
+    V1RampBankPayinInitiatePost201ResponseRelatedPaymentMethodsInnerFeeFromJSONTyped,
+    V1RampBankPayinInitiatePost201ResponseRelatedPaymentMethodsInnerFeeToJSON,
+    V1RampBankPayinInitiatePost201ResponseRelatedPaymentMethodsInnerFeeToJSONTyped,
+} from './V1RampBankPayinInitiatePost201ResponseRelatedPaymentMethodsInnerFee';
 import type { V1RampBankPayinInitiatePost201ResponseRelatedPaymentMethodsInner } from './V1RampBankPayinInitiatePost201ResponseRelatedPaymentMethodsInner';
 import {
     V1RampBankPayinInitiatePost201ResponseRelatedPaymentMethodsInnerFromJSON,
@@ -84,7 +84,7 @@ export interface V1RampBankPayinPaymentMethodsGet200ResponsePaymentMethodsInner 
     /**
      * 
      */
-    fee: V1RampBankPayinInitiatePost201ResponseFee | null;
+    fee: V1RampBankPayinInitiatePost201ResponseRelatedPaymentMethodsInnerFee | null;
     /**
      * The other rails of the same virtual account (for USD, Fedwire and SWIFT next to ACH), each with its own account details and fee. Empty when the bank ramp sent none.
      */
@@ -187,7 +187,7 @@ export function V1RampBankPayinPaymentMethodsGet200ResponsePaymentMethodsInnerFr
         'bankAddress': V1RampBankPayinPaymentMethodsGet200ResponsePaymentMethodsInnerBankAddressFromJSON(json['bankAddress']),
         'virtualAccountId': json['virtualAccountId'],
         'reference': json['reference'],
-        'fee': V1RampBankPayinInitiatePost201ResponseFeeFromJSON(json['fee']),
+        'fee': V1RampBankPayinInitiatePost201ResponseRelatedPaymentMethodsInnerFeeFromJSON(json['fee']),
         'relatedPaymentMethods': ((json['relatedPaymentMethods'] as Array<any>).map(V1RampBankPayinInitiatePost201ResponseRelatedPaymentMethodsInnerFromJSON)),
         'fiatCurrency': json['fiatCurrency'],
         'cryptoCurrency': json['cryptoCurrency'] === undefined ? undefined : json['cryptoCurrency'] === null ? null : json['cryptoCurrency'],
@@ -224,7 +224,7 @@ export function V1RampBankPayinPaymentMethodsGet200ResponsePaymentMethodsInnerTo
         'bankAddress': V1RampBankPayinPaymentMethodsGet200ResponsePaymentMethodsInnerBankAddressToJSON(value['bankAddress']),
         'virtualAccountId': value['virtualAccountId'],
         'reference': value['reference'],
-        'fee': V1RampBankPayinInitiatePost201ResponseFeeToJSON(value['fee']),
+        'fee': V1RampBankPayinInitiatePost201ResponseRelatedPaymentMethodsInnerFeeToJSON(value['fee']),
         'relatedPaymentMethods': ((value['relatedPaymentMethods'] as Array<any>).map(V1RampBankPayinInitiatePost201ResponseRelatedPaymentMethodsInnerToJSON)),
         'fiatCurrency': value['fiatCurrency'],
         'cryptoCurrency': value['cryptoCurrency'],

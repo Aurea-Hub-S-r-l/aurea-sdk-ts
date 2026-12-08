@@ -25,9 +25,9 @@ export interface V1MpcWalletsWalletIdApprovalKeyRebindEmailCodePost200Response {
      */
     sent?: boolean;
     /**
-     * The EVM chain id; null on Solana.
+     * 
      */
-    expiresInSeconds?: number | null;
+    expiresInSeconds?: number;
 }
 
 /**
@@ -49,7 +49,7 @@ export function V1MpcWalletsWalletIdApprovalKeyRebindEmailCodePost200ResponseFro
         
             ...json,
         'sent': json['sent'] == null ? undefined : json['sent'],
-        'expiresInSeconds': json['expiresInSeconds'] === undefined ? undefined : json['expiresInSeconds'] === null ? null : json['expiresInSeconds'],
+        'expiresInSeconds': json['expiresInSeconds'] == null ? undefined : json['expiresInSeconds'],
     };
 }
 

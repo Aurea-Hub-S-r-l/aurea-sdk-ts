@@ -22,11 +22,11 @@ export interface V1AuthAdminSendResetPostRequest {
     /**
      * 
      */
-    tenantId?: string | null;
+    tenantId?: string;
     /**
      * 
      */
-    userId: string | null;
+    userId: string;
 }
 
 /**
@@ -47,7 +47,7 @@ export function V1AuthAdminSendResetPostRequestFromJSONTyped(json: any, ignoreDi
     }
     return {
         
-        'tenantId': json['tenantId'] === undefined ? undefined : json['tenantId'] === null ? null : json['tenantId'],
+        'tenantId': json['tenantId'] == null ? undefined : json['tenantId'],
         'userId': json['userId'],
     };
 }

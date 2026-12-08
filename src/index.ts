@@ -94,6 +94,56 @@ export type {
   SolanaRequester,
   BuildSolanaIntentInput,
 } from "./solana";
+export {
+  EarnClient,
+  EarnOperationFailedError,
+  EarnOperationTimeoutError,
+  earnBelowMinimumOf,
+  signEarnRound,
+  toEarnSignature,
+} from "./earn";
+export type {
+  EarnSourceAsset,
+  EarnCurrency,
+  EarnMoney,
+  EarnOperationState,
+  EarnActionReason,
+  EarnLegKind,
+  EarnLegState,
+  EarnLeg,
+  EarnFee,
+  EarnFx,
+  EarnTypedData,
+  EarnStepPurpose,
+  EarnSigningStep,
+  EarnSigning,
+  EarnOutcome,
+  EarnOutcomeOverall,
+  EarnRedemption,
+  EarnOperation,
+  EarnQuoteQuery,
+  EarnSpeed,
+  EarnQuote,
+  EarnDepositRequest,
+  EarnWithdrawalRequest,
+  EarnHistoryPoint,
+  EarnPositionHistory,
+  EarnPositionHistoryQuery,
+  EarnEligibilityFacts,
+  EarnRestrictionReason,
+  EarnEligibility,
+  EarnSandboxOutcome,
+  EarnSandboxSimulation,
+  EarnSignature,
+  EarnSignatureLike,
+  EarnSigner,
+  EarnWaitOptions,
+  EarnRequester,
+  EarnMinimumsBasis,
+  EarnProductMinimums,
+  EarnSourceAssetMinimums,
+  EarnBelowMinimum,
+} from "./earn";
 export { idempotencyKey, isValidIdempotencyKey, wasReplayed, withIdempotencyKey } from "./idempotency";
 export { paginateOffset, paginatePages, paginateSkip, collect } from "./pagination";
 export type { PaginateOptions, ItemOf } from "./pagination";
@@ -136,6 +186,8 @@ export * from "./compat/models/V1CardProgramEurAccountLinkSafePost200Response";
 export * from "./compat/models/V1CardProgramSafeDeployPostRequest";
 export * from "./compat/models/V1CardProgramAuthNonceGet400Response";
 export * from "./compat/models/V1CardProgramAuthNonceGet403Response";
+// The generated names 0.5.x exported that today's document renames (same JSON, deprecated).
+export * from "./compat/renamed";
 export { Configuration, BASE_PATH, RequiredError } from "./generated/runtime";
 export type { ConfigurationParameters, Middleware, InitOverrideFunction, ApiResponse } from "./generated/runtime";
-export const VERSION = "0.5.1";
+export const VERSION = "0.6.0";

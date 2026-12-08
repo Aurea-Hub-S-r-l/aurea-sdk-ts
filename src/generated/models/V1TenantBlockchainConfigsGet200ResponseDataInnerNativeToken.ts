@@ -22,15 +22,15 @@ export interface V1TenantBlockchainConfigsGet200ResponseDataInnerNativeToken {
     /**
      * 
      */
-    symbol?: string | null;
+    symbol?: string;
     /**
      * 
      */
-    name?: string | null;
+    name?: string;
     /**
-     * The EVM chain id; null on Solana.
+     * 
      */
-    decimals?: number | null;
+    decimals?: number;
 }
 
 /**
@@ -50,9 +50,9 @@ export function V1TenantBlockchainConfigsGet200ResponseDataInnerNativeTokenFromJ
     }
     return {
         
-        'symbol': json['symbol'] === undefined ? undefined : json['symbol'] === null ? null : json['symbol'],
-        'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
-        'decimals': json['decimals'] === undefined ? undefined : json['decimals'] === null ? null : json['decimals'],
+        'symbol': json['symbol'] == null ? undefined : json['symbol'],
+        'name': json['name'] == null ? undefined : json['name'],
+        'decimals': json['decimals'] == null ? undefined : json['decimals'],
     };
 }
 

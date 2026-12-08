@@ -27,6 +27,13 @@ import {
     V1WalletsIdBalanceGet200ResponseTokensInnerToJSON,
     V1WalletsIdBalanceGet200ResponseTokensInnerToJSONTyped,
 } from './V1WalletsIdBalanceGet200ResponseTokensInner';
+import type { V1WalletsIdBalanceGet200ResponseUnavailableInner } from './V1WalletsIdBalanceGet200ResponseUnavailableInner';
+import {
+    V1WalletsIdBalanceGet200ResponseUnavailableInnerFromJSON,
+    V1WalletsIdBalanceGet200ResponseUnavailableInnerFromJSONTyped,
+    V1WalletsIdBalanceGet200ResponseUnavailableInnerToJSON,
+    V1WalletsIdBalanceGet200ResponseUnavailableInnerToJSONTyped,
+} from './V1WalletsIdBalanceGet200ResponseUnavailableInner';
 
 /**
  * Wallet balance
@@ -35,17 +42,17 @@ import {
  */
 export interface V1WalletsIdBalanceGet200Response {
     /**
-     * Aurea's id of the deposit that paid for it: the deposit the transaction names by the bank ramp's deposit id or, for an on-ramp's on-chain delivery, which names none, the deposit of another transaction of the same rule execution. null when Aurea has none.
+     * 
      */
-    walletId?: string | null;
+    walletId?: string;
     /**
      * 
      */
-    address?: string | null;
+    address?: string;
     /**
      * 
      */
-    chain?: string | null;
+    chain?: string;
     /**
      * 
      */
@@ -58,6 +65,22 @@ export interface V1WalletsIdBalanceGet200Response {
      * 
      */
     lastUpdated?: Date;
+    /**
+     * Present (true) only when a part of the answer was not read now: see `unavailable`.
+     */
+    partial?: boolean;
+    /**
+     * A last known value (at most a day old) stands in for a part the node did not answer now.
+     */
+    stale?: boolean;
+    /**
+     * When the oldest last known value in the answer was read.
+     */
+    staleSince?: Date;
+    /**
+     * Each part not read now: the native balance or a token, why (dns, unreachable, timeout, refused, archive_required, rate_limited, node_error, internal) and whether its last known value was answered (stale) or it is left out.
+     */
+    unavailable?: Array<V1WalletsIdBalanceGet200ResponseUnavailableInner>;
 }
 
 /**
@@ -77,12 +100,16 @@ export function V1WalletsIdBalanceGet200ResponseFromJSONTyped(json: any, ignoreD
     }
     return {
         
-        'walletId': json['walletId'] === undefined ? undefined : json['walletId'] === null ? null : json['walletId'],
-        'address': json['address'] === undefined ? undefined : json['address'] === null ? null : json['address'],
-        'chain': json['chain'] === undefined ? undefined : json['chain'] === null ? null : json['chain'],
+        'walletId': json['walletId'] == null ? undefined : json['walletId'],
+        'address': json['address'] == null ? undefined : json['address'],
+        'chain': json['chain'] == null ? undefined : json['chain'],
         'nativeBalance': json['nativeBalance'] == null ? undefined : V1WalletsIdBalanceGet200ResponseNativeBalanceFromJSON(json['nativeBalance']),
         'tokens': json['tokens'] == null ? undefined : ((json['tokens'] as Array<any>).map(V1WalletsIdBalanceGet200ResponseTokensInnerFromJSON)),
         'lastUpdated': json['lastUpdated'] == null ? undefined : (parseDateTime(json['lastUpdated'])),
+        'partial': json['partial'] == null ? undefined : json['partial'],
+        'stale': json['stale'] == null ? undefined : json['stale'],
+        'staleSince': json['staleSince'] == null ? undefined : (parseDateTime(json['staleSince'])),
+        'unavailable': json['unavailable'] == null ? undefined : ((json['unavailable'] as Array<any>).map(V1WalletsIdBalanceGet200ResponseUnavailableInnerFromJSON)),
     };
 }
 
@@ -103,6 +130,10 @@ export function V1WalletsIdBalanceGet200ResponseToJSONTyped(value?: V1WalletsIdB
         'nativeBalance': V1WalletsIdBalanceGet200ResponseNativeBalanceToJSON(value['nativeBalance']),
         'tokens': value['tokens'] == null ? undefined : ((value['tokens'] as Array<any>).map(V1WalletsIdBalanceGet200ResponseTokensInnerToJSON)),
         'lastUpdated': value['lastUpdated'] == null ? value['lastUpdated'] : serializeDateTime(value['lastUpdated']),
+        'partial': value['partial'],
+        'stale': value['stale'],
+        'staleSince': value['staleSince'] == null ? value['staleSince'] : serializeDateTime(value['staleSince']),
+        'unavailable': value['unavailable'] == null ? undefined : ((value['unavailable'] as Array<any>).map(V1WalletsIdBalanceGet200ResponseUnavailableInnerToJSON)),
     };
 }
 

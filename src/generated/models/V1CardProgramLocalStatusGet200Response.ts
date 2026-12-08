@@ -38,7 +38,7 @@ export interface V1CardProgramLocalStatusGet200Response {
     /**
      * 
      */
-    metadata?: { [key: string]: any | null; };
+    metadata?: { [key: string]: any; };
 }
 
 /**

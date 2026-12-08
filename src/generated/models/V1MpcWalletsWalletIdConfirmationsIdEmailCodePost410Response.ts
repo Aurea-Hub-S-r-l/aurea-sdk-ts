@@ -31,7 +31,7 @@ export interface V1MpcWalletsWalletIdConfirmationsIdEmailCodePost410Response {
     /**
      * 
      */
-    message?: string | null;
+    message?: string;
     /**
      * An object (for example `{ code }`) or, for a validation error, an array
      */
@@ -58,7 +58,7 @@ export function V1MpcWalletsWalletIdConfirmationsIdEmailCodePost410ResponseFromJ
             ...json,
         'statusCode': json['statusCode'] == null ? undefined : json['statusCode'],
         'error': json['error'] == null ? undefined : json['error'],
-        'message': json['message'] === undefined ? undefined : json['message'] === null ? null : json['message'],
+        'message': json['message'] == null ? undefined : json['message'],
         'details': json['details'] === undefined ? undefined : json['details'] === null ? null : json['details'],
     };
 }

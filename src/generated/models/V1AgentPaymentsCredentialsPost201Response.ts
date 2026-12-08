@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { V1AgentPaymentsCredentialsGet200ResponseDataInner } from './V1AgentPaymentsCredentialsGet200ResponseDataInner';
+import type { V1AgentPaymentsCredentialsPost201ResponseCredential } from './V1AgentPaymentsCredentialsPost201ResponseCredential';
 import {
-    V1AgentPaymentsCredentialsGet200ResponseDataInnerFromJSON,
-    V1AgentPaymentsCredentialsGet200ResponseDataInnerFromJSONTyped,
-    V1AgentPaymentsCredentialsGet200ResponseDataInnerToJSON,
-    V1AgentPaymentsCredentialsGet200ResponseDataInnerToJSONTyped,
-} from './V1AgentPaymentsCredentialsGet200ResponseDataInner';
+    V1AgentPaymentsCredentialsPost201ResponseCredentialFromJSON,
+    V1AgentPaymentsCredentialsPost201ResponseCredentialFromJSONTyped,
+    V1AgentPaymentsCredentialsPost201ResponseCredentialToJSON,
+    V1AgentPaymentsCredentialsPost201ResponseCredentialToJSONTyped,
+} from './V1AgentPaymentsCredentialsPost201ResponseCredential';
 
 /**
  * The credential and its token, shown this once
@@ -31,7 +31,7 @@ export interface V1AgentPaymentsCredentialsPost201Response {
     /**
      * 
      */
-    credential?: V1AgentPaymentsCredentialsGet200ResponseDataInner;
+    credential?: V1AgentPaymentsCredentialsPost201ResponseCredential;
     /**
      * 
      */
@@ -56,7 +56,7 @@ export function V1AgentPaymentsCredentialsPost201ResponseFromJSONTyped(json: any
     return {
         
             ...json,
-        'credential': json['credential'] == null ? undefined : V1AgentPaymentsCredentialsGet200ResponseDataInnerFromJSON(json['credential']),
+        'credential': json['credential'] == null ? undefined : V1AgentPaymentsCredentialsPost201ResponseCredentialFromJSON(json['credential']),
         'token': json['token'] === undefined ? undefined : json['token'] === null ? null : json['token'],
     };
 }
@@ -73,7 +73,7 @@ export function V1AgentPaymentsCredentialsPost201ResponseToJSONTyped(value?: V1A
     return {
         
             ...value,
-        'credential': V1AgentPaymentsCredentialsGet200ResponseDataInnerToJSON(value['credential']),
+        'credential': V1AgentPaymentsCredentialsPost201ResponseCredentialToJSON(value['credential']),
         'token': value['token'],
     };
 }

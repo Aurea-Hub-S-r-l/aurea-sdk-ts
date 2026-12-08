@@ -23,7 +23,7 @@ export interface V1MpcWalletsWalletIdConfirmFactorsTypeBeginPost200Response {
     /**
      * 
      */
-    enrolNonce?: string | null;
+    enrolNonce?: string;
     /**
      * 
      */
@@ -35,7 +35,7 @@ export interface V1MpcWalletsWalletIdConfirmFactorsTypeBeginPost200Response {
     /**
      * 
      */
-    email?: string | null;
+    email?: string;
 }
 
 /**
@@ -56,10 +56,10 @@ export function V1MpcWalletsWalletIdConfirmFactorsTypeBeginPost200ResponseFromJS
     return {
         
             ...json,
-        'enrolNonce': json['enrolNonce'] === undefined ? undefined : json['enrolNonce'] === null ? null : json['enrolNonce'],
+        'enrolNonce': json['enrolNonce'] == null ? undefined : json['enrolNonce'],
         'challengeHex': json['challengeHex'] === undefined ? undefined : json['challengeHex'] === null ? null : json['challengeHex'],
         'expiresAt': json['expiresAt'] == null ? undefined : (parseDateTime(json['expiresAt'])),
-        'email': json['email'] === undefined ? undefined : json['email'] === null ? null : json['email'],
+        'email': json['email'] == null ? undefined : json['email'],
     };
 }
 

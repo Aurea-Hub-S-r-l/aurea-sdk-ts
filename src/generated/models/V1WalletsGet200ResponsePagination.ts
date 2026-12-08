@@ -20,17 +20,17 @@ import { mapValues } from '../runtime';
  */
 export interface V1WalletsGet200ResponsePagination {
     /**
-     * The EVM chain id; null on Solana.
+     * 
      */
-    total?: number | null;
+    total?: number;
     /**
-     * The EVM chain id; null on Solana.
+     * 
      */
-    limit?: number | null;
+    limit?: number;
     /**
-     * The EVM chain id; null on Solana.
+     * 
      */
-    offset?: number | null;
+    offset?: number;
     /**
      * 
      */
@@ -54,9 +54,9 @@ export function V1WalletsGet200ResponsePaginationFromJSONTyped(json: any, ignore
     }
     return {
         
-        'total': json['total'] === undefined ? undefined : json['total'] === null ? null : json['total'],
-        'limit': json['limit'] === undefined ? undefined : json['limit'] === null ? null : json['limit'],
-        'offset': json['offset'] === undefined ? undefined : json['offset'] === null ? null : json['offset'],
+        'total': json['total'] == null ? undefined : json['total'],
+        'limit': json['limit'] == null ? undefined : json['limit'],
+        'offset': json['offset'] == null ? undefined : json['offset'],
         'hasMore': json['hasMore'] == null ? undefined : json['hasMore'],
     };
 }

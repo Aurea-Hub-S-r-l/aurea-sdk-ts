@@ -22,11 +22,11 @@ export interface V1AdminTenantsTenantIdUsersUserIdEmailChangeDelete409Response {
     /**
      * 
      */
-    error?: string | null;
+    error?: string;
     /**
      * 
      */
-    message: string | null;
+    message: string;
     /**
      * 
      */
@@ -51,7 +51,7 @@ export function V1AdminTenantsTenantIdUsersUserIdEmailChangeDelete409ResponseFro
     }
     return {
         
-        'error': json['error'] === undefined ? undefined : json['error'] === null ? null : json['error'],
+        'error': json['error'] == null ? undefined : json['error'],
         'message': json['message'],
         'details': json['details'] == null ? undefined : json['details'],
     };

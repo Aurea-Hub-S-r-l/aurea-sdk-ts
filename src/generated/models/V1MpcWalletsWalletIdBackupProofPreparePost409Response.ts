@@ -14,7 +14,7 @@
 
 import { mapValues } from '../runtime';
 /**
- * The tenant must use the version 2 relay (`{ error }`), or the wallet's backup is proven elsewhere (BACKUP_PROOF_TENANT_COSIGNER)
+ * The tenant must use the version 2 relay (`{ error }`), or the wallet's backup is proven elsewhere (BACKUP_PROOF_TENANT_COSIGNER), or `auxRefresh` before the refresh is refreshed with its backup sent (MPC_AUX_REFRESH_NOT_READY)
  * @export
  * @interface V1MpcWalletsWalletIdBackupProofPreparePost409Response
  */
@@ -31,7 +31,7 @@ export interface V1MpcWalletsWalletIdBackupProofPreparePost409Response {
     /**
      * 
      */
-    message?: string | null;
+    message?: string;
     /**
      * An object (for example `{ code }`) or, for a validation error, an array
      */
@@ -58,7 +58,7 @@ export function V1MpcWalletsWalletIdBackupProofPreparePost409ResponseFromJSONTyp
             ...json,
         'statusCode': json['statusCode'] == null ? undefined : json['statusCode'],
         'error': json['error'] == null ? undefined : json['error'],
-        'message': json['message'] === undefined ? undefined : json['message'] === null ? null : json['message'],
+        'message': json['message'] == null ? undefined : json['message'],
         'details': json['details'] === undefined ? undefined : json['details'] === null ? null : json['details'],
     };
 }

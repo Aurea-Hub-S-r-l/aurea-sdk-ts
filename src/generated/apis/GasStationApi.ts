@@ -14,15 +14,10 @@
 
 import * as runtime from '../runtime';
 import {
-    type V1AdminTenantsIdRotateSecretPost202Response,
-    V1AdminTenantsIdRotateSecretPost202ResponseFromJSON,
-    V1AdminTenantsIdRotateSecretPost202ResponseToJSON,
-} from '../models/V1AdminTenantsIdRotateSecretPost202Response';
-import {
-    type V1AuthPasskeysGet401Response,
-    V1AuthPasskeysGet401ResponseFromJSON,
-    V1AuthPasskeysGet401ResponseToJSON,
-} from '../models/V1AuthPasskeysGet401Response';
+    type V1AdminTenantsIdRotateKeyPost202Response,
+    V1AdminTenantsIdRotateKeyPost202ResponseFromJSON,
+    V1AdminTenantsIdRotateKeyPost202ResponseToJSON,
+} from '../models/V1AdminTenantsIdRotateKeyPost202Response';
 import {
     type V1GasStationAlarmsGet200Response,
     V1GasStationAlarmsGet200ResponseFromJSON,
@@ -73,6 +68,11 @@ import {
     V1GasStationTopUpsGet200ResponseFromJSON,
     V1GasStationTopUpsGet200ResponseToJSON,
 } from '../models/V1GasStationTopUpsGet200Response';
+import {
+    type V1TransactionsSimulatePost400Response,
+    V1TransactionsSimulatePost400ResponseFromJSON,
+    V1TransactionsSimulatePost400ResponseToJSON,
+} from '../models/V1TransactionsSimulatePost400Response';
 
 export interface V1GasStationFundingWalletsPostOperationRequest {
     /**

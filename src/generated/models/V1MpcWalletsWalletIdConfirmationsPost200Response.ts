@@ -13,6 +13,14 @@
  */
 
 import { mapValues, parseDate, parseDateTime, serializeDate, serializeDateTime } from '../runtime';
+import type { V1MpcWalletsWalletIdConfirmationsPost200ResponseDisplay } from './V1MpcWalletsWalletIdConfirmationsPost200ResponseDisplay';
+import {
+    V1MpcWalletsWalletIdConfirmationsPost200ResponseDisplayFromJSON,
+    V1MpcWalletsWalletIdConfirmationsPost200ResponseDisplayFromJSONTyped,
+    V1MpcWalletsWalletIdConfirmationsPost200ResponseDisplayToJSON,
+    V1MpcWalletsWalletIdConfirmationsPost200ResponseDisplayToJSONTyped,
+} from './V1MpcWalletsWalletIdConfirmationsPost200ResponseDisplay';
+
 /**
  * A confirmation as the cosigner holds it: its id, wallet, purpose and digest, `state` (pending, confirmed, used, expired, locked, cancelled), why it is asked (`reasons`), the methods that answer it (`factors`), a passkey's challenge (`passkey`), the masked address of an email code (`email`), what is signed (`summary`, from the verified intent), `expiresAt` and `attemptsLeft`. The client recomputes `passkey.challenge` and compares `summary` with its own intent before it answers.
  * @export
@@ -21,17 +29,17 @@ import { mapValues, parseDate, parseDateTime, serializeDate, serializeDateTime }
 export interface V1MpcWalletsWalletIdConfirmationsPost200Response {
     [key: string]: any | any;
     /**
-     * The EVM chain id; null on Solana.
+     * 
      */
-    v?: number | null;
+    v?: number;
     /**
      * 
      */
     confirmationId?: string;
     /**
-     * Aurea's id of the deposit that paid for it: the deposit the transaction names by the bank ramp's deposit id or, for an on-ramp's on-chain delivery, which names none, the deposit of another transaction of the same rule execution. null when Aurea has none.
+     * 
      */
-    walletId?: string | null;
+    walletId?: string;
     /**
      * 
      */
@@ -39,7 +47,7 @@ export interface V1MpcWalletsWalletIdConfirmationsPost200Response {
     /**
      * 
      */
-    digest?: string | null;
+    digest?: string;
     /**
      * 
      */
@@ -55,23 +63,27 @@ export interface V1MpcWalletsWalletIdConfirmationsPost200Response {
     /**
      * 
      */
-    passkey?: { [key: string]: any | null; };
+    passkey?: { [key: string]: any; };
     /**
      * 
      */
-    email?: { [key: string]: any | null; };
+    email?: { [key: string]: any; };
     /**
      * 
      */
-    summary?: { [key: string]: any | null; };
+    summary?: { [key: string]: any; };
+    /**
+     * 
+     */
+    display?: V1MpcWalletsWalletIdConfirmationsPost200ResponseDisplay;
     /**
      * 
      */
     expiresAt?: Date;
     /**
-     * The EVM chain id; null on Solana.
+     * 
      */
-    attemptsLeft?: number | null;
+    attemptsLeft?: number;
 }
 
 
@@ -82,6 +94,8 @@ export const V1MpcWalletsWalletIdConfirmationsPost200ResponsePurposeEnum = {
     Sign: 'sign',
     Rebind: 'rebind',
     Probe: 'probe',
+    Repair: 'repair',
+    Refresh: 'refresh',
 } as const;
 export type V1MpcWalletsWalletIdConfirmationsPost200ResponsePurposeEnum = typeof V1MpcWalletsWalletIdConfirmationsPost200ResponsePurposeEnum[keyof typeof V1MpcWalletsWalletIdConfirmationsPost200ResponsePurposeEnum];
 
@@ -127,19 +141,20 @@ export function V1MpcWalletsWalletIdConfirmationsPost200ResponseFromJSONTyped(js
     return {
         
             ...json,
-        'v': json['v'] === undefined ? undefined : json['v'] === null ? null : json['v'],
+        'v': json['v'] == null ? undefined : json['v'],
         'confirmationId': json['confirmationId'] == null ? undefined : json['confirmationId'],
-        'walletId': json['walletId'] === undefined ? undefined : json['walletId'] === null ? null : json['walletId'],
+        'walletId': json['walletId'] == null ? undefined : json['walletId'],
         'purpose': json['purpose'] == null ? undefined : json['purpose'],
-        'digest': json['digest'] === undefined ? undefined : json['digest'] === null ? null : json['digest'],
+        'digest': json['digest'] == null ? undefined : json['digest'],
         'state': json['state'] == null ? undefined : json['state'],
         'reasons': json['reasons'] == null ? undefined : json['reasons'],
         'factors': json['factors'] == null ? undefined : json['factors'],
         'passkey': json['passkey'] == null ? undefined : json['passkey'],
         'email': json['email'] == null ? undefined : json['email'],
         'summary': json['summary'] == null ? undefined : json['summary'],
+        'display': json['display'] == null ? undefined : V1MpcWalletsWalletIdConfirmationsPost200ResponseDisplayFromJSON(json['display']),
         'expiresAt': json['expiresAt'] == null ? undefined : (parseDateTime(json['expiresAt'])),
-        'attemptsLeft': json['attemptsLeft'] === undefined ? undefined : json['attemptsLeft'] === null ? null : json['attemptsLeft'],
+        'attemptsLeft': json['attemptsLeft'] == null ? undefined : json['attemptsLeft'],
     };
 }
 
@@ -166,6 +181,7 @@ export function V1MpcWalletsWalletIdConfirmationsPost200ResponseToJSONTyped(valu
         'passkey': value['passkey'],
         'email': value['email'],
         'summary': value['summary'],
+        'display': V1MpcWalletsWalletIdConfirmationsPost200ResponseDisplayToJSON(value['display']),
         'expiresAt': value['expiresAt'] == null ? value['expiresAt'] : serializeDateTime(value['expiresAt']),
         'attemptsLeft': value['attemptsLeft'],
     };

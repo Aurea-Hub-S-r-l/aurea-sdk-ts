@@ -26,7 +26,7 @@ export interface HealthGet200Response {
     /**
      * 
      */
-    timestamp?: string | null;
+    timestamp?: string;
     /**
      * 
      */
@@ -51,7 +51,7 @@ export function HealthGet200ResponseFromJSONTyped(json: any, ignoreDiscriminator
     return {
         
         'status': json['status'] == null ? undefined : json['status'],
-        'timestamp': json['timestamp'] === undefined ? undefined : json['timestamp'] === null ? null : json['timestamp'],
+        'timestamp': json['timestamp'] == null ? undefined : json['timestamp'],
         'uptime': json['uptime'] == null ? undefined : json['uptime'],
     };
 }

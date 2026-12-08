@@ -95,6 +95,14 @@ export interface V1SwapExecutePost200Response {
      * A client-side wallet's Solana swap, where the tenant offers it: the bytes of the transaction's message, base64, for the wallet to sign (ed25519) and send to POST /v1/swap/broadcast-solana before expiresAt.
      */
     messageToSign?: string | null;
+    /**
+     * A Solana MPC wallet's swap (where the tenant offers it): the body of POST /v1/mpc/solana/wallets/{walletId}/sign/start (chain, walletId, intent, msgHashHex, expiresInSeconds, submitPath); the FROST signature then goes to submitPath (or POST /v1/swap/broadcast-solana in base58). The relayer pays the Solana fee.
+     */
+    mpcSign?: { [key: string]: any | null; } | null;
+    /**
+     * A Solana MPC wallet's swap: the network cost, paid from the prepaid network credit first, the rest in USDC inside the same transaction (costLamports, creditLamports, chargedLamports, token, amount, amountText)
+     */
+    networkCosts?: { [key: string]: any | null; } | null;
 }
 
 
@@ -144,6 +152,8 @@ export function V1SwapExecutePost200ResponseFromJSONTyped(json: any, ignoreDiscr
         'expiresAt': json['expiresAt'] === undefined ? undefined : json['expiresAt'] === null ? null : json['expiresAt'],
         'signIntent': json['signIntent'] == null ? undefined : V1SwapApprovePost200ResponseSignIntentFromJSON(json['signIntent']),
         'messageToSign': json['messageToSign'] === undefined ? undefined : json['messageToSign'] === null ? null : json['messageToSign'],
+        'mpcSign': json['mpcSign'] === undefined ? undefined : json['mpcSign'] === null ? null : json['mpcSign'],
+        'networkCosts': json['networkCosts'] === undefined ? undefined : json['networkCosts'] === null ? null : json['networkCosts'],
     };
 }
 
@@ -175,6 +185,8 @@ export function V1SwapExecutePost200ResponseToJSONTyped(value?: V1SwapExecutePos
         'expiresAt': value['expiresAt'],
         'signIntent': V1SwapApprovePost200ResponseSignIntentToJSON(value['signIntent']),
         'messageToSign': value['messageToSign'],
+        'mpcSign': value['mpcSign'],
+        'networkCosts': value['networkCosts'],
     };
 }
 

@@ -13,13 +13,13 @@
  */
 
 import { mapValues, parseDate, parseDateTime, serializeDate, serializeDateTime } from '../runtime';
-import type { V1UsersAdvancedSearchGet200ResponseDataInnerWalletsInner } from './V1UsersAdvancedSearchGet200ResponseDataInnerWalletsInner';
+import type { V1UsersSearchGet200ResponseDataInnerWalletsInner } from './V1UsersSearchGet200ResponseDataInnerWalletsInner';
 import {
-    V1UsersAdvancedSearchGet200ResponseDataInnerWalletsInnerFromJSON,
-    V1UsersAdvancedSearchGet200ResponseDataInnerWalletsInnerFromJSONTyped,
-    V1UsersAdvancedSearchGet200ResponseDataInnerWalletsInnerToJSON,
-    V1UsersAdvancedSearchGet200ResponseDataInnerWalletsInnerToJSONTyped,
-} from './V1UsersAdvancedSearchGet200ResponseDataInnerWalletsInner';
+    V1UsersSearchGet200ResponseDataInnerWalletsInnerFromJSON,
+    V1UsersSearchGet200ResponseDataInnerWalletsInnerFromJSONTyped,
+    V1UsersSearchGet200ResponseDataInnerWalletsInnerToJSON,
+    V1UsersSearchGet200ResponseDataInnerWalletsInnerToJSONTyped,
+} from './V1UsersSearchGet200ResponseDataInnerWalletsInner';
 
 /**
  * A user found. `username` and `wallets` are always present; the other fields only for administrators and tenants on the legacy search.
@@ -28,13 +28,13 @@ import {
  */
 export interface V1UsersAdvancedSearchGet200ResponseDataInner {
     /**
-     * Aurea's id of the deposit that paid for it: the deposit the transaction names by the bank ramp's deposit id or, for an on-ramp's on-chain delivery, which names none, the deposit of another transaction of the same rule execution. null when Aurea has none.
+     * 
      */
-    id?: string | null;
+    id?: string;
     /**
      * 
      */
-    username?: string | null;
+    username?: string;
     /**
      * 
      */
@@ -54,7 +54,7 @@ export interface V1UsersAdvancedSearchGet200ResponseDataInner {
     /**
      * 
      */
-    wallets?: Array<V1UsersAdvancedSearchGet200ResponseDataInnerWalletsInner>;
+    wallets?: Array<V1UsersSearchGet200ResponseDataInnerWalletsInner>;
     /**
      * 
      */
@@ -118,13 +118,13 @@ export function V1UsersAdvancedSearchGet200ResponseDataInnerFromJSONTyped(json: 
     }
     return {
         
-        'id': json['id'] === undefined ? undefined : json['id'] === null ? null : json['id'],
-        'username': json['username'] === undefined ? undefined : json['username'] === null ? null : json['username'],
+        'id': json['id'] == null ? undefined : json['id'],
+        'username': json['username'] == null ? undefined : json['username'],
         'status': json['status'] == null ? undefined : json['status'],
         'role': json['role'] == null ? undefined : json['role'],
         'createdAt': json['createdAt'] == null ? undefined : (parseDateTime(json['createdAt'])),
         'updatedAt': json['updatedAt'] == null ? undefined : (parseDateTime(json['updatedAt'])),
-        'wallets': json['wallets'] == null ? undefined : ((json['wallets'] as Array<any>).map(V1UsersAdvancedSearchGet200ResponseDataInnerWalletsInnerFromJSON)),
+        'wallets': json['wallets'] == null ? undefined : ((json['wallets'] as Array<any>).map(V1UsersSearchGet200ResponseDataInnerWalletsInnerFromJSON)),
         'email': json['email'] === undefined ? undefined : json['email'] === null ? null : json['email'],
         'qrCode': json['qrCode'] === undefined ? undefined : json['qrCode'] === null ? null : json['qrCode'],
         'displayName': json['displayName'] === undefined ? undefined : json['displayName'] === null ? null : json['displayName'],
@@ -148,7 +148,7 @@ export function V1UsersAdvancedSearchGet200ResponseDataInnerToJSONTyped(value?: 
         'role': value['role'],
         'createdAt': value['createdAt'] == null ? value['createdAt'] : serializeDateTime(value['createdAt']),
         'updatedAt': value['updatedAt'] == null ? value['updatedAt'] : serializeDateTime(value['updatedAt']),
-        'wallets': value['wallets'] == null ? undefined : ((value['wallets'] as Array<any>).map(V1UsersAdvancedSearchGet200ResponseDataInnerWalletsInnerToJSON)),
+        'wallets': value['wallets'] == null ? undefined : ((value['wallets'] as Array<any>).map(V1UsersSearchGet200ResponseDataInnerWalletsInnerToJSON)),
         'email': value['email'],
         'qrCode': value['qrCode'],
         'displayName': value['displayName'],

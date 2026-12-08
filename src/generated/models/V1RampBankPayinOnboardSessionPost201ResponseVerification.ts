@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { V1RampBankPayinOnboardingStatusGet200ResponseVerificationRegionsInner } from './V1RampBankPayinOnboardingStatusGet200ResponseVerificationRegionsInner';
+import type { V1RampBankPayinOnboardSessionPost201ResponseVerificationRegionsInner } from './V1RampBankPayinOnboardSessionPost201ResponseVerificationRegionsInner';
 import {
-    V1RampBankPayinOnboardingStatusGet200ResponseVerificationRegionsInnerFromJSON,
-    V1RampBankPayinOnboardingStatusGet200ResponseVerificationRegionsInnerFromJSONTyped,
-    V1RampBankPayinOnboardingStatusGet200ResponseVerificationRegionsInnerToJSON,
-    V1RampBankPayinOnboardingStatusGet200ResponseVerificationRegionsInnerToJSONTyped,
-} from './V1RampBankPayinOnboardingStatusGet200ResponseVerificationRegionsInner';
+    V1RampBankPayinOnboardSessionPost201ResponseVerificationRegionsInnerFromJSON,
+    V1RampBankPayinOnboardSessionPost201ResponseVerificationRegionsInnerFromJSONTyped,
+    V1RampBankPayinOnboardSessionPost201ResponseVerificationRegionsInnerToJSON,
+    V1RampBankPayinOnboardSessionPost201ResponseVerificationRegionsInnerToJSONTyped,
+} from './V1RampBankPayinOnboardSessionPost201ResponseVerificationRegionsInner';
 import type { V1RampBankPayinOnboardSessionPost201ResponseVerificationAgreementsInner } from './V1RampBankPayinOnboardSessionPost201ResponseVerificationAgreementsInner';
 import {
     V1RampBankPayinOnboardSessionPost201ResponseVerificationAgreementsInnerFromJSON,
@@ -45,7 +45,7 @@ export interface V1RampBankPayinOnboardSessionPost201ResponseVerification {
     /**
      * Each region the bank ramp verifies the customer for, as the bank ramp last reported it.
      */
-    regions: Array<V1RampBankPayinOnboardingStatusGet200ResponseVerificationRegionsInner>;
+    regions: Array<V1RampBankPayinOnboardSessionPost201ResponseVerificationRegionsInner>;
     /**
      * What the bank ramp asks the customer to do before the review continues, for example DocumentReupload, ProofOfAddress, SelfieReupload, HighRiskInfo. Empty when nothing is asked.
      */
@@ -117,7 +117,7 @@ export function V1RampBankPayinOnboardSessionPost201ResponseVerificationFromJSON
         
         'status': json['status'],
         'customerType': json['customerType'],
-        'regions': ((json['regions'] as Array<any>).map(V1RampBankPayinOnboardingStatusGet200ResponseVerificationRegionsInnerFromJSON)),
+        'regions': ((json['regions'] as Array<any>).map(V1RampBankPayinOnboardSessionPost201ResponseVerificationRegionsInnerFromJSON)),
         'actionsRequired': json['actionsRequired'],
         'agreements': ((json['agreements'] as Array<any>).map(V1RampBankPayinOnboardSessionPost201ResponseVerificationAgreementsInnerFromJSON)),
         'nextStep': json['nextStep'],
@@ -139,7 +139,7 @@ export function V1RampBankPayinOnboardSessionPost201ResponseVerificationToJSONTy
         
         'status': value['status'],
         'customerType': value['customerType'],
-        'regions': ((value['regions'] as Array<any>).map(V1RampBankPayinOnboardingStatusGet200ResponseVerificationRegionsInnerToJSON)),
+        'regions': ((value['regions'] as Array<any>).map(V1RampBankPayinOnboardSessionPost201ResponseVerificationRegionsInnerToJSON)),
         'actionsRequired': value['actionsRequired'],
         'agreements': ((value['agreements'] as Array<any>).map(V1RampBankPayinOnboardSessionPost201ResponseVerificationAgreementsInnerToJSON)),
         'nextStep': value['nextStep'],

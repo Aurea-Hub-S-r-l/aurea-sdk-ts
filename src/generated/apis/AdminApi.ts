@@ -64,10 +64,10 @@ import {
     V1AdminTenantsIdMpcCosignerPutRequestToJSON,
 } from '../models/V1AdminTenantsIdMpcCosignerPutRequest';
 import {
-    type V1AdminTenantsIdRotateSecretPost202Response,
-    V1AdminTenantsIdRotateSecretPost202ResponseFromJSON,
-    V1AdminTenantsIdRotateSecretPost202ResponseToJSON,
-} from '../models/V1AdminTenantsIdRotateSecretPost202Response';
+    type V1AdminTenantsIdRotateKeyPost202Response,
+    V1AdminTenantsIdRotateKeyPost202ResponseFromJSON,
+    V1AdminTenantsIdRotateKeyPost202ResponseToJSON,
+} from '../models/V1AdminTenantsIdRotateKeyPost202Response';
 import {
     type V1AdminTenantsIdWalletEmbedKeysGet200Response,
     V1AdminTenantsIdWalletEmbedKeysGet200ResponseFromJSON,
@@ -164,10 +164,10 @@ import {
     V1AdminTenantsIdWebhooksGet200ResponseToJSON,
 } from '../models/V1AdminTenantsIdWebhooksGet200Response';
 import {
-    type V1AuthPasskeysGet401Response,
-    V1AuthPasskeysGet401ResponseFromJSON,
-    V1AuthPasskeysGet401ResponseToJSON,
-} from '../models/V1AuthPasskeysGet401Response';
+    type V1TransactionsSimulatePost400Response,
+    V1TransactionsSimulatePost400ResponseFromJSON,
+    V1TransactionsSimulatePost400ResponseToJSON,
+} from '../models/V1TransactionsSimulatePost400Response';
 
 export interface V1AdminTenantsIdInstitutionCallbackEnvironmentPutOperationRequest {
     /**
@@ -1428,18 +1428,18 @@ export class AdminApi extends runtime.BaseAPI {
      * 204. Deliveries still queued for it finish without being sent. 404 WEBHOOK_ENDPOINT_NOT_FOUND.
      * Remove a webhook endpoint
      */
-    async v1AdminTenantsIdWebhookEndpointsEndpointIdDeleteRaw(requestParameters: V1AdminTenantsIdWebhookEndpointsEndpointIdDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AdminTenantsIdRotateSecretPost202Response>> {
+    async v1AdminTenantsIdWebhookEndpointsEndpointIdDeleteRaw(requestParameters: V1AdminTenantsIdWebhookEndpointsEndpointIdDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AdminTenantsIdRotateKeyPost202Response>> {
         const requestOptions = await this.v1AdminTenantsIdWebhookEndpointsEndpointIdDeleteRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1AdminTenantsIdRotateSecretPost202ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1AdminTenantsIdRotateKeyPost202ResponseFromJSON(jsonValue));
     }
 
     /**
      * 204. Deliveries still queued for it finish without being sent. 404 WEBHOOK_ENDPOINT_NOT_FOUND.
      * Remove a webhook endpoint
      */
-    async v1AdminTenantsIdWebhookEndpointsEndpointIdDelete(requestParameters: V1AdminTenantsIdWebhookEndpointsEndpointIdDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AdminTenantsIdRotateSecretPost202Response | null | undefined > {
+    async v1AdminTenantsIdWebhookEndpointsEndpointIdDelete(requestParameters: V1AdminTenantsIdWebhookEndpointsEndpointIdDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AdminTenantsIdRotateKeyPost202Response | null | undefined > {
         const response = await this.v1AdminTenantsIdWebhookEndpointsEndpointIdDeleteRaw(requestParameters, initOverrides);
         switch (response.raw.status) {
             case 202:
@@ -1813,17 +1813,17 @@ export class AdminApi extends runtime.BaseAPI {
     /**
      * Remove a tenant\'s webhook of one environment
      */
-    async v1AdminTenantsIdWebhooksEnvironmentDeleteRaw(requestParameters: V1AdminTenantsIdWebhooksEnvironmentDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AdminTenantsIdRotateSecretPost202Response>> {
+    async v1AdminTenantsIdWebhooksEnvironmentDeleteRaw(requestParameters: V1AdminTenantsIdWebhooksEnvironmentDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AdminTenantsIdRotateKeyPost202Response>> {
         const requestOptions = await this.v1AdminTenantsIdWebhooksEnvironmentDeleteRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1AdminTenantsIdRotateSecretPost202ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1AdminTenantsIdRotateKeyPost202ResponseFromJSON(jsonValue));
     }
 
     /**
      * Remove a tenant\'s webhook of one environment
      */
-    async v1AdminTenantsIdWebhooksEnvironmentDelete(requestParameters: V1AdminTenantsIdWebhooksEnvironmentDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AdminTenantsIdRotateSecretPost202Response | null | undefined > {
+    async v1AdminTenantsIdWebhooksEnvironmentDelete(requestParameters: V1AdminTenantsIdWebhooksEnvironmentDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AdminTenantsIdRotateKeyPost202Response | null | undefined > {
         const response = await this.v1AdminTenantsIdWebhooksEnvironmentDeleteRaw(requestParameters, initOverrides);
         switch (response.raw.status) {
             case 202:

@@ -30,7 +30,7 @@ export interface V1TransactionsPost201ResponsePermitIntent {
     /**
      * 
      */
-    typedData?: { [key: string]: any | null; };
+    typedData?: { [key: string]: any; };
 }
 
 /**

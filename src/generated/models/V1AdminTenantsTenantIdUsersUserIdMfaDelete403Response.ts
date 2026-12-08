@@ -26,15 +26,15 @@ export interface V1AdminTenantsTenantIdUsersUserIdMfaDelete403Response {
     /**
      * 
      */
-    error?: string | null;
+    error?: string;
     /**
      * 
      */
-    message?: string | null;
+    message?: string;
     /**
      * 
      */
-    details?: { [key: string]: any | null; };
+    details?: { [key: string]: any; };
 }
 
 /**
@@ -55,8 +55,8 @@ export function V1AdminTenantsTenantIdUsersUserIdMfaDelete403ResponseFromJSONTyp
     return {
         
         'statusCode': json['statusCode'] == null ? undefined : json['statusCode'],
-        'error': json['error'] === undefined ? undefined : json['error'] === null ? null : json['error'],
-        'message': json['message'] === undefined ? undefined : json['message'] === null ? null : json['message'],
+        'error': json['error'] == null ? undefined : json['error'],
+        'message': json['message'] == null ? undefined : json['message'],
         'details': json['details'] == null ? undefined : json['details'],
     };
 }

@@ -22,11 +22,11 @@ export interface V1AuthGooglePost422Response {
     /**
      * 
      */
-    error?: string | null;
+    error?: string;
     /**
      * 
      */
-    message?: string | null;
+    message?: string;
 }
 
 /**
@@ -46,8 +46,8 @@ export function V1AuthGooglePost422ResponseFromJSONTyped(json: any, ignoreDiscri
     }
     return {
         
-        'error': json['error'] === undefined ? undefined : json['error'] === null ? null : json['error'],
-        'message': json['message'] === undefined ? undefined : json['message'] === null ? null : json['message'],
+        'error': json['error'] == null ? undefined : json['error'],
+        'message': json['message'] == null ? undefined : json['message'],
     };
 }
 

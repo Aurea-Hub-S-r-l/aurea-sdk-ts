@@ -39,6 +39,10 @@ export interface V1SwapCheckAllowancePostRequest {
      * 
      */
     isTestnet?: boolean;
+    /**
+     * 
+     */
+    amount?: string;
 }
 
 /**
@@ -66,6 +70,7 @@ export function V1SwapCheckAllowancePostRequestFromJSONTyped(json: any, ignoreDi
         'spenderAddress': json['spenderAddress'],
         'chain': json['chain'] == null ? undefined : json['chain'],
         'isTestnet': json['isTestnet'] == null ? undefined : json['isTestnet'],
+        'amount': json['amount'] == null ? undefined : json['amount'],
     };
 }
 
@@ -85,6 +90,7 @@ export function V1SwapCheckAllowancePostRequestToJSONTyped(value?: V1SwapCheckAl
         'spenderAddress': value['spenderAddress'],
         'chain': value['chain'],
         'isTestnet': value['isTestnet'],
+        'amount': value['amount'],
     };
 }
 

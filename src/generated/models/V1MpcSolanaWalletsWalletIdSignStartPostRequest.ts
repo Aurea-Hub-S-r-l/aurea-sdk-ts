@@ -13,20 +13,20 @@
  */
 
 import { mapValues } from '../runtime';
-import type { V1MpcSolanaWalletsWalletIdSignStartPostRequestApproval } from './V1MpcSolanaWalletsWalletIdSignStartPostRequestApproval';
+import type { SolanaMpcApproval } from './SolanaMpcApproval';
 import {
-    V1MpcSolanaWalletsWalletIdSignStartPostRequestApprovalFromJSON,
-    V1MpcSolanaWalletsWalletIdSignStartPostRequestApprovalFromJSONTyped,
-    V1MpcSolanaWalletsWalletIdSignStartPostRequestApprovalToJSON,
-    V1MpcSolanaWalletsWalletIdSignStartPostRequestApprovalToJSONTyped,
-} from './V1MpcSolanaWalletsWalletIdSignStartPostRequestApproval';
-import type { V1MpcSolanaWalletsWalletIdSignStartPostRequestIntent } from './V1MpcSolanaWalletsWalletIdSignStartPostRequestIntent';
+    SolanaMpcApprovalFromJSON,
+    SolanaMpcApprovalFromJSONTyped,
+    SolanaMpcApprovalToJSON,
+    SolanaMpcApprovalToJSONTyped,
+} from './SolanaMpcApproval';
+import type { SolanaMpcIntent } from './SolanaMpcIntent';
 import {
-    V1MpcSolanaWalletsWalletIdSignStartPostRequestIntentFromJSON,
-    V1MpcSolanaWalletsWalletIdSignStartPostRequestIntentFromJSONTyped,
-    V1MpcSolanaWalletsWalletIdSignStartPostRequestIntentToJSON,
-    V1MpcSolanaWalletsWalletIdSignStartPostRequestIntentToJSONTyped,
-} from './V1MpcSolanaWalletsWalletIdSignStartPostRequestIntent';
+    SolanaMpcIntentFromJSON,
+    SolanaMpcIntentFromJSONTyped,
+    SolanaMpcIntentToJSON,
+    SolanaMpcIntentToJSONTyped,
+} from './SolanaMpcIntent';
 
 /**
  * 
@@ -45,11 +45,11 @@ export interface V1MpcSolanaWalletsWalletIdSignStartPostRequest {
     /**
      * 
      */
-    intent: V1MpcSolanaWalletsWalletIdSignStartPostRequestIntent;
+    intent: SolanaMpcIntent;
     /**
      * 
      */
-    approval?: V1MpcSolanaWalletsWalletIdSignStartPostRequestApproval;
+    approval?: SolanaMpcApproval;
     /**
      * 
      */
@@ -67,9 +67,9 @@ export interface V1MpcSolanaWalletsWalletIdSignStartPostRequest {
      */
     password?: string;
     /**
-     * Aurea's id of the deposit that paid for it: the deposit the transaction names by the bank ramp's deposit id or, for an on-ramp's on-chain delivery, which names none, the deposit of another transaction of the same rule execution. null when Aurea has none.
+     * 
      */
-    confirmationId?: string | null;
+    confirmationId?: string;
 }
 
 
@@ -127,13 +127,13 @@ export function V1MpcSolanaWalletsWalletIdSignStartPostRequestFromJSONTyped(json
         
         'committee': json['committee'] == null ? undefined : json['committee'],
         'msgHashHex': json['msgHashHex'],
-        'intent': V1MpcSolanaWalletsWalletIdSignStartPostRequestIntentFromJSON(json['intent']),
-        'approval': json['approval'] == null ? undefined : V1MpcSolanaWalletsWalletIdSignStartPostRequestApprovalFromJSON(json['approval']),
+        'intent': SolanaMpcIntentFromJSON(json['intent']),
+        'approval': json['approval'] == null ? undefined : SolanaMpcApprovalFromJSON(json['approval']),
         'wireVersion': json['wireVersion'],
         'rosterStatement': json['rosterStatement'],
         'stepUpToken': json['stepUpToken'] == null ? undefined : json['stepUpToken'],
         'password': json['password'] == null ? undefined : json['password'],
-        'confirmationId': json['confirmationId'] === undefined ? undefined : json['confirmationId'] === null ? null : json['confirmationId'],
+        'confirmationId': json['confirmationId'] == null ? undefined : json['confirmationId'],
     };
 }
 
@@ -150,8 +150,8 @@ export function V1MpcSolanaWalletsWalletIdSignStartPostRequestToJSONTyped(value?
         
         'committee': value['committee'],
         'msgHashHex': value['msgHashHex'],
-        'intent': V1MpcSolanaWalletsWalletIdSignStartPostRequestIntentToJSON(value['intent']),
-        'approval': V1MpcSolanaWalletsWalletIdSignStartPostRequestApprovalToJSON(value['approval']),
+        'intent': SolanaMpcIntentToJSON(value['intent']),
+        'approval': SolanaMpcApprovalToJSON(value['approval']),
         'wireVersion': value['wireVersion'],
         'rosterStatement': value['rosterStatement'],
         'stepUpToken': value['stepUpToken'],

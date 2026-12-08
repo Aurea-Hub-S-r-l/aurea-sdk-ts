@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { V1AgentPaymentsCommerceCheckoutPost201ResponseItemsInner } from './V1AgentPaymentsCommerceCheckoutPost201ResponseItemsInner';
+import type { V1AgentPaymentsChatPost200ResponseCartItemsInner } from './V1AgentPaymentsChatPost200ResponseCartItemsInner';
 import {
-    V1AgentPaymentsCommerceCheckoutPost201ResponseItemsInnerFromJSON,
-    V1AgentPaymentsCommerceCheckoutPost201ResponseItemsInnerFromJSONTyped,
-    V1AgentPaymentsCommerceCheckoutPost201ResponseItemsInnerToJSON,
-    V1AgentPaymentsCommerceCheckoutPost201ResponseItemsInnerToJSONTyped,
-} from './V1AgentPaymentsCommerceCheckoutPost201ResponseItemsInner';
+    V1AgentPaymentsChatPost200ResponseCartItemsInnerFromJSON,
+    V1AgentPaymentsChatPost200ResponseCartItemsInnerFromJSONTyped,
+    V1AgentPaymentsChatPost200ResponseCartItemsInnerToJSON,
+    V1AgentPaymentsChatPost200ResponseCartItemsInnerToJSONTyped,
+} from './V1AgentPaymentsChatPost200ResponseCartItemsInner';
 
 /**
  * 
@@ -30,7 +30,7 @@ export interface V1AgentPaymentsChatPost200ResponseCart {
     /**
      * 
      */
-    items?: Array<V1AgentPaymentsCommerceCheckoutPost201ResponseItemsInner>;
+    items?: Array<V1AgentPaymentsChatPost200ResponseCartItemsInner>;
     /**
      * A decimal amount (as a string)
      */
@@ -58,7 +58,7 @@ export function V1AgentPaymentsChatPost200ResponseCartFromJSONTyped(json: any, i
     }
     return {
         
-        'items': json['items'] == null ? undefined : ((json['items'] as Array<any>).map(V1AgentPaymentsCommerceCheckoutPost201ResponseItemsInnerFromJSON)),
+        'items': json['items'] == null ? undefined : ((json['items'] as Array<any>).map(V1AgentPaymentsChatPost200ResponseCartItemsInnerFromJSON)),
         'total': json['total'] == null ? undefined : json['total'],
         'currency': json['currency'] === undefined ? undefined : json['currency'] === null ? null : json['currency'],
     };
@@ -75,7 +75,7 @@ export function V1AgentPaymentsChatPost200ResponseCartToJSONTyped(value?: V1Agen
 
     return {
         
-        'items': value['items'] == null ? undefined : ((value['items'] as Array<any>).map(V1AgentPaymentsCommerceCheckoutPost201ResponseItemsInnerToJSON)),
+        'items': value['items'] == null ? undefined : ((value['items'] as Array<any>).map(V1AgentPaymentsChatPost200ResponseCartItemsInnerToJSON)),
         'total': value['total'],
         'currency': value['currency'],
     };

@@ -20,13 +20,17 @@ import { mapValues } from '../runtime';
  */
 export interface V1MpcWalletsWalletIdBackupProofCompletePostRequest {
     /**
-     * Aurea's id of the deposit that paid for it: the deposit the transaction names by the bank ramp's deposit id or, for an on-ramp's on-chain delivery, which names none, the deposit of another transaction of the same rule execution. null when Aurea has none.
+     * 
      */
-    challengeId: string | null;
+    challengeId: string;
     /**
      * The ceremony's signature of `digest`, 0x hex: on secp256k1 65 bytes (r, s, v) or 64 (r, s); on ed25519 the 64 bytes R||S
      */
     signature: string;
+    /**
+     * The proof that confirms the wallet's new backup after its aux refresh (GET …/aux-refresh `refreshed`, the re-sealed backup sent with PUT …/aux-refresh/backup). The proof then signs with the refreshed aux, and its completion keeps the new backup and answers `auxRefresh: "backup_confirmed"`. Where the aux refresh is off or not ready: 404 MPC_AUX_REFRESH_NOT_AVAILABLE / 409 MPC_AUX_REFRESH_NOT_READY.
+     */
+    auxRefresh?: boolean;
 }
 
 /**
@@ -50,6 +54,7 @@ export function V1MpcWalletsWalletIdBackupProofCompletePostRequestFromJSONTyped(
         
         'challengeId': json['challengeId'],
         'signature': json['signature'],
+        'auxRefresh': json['auxRefresh'] == null ? undefined : json['auxRefresh'],
     };
 }
 
@@ -66,6 +71,7 @@ export function V1MpcWalletsWalletIdBackupProofCompletePostRequestToJSONTyped(va
         
         'challengeId': value['challengeId'],
         'signature': value['signature'],
+        'auxRefresh': value['auxRefresh'],
     };
 }
 

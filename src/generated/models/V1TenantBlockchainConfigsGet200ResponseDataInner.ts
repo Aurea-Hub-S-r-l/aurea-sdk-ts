@@ -28,21 +28,21 @@ import {
  */
 export interface V1TenantBlockchainConfigsGet200ResponseDataInner {
     /**
-     * Aurea's id of the deposit that paid for it: the deposit the transaction names by the bank ramp's deposit id or, for an on-ramp's on-chain delivery, which names none, the deposit of another transaction of the same rule execution. null when Aurea has none.
+     * 
      */
-    id: string | null;
-    /**
-     * Aurea's id of the deposit that paid for it: the deposit the transaction names by the bank ramp's deposit id or, for an on-ramp's on-chain delivery, which names none, the deposit of another transaction of the same rule execution. null when Aurea has none.
-     */
-    tenantId: string | null;
+    id: string;
     /**
      * 
      */
-    chain: string | null;
+    tenantId: string;
     /**
      * 
      */
-    rpcUrl: string | null;
+    chain: string;
+    /**
+     * 
+     */
+    rpcUrl: string;
     /**
      * 
      */

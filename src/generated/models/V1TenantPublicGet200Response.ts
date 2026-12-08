@@ -30,7 +30,7 @@ export interface V1TenantPublicGet200Response {
     /**
      * 
      */
-    walletMode?: string | null;
+    walletMode?: string;
     /**
      * 
      */
@@ -64,7 +64,7 @@ export function V1TenantPublicGet200ResponseFromJSONTyped(json: any, ignoreDiscr
         
         'logoUrl': json['logoUrl'] === undefined ? undefined : json['logoUrl'] === null ? null : json['logoUrl'],
         'primaryColor': json['primaryColor'] === undefined ? undefined : json['primaryColor'] === null ? null : json['primaryColor'],
-        'walletMode': json['walletMode'] === undefined ? undefined : json['walletMode'] === null ? null : json['walletMode'],
+        'walletMode': json['walletMode'] == null ? undefined : json['walletMode'],
         'appleSignInEnabled': json['appleSignInEnabled'] == null ? undefined : json['appleSignInEnabled'],
         'googleWebClientId': json['googleWebClientId'] === undefined ? undefined : json['googleWebClientId'] === null ? null : json['googleWebClientId'],
         'onboarding': json['onboarding'] === undefined ? undefined : json['onboarding'] === null ? null : json['onboarding'],

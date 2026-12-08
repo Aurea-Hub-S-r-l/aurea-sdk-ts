@@ -49,16 +49,6 @@ import {
     V1AdminTenantsIdCredentialRotationGet403ResponseToJSON,
 } from '../models/V1AdminTenantsIdCredentialRotationGet403Response';
 import {
-    type V1AdminTenantsIdCredentialRotationPreviousDelete200Response,
-    V1AdminTenantsIdCredentialRotationPreviousDelete200ResponseFromJSON,
-    V1AdminTenantsIdCredentialRotationPreviousDelete200ResponseToJSON,
-} from '../models/V1AdminTenantsIdCredentialRotationPreviousDelete200Response';
-import {
-    type V1AdminTenantsIdCredentialRotationPreviousDelete401Response,
-    V1AdminTenantsIdCredentialRotationPreviousDelete401ResponseFromJSON,
-    V1AdminTenantsIdCredentialRotationPreviousDelete401ResponseToJSON,
-} from '../models/V1AdminTenantsIdCredentialRotationPreviousDelete401Response';
-import {
     type V1AdminTenantsIdFreezesFreezeIdLiftPostRequest,
     V1AdminTenantsIdFreezesFreezeIdLiftPostRequestFromJSON,
     V1AdminTenantsIdFreezesFreezeIdLiftPostRequestToJSON,
@@ -138,21 +128,6 @@ import {
     V1AdminTenantsIdRotateSecretPost200ResponseFromJSON,
     V1AdminTenantsIdRotateSecretPost200ResponseToJSON,
 } from '../models/V1AdminTenantsIdRotateSecretPost200Response';
-import {
-    type V1AdminTenantsIdRotateSecretPost202Response,
-    V1AdminTenantsIdRotateSecretPost202ResponseFromJSON,
-    V1AdminTenantsIdRotateSecretPost202ResponseToJSON,
-} from '../models/V1AdminTenantsIdRotateSecretPost202Response';
-import {
-    type V1AdminTenantsIdRotateSecretPost403Response,
-    V1AdminTenantsIdRotateSecretPost403ResponseFromJSON,
-    V1AdminTenantsIdRotateSecretPost403ResponseToJSON,
-} from '../models/V1AdminTenantsIdRotateSecretPost403Response';
-import {
-    type V1AdminTenantsIdRotateSecretPost404Response,
-    V1AdminTenantsIdRotateSecretPost404ResponseFromJSON,
-    V1AdminTenantsIdRotateSecretPost404ResponseToJSON,
-} from '../models/V1AdminTenantsIdRotateSecretPost404Response';
 import {
     type V1AdminTenantsIdSearchGet200Response,
     V1AdminTenantsIdSearchGet200ResponseFromJSON,
@@ -279,16 +254,6 @@ import {
     V1AdminTenantsTenantIdUsersUserIdEmailChangePost202ResponseToJSON,
 } from '../models/V1AdminTenantsTenantIdUsersUserIdEmailChangePost202Response';
 import {
-    type V1AdminTenantsTenantIdUsersUserIdEmailChangePost403Response,
-    V1AdminTenantsTenantIdUsersUserIdEmailChangePost403ResponseFromJSON,
-    V1AdminTenantsTenantIdUsersUserIdEmailChangePost403ResponseToJSON,
-} from '../models/V1AdminTenantsTenantIdUsersUserIdEmailChangePost403Response';
-import {
-    type V1AdminTenantsTenantIdUsersUserIdEmailChangePost404Response,
-    V1AdminTenantsTenantIdUsersUserIdEmailChangePost404ResponseFromJSON,
-    V1AdminTenantsTenantIdUsersUserIdEmailChangePost404ResponseToJSON,
-} from '../models/V1AdminTenantsTenantIdUsersUserIdEmailChangePost404Response';
-import {
     type V1AdminTenantsTenantIdUsersUserIdEmailChangePost409Response,
     V1AdminTenantsTenantIdUsersUserIdEmailChangePost409ResponseFromJSON,
     V1AdminTenantsTenantIdUsersUserIdEmailChangePost409ResponseToJSON,
@@ -323,11 +288,6 @@ import {
     V1AdminTenantsTenantIdUsersUserIdPasswordResetPost409ResponseFromJSON,
     V1AdminTenantsTenantIdUsersUserIdPasswordResetPost409ResponseToJSON,
 } from '../models/V1AdminTenantsTenantIdUsersUserIdPasswordResetPost409Response';
-import {
-    type V1AuthPasskeysGet401Response,
-    V1AuthPasskeysGet401ResponseFromJSON,
-    V1AuthPasskeysGet401ResponseToJSON,
-} from '../models/V1AuthPasskeysGet401Response';
 import {
     type V1GasStationAlarmsGet200Response,
     V1GasStationAlarmsGet200ResponseFromJSON,
@@ -388,12 +348,17 @@ import {
     V1TenantPublicGet200ResponseFromJSON,
     V1TenantPublicGet200ResponseToJSON,
 } from '../models/V1TenantPublicGet200Response';
+import {
+    type V1TransactionsSimulatePost400Response,
+    V1TransactionsSimulatePost400ResponseFromJSON,
+    V1TransactionsSimulatePost400ResponseToJSON,
+} from '../models/V1TransactionsSimulatePost400Response';
 
 export interface V1AdminTenantsIdApiKeyGetRequest {
     /**
      * 
      */
-    id: string | null;
+    id: string;
 }
 
 export interface V1AdminTenantsIdApiSecretGetRequest {
@@ -703,11 +668,11 @@ export interface V1AdminTenantsTenantIdTokensGetRequest {
     /**
      * Tenant ID
      */
-    tenantId: string | null;
+    tenantId: string;
     /**
      * Filter by blockchain
      */
-    chain?: string | null;
+    chain?: string;
     /**
      * Filter by network type
      */
@@ -719,11 +684,11 @@ export interface V1AdminTenantsTenantIdTokensGetRequest {
     /**
      * Number of items per page (1-100, default: 50)
      */
-    limit?: string | null;
+    limit?: string;
     /**
      * Number of items to skip (default: 0)
      */
-    offset?: string | null;
+    offset?: string;
 }
 
 export interface V1AdminTenantsTenantIdTokensPostOperationRequest {
@@ -760,7 +725,7 @@ export interface V1AdminTenantsTenantIdTokensTokenIdDeleteRequest {
     /**
      * Token ID
      */
-    tokenId: string | null;
+    tokenId: string;
 }
 
 export interface V1AdminTenantsTenantIdTokensTokenIdPatchOperationRequest {
@@ -823,7 +788,7 @@ export interface V1AdminTenantsTenantIdUsersUserIdPasswordResetPostRequest {
     /**
      * User ID
      */
-    userId: string | null;
+    userId: string;
     /**
      * Language of the emails (default en)
      */
@@ -1032,17 +997,17 @@ export class TenantsApi extends runtime.BaseAPI {
     /**
      * Ends the tenant\'s rotation overlap now: the replaced API key and secret are refused from the next request (a key that leaked, a server already moved). Answers where the overlap then stands. Lowers access only; audited.
      */
-    async v1AdminTenantsIdCredentialRotationPreviousDeleteRaw(requestParameters: V1AdminTenantsIdCredentialRotationPreviousDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AdminTenantsIdCredentialRotationPreviousDelete200Response>> {
+    async v1AdminTenantsIdCredentialRotationPreviousDeleteRaw(requestParameters: V1AdminTenantsIdCredentialRotationPreviousDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AdminTenantsIdCredentialRotationGet200Response>> {
         const requestOptions = await this.v1AdminTenantsIdCredentialRotationPreviousDeleteRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1AdminTenantsIdCredentialRotationPreviousDelete200ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1AdminTenantsIdCredentialRotationGet200ResponseFromJSON(jsonValue));
     }
 
     /**
      * Ends the tenant\'s rotation overlap now: the replaced API key and secret are refused from the next request (a key that leaked, a server already moved). Answers where the overlap then stands. Lowers access only; audited.
      */
-    async v1AdminTenantsIdCredentialRotationPreviousDelete(requestParameters: V1AdminTenantsIdCredentialRotationPreviousDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AdminTenantsIdCredentialRotationPreviousDelete200Response> {
+    async v1AdminTenantsIdCredentialRotationPreviousDelete(requestParameters: V1AdminTenantsIdCredentialRotationPreviousDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AdminTenantsIdCredentialRotationGet200Response> {
         const response = await this.v1AdminTenantsIdCredentialRotationPreviousDeleteRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -2832,17 +2797,17 @@ export class TenantsApi extends runtime.BaseAPI {
     /**
      * Withdraw the user\'s pending email change: its confirmation link stops working.
      */
-    async v1AdminTenantsTenantIdUsersUserIdEmailChangeDeleteRaw(requestParameters: V1AdminTenantsTenantIdUsersUserIdEmailChangeDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AdminTenantsIdRotateSecretPost202Response>> {
+    async v1AdminTenantsTenantIdUsersUserIdEmailChangeDeleteRaw(requestParameters: V1AdminTenantsTenantIdUsersUserIdEmailChangeDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AdminTenantsIdRotateKeyPost202Response>> {
         const requestOptions = await this.v1AdminTenantsTenantIdUsersUserIdEmailChangeDeleteRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1AdminTenantsIdRotateSecretPost202ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1AdminTenantsIdRotateKeyPost202ResponseFromJSON(jsonValue));
     }
 
     /**
      * Withdraw the user\'s pending email change: its confirmation link stops working.
      */
-    async v1AdminTenantsTenantIdUsersUserIdEmailChangeDelete(requestParameters: V1AdminTenantsTenantIdUsersUserIdEmailChangeDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AdminTenantsIdRotateSecretPost202Response> {
+    async v1AdminTenantsTenantIdUsersUserIdEmailChangeDelete(requestParameters: V1AdminTenantsTenantIdUsersUserIdEmailChangeDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AdminTenantsIdRotateKeyPost202Response> {
         const response = await this.v1AdminTenantsTenantIdUsersUserIdEmailChangeDeleteRaw(requestParameters, initOverrides);
         return await response.value();
     }

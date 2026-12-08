@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { V1TokenizedAssetsAssetsSymbolCandlesGet200ResponseCandlesInner } from './V1TokenizedAssetsAssetsSymbolCandlesGet200ResponseCandlesInner';
+import type { V1TokenizedAssetsAssetsSymbolCandlesGet200ResponseUnderlyingCandlesInner } from './V1TokenizedAssetsAssetsSymbolCandlesGet200ResponseUnderlyingCandlesInner';
 import {
-    V1TokenizedAssetsAssetsSymbolCandlesGet200ResponseCandlesInnerFromJSON,
-    V1TokenizedAssetsAssetsSymbolCandlesGet200ResponseCandlesInnerFromJSONTyped,
-    V1TokenizedAssetsAssetsSymbolCandlesGet200ResponseCandlesInnerToJSON,
-    V1TokenizedAssetsAssetsSymbolCandlesGet200ResponseCandlesInnerToJSONTyped,
-} from './V1TokenizedAssetsAssetsSymbolCandlesGet200ResponseCandlesInner';
+    V1TokenizedAssetsAssetsSymbolCandlesGet200ResponseUnderlyingCandlesInnerFromJSON,
+    V1TokenizedAssetsAssetsSymbolCandlesGet200ResponseUnderlyingCandlesInnerFromJSONTyped,
+    V1TokenizedAssetsAssetsSymbolCandlesGet200ResponseUnderlyingCandlesInnerToJSON,
+    V1TokenizedAssetsAssetsSymbolCandlesGet200ResponseUnderlyingCandlesInnerToJSONTyped,
+} from './V1TokenizedAssetsAssetsSymbolCandlesGet200ResponseUnderlyingCandlesInner';
 
 /**
  * The underlying instrument's, when it has one.
@@ -34,7 +34,7 @@ export interface V1TokenizedAssetsAssetsSymbolCandlesGet200ResponseUnderlying {
     /**
      * 
      */
-    candles: Array<V1TokenizedAssetsAssetsSymbolCandlesGet200ResponseCandlesInner>;
+    candles: Array<V1TokenizedAssetsAssetsSymbolCandlesGet200ResponseUnderlyingCandlesInner>;
 }
 
 /**
@@ -57,7 +57,7 @@ export function V1TokenizedAssetsAssetsSymbolCandlesGet200ResponseUnderlyingFrom
     return {
         
         'ticker': json['ticker'],
-        'candles': ((json['candles'] as Array<any>).map(V1TokenizedAssetsAssetsSymbolCandlesGet200ResponseCandlesInnerFromJSON)),
+        'candles': ((json['candles'] as Array<any>).map(V1TokenizedAssetsAssetsSymbolCandlesGet200ResponseUnderlyingCandlesInnerFromJSON)),
     };
 }
 
@@ -73,7 +73,7 @@ export function V1TokenizedAssetsAssetsSymbolCandlesGet200ResponseUnderlyingToJS
     return {
         
         'ticker': value['ticker'],
-        'candles': ((value['candles'] as Array<any>).map(V1TokenizedAssetsAssetsSymbolCandlesGet200ResponseCandlesInnerToJSON)),
+        'candles': ((value['candles'] as Array<any>).map(V1TokenizedAssetsAssetsSymbolCandlesGet200ResponseUnderlyingCandlesInnerToJSON)),
     };
 }
 

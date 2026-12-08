@@ -33,9 +33,9 @@ export interface V1MpcWalletsDkgStartPost200Response {
      */
     sessionId?: string;
     /**
-     * Aurea's id of the deposit that paid for it: the deposit the transaction names by the bank ramp's deposit id or, for an on-ramp's on-chain delivery, which names none, the deposit of another transaction of the same rule execution. null when Aurea has none.
+     * 
      */
-    walletId?: string | null;
+    walletId?: string;
     /**
      * Only when the request sent `approvalBinding`: whether the cosigner's grant carries it (true: send the approval key inside the DKG; false: it was dropped — relay version 1 — and the key must not be sent)
      */
@@ -65,7 +65,7 @@ export function V1MpcWalletsDkgStartPost200ResponseFromJSONTyped(json: any, igno
         
             ...json,
         'sessionId': json['sessionId'] == null ? undefined : json['sessionId'],
-        'walletId': json['walletId'] === undefined ? undefined : json['walletId'] === null ? null : json['walletId'],
+        'walletId': json['walletId'] == null ? undefined : json['walletId'],
         'approvalBinding': json['approvalBinding'] == null ? undefined : json['approvalBinding'],
         'preparation': json['preparation'] == null ? undefined : V1MpcWalletsDkgStartPost200ResponsePreparationFromJSON(json['preparation']),
     };

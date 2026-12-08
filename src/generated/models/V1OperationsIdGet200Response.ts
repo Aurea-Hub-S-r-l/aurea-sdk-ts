@@ -13,13 +13,13 @@
  */
 
 import { mapValues, parseDate, parseDateTime, serializeDate, serializeDateTime } from '../runtime';
-import type { V1OperationsByExternalIdExternalTxIdGet200ResponseSigningChecksInner } from './V1OperationsByExternalIdExternalTxIdGet200ResponseSigningChecksInner';
+import type { V1OperationsIdGet200ResponseSigningChecksInner } from './V1OperationsIdGet200ResponseSigningChecksInner';
 import {
-    V1OperationsByExternalIdExternalTxIdGet200ResponseSigningChecksInnerFromJSON,
-    V1OperationsByExternalIdExternalTxIdGet200ResponseSigningChecksInnerFromJSONTyped,
-    V1OperationsByExternalIdExternalTxIdGet200ResponseSigningChecksInnerToJSON,
-    V1OperationsByExternalIdExternalTxIdGet200ResponseSigningChecksInnerToJSONTyped,
-} from './V1OperationsByExternalIdExternalTxIdGet200ResponseSigningChecksInner';
+    V1OperationsIdGet200ResponseSigningChecksInnerFromJSON,
+    V1OperationsIdGet200ResponseSigningChecksInnerFromJSONTyped,
+    V1OperationsIdGet200ResponseSigningChecksInnerToJSON,
+    V1OperationsIdGet200ResponseSigningChecksInnerToJSONTyped,
+} from './V1OperationsIdGet200ResponseSigningChecksInner';
 import type { V1OperationsByExternalIdExternalTxIdGet200ResponseEventsInner } from './V1OperationsByExternalIdExternalTxIdGet200ResponseEventsInner';
 import {
     V1OperationsByExternalIdExternalTxIdGet200ResponseEventsInnerFromJSON,
@@ -42,9 +42,9 @@ import {
  */
 export interface V1OperationsIdGet200Response {
     /**
-     * Aurea's id of the deposit that paid for it: the deposit the transaction names by the bank ramp's deposit id or, for an on-ramp's on-chain delivery, which names none, the deposit of another transaction of the same rule execution. null when Aurea has none.
+     * 
      */
-    id?: string | null;
+    id?: string;
     /**
      * What the operation does: TRANSFER, CONTRACT_CALL, APPROVE, TYPED_MESSAGE, RAW, DEPLOY, SWAP, EARN (a Lumen supply or withdrawal), PAYOUT (a bank payout order), GAS_TOPUP (the Gas Station's top-up of one of the tenant's wallets, from a funding wallet), FX_CONVERSION (a conversion between two currency balances of a fiat account), FUNDING (a fiat balance topped up from its holder's own bank or card)
      */
@@ -156,7 +156,7 @@ export interface V1OperationsIdGet200Response {
     /**
      * What the message rules, exact approvals and the server's build of a swap said at its signing points, oldest first: empty where none ran
      */
-    signingChecks?: Array<V1OperationsByExternalIdExternalTxIdGet200ResponseSigningChecksInner>;
+    signingChecks?: Array<V1OperationsIdGet200ResponseSigningChecksInner>;
 }
 
 
@@ -232,7 +232,7 @@ export function V1OperationsIdGet200ResponseFromJSONTyped(json: any, ignoreDiscr
     }
     return {
         
-        'id': json['id'] === undefined ? undefined : json['id'] === null ? null : json['id'],
+        'id': json['id'] == null ? undefined : json['id'],
         'type': json['type'] == null ? undefined : json['type'],
         'state': json['state'] == null ? undefined : json['state'],
         'subState': json['subState'] === undefined ? undefined : json['subState'] === null ? null : json['subState'],
@@ -260,7 +260,7 @@ export function V1OperationsIdGet200ResponseFromJSONTyped(json: any, ignoreDiscr
         'sourceAccountId': json['sourceAccountId'] === undefined ? undefined : json['sourceAccountId'] === null ? null : json['sourceAccountId'],
         'events': json['events'] == null ? undefined : ((json['events'] as Array<any>).map(V1OperationsByExternalIdExternalTxIdGet200ResponseEventsInnerFromJSON)),
         'simulations': json['simulations'] == null ? undefined : ((json['simulations'] as Array<any>).map(V1OperationsIdGet200ResponseSimulationsInnerFromJSON)),
-        'signingChecks': json['signingChecks'] == null ? undefined : ((json['signingChecks'] as Array<any>).map(V1OperationsByExternalIdExternalTxIdGet200ResponseSigningChecksInnerFromJSON)),
+        'signingChecks': json['signingChecks'] == null ? undefined : ((json['signingChecks'] as Array<any>).map(V1OperationsIdGet200ResponseSigningChecksInnerFromJSON)),
     };
 }
 
@@ -303,7 +303,7 @@ export function V1OperationsIdGet200ResponseToJSONTyped(value?: V1OperationsIdGe
         'sourceAccountId': value['sourceAccountId'],
         'events': value['events'] == null ? undefined : ((value['events'] as Array<any>).map(V1OperationsByExternalIdExternalTxIdGet200ResponseEventsInnerToJSON)),
         'simulations': value['simulations'] == null ? undefined : ((value['simulations'] as Array<any>).map(V1OperationsIdGet200ResponseSimulationsInnerToJSON)),
-        'signingChecks': value['signingChecks'] == null ? undefined : ((value['signingChecks'] as Array<any>).map(V1OperationsByExternalIdExternalTxIdGet200ResponseSigningChecksInnerToJSON)),
+        'signingChecks': value['signingChecks'] == null ? undefined : ((value['signingChecks'] as Array<any>).map(V1OperationsIdGet200ResponseSigningChecksInnerToJSON)),
     };
 }
 

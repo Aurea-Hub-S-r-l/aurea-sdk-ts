@@ -14,6 +14,11 @@
 
 import * as runtime from '../runtime';
 import {
+    type V1RampBankCustomerBalancesGet403Response,
+    V1RampBankCustomerBalancesGet403ResponseFromJSON,
+    V1RampBankCustomerBalancesGet403ResponseToJSON,
+} from '../models/V1RampBankCustomerBalancesGet403Response';
+import {
     type V1RampBankCustomerDeskCorridorsGet200Response,
     V1RampBankCustomerDeskCorridorsGet200ResponseFromJSON,
     V1RampBankCustomerDeskCorridorsGet200ResponseToJSON,
@@ -29,10 +34,20 @@ import {
     V1RampBankCustomerDeskCorridorsGet403ResponseToJSON,
 } from '../models/V1RampBankCustomerDeskCorridorsGet403Response';
 import {
+    type V1RampBankCustomerDeskCorridorsGet503Response,
+    V1RampBankCustomerDeskCorridorsGet503ResponseFromJSON,
+    V1RampBankCustomerDeskCorridorsGet503ResponseToJSON,
+} from '../models/V1RampBankCustomerDeskCorridorsGet503Response';
+import {
     type V1RampBankCustomerDeskOrdersGet200Response,
     V1RampBankCustomerDeskOrdersGet200ResponseFromJSON,
     V1RampBankCustomerDeskOrdersGet200ResponseToJSON,
 } from '../models/V1RampBankCustomerDeskOrdersGet200Response';
+import {
+    type V1RampBankCustomerDeskOrdersGet400Response,
+    V1RampBankCustomerDeskOrdersGet400ResponseFromJSON,
+    V1RampBankCustomerDeskOrdersGet400ResponseToJSON,
+} from '../models/V1RampBankCustomerDeskOrdersGet400Response';
 import {
     type V1RampBankCustomerDeskOrdersIdCancellationPost201Response,
     V1RampBankCustomerDeskOrdersIdCancellationPost201ResponseFromJSON,
@@ -74,6 +89,16 @@ import {
     V1RampBankCustomerDeskOrdersIdConfirmPost409ResponseToJSON,
 } from '../models/V1RampBankCustomerDeskOrdersIdConfirmPost409Response';
 import {
+    type V1RampBankCustomerDeskOrdersIdConfirmPost422Response,
+    V1RampBankCustomerDeskOrdersIdConfirmPost422ResponseFromJSON,
+    V1RampBankCustomerDeskOrdersIdConfirmPost422ResponseToJSON,
+} from '../models/V1RampBankCustomerDeskOrdersIdConfirmPost422Response';
+import {
+    type V1RampBankCustomerDeskOrdersIdConfirmPost423Response,
+    V1RampBankCustomerDeskOrdersIdConfirmPost423ResponseFromJSON,
+    V1RampBankCustomerDeskOrdersIdConfirmPost423ResponseToJSON,
+} from '../models/V1RampBankCustomerDeskOrdersIdConfirmPost423Response';
+import {
     type V1RampBankCustomerDeskOrdersIdConfirmPostRequest,
     V1RampBankCustomerDeskOrdersIdConfirmPostRequestFromJSON,
     V1RampBankCustomerDeskOrdersIdConfirmPostRequestToJSON,
@@ -94,6 +119,11 @@ import {
     V1RampBankCustomerDeskOrdersIdProofGet200ResponseToJSON,
 } from '../models/V1RampBankCustomerDeskOrdersIdProofGet200Response';
 import {
+    type V1RampBankCustomerDeskOrdersIdProofGet400Response,
+    V1RampBankCustomerDeskOrdersIdProofGet400ResponseFromJSON,
+    V1RampBankCustomerDeskOrdersIdProofGet400ResponseToJSON,
+} from '../models/V1RampBankCustomerDeskOrdersIdProofGet400Response';
+import {
     type V1RampBankCustomerDeskOrdersIdProofGet404Response,
     V1RampBankCustomerDeskOrdersIdProofGet404ResponseFromJSON,
     V1RampBankCustomerDeskOrdersIdProofGet404ResponseToJSON,
@@ -103,6 +133,11 @@ import {
     V1RampBankCustomerDeskOrdersIdProofPut400ResponseFromJSON,
     V1RampBankCustomerDeskOrdersIdProofPut400ResponseToJSON,
 } from '../models/V1RampBankCustomerDeskOrdersIdProofPut400Response';
+import {
+    type V1RampBankCustomerDeskOrdersIdProofPut404Response,
+    V1RampBankCustomerDeskOrdersIdProofPut404ResponseFromJSON,
+    V1RampBankCustomerDeskOrdersIdProofPut404ResponseToJSON,
+} from '../models/V1RampBankCustomerDeskOrdersIdProofPut404Response';
 import {
     type V1RampBankCustomerDeskOrdersIdProofPut409Response,
     V1RampBankCustomerDeskOrdersIdProofPut409ResponseFromJSON,
@@ -144,35 +179,15 @@ import {
     V1RampBankCustomerDeskQuotesPostRequestToJSON,
 } from '../models/V1RampBankCustomerDeskQuotesPostRequest';
 import {
-    type V1RampBankCustomerInstitutionsGet502Response,
-    V1RampBankCustomerInstitutionsGet502ResponseFromJSON,
-    V1RampBankCustomerInstitutionsGet502ResponseToJSON,
-} from '../models/V1RampBankCustomerInstitutionsGet502Response';
+    type V1RampBankCustomerOfframpsPost502Response,
+    V1RampBankCustomerOfframpsPost502ResponseFromJSON,
+    V1RampBankCustomerOfframpsPost502ResponseToJSON,
+} from '../models/V1RampBankCustomerOfframpsPost502Response';
 import {
-    type V1RampBankCustomerInstitutionsGet503Response,
-    V1RampBankCustomerInstitutionsGet503ResponseFromJSON,
-    V1RampBankCustomerInstitutionsGet503ResponseToJSON,
-} from '../models/V1RampBankCustomerInstitutionsGet503Response';
-import {
-    type V1RampBankCustomerOfframpsPost403Response,
-    V1RampBankCustomerOfframpsPost403ResponseFromJSON,
-    V1RampBankCustomerOfframpsPost403ResponseToJSON,
-} from '../models/V1RampBankCustomerOfframpsPost403Response';
-import {
-    type V1RampBankCustomerVerificationGet403Response,
-    V1RampBankCustomerVerificationGet403ResponseFromJSON,
-    V1RampBankCustomerVerificationGet403ResponseToJSON,
-} from '../models/V1RampBankCustomerVerificationGet403Response';
-import {
-    type V1RampBankCustomerWithdrawalsPost422Response,
-    V1RampBankCustomerWithdrawalsPost422ResponseFromJSON,
-    V1RampBankCustomerWithdrawalsPost422ResponseToJSON,
-} from '../models/V1RampBankCustomerWithdrawalsPost422Response';
-import {
-    type V1RampBankCustomerWithdrawalsPost423Response,
-    V1RampBankCustomerWithdrawalsPost423ResponseFromJSON,
-    V1RampBankCustomerWithdrawalsPost423ResponseToJSON,
-} from '../models/V1RampBankCustomerWithdrawalsPost423Response';
+    type V1RampBankCustomerWithdrawalsPost403Response,
+    V1RampBankCustomerWithdrawalsPost403ResponseFromJSON,
+    V1RampBankCustomerWithdrawalsPost403ResponseToJSON,
+} from '../models/V1RampBankCustomerWithdrawalsPost403Response';
 
 export interface V1RampBankCustomerDeskCorridorsGetRequest {
     /**

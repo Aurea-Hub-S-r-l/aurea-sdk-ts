@@ -13,13 +13,69 @@
  */
 
 import { mapValues } from '../runtime';
-import type { V1EarnProductsGet200ResponseProductsInnerVenuesInner } from './V1EarnProductsGet200ResponseProductsInnerVenuesInner';
+import type { V1EarnQuoteGet200ResponseNetworkCost } from './V1EarnQuoteGet200ResponseNetworkCost';
 import {
-    V1EarnProductsGet200ResponseProductsInnerVenuesInnerFromJSON,
-    V1EarnProductsGet200ResponseProductsInnerVenuesInnerFromJSONTyped,
-    V1EarnProductsGet200ResponseProductsInnerVenuesInnerToJSON,
-    V1EarnProductsGet200ResponseProductsInnerVenuesInnerToJSONTyped,
-} from './V1EarnProductsGet200ResponseProductsInnerVenuesInner';
+    V1EarnQuoteGet200ResponseNetworkCostFromJSON,
+    V1EarnQuoteGet200ResponseNetworkCostFromJSONTyped,
+    V1EarnQuoteGet200ResponseNetworkCostToJSON,
+    V1EarnQuoteGet200ResponseNetworkCostToJSONTyped,
+} from './V1EarnQuoteGet200ResponseNetworkCost';
+import type { V1EarnQuoteGet200ResponseReceive } from './V1EarnQuoteGet200ResponseReceive';
+import {
+    V1EarnQuoteGet200ResponseReceiveFromJSON,
+    V1EarnQuoteGet200ResponseReceiveFromJSONTyped,
+    V1EarnQuoteGet200ResponseReceiveToJSON,
+    V1EarnQuoteGet200ResponseReceiveToJSONTyped,
+} from './V1EarnQuoteGet200ResponseReceive';
+import type { V1EarnQuoteGet200ResponseFx } from './V1EarnQuoteGet200ResponseFx';
+import {
+    V1EarnQuoteGet200ResponseFxFromJSON,
+    V1EarnQuoteGet200ResponseFxFromJSONTyped,
+    V1EarnQuoteGet200ResponseFxToJSON,
+    V1EarnQuoteGet200ResponseFxToJSONTyped,
+} from './V1EarnQuoteGet200ResponseFx';
+import type { V1EarnQuoteGet200ResponseReading } from './V1EarnQuoteGet200ResponseReading';
+import {
+    V1EarnQuoteGet200ResponseReadingFromJSON,
+    V1EarnQuoteGet200ResponseReadingFromJSONTyped,
+    V1EarnQuoteGet200ResponseReadingToJSON,
+    V1EarnQuoteGet200ResponseReadingToJSONTyped,
+} from './V1EarnQuoteGet200ResponseReading';
+import type { V1EarnQuoteGet200ResponseSpeedsInner } from './V1EarnQuoteGet200ResponseSpeedsInner';
+import {
+    V1EarnQuoteGet200ResponseSpeedsInnerFromJSON,
+    V1EarnQuoteGet200ResponseSpeedsInnerFromJSONTyped,
+    V1EarnQuoteGet200ResponseSpeedsInnerToJSON,
+    V1EarnQuoteGet200ResponseSpeedsInnerToJSONTyped,
+} from './V1EarnQuoteGet200ResponseSpeedsInner';
+import type { V1EarnQuoteGet200ResponseInvested } from './V1EarnQuoteGet200ResponseInvested';
+import {
+    V1EarnQuoteGet200ResponseInvestedFromJSON,
+    V1EarnQuoteGet200ResponseInvestedFromJSONTyped,
+    V1EarnQuoteGet200ResponseInvestedToJSON,
+    V1EarnQuoteGet200ResponseInvestedToJSONTyped,
+} from './V1EarnQuoteGet200ResponseInvested';
+import type { V1EarnQuoteGet200ResponseFeesInner } from './V1EarnQuoteGet200ResponseFeesInner';
+import {
+    V1EarnQuoteGet200ResponseFeesInnerFromJSON,
+    V1EarnQuoteGet200ResponseFeesInnerFromJSONTyped,
+    V1EarnQuoteGet200ResponseFeesInnerToJSON,
+    V1EarnQuoteGet200ResponseFeesInnerToJSONTyped,
+} from './V1EarnQuoteGet200ResponseFeesInner';
+import type { V1EarnQuoteGet200ResponseLegsInner } from './V1EarnQuoteGet200ResponseLegsInner';
+import {
+    V1EarnQuoteGet200ResponseLegsInnerFromJSON,
+    V1EarnQuoteGet200ResponseLegsInnerFromJSONTyped,
+    V1EarnQuoteGet200ResponseLegsInnerToJSON,
+    V1EarnQuoteGet200ResponseLegsInnerToJSONTyped,
+} from './V1EarnQuoteGet200ResponseLegsInner';
+import type { V1EarnQuoteGet200ResponseNetworkCostMax } from './V1EarnQuoteGet200ResponseNetworkCostMax';
+import {
+    V1EarnQuoteGet200ResponseNetworkCostMaxFromJSON,
+    V1EarnQuoteGet200ResponseNetworkCostMaxFromJSONTyped,
+    V1EarnQuoteGet200ResponseNetworkCostMaxToJSON,
+    V1EarnQuoteGet200ResponseNetworkCostMaxToJSONTyped,
+} from './V1EarnQuoteGet200ResponseNetworkCostMax';
 
 /**
  * 
@@ -86,7 +142,7 @@ export interface V1EarnQuoteGet200Response {
     /**
      * 
      */
-    reading: V1EarnProductsGet200ResponseProductsInnerVenuesInner;
+    reading: V1EarnQuoteGet200ResponseReading;
     /**
      * A vault product: the share tokens the operation adds (deposit) or takes (withdrawal).
      */
@@ -95,6 +151,46 @@ export interface V1EarnQuoteGet200Response {
      * The bridge route: the fee paid with the transaction, in the chain's native token's smallest unit (the router keeps all of it).
      */
     nativeFee?: string;
+    /**
+     * 
+     */
+    homeCurrency?: V1EarnQuoteGet200ResponseHomeCurrencyEnum | null;
+    /**
+     * 
+     */
+    legs?: Array<V1EarnQuoteGet200ResponseLegsInner>;
+    /**
+     * The service and platform fees, only those above zero.
+     */
+    fees?: Array<V1EarnQuoteGet200ResponseFeesInner>;
+    /**
+     * 
+     */
+    fx?: V1EarnQuoteGet200ResponseFx | null;
+    /**
+     * 
+     */
+    networkCost?: V1EarnQuoteGet200ResponseNetworkCost;
+    /**
+     * 
+     */
+    networkCostMax?: V1EarnQuoteGet200ResponseNetworkCostMax;
+    /**
+     * 
+     */
+    invested?: V1EarnQuoteGet200ResponseInvested;
+    /**
+     * 
+     */
+    receive?: V1EarnQuoteGet200ResponseReceive;
+    /**
+     * The EVM chain id; null on Solana.
+     */
+    estSeconds?: number | null;
+    /**
+     * 
+     */
+    speeds?: Array<V1EarnQuoteGet200ResponseSpeedsInner>;
 }
 
 
@@ -125,6 +221,15 @@ export const V1EarnQuoteGet200ResponseSignerEnum = {
     Client: 'client',
 } as const;
 export type V1EarnQuoteGet200ResponseSignerEnum = typeof V1EarnQuoteGet200ResponseSignerEnum[keyof typeof V1EarnQuoteGet200ResponseSignerEnum];
+
+/**
+ * @export
+ */
+export const V1EarnQuoteGet200ResponseHomeCurrencyEnum = {
+    Eur: 'EUR',
+    Usd: 'USD',
+} as const;
+export type V1EarnQuoteGet200ResponseHomeCurrencyEnum = typeof V1EarnQuoteGet200ResponseHomeCurrencyEnum[keyof typeof V1EarnQuoteGet200ResponseHomeCurrencyEnum];
 
 
 /**
@@ -173,9 +278,19 @@ export function V1EarnQuoteGet200ResponseFromJSONTyped(json: any, ignoreDiscrimi
         'fee': json['fee'],
         'available': json['available'],
         'approvalAmount': json['approvalAmount'],
-        'reading': V1EarnProductsGet200ResponseProductsInnerVenuesInnerFromJSON(json['reading']),
+        'reading': V1EarnQuoteGet200ResponseReadingFromJSON(json['reading']),
         'shares': json['shares'] == null ? undefined : json['shares'],
         'nativeFee': json['nativeFee'] == null ? undefined : json['nativeFee'],
+        'homeCurrency': json['homeCurrency'] === undefined ? undefined : json['homeCurrency'] === null ? null : json['homeCurrency'],
+        'legs': json['legs'] == null ? undefined : ((json['legs'] as Array<any>).map(V1EarnQuoteGet200ResponseLegsInnerFromJSON)),
+        'fees': json['fees'] == null ? undefined : ((json['fees'] as Array<any>).map(V1EarnQuoteGet200ResponseFeesInnerFromJSON)),
+        'fx': json['fx'] === undefined ? undefined : json['fx'] === null ? null : V1EarnQuoteGet200ResponseFxFromJSON(json['fx']),
+        'networkCost': json['networkCost'] == null ? undefined : V1EarnQuoteGet200ResponseNetworkCostFromJSON(json['networkCost']),
+        'networkCostMax': json['networkCostMax'] == null ? undefined : V1EarnQuoteGet200ResponseNetworkCostMaxFromJSON(json['networkCostMax']),
+        'invested': json['invested'] == null ? undefined : V1EarnQuoteGet200ResponseInvestedFromJSON(json['invested']),
+        'receive': json['receive'] == null ? undefined : V1EarnQuoteGet200ResponseReceiveFromJSON(json['receive']),
+        'estSeconds': json['estSeconds'] === undefined ? undefined : json['estSeconds'] === null ? null : json['estSeconds'],
+        'speeds': json['speeds'] == null ? undefined : ((json['speeds'] as Array<any>).map(V1EarnQuoteGet200ResponseSpeedsInnerFromJSON)),
     };
 }
 
@@ -204,9 +319,19 @@ export function V1EarnQuoteGet200ResponseToJSONTyped(value?: V1EarnQuoteGet200Re
         'fee': value['fee'],
         'available': value['available'],
         'approvalAmount': value['approvalAmount'],
-        'reading': V1EarnProductsGet200ResponseProductsInnerVenuesInnerToJSON(value['reading']),
+        'reading': V1EarnQuoteGet200ResponseReadingToJSON(value['reading']),
         'shares': value['shares'],
         'nativeFee': value['nativeFee'],
+        'homeCurrency': value['homeCurrency'],
+        'legs': value['legs'] == null ? undefined : ((value['legs'] as Array<any>).map(V1EarnQuoteGet200ResponseLegsInnerToJSON)),
+        'fees': value['fees'] == null ? undefined : ((value['fees'] as Array<any>).map(V1EarnQuoteGet200ResponseFeesInnerToJSON)),
+        'fx': V1EarnQuoteGet200ResponseFxToJSON(value['fx']),
+        'networkCost': V1EarnQuoteGet200ResponseNetworkCostToJSON(value['networkCost']),
+        'networkCostMax': V1EarnQuoteGet200ResponseNetworkCostMaxToJSON(value['networkCostMax']),
+        'invested': V1EarnQuoteGet200ResponseInvestedToJSON(value['invested']),
+        'receive': V1EarnQuoteGet200ResponseReceiveToJSON(value['receive']),
+        'estSeconds': value['estSeconds'],
+        'speeds': value['speeds'] == null ? undefined : ((value['speeds'] as Array<any>).map(V1EarnQuoteGet200ResponseSpeedsInnerToJSON)),
     };
 }
 

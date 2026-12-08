@@ -42,11 +42,11 @@ export interface V1RampBankCustomerWithdrawalsPostRequest {
     /**
      * 
      */
-    destination: { [key: string]: any | null; };
+    destination: { [key: string]: any; };
     /**
      * 
      */
-    travelRule?: { [key: string]: any | null; };
+    travelRule?: { [key: string]: any; };
 }
 
 /**

@@ -27,7 +27,7 @@ export interface V1AuthForgotPasswordPost200Response {
     /**
      * 
      */
-    message?: string | null;
+    message?: string;
 }
 
 /**
@@ -49,7 +49,7 @@ export function V1AuthForgotPasswordPost200ResponseFromJSONTyped(json: any, igno
         
             ...json,
         'ok': json['ok'] == null ? undefined : json['ok'],
-        'message': json['message'] === undefined ? undefined : json['message'] === null ? null : json['message'],
+        'message': json['message'] == null ? undefined : json['message'],
     };
 }
 

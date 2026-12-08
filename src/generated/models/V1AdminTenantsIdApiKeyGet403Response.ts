@@ -30,11 +30,11 @@ export interface V1AdminTenantsIdApiKeyGet403Response {
     /**
      * 
      */
-    error?: string | null;
+    error?: string;
     /**
      * 
      */
-    message: string | null;
+    message: string;
     /**
      * 
      */
@@ -59,7 +59,7 @@ export function V1AdminTenantsIdApiKeyGet403ResponseFromJSONTyped(json: any, ign
     }
     return {
         
-        'error': json['error'] === undefined ? undefined : json['error'] === null ? null : json['error'],
+        'error': json['error'] == null ? undefined : json['error'],
         'message': json['message'],
         'details': json['details'] == null ? undefined : V1AuthLoginPost404ResponseDetailsFromJSON(json['details']),
     };

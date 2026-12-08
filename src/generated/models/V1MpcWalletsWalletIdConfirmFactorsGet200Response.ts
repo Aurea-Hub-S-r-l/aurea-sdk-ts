@@ -23,15 +23,15 @@ export interface V1MpcWalletsWalletIdConfirmFactorsGet200Response {
     /**
      * 
      */
-    passkey?: { [key: string]: any | null; };
+    passkey?: { [key: string]: any; };
     /**
      * 
      */
-    totp?: { [key: string]: any | null; } | null;
+    totp?: { [key: string]: any; } | null;
     /**
      * 
      */
-    email?: { [key: string]: any | null; } | null;
+    email?: { [key: string]: any; } | null;
     /**
      * 
      */
@@ -47,7 +47,7 @@ export interface V1MpcWalletsWalletIdConfirmFactorsGet200Response {
     /**
      * 
      */
-    prompt?: { [key: string]: any | null; };
+    prompt?: { [key: string]: any; };
 }
 
 /**

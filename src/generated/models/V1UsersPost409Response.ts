@@ -14,7 +14,7 @@
 
 import { mapValues } from '../runtime';
 /**
- * Username or email already exists
+ * Username or email already exists (an email is unique per tenant and per kind of account: an app customer's, role `user`, and an operator's are separate)
  * @export
  * @interface V1UsersPost409Response
  */
@@ -22,11 +22,11 @@ export interface V1UsersPost409Response {
     /**
      * 
      */
-    error?: string | null;
+    error?: string;
     /**
      * 
      */
-    message: string | null;
+    message: string;
     /**
      * 
      */
@@ -51,7 +51,7 @@ export function V1UsersPost409ResponseFromJSONTyped(json: any, ignoreDiscriminat
     }
     return {
         
-        'error': json['error'] === undefined ? undefined : json['error'] === null ? null : json['error'],
+        'error': json['error'] == null ? undefined : json['error'],
         'message': json['message'],
         'details': json['details'] == null ? undefined : json['details'],
     };

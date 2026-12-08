@@ -20,13 +20,13 @@ import {
     V1TokenizedAssetsQuotesQuoteIdExecutePost201ResponseStepsInnerToJSON,
     V1TokenizedAssetsQuotesQuoteIdExecutePost201ResponseStepsInnerToJSONTyped,
 } from './V1TokenizedAssetsQuotesQuoteIdExecutePost201ResponseStepsInner';
-import type { V1TokenizedAssetsQuotesQuoteIdExecutePost201ResponseOrder } from './V1TokenizedAssetsQuotesQuoteIdExecutePost201ResponseOrder';
+import type { V1TokenizedAssetsOperationsGet200ResponseOperationsInnerOrder } from './V1TokenizedAssetsOperationsGet200ResponseOperationsInnerOrder';
 import {
-    V1TokenizedAssetsQuotesQuoteIdExecutePost201ResponseOrderFromJSON,
-    V1TokenizedAssetsQuotesQuoteIdExecutePost201ResponseOrderFromJSONTyped,
-    V1TokenizedAssetsQuotesQuoteIdExecutePost201ResponseOrderToJSON,
-    V1TokenizedAssetsQuotesQuoteIdExecutePost201ResponseOrderToJSONTyped,
-} from './V1TokenizedAssetsQuotesQuoteIdExecutePost201ResponseOrder';
+    V1TokenizedAssetsOperationsGet200ResponseOperationsInnerOrderFromJSON,
+    V1TokenizedAssetsOperationsGet200ResponseOperationsInnerOrderFromJSONTyped,
+    V1TokenizedAssetsOperationsGet200ResponseOperationsInnerOrderToJSON,
+    V1TokenizedAssetsOperationsGet200ResponseOperationsInnerOrderToJSONTyped,
+} from './V1TokenizedAssetsOperationsGet200ResponseOperationsInnerOrder';
 import type { V1TokenizedAssetsOperationsGet200ResponseOperationsInnerSettlement } from './V1TokenizedAssetsOperationsGet200ResponseOperationsInnerSettlement';
 import {
     V1TokenizedAssetsOperationsGet200ResponseOperationsInnerSettlementFromJSON,
@@ -104,7 +104,7 @@ export interface V1TokenizedAssetsOperationsGet200ResponseOperationsInner {
     /**
      * 
      */
-    order: V1TokenizedAssetsQuotesQuoteIdExecutePost201ResponseOrder | null;
+    order: V1TokenizedAssetsOperationsGet200ResponseOperationsInnerOrder | null;
     /**
      * What the client signs, while the operation waits for its signatures; empty otherwise.
      */
@@ -281,7 +281,7 @@ export function V1TokenizedAssetsOperationsGet200ResponseOperationsInnerFromJSON
         'wallet': json['wallet'],
         'signer': json['signer'],
         'quoteId': json['quoteId'],
-        'order': V1TokenizedAssetsQuotesQuoteIdExecutePost201ResponseOrderFromJSON(json['order']),
+        'order': V1TokenizedAssetsOperationsGet200ResponseOperationsInnerOrderFromJSON(json['order']),
         'steps': ((json['steps'] as Array<any>).map(V1TokenizedAssetsQuotesQuoteIdExecutePost201ResponseStepsInnerFromJSON)),
         'signingExpiresAt': json['signingExpiresAt'],
         'txHashes': json['txHashes'],
@@ -320,7 +320,7 @@ export function V1TokenizedAssetsOperationsGet200ResponseOperationsInnerToJSONTy
         'wallet': value['wallet'],
         'signer': value['signer'],
         'quoteId': value['quoteId'],
-        'order': V1TokenizedAssetsQuotesQuoteIdExecutePost201ResponseOrderToJSON(value['order']),
+        'order': V1TokenizedAssetsOperationsGet200ResponseOperationsInnerOrderToJSON(value['order']),
         'steps': ((value['steps'] as Array<any>).map(V1TokenizedAssetsQuotesQuoteIdExecutePost201ResponseStepsInnerToJSON)),
         'signingExpiresAt': value['signingExpiresAt'],
         'txHashes': value['txHashes'],

@@ -54,6 +54,11 @@ import {
     V1RampBankCustomerAccountsCustodyPut200ResponseToJSON,
 } from '../models/V1RampBankCustomerAccountsCustodyPut200Response';
 import {
+    type V1RampBankCustomerAccountsCustodyPut409Response,
+    V1RampBankCustomerAccountsCustodyPut409ResponseFromJSON,
+    V1RampBankCustomerAccountsCustodyPut409ResponseToJSON,
+} from '../models/V1RampBankCustomerAccountsCustodyPut409Response';
+import {
     type V1RampBankCustomerAccountsCustodyPut503Response,
     V1RampBankCustomerAccountsCustodyPut503ResponseFromJSON,
     V1RampBankCustomerAccountsCustodyPut503ResponseToJSON,
@@ -68,6 +73,11 @@ import {
     V1RampBankCustomerAccountsDepositAddressesGet200ResponseFromJSON,
     V1RampBankCustomerAccountsDepositAddressesGet200ResponseToJSON,
 } from '../models/V1RampBankCustomerAccountsDepositAddressesGet200Response';
+import {
+    type V1RampBankCustomerAccountsDepositAddressesGet503Response,
+    V1RampBankCustomerAccountsDepositAddressesGet503ResponseFromJSON,
+    V1RampBankCustomerAccountsDepositAddressesGet503ResponseToJSON,
+} from '../models/V1RampBankCustomerAccountsDepositAddressesGet503Response';
 import {
     type V1RampBankCustomerAccountsDepositAddressesPost200Response,
     V1RampBankCustomerAccountsDepositAddressesPost200ResponseFromJSON,
@@ -134,6 +144,11 @@ import {
     V1RampBankCustomerAccountsPayoutsGet200ResponseToJSON,
 } from '../models/V1RampBankCustomerAccountsPayoutsGet200Response';
 import {
+    type V1RampBankCustomerAccountsPayoutsIdGet404Response,
+    V1RampBankCustomerAccountsPayoutsIdGet404ResponseFromJSON,
+    V1RampBankCustomerAccountsPayoutsIdGet404ResponseToJSON,
+} from '../models/V1RampBankCustomerAccountsPayoutsIdGet404Response';
+import {
     type V1RampBankCustomerAccountsPayoutsPost201Response,
     V1RampBankCustomerAccountsPayoutsPost201ResponseFromJSON,
     V1RampBankCustomerAccountsPayoutsPost201ResponseToJSON,
@@ -168,6 +183,16 @@ import {
     V1RampBankCustomerAccountsPost200ResponseFromJSON,
     V1RampBankCustomerAccountsPost200ResponseToJSON,
 } from '../models/V1RampBankCustomerAccountsPost200Response';
+import {
+    type V1RampBankCustomerAccountsPost400Response,
+    V1RampBankCustomerAccountsPost400ResponseFromJSON,
+    V1RampBankCustomerAccountsPost400ResponseToJSON,
+} from '../models/V1RampBankCustomerAccountsPost400Response';
+import {
+    type V1RampBankCustomerAccountsPost404Response,
+    V1RampBankCustomerAccountsPost404ResponseFromJSON,
+    V1RampBankCustomerAccountsPost404ResponseToJSON,
+} from '../models/V1RampBankCustomerAccountsPost404Response';
 import {
     type V1RampBankCustomerAccountsPost409Response,
     V1RampBankCustomerAccountsPost409ResponseFromJSON,
@@ -204,10 +229,35 @@ import {
     V1RampBankCustomerAccountsWalletTransfersQuotePost200ResponseToJSON,
 } from '../models/V1RampBankCustomerAccountsWalletTransfersQuotePost200Response';
 import {
+    type V1RampBankCustomerAccountsWalletTransfersQuotePost400Response,
+    V1RampBankCustomerAccountsWalletTransfersQuotePost400ResponseFromJSON,
+    V1RampBankCustomerAccountsWalletTransfersQuotePost400ResponseToJSON,
+} from '../models/V1RampBankCustomerAccountsWalletTransfersQuotePost400Response';
+import {
+    type V1RampBankCustomerAccountsWalletTransfersQuotePost403Response,
+    V1RampBankCustomerAccountsWalletTransfersQuotePost403ResponseFromJSON,
+    V1RampBankCustomerAccountsWalletTransfersQuotePost403ResponseToJSON,
+} from '../models/V1RampBankCustomerAccountsWalletTransfersQuotePost403Response';
+import {
+    type V1RampBankCustomerAccountsWalletTransfersQuotePost404Response,
+    V1RampBankCustomerAccountsWalletTransfersQuotePost404ResponseFromJSON,
+    V1RampBankCustomerAccountsWalletTransfersQuotePost404ResponseToJSON,
+} from '../models/V1RampBankCustomerAccountsWalletTransfersQuotePost404Response';
+import {
+    type V1RampBankCustomerAccountsWalletTransfersQuotePost409Response,
+    V1RampBankCustomerAccountsWalletTransfersQuotePost409ResponseFromJSON,
+    V1RampBankCustomerAccountsWalletTransfersQuotePost409ResponseToJSON,
+} from '../models/V1RampBankCustomerAccountsWalletTransfersQuotePost409Response';
+import {
     type V1RampBankCustomerAccountsWalletTransfersQuotePostRequest,
     V1RampBankCustomerAccountsWalletTransfersQuotePostRequestFromJSON,
     V1RampBankCustomerAccountsWalletTransfersQuotePostRequestToJSON,
 } from '../models/V1RampBankCustomerAccountsWalletTransfersQuotePostRequest';
+import {
+    type V1RampBankCustomerBalancesGet403Response,
+    V1RampBankCustomerBalancesGet403ResponseFromJSON,
+    V1RampBankCustomerBalancesGet403ResponseToJSON,
+} from '../models/V1RampBankCustomerBalancesGet403Response';
 import {
     type V1RampBankCustomerBeneficiariesGet200Response,
     V1RampBankCustomerBeneficiariesGet200ResponseFromJSON,
@@ -233,6 +283,16 @@ import {
     V1RampBankCustomerProfileGet200ResponseFromJSON,
     V1RampBankCustomerProfileGet200ResponseToJSON,
 } from '../models/V1RampBankCustomerProfileGet200Response';
+import {
+    type V1RampBankCustomerProfileGet400Response,
+    V1RampBankCustomerProfileGet400ResponseFromJSON,
+    V1RampBankCustomerProfileGet400ResponseToJSON,
+} from '../models/V1RampBankCustomerProfileGet400Response';
+import {
+    type V1RampBankCustomerProfileGet403Response,
+    V1RampBankCustomerProfileGet403ResponseFromJSON,
+    V1RampBankCustomerProfileGet403ResponseToJSON,
+} from '../models/V1RampBankCustomerProfileGet403Response';
 import {
     type V1RampBankCustomerProfileListsGet200Response,
     V1RampBankCustomerProfileListsGet200ResponseFromJSON,
@@ -279,6 +339,11 @@ import {
     V1RampBankCustomerProfilePut422ResponseToJSON,
 } from '../models/V1RampBankCustomerProfilePut422Response';
 import {
+    type V1RampBankCustomerProfilePut503Response,
+    V1RampBankCustomerProfilePut503ResponseFromJSON,
+    V1RampBankCustomerProfilePut503ResponseToJSON,
+} from '../models/V1RampBankCustomerProfilePut503Response';
+import {
     type V1RampBankCustomerProfilePutRequest,
     V1RampBankCustomerProfilePutRequestFromJSON,
     V1RampBankCustomerProfilePutRequestToJSON,
@@ -314,10 +379,10 @@ import {
     V1RampBankCustomerVerificationDocumentsPost400ResponseToJSON,
 } from '../models/V1RampBankCustomerVerificationDocumentsPost400Response';
 import {
-    type V1RampBankCustomerVerificationGet403Response,
-    V1RampBankCustomerVerificationGet403ResponseFromJSON,
-    V1RampBankCustomerVerificationGet403ResponseToJSON,
-} from '../models/V1RampBankCustomerVerificationGet403Response';
+    type V1RampBankCustomerVerificationDocumentsPost413Response,
+    V1RampBankCustomerVerificationDocumentsPost413ResponseFromJSON,
+    V1RampBankCustomerVerificationDocumentsPost413ResponseToJSON,
+} from '../models/V1RampBankCustomerVerificationDocumentsPost413Response';
 
 export interface V1RampBankCustomerAccountsCollectionsGetRequest {
     /**

@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { V1AuthLoginPost200ResponseUser } from './V1AuthLoginPost200ResponseUser';
+import type { V1AuthRegisterPost201ResponseUser } from './V1AuthRegisterPost201ResponseUser';
 import {
-    V1AuthLoginPost200ResponseUserFromJSON,
-    V1AuthLoginPost200ResponseUserFromJSONTyped,
-    V1AuthLoginPost200ResponseUserToJSON,
-    V1AuthLoginPost200ResponseUserToJSONTyped,
-} from './V1AuthLoginPost200ResponseUser';
+    V1AuthRegisterPost201ResponseUserFromJSON,
+    V1AuthRegisterPost201ResponseUserFromJSONTyped,
+    V1AuthRegisterPost201ResponseUserToJSON,
+    V1AuthRegisterPost201ResponseUserToJSONTyped,
+} from './V1AuthRegisterPost201ResponseUser';
 
 /**
  * Apple Sign-In successful
@@ -30,11 +30,11 @@ export interface V1AuthApplePost200Response {
     /**
      * 
      */
-    accessToken?: string | null;
+    accessToken?: string;
     /**
      * 
      */
-    refreshToken?: string | null;
+    refreshToken?: string;
     /**
      * 
      */
@@ -42,7 +42,7 @@ export interface V1AuthApplePost200Response {
     /**
      * 
      */
-    user?: V1AuthLoginPost200ResponseUser;
+    user?: V1AuthRegisterPost201ResponseUser;
     /**
      * 
      */
@@ -66,10 +66,10 @@ export function V1AuthApplePost200ResponseFromJSONTyped(json: any, ignoreDiscrim
     }
     return {
         
-        'accessToken': json['accessToken'] === undefined ? undefined : json['accessToken'] === null ? null : json['accessToken'],
-        'refreshToken': json['refreshToken'] === undefined ? undefined : json['refreshToken'] === null ? null : json['refreshToken'],
+        'accessToken': json['accessToken'] == null ? undefined : json['accessToken'],
+        'refreshToken': json['refreshToken'] == null ? undefined : json['refreshToken'],
         'expiresIn': json['expiresIn'] == null ? undefined : json['expiresIn'],
-        'user': json['user'] == null ? undefined : V1AuthLoginPost200ResponseUserFromJSON(json['user']),
+        'user': json['user'] == null ? undefined : V1AuthRegisterPost201ResponseUserFromJSON(json['user']),
         'isNewUser': json['isNewUser'] == null ? undefined : json['isNewUser'],
     };
 }
@@ -88,7 +88,7 @@ export function V1AuthApplePost200ResponseToJSONTyped(value?: V1AuthApplePost200
         'accessToken': value['accessToken'],
         'refreshToken': value['refreshToken'],
         'expiresIn': value['expiresIn'],
-        'user': V1AuthLoginPost200ResponseUserToJSON(value['user']),
+        'user': V1AuthRegisterPost201ResponseUserToJSON(value['user']),
         'isNewUser': value['isNewUser'],
     };
 }

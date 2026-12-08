@@ -14,25 +14,15 @@
 
 import * as runtime from '../runtime';
 import {
-    type V1AuthAdminSendResetPost401Response,
-    V1AuthAdminSendResetPost401ResponseFromJSON,
-    V1AuthAdminSendResetPost401ResponseToJSON,
-} from '../models/V1AuthAdminSendResetPost401Response';
+    type V1MpcConfigGet401Response,
+    V1MpcConfigGet401ResponseFromJSON,
+    V1MpcConfigGet401ResponseToJSON,
+} from '../models/V1MpcConfigGet401Response';
 import {
-    type V1AuthForgotPasswordPost400Response,
-    V1AuthForgotPasswordPost400ResponseFromJSON,
-    V1AuthForgotPasswordPost400ResponseToJSON,
-} from '../models/V1AuthForgotPasswordPost400Response';
-import {
-    type V1AuthPasskeysGet401Response,
-    V1AuthPasskeysGet401ResponseFromJSON,
-    V1AuthPasskeysGet401ResponseToJSON,
-} from '../models/V1AuthPasskeysGet401Response';
-import {
-    type V1MpcWalletsWalletIdStepUpOptionsPost409Response,
-    V1MpcWalletsWalletIdStepUpOptionsPost409ResponseFromJSON,
-    V1MpcWalletsWalletIdStepUpOptionsPost409ResponseToJSON,
-} from '../models/V1MpcWalletsWalletIdStepUpOptionsPost409Response';
+    type V1MpcConfigGet422Response,
+    V1MpcConfigGet422ResponseFromJSON,
+    V1MpcConfigGet422ResponseToJSON,
+} from '../models/V1MpcConfigGet422Response';
 import {
     type V1QuorumRequestsGet200Response,
     V1QuorumRequestsGet200ResponseFromJSON,
@@ -79,6 +69,11 @@ import {
     V1QuorumRequestsIdStepUpOptionsPost404ResponseToJSON,
 } from '../models/V1QuorumRequestsIdStepUpOptionsPost404Response';
 import {
+    type V1QuorumRequestsIdStepUpOptionsPost409Response,
+    V1QuorumRequestsIdStepUpOptionsPost409ResponseFromJSON,
+    V1QuorumRequestsIdStepUpOptionsPost409ResponseToJSON,
+} from '../models/V1QuorumRequestsIdStepUpOptionsPost409Response';
+import {
     type V1QuorumRequestsIdStepUpOptionsPostRequest,
     V1QuorumRequestsIdStepUpOptionsPostRequestFromJSON,
     V1QuorumRequestsIdStepUpOptionsPostRequestToJSON,
@@ -98,6 +93,11 @@ import {
     V1QuorumStepUpPostRequestFromJSON,
     V1QuorumStepUpPostRequestToJSON,
 } from '../models/V1QuorumStepUpPostRequest';
+import {
+    type V1TransactionsSimulatePost400Response,
+    V1TransactionsSimulatePost400ResponseFromJSON,
+    V1TransactionsSimulatePost400ResponseToJSON,
+} from '../models/V1TransactionsSimulatePost400Response';
 
 export interface V1QuorumRequestsGetRequest {
     /**

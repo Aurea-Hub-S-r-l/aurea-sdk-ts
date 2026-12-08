@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { V1MpcWalletsSetupGet200ResponseDataInner } from './V1MpcWalletsSetupGet200ResponseDataInner';
+import type { V1MpcWalletsWalletIdSetupPost200ResponseSetup } from './V1MpcWalletsWalletIdSetupPost200ResponseSetup';
 import {
-    V1MpcWalletsSetupGet200ResponseDataInnerFromJSON,
-    V1MpcWalletsSetupGet200ResponseDataInnerFromJSONTyped,
-    V1MpcWalletsSetupGet200ResponseDataInnerToJSON,
-    V1MpcWalletsSetupGet200ResponseDataInnerToJSONTyped,
-} from './V1MpcWalletsSetupGet200ResponseDataInner';
+    V1MpcWalletsWalletIdSetupPost200ResponseSetupFromJSON,
+    V1MpcWalletsWalletIdSetupPost200ResponseSetupFromJSONTyped,
+    V1MpcWalletsWalletIdSetupPost200ResponseSetupToJSON,
+    V1MpcWalletsWalletIdSetupPost200ResponseSetupToJSONTyped,
+} from './V1MpcWalletsWalletIdSetupPost200ResponseSetup';
 
 /**
  * The wallet's setup after the report. Forward only and idempotent: a step already reached changes nothing (`changed` false).
@@ -31,7 +31,7 @@ export interface V1MpcWalletsWalletIdSetupPost200Response {
     /**
      * 
      */
-    setup?: V1MpcWalletsSetupGet200ResponseDataInner;
+    setup?: V1MpcWalletsWalletIdSetupPost200ResponseSetup;
     /**
      * 
      */
@@ -76,7 +76,7 @@ export function V1MpcWalletsWalletIdSetupPost200ResponseFromJSONTyped(json: any,
     return {
         
             ...json,
-        'setup': json['setup'] == null ? undefined : V1MpcWalletsSetupGet200ResponseDataInnerFromJSON(json['setup']),
+        'setup': json['setup'] == null ? undefined : V1MpcWalletsWalletIdSetupPost200ResponseSetupFromJSON(json['setup']),
         'changed': json['changed'] == null ? undefined : json['changed'],
         'dryRun': json['dryRun'] == null ? undefined : json['dryRun'],
         'wouldSet': json['wouldSet'] == null ? undefined : json['wouldSet'],
@@ -95,7 +95,7 @@ export function V1MpcWalletsWalletIdSetupPost200ResponseToJSONTyped(value?: V1Mp
     return {
         
             ...value,
-        'setup': V1MpcWalletsSetupGet200ResponseDataInnerToJSON(value['setup']),
+        'setup': V1MpcWalletsWalletIdSetupPost200ResponseSetupToJSON(value['setup']),
         'changed': value['changed'],
         'dryRun': value['dryRun'],
         'wouldSet': value['wouldSet'],

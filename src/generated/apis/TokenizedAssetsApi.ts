@@ -39,6 +39,11 @@ import {
     V1TokenizedAssetsAssetsSymbolDocumentsAcceptancesPost200ResponseToJSON,
 } from '../models/V1TokenizedAssetsAssetsSymbolDocumentsAcceptancesPost200Response';
 import {
+    type V1TokenizedAssetsAssetsSymbolDocumentsAcceptancesPost201Response,
+    V1TokenizedAssetsAssetsSymbolDocumentsAcceptancesPost201ResponseFromJSON,
+    V1TokenizedAssetsAssetsSymbolDocumentsAcceptancesPost201ResponseToJSON,
+} from '../models/V1TokenizedAssetsAssetsSymbolDocumentsAcceptancesPost201Response';
+import {
     type V1TokenizedAssetsAssetsSymbolDocumentsAcceptancesPostRequest,
     V1TokenizedAssetsAssetsSymbolDocumentsAcceptancesPostRequestFromJSON,
     V1TokenizedAssetsAssetsSymbolDocumentsAcceptancesPostRequestToJSON,
@@ -208,6 +213,11 @@ import {
     V1TokenizedAssetsSecondaryQuotesQuoteIdBroadcastPostRequestFromJSON,
     V1TokenizedAssetsSecondaryQuotesQuoteIdBroadcastPostRequestToJSON,
 } from '../models/V1TokenizedAssetsSecondaryQuotesQuoteIdBroadcastPostRequest';
+import {
+    type V1TokenizedAssetsSecondaryQuotesQuoteIdGet200Response,
+    V1TokenizedAssetsSecondaryQuotesQuoteIdGet200ResponseFromJSON,
+    V1TokenizedAssetsSecondaryQuotesQuoteIdGet200ResponseToJSON,
+} from '../models/V1TokenizedAssetsSecondaryQuotesQuoteIdGet200Response';
 import {
     type V1TokenizedAssetsUsersUserIdEligibilityGet200Response,
     V1TokenizedAssetsUsersUserIdEligibilityGet200ResponseFromJSON,
@@ -3109,18 +3119,18 @@ export class TokenizedAssetsApi extends runtime.BaseAPI {
      * One of the user\'s own secondary-market quotes, in the environment asked. A tenant without tokenized assets set up in the environment is answered 403 `TOKENIZED_ASSETS_NOT_CONFIGURED`; set up but not offering them there, 403 `TOKENIZED_ASSETS_OFF`. Contact us for details: https://www.aureahub.com/contact
      * A secondary-market quote
      */
-    async v1TokenizedAssetsSecondaryQuotesQuoteIdGetRaw(requestParameters: V1TokenizedAssetsSecondaryQuotesQuoteIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1TokenizedAssetsSecondaryQuotesPost201Response>> {
+    async v1TokenizedAssetsSecondaryQuotesQuoteIdGetRaw(requestParameters: V1TokenizedAssetsSecondaryQuotesQuoteIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1TokenizedAssetsSecondaryQuotesQuoteIdGet200Response>> {
         const requestOptions = await this.v1TokenizedAssetsSecondaryQuotesQuoteIdGetRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1TokenizedAssetsSecondaryQuotesPost201ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1TokenizedAssetsSecondaryQuotesQuoteIdGet200ResponseFromJSON(jsonValue));
     }
 
     /**
      * One of the user\'s own secondary-market quotes, in the environment asked. A tenant without tokenized assets set up in the environment is answered 403 `TOKENIZED_ASSETS_NOT_CONFIGURED`; set up but not offering them there, 403 `TOKENIZED_ASSETS_OFF`. Contact us for details: https://www.aureahub.com/contact
      * A secondary-market quote
      */
-    async v1TokenizedAssetsSecondaryQuotesQuoteIdGet(requestParameters: V1TokenizedAssetsSecondaryQuotesQuoteIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1TokenizedAssetsSecondaryQuotesPost201Response> {
+    async v1TokenizedAssetsSecondaryQuotesQuoteIdGet(requestParameters: V1TokenizedAssetsSecondaryQuotesQuoteIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1TokenizedAssetsSecondaryQuotesQuoteIdGet200Response> {
         const response = await this.v1TokenizedAssetsSecondaryQuotesQuoteIdGetRaw(requestParameters, initOverrides);
         return await response.value();
     }

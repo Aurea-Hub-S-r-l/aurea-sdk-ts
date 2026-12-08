@@ -61,6 +61,7 @@ export interface V1MpcWalletsWalletIdSignStartPostRequestApproval {
  * @export
  */
 export const V1MpcWalletsWalletIdSignStartPostRequestApprovalAlgEnum = {
+    WebauthnEs256: 'webauthn-es256',
     P256Raw: 'p256-raw',
 } as const;
 export type V1MpcWalletsWalletIdSignStartPostRequestApprovalAlgEnum = typeof V1MpcWalletsWalletIdSignStartPostRequestApprovalAlgEnum[keyof typeof V1MpcWalletsWalletIdSignStartPostRequestApprovalAlgEnum];

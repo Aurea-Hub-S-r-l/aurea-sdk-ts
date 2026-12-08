@@ -30,7 +30,7 @@ export interface V1GasStationPoliciesPostRequest {
     /**
      * 
      */
-    asset: string | null;
+    asset: string;
     /**
      * 
      */

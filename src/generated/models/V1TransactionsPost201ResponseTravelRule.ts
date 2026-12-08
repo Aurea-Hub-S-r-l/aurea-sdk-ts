@@ -22,19 +22,19 @@ export interface V1TransactionsPost201ResponseTravelRule {
     /**
      * 
      */
-    originator?: { [key: string]: any | null; };
+    originator?: { [key: string]: any; };
     /**
      * 
      */
-    beneficiary?: { [key: string]: any | null; };
+    beneficiary?: { [key: string]: any; };
     /**
      * 
      */
-    originatingVasp?: { [key: string]: any | null; };
+    originatingVasp?: { [key: string]: any; };
     /**
      * 
      */
-    beneficiaryVasp?: { [key: string]: any | null; };
+    beneficiaryVasp?: { [key: string]: any; };
 }
 
 /**

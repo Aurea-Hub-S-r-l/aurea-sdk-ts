@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { V1MpcWalletsDkgStartPostRequestPreparationProof } from './V1MpcWalletsDkgStartPostRequestPreparationProof';
+import type { V1MpcWalletsWalletIdPreparationPostRequestPreparationProof } from './V1MpcWalletsWalletIdPreparationPostRequestPreparationProof';
 import {
-    V1MpcWalletsDkgStartPostRequestPreparationProofFromJSON,
-    V1MpcWalletsDkgStartPostRequestPreparationProofFromJSONTyped,
-    V1MpcWalletsDkgStartPostRequestPreparationProofToJSON,
-    V1MpcWalletsDkgStartPostRequestPreparationProofToJSONTyped,
-} from './V1MpcWalletsDkgStartPostRequestPreparationProof';
+    V1MpcWalletsWalletIdPreparationPostRequestPreparationProofFromJSON,
+    V1MpcWalletsWalletIdPreparationPostRequestPreparationProofFromJSONTyped,
+    V1MpcWalletsWalletIdPreparationPostRequestPreparationProofToJSON,
+    V1MpcWalletsWalletIdPreparationPostRequestPreparationProofToJSONTyped,
+} from './V1MpcWalletsWalletIdPreparationPostRequestPreparationProof';
 
 /**
  * 
@@ -28,13 +28,13 @@ import {
  */
 export interface V1MpcWalletsWalletIdPreparationPostRequestPreparation {
     /**
-     * Aurea's id of the deposit that paid for it: the deposit the transaction names by the bank ramp's deposit id or, for an on-ramp's on-chain delivery, which names none, the deposit of another transaction of the same rule execution. null when Aurea has none.
+     * 
      */
-    id: string | null;
+    id: string;
     /**
      * 
      */
-    proof: V1MpcWalletsDkgStartPostRequestPreparationProof;
+    proof: V1MpcWalletsWalletIdPreparationPostRequestPreparationProof;
 }
 
 /**
@@ -57,7 +57,7 @@ export function V1MpcWalletsWalletIdPreparationPostRequestPreparationFromJSONTyp
     return {
         
         'id': json['id'],
-        'proof': V1MpcWalletsDkgStartPostRequestPreparationProofFromJSON(json['proof']),
+        'proof': V1MpcWalletsWalletIdPreparationPostRequestPreparationProofFromJSON(json['proof']),
     };
 }
 
@@ -73,7 +73,7 @@ export function V1MpcWalletsWalletIdPreparationPostRequestPreparationToJSONTyped
     return {
         
         'id': value['id'],
-        'proof': V1MpcWalletsDkgStartPostRequestPreparationProofToJSON(value['proof']),
+        'proof': V1MpcWalletsWalletIdPreparationPostRequestPreparationProofToJSON(value['proof']),
     };
 }
 

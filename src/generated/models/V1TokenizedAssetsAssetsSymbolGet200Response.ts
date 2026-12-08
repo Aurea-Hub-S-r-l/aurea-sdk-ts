@@ -20,13 +20,13 @@ import {
     V1TokenizedAssetsAssetsSymbolGet200ResponseDetailsToJSON,
     V1TokenizedAssetsAssetsSymbolGet200ResponseDetailsToJSONTyped,
 } from './V1TokenizedAssetsAssetsSymbolGet200ResponseDetails';
-import type { V1TokenizedAssetsGet200ResponseAssetsInner } from './V1TokenizedAssetsGet200ResponseAssetsInner';
+import type { V1TokenizedAssetsAssetsSymbolGet200ResponseAsset } from './V1TokenizedAssetsAssetsSymbolGet200ResponseAsset';
 import {
-    V1TokenizedAssetsGet200ResponseAssetsInnerFromJSON,
-    V1TokenizedAssetsGet200ResponseAssetsInnerFromJSONTyped,
-    V1TokenizedAssetsGet200ResponseAssetsInnerToJSON,
-    V1TokenizedAssetsGet200ResponseAssetsInnerToJSONTyped,
-} from './V1TokenizedAssetsGet200ResponseAssetsInner';
+    V1TokenizedAssetsAssetsSymbolGet200ResponseAssetFromJSON,
+    V1TokenizedAssetsAssetsSymbolGet200ResponseAssetFromJSONTyped,
+    V1TokenizedAssetsAssetsSymbolGet200ResponseAssetToJSON,
+    V1TokenizedAssetsAssetsSymbolGet200ResponseAssetToJSONTyped,
+} from './V1TokenizedAssetsAssetsSymbolGet200ResponseAsset';
 
 /**
  * 
@@ -41,7 +41,7 @@ export interface V1TokenizedAssetsAssetsSymbolGet200Response {
     /**
      * 
      */
-    asset: V1TokenizedAssetsGet200ResponseAssetsInner;
+    asset: V1TokenizedAssetsAssetsSymbolGet200ResponseAsset;
     /**
      * 
      */
@@ -69,7 +69,7 @@ export function V1TokenizedAssetsAssetsSymbolGet200ResponseFromJSONTyped(json: a
     return {
         
         'isTestnet': json['isTestnet'],
-        'asset': V1TokenizedAssetsGet200ResponseAssetsInnerFromJSON(json['asset']),
+        'asset': V1TokenizedAssetsAssetsSymbolGet200ResponseAssetFromJSON(json['asset']),
         'details': V1TokenizedAssetsAssetsSymbolGet200ResponseDetailsFromJSON(json['details']),
     };
 }
@@ -86,7 +86,7 @@ export function V1TokenizedAssetsAssetsSymbolGet200ResponseToJSONTyped(value?: V
     return {
         
         'isTestnet': value['isTestnet'],
-        'asset': V1TokenizedAssetsGet200ResponseAssetsInnerToJSON(value['asset']),
+        'asset': V1TokenizedAssetsAssetsSymbolGet200ResponseAssetToJSON(value['asset']),
         'details': V1TokenizedAssetsAssetsSymbolGet200ResponseDetailsToJSON(value['details']),
     };
 }

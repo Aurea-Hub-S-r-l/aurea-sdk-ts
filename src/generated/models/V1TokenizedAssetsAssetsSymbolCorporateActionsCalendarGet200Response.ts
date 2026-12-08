@@ -27,6 +27,13 @@ import {
     V1TokenizedAssetsAssetsSymbolCorporateActionsCalendarGet200ResponseUpcomingInnerToJSON,
     V1TokenizedAssetsAssetsSymbolCorporateActionsCalendarGet200ResponseUpcomingInnerToJSONTyped,
 } from './V1TokenizedAssetsAssetsSymbolCorporateActionsCalendarGet200ResponseUpcomingInner';
+import type { V1TokenizedAssetsAssetsSymbolCorporateActionsCalendarGet200ResponsePastInner } from './V1TokenizedAssetsAssetsSymbolCorporateActionsCalendarGet200ResponsePastInner';
+import {
+    V1TokenizedAssetsAssetsSymbolCorporateActionsCalendarGet200ResponsePastInnerFromJSON,
+    V1TokenizedAssetsAssetsSymbolCorporateActionsCalendarGet200ResponsePastInnerFromJSONTyped,
+    V1TokenizedAssetsAssetsSymbolCorporateActionsCalendarGet200ResponsePastInnerToJSON,
+    V1TokenizedAssetsAssetsSymbolCorporateActionsCalendarGet200ResponsePastInnerToJSONTyped,
+} from './V1TokenizedAssetsAssetsSymbolCorporateActionsCalendarGet200ResponsePastInner';
 
 /**
  * 
@@ -49,7 +56,7 @@ export interface V1TokenizedAssetsAssetsSymbolCorporateActionsCalendarGet200Resp
     /**
      * 
      */
-    past: Array<V1TokenizedAssetsAssetsSymbolCorporateActionsCalendarGet200ResponseUpcomingInner>;
+    past: Array<V1TokenizedAssetsAssetsSymbolCorporateActionsCalendarGet200ResponsePastInner>;
     /**
      * 
      */
@@ -81,7 +88,7 @@ export function V1TokenizedAssetsAssetsSymbolCorporateActionsCalendarGet200Respo
         'isTestnet': json['isTestnet'],
         'symbol': json['symbol'],
         'upcoming': ((json['upcoming'] as Array<any>).map(V1TokenizedAssetsAssetsSymbolCorporateActionsCalendarGet200ResponseUpcomingInnerFromJSON)),
-        'past': ((json['past'] as Array<any>).map(V1TokenizedAssetsAssetsSymbolCorporateActionsCalendarGet200ResponseUpcomingInnerFromJSON)),
+        'past': ((json['past'] as Array<any>).map(V1TokenizedAssetsAssetsSymbolCorporateActionsCalendarGet200ResponsePastInnerFromJSON)),
         'closure': V1TokenizedAssetsAssetsSymbolCorporateActionsCalendarGet200ResponseClosureFromJSON(json['closure']),
     };
 }
@@ -100,7 +107,7 @@ export function V1TokenizedAssetsAssetsSymbolCorporateActionsCalendarGet200Respo
         'isTestnet': value['isTestnet'],
         'symbol': value['symbol'],
         'upcoming': ((value['upcoming'] as Array<any>).map(V1TokenizedAssetsAssetsSymbolCorporateActionsCalendarGet200ResponseUpcomingInnerToJSON)),
-        'past': ((value['past'] as Array<any>).map(V1TokenizedAssetsAssetsSymbolCorporateActionsCalendarGet200ResponseUpcomingInnerToJSON)),
+        'past': ((value['past'] as Array<any>).map(V1TokenizedAssetsAssetsSymbolCorporateActionsCalendarGet200ResponsePastInnerToJSON)),
         'closure': V1TokenizedAssetsAssetsSymbolCorporateActionsCalendarGet200ResponseClosureToJSON(value['closure']),
     };
 }

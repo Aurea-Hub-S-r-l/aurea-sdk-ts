@@ -94,6 +94,11 @@ import {
     V1SwapExecutePostRequestToJSON,
 } from '../models/V1SwapExecutePostRequest';
 import {
+    type V1SwapExecuteSolanaPost200Response,
+    V1SwapExecuteSolanaPost200ResponseFromJSON,
+    V1SwapExecuteSolanaPost200ResponseToJSON,
+} from '../models/V1SwapExecuteSolanaPost200Response';
+import {
     type V1SwapGaslessV3BroadcastPost200Response,
     V1SwapGaslessV3BroadcastPost200ResponseFromJSON,
     V1SwapGaslessV3BroadcastPost200ResponseToJSON,
@@ -837,18 +842,18 @@ export class SwapApi extends runtime.BaseAPI {
      * Execute a token swap from its quote. Supports both mainnet (default) and testnet operations via the isTestnet parameter. For non-custodial wallets, returns requiresClientSigning=true with preparedTxId and txHashToSign. Client must sign txHashToSign and call POST /v1/swap/broadcast.
      * Execute token swap
      */
-    async v1SwapExecuteSolanaPostRaw(requestParameters: V1SwapExecuteSolanaPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1SwapExecutePost200Response>> {
+    async v1SwapExecuteSolanaPostRaw(requestParameters: V1SwapExecuteSolanaPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1SwapExecuteSolanaPost200Response>> {
         const requestOptions = await this.v1SwapExecuteSolanaPostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1SwapExecutePost200ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1SwapExecuteSolanaPost200ResponseFromJSON(jsonValue));
     }
 
     /**
      * Execute a token swap from its quote. Supports both mainnet (default) and testnet operations via the isTestnet parameter. For non-custodial wallets, returns requiresClientSigning=true with preparedTxId and txHashToSign. Client must sign txHashToSign and call POST /v1/swap/broadcast.
      * Execute token swap
      */
-    async v1SwapExecuteSolanaPost(requestParameters: V1SwapExecuteSolanaPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1SwapExecutePost200Response> {
+    async v1SwapExecuteSolanaPost(requestParameters: V1SwapExecuteSolanaPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1SwapExecuteSolanaPost200Response> {
         const response = await this.v1SwapExecuteSolanaPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -952,7 +957,7 @@ export class SwapApi extends runtime.BaseAPI {
     }
 
     /**
-     * For a self-custody or MPC wallet on a network whose GaslessSwapExecutorV3 is configured: quotes the swap on the router the executor allows and answers the SwapOrder (router, calldata, tokenIn, tokenOut, amountIn, minAmountOut, recipient, fee, nonce, deadline) and the permit of tokenIn for the executor, each as EIP-712 typed data with its digest. The client shows and recomputes both, signs both digests, and calls POST /v1/swap/gasless-v3/broadcast.
+     * For a self-custody or MPC wallet on a network whose GaslessSwapExecutorV3 is configured: quotes the swap on the router the executor allows and answers the SwapOrder (router, calldata, tokenIn, tokenOut, amountIn, minAmountOut, recipient, fee, nonce, deadline) — where the user pays the network fee (every pair except EURe on Gnosis, where the platform applies that rule, and every pair on a network that always charges it) the fee is taken in tokenIn out of amountIn (send feeFromAmount: true, else 400 GASLESS_V3_FEE_REQUIRED; answered in `fee`, signed in the order; 400 GASLESS_V3_PAY_FEE_IN_NATIVE when the wallet holds enough of the chain\'s coin: use the standard swap) — and the permit of tokenIn for the executor, each as EIP-712 typed data with its digest. The client shows and recomputes both, signs both digests, and calls POST /v1/swap/gasless-v3/broadcast.
      * Prepare a gasless swap the user signs as an order (executor V3)
      */
     async v1SwapGaslessV3PreparePostRaw(requestParameters: V1SwapGaslessV3PreparePostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1SwapGaslessV3PreparePost200Response>> {
@@ -963,7 +968,7 @@ export class SwapApi extends runtime.BaseAPI {
     }
 
     /**
-     * For a self-custody or MPC wallet on a network whose GaslessSwapExecutorV3 is configured: quotes the swap on the router the executor allows and answers the SwapOrder (router, calldata, tokenIn, tokenOut, amountIn, minAmountOut, recipient, fee, nonce, deadline) and the permit of tokenIn for the executor, each as EIP-712 typed data with its digest. The client shows and recomputes both, signs both digests, and calls POST /v1/swap/gasless-v3/broadcast.
+     * For a self-custody or MPC wallet on a network whose GaslessSwapExecutorV3 is configured: quotes the swap on the router the executor allows and answers the SwapOrder (router, calldata, tokenIn, tokenOut, amountIn, minAmountOut, recipient, fee, nonce, deadline) — where the user pays the network fee (every pair except EURe on Gnosis, where the platform applies that rule, and every pair on a network that always charges it) the fee is taken in tokenIn out of amountIn (send feeFromAmount: true, else 400 GASLESS_V3_FEE_REQUIRED; answered in `fee`, signed in the order; 400 GASLESS_V3_PAY_FEE_IN_NATIVE when the wallet holds enough of the chain\'s coin: use the standard swap) — and the permit of tokenIn for the executor, each as EIP-712 typed data with its digest. The client shows and recomputes both, signs both digests, and calls POST /v1/swap/gasless-v3/broadcast.
      * Prepare a gasless swap the user signs as an order (executor V3)
      */
     async v1SwapGaslessV3PreparePost(requestParameters: V1SwapGaslessV3PreparePostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1SwapGaslessV3PreparePost200Response> {

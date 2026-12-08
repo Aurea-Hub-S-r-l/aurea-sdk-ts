@@ -20,13 +20,6 @@ import {
     V1RampBankPayinTransactionsGet200ResponseTransactionsInnerAdjustmentToJSON,
     V1RampBankPayinTransactionsGet200ResponseTransactionsInnerAdjustmentToJSONTyped,
 } from './V1RampBankPayinTransactionsGet200ResponseTransactionsInnerAdjustment';
-import type { V1RampBankPayinDepositsGet200ResponseDepositsInnerRefundsInner } from './V1RampBankPayinDepositsGet200ResponseDepositsInnerRefundsInner';
-import {
-    V1RampBankPayinDepositsGet200ResponseDepositsInnerRefundsInnerFromJSON,
-    V1RampBankPayinDepositsGet200ResponseDepositsInnerRefundsInnerFromJSONTyped,
-    V1RampBankPayinDepositsGet200ResponseDepositsInnerRefundsInnerToJSON,
-    V1RampBankPayinDepositsGet200ResponseDepositsInnerRefundsInnerToJSONTyped,
-} from './V1RampBankPayinDepositsGet200ResponseDepositsInnerRefundsInner';
 import type { V1RampBankPayinTransactionsGet200ResponseTransactionsInnerBreakdownInner } from './V1RampBankPayinTransactionsGet200ResponseTransactionsInnerBreakdownInner';
 import {
     V1RampBankPayinTransactionsGet200ResponseTransactionsInnerBreakdownInnerFromJSON,
@@ -34,13 +27,20 @@ import {
     V1RampBankPayinTransactionsGet200ResponseTransactionsInnerBreakdownInnerToJSON,
     V1RampBankPayinTransactionsGet200ResponseTransactionsInnerBreakdownInnerToJSONTyped,
 } from './V1RampBankPayinTransactionsGet200ResponseTransactionsInnerBreakdownInner';
-import type { V1RampBankPayinDepositsGet200ResponseDepositsInnerRequestForInformation } from './V1RampBankPayinDepositsGet200ResponseDepositsInnerRequestForInformation';
+import type { V1RampBankPayinTransactionsGet200ResponseTransactionsInnerRefundsInner } from './V1RampBankPayinTransactionsGet200ResponseTransactionsInnerRefundsInner';
 import {
-    V1RampBankPayinDepositsGet200ResponseDepositsInnerRequestForInformationFromJSON,
-    V1RampBankPayinDepositsGet200ResponseDepositsInnerRequestForInformationFromJSONTyped,
-    V1RampBankPayinDepositsGet200ResponseDepositsInnerRequestForInformationToJSON,
-    V1RampBankPayinDepositsGet200ResponseDepositsInnerRequestForInformationToJSONTyped,
-} from './V1RampBankPayinDepositsGet200ResponseDepositsInnerRequestForInformation';
+    V1RampBankPayinTransactionsGet200ResponseTransactionsInnerRefundsInnerFromJSON,
+    V1RampBankPayinTransactionsGet200ResponseTransactionsInnerRefundsInnerFromJSONTyped,
+    V1RampBankPayinTransactionsGet200ResponseTransactionsInnerRefundsInnerToJSON,
+    V1RampBankPayinTransactionsGet200ResponseTransactionsInnerRefundsInnerToJSONTyped,
+} from './V1RampBankPayinTransactionsGet200ResponseTransactionsInnerRefundsInner';
+import type { V1RampBankPayinTransactionsGet200ResponseTransactionsInnerRequestForInformation } from './V1RampBankPayinTransactionsGet200ResponseTransactionsInnerRequestForInformation';
+import {
+    V1RampBankPayinTransactionsGet200ResponseTransactionsInnerRequestForInformationFromJSON,
+    V1RampBankPayinTransactionsGet200ResponseTransactionsInnerRequestForInformationFromJSONTyped,
+    V1RampBankPayinTransactionsGet200ResponseTransactionsInnerRequestForInformationToJSON,
+    V1RampBankPayinTransactionsGet200ResponseTransactionsInnerRequestForInformationToJSONTyped,
+} from './V1RampBankPayinTransactionsGet200ResponseTransactionsInnerRequestForInformation';
 
 /**
  * 
@@ -131,11 +131,11 @@ export interface V1RampBankPayinTransactionsGet200ResponseTransactionsInner {
     /**
      * 
      */
-    requestForInformation: V1RampBankPayinDepositsGet200ResponseDepositsInnerRequestForInformation | null;
+    requestForInformation: V1RampBankPayinTransactionsGet200ResponseTransactionsInnerRequestForInformation | null;
     /**
      * The bank ramp's refunds of the transaction; empty when there is none.
      */
-    refunds: Array<V1RampBankPayinDepositsGet200ResponseDepositsInnerRefundsInner>;
+    refunds: Array<V1RampBankPayinTransactionsGet200ResponseTransactionsInnerRefundsInner>;
     /**
      * The id of the rule the bank ramp executed.
      */
@@ -254,8 +254,8 @@ export function V1RampBankPayinTransactionsGet200ResponseTransactionsInnerFromJS
         'direction': json['direction'],
         'bankRampStatus': json['bankRampStatus'] === undefined ? undefined : json['bankRampStatus'] === null ? null : json['bankRampStatus'],
         'bankRampSubStatus': json['bankRampSubStatus'] === undefined ? undefined : json['bankRampSubStatus'] === null ? null : json['bankRampSubStatus'],
-        'requestForInformation': V1RampBankPayinDepositsGet200ResponseDepositsInnerRequestForInformationFromJSON(json['requestForInformation']),
-        'refunds': ((json['refunds'] as Array<any>).map(V1RampBankPayinDepositsGet200ResponseDepositsInnerRefundsInnerFromJSON)),
+        'requestForInformation': V1RampBankPayinTransactionsGet200ResponseTransactionsInnerRequestForInformationFromJSON(json['requestForInformation']),
+        'refunds': ((json['refunds'] as Array<any>).map(V1RampBankPayinTransactionsGet200ResponseTransactionsInnerRefundsInnerFromJSON)),
         'ruleId': json['ruleId'],
         'ruleExecutionId': json['ruleExecutionId'],
         'reversesTransactionId': json['reversesTransactionId'],
@@ -300,8 +300,8 @@ export function V1RampBankPayinTransactionsGet200ResponseTransactionsInnerToJSON
         'direction': value['direction'],
         'bankRampStatus': value['bankRampStatus'],
         'bankRampSubStatus': value['bankRampSubStatus'],
-        'requestForInformation': V1RampBankPayinDepositsGet200ResponseDepositsInnerRequestForInformationToJSON(value['requestForInformation']),
-        'refunds': ((value['refunds'] as Array<any>).map(V1RampBankPayinDepositsGet200ResponseDepositsInnerRefundsInnerToJSON)),
+        'requestForInformation': V1RampBankPayinTransactionsGet200ResponseTransactionsInnerRequestForInformationToJSON(value['requestForInformation']),
+        'refunds': ((value['refunds'] as Array<any>).map(V1RampBankPayinTransactionsGet200ResponseTransactionsInnerRefundsInnerToJSON)),
         'ruleId': value['ruleId'],
         'ruleExecutionId': value['ruleExecutionId'],
         'reversesTransactionId': value['reversesTransactionId'],

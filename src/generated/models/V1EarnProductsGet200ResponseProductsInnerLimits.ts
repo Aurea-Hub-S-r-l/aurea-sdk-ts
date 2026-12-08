@@ -27,7 +27,30 @@ export interface V1EarnProductsGet200ResponseProductsInnerLimits {
      * 
      */
     depositMaxAmount: string | null;
+    /**
+     * A savings vault product: the smallest deposit from a euro stablecoin the network costs allow now, a decimal in euro rounded up to cents ("4.90"); the least over the euro `sourceAssets`. For the user's default wallet as read now (see `minimumsBasis`). Null: not known now. Read again after 5 minutes.
+     */
+    minDepositEur?: string | null;
+    /**
+     * A savings vault product: the smallest withdrawal back to a euro stablecoin the network costs allow now, a decimal in euro rounded up to cents. Null: not known now.
+     */
+    minWithdrawEur?: string | null;
+    /**
+     * What the minimums assume: `wallet` the user's default wallet as read now (the network's own token it holds lowers them), `no_native` a wallet holding none of it, first deposit (the user has no wallet yet, or it could not be read). Null: no minimum known.
+     */
+    minimumsBasis?: V1EarnProductsGet200ResponseProductsInnerLimitsMinimumsBasisEnum | null;
 }
+
+
+/**
+ * @export
+ */
+export const V1EarnProductsGet200ResponseProductsInnerLimitsMinimumsBasisEnum = {
+    Wallet: 'wallet',
+    NoNative: 'no_native',
+} as const;
+export type V1EarnProductsGet200ResponseProductsInnerLimitsMinimumsBasisEnum = typeof V1EarnProductsGet200ResponseProductsInnerLimitsMinimumsBasisEnum[keyof typeof V1EarnProductsGet200ResponseProductsInnerLimitsMinimumsBasisEnum];
+
 
 /**
  * Check if a given object implements the V1EarnProductsGet200ResponseProductsInnerLimits interface.
@@ -50,6 +73,9 @@ export function V1EarnProductsGet200ResponseProductsInnerLimitsFromJSONTyped(jso
         
         'depositMinAmount': json['depositMinAmount'],
         'depositMaxAmount': json['depositMaxAmount'],
+        'minDepositEur': json['minDepositEur'] === undefined ? undefined : json['minDepositEur'] === null ? null : json['minDepositEur'],
+        'minWithdrawEur': json['minWithdrawEur'] === undefined ? undefined : json['minWithdrawEur'] === null ? null : json['minWithdrawEur'],
+        'minimumsBasis': json['minimumsBasis'] === undefined ? undefined : json['minimumsBasis'] === null ? null : json['minimumsBasis'],
     };
 }
 
@@ -66,6 +92,9 @@ export function V1EarnProductsGet200ResponseProductsInnerLimitsToJSONTyped(value
         
         'depositMinAmount': value['depositMinAmount'],
         'depositMaxAmount': value['depositMaxAmount'],
+        'minDepositEur': value['minDepositEur'],
+        'minWithdrawEur': value['minWithdrawEur'],
+        'minimumsBasis': value['minimumsBasis'],
     };
 }
 

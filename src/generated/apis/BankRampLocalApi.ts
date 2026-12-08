@@ -24,6 +24,11 @@ import {
     V1RampBankCustomerBalancesGet400ResponseToJSON,
 } from '../models/V1RampBankCustomerBalancesGet400Response';
 import {
+    type V1RampBankCustomerBalancesGet403Response,
+    V1RampBankCustomerBalancesGet403ResponseFromJSON,
+    V1RampBankCustomerBalancesGet403ResponseToJSON,
+} from '../models/V1RampBankCustomerBalancesGet403Response';
+import {
     type V1RampBankCustomerDeliveriesGet200Response,
     V1RampBankCustomerDeliveriesGet200ResponseFromJSON,
     V1RampBankCustomerDeliveriesGet200ResponseToJSON,
@@ -73,6 +78,16 @@ import {
     V1RampBankCustomerInstructionsGet400ResponseFromJSON,
     V1RampBankCustomerInstructionsGet400ResponseToJSON,
 } from '../models/V1RampBankCustomerInstructionsGet400Response';
+import {
+    type V1RampBankCustomerInstructionsIdCancelPost400Response,
+    V1RampBankCustomerInstructionsIdCancelPost400ResponseFromJSON,
+    V1RampBankCustomerInstructionsIdCancelPost400ResponseToJSON,
+} from '../models/V1RampBankCustomerInstructionsIdCancelPost400Response';
+import {
+    type V1RampBankCustomerInstructionsIdCancelPost404Response,
+    V1RampBankCustomerInstructionsIdCancelPost404ResponseFromJSON,
+    V1RampBankCustomerInstructionsIdCancelPost404ResponseToJSON,
+} from '../models/V1RampBankCustomerInstructionsIdCancelPost404Response';
 import {
     type V1RampBankCustomerInstructionsIdCancelPost409Response,
     V1RampBankCustomerInstructionsIdCancelPost409ResponseFromJSON,
@@ -144,6 +159,11 @@ import {
     V1RampBankCustomerOfframpsIdCancelPost400ResponseToJSON,
 } from '../models/V1RampBankCustomerOfframpsIdCancelPost400Response';
 import {
+    type V1RampBankCustomerOfframpsIdCancelPost404Response,
+    V1RampBankCustomerOfframpsIdCancelPost404ResponseFromJSON,
+    V1RampBankCustomerOfframpsIdCancelPost404ResponseToJSON,
+} from '../models/V1RampBankCustomerOfframpsIdCancelPost404Response';
+import {
     type V1RampBankCustomerOfframpsIdCancelPost409Response,
     V1RampBankCustomerOfframpsIdCancelPost409ResponseFromJSON,
     V1RampBankCustomerOfframpsIdCancelPost409ResponseToJSON,
@@ -194,6 +214,11 @@ import {
     V1RampBankCustomerOfframpsPost403ResponseToJSON,
 } from '../models/V1RampBankCustomerOfframpsPost403Response';
 import {
+    type V1RampBankCustomerOfframpsPost404Response,
+    V1RampBankCustomerOfframpsPost404ResponseFromJSON,
+    V1RampBankCustomerOfframpsPost404ResponseToJSON,
+} from '../models/V1RampBankCustomerOfframpsPost404Response';
+import {
     type V1RampBankCustomerOfframpsPost409Response,
     V1RampBankCustomerOfframpsPost409ResponseFromJSON,
     V1RampBankCustomerOfframpsPost409ResponseToJSON,
@@ -203,6 +228,11 @@ import {
     V1RampBankCustomerOfframpsPost422ResponseFromJSON,
     V1RampBankCustomerOfframpsPost422ResponseToJSON,
 } from '../models/V1RampBankCustomerOfframpsPost422Response';
+import {
+    type V1RampBankCustomerOfframpsPost502Response,
+    V1RampBankCustomerOfframpsPost502ResponseFromJSON,
+    V1RampBankCustomerOfframpsPost502ResponseToJSON,
+} from '../models/V1RampBankCustomerOfframpsPost502Response';
 import {
     type V1RampBankCustomerOfframpsPost503Response,
     V1RampBankCustomerOfframpsPost503ResponseFromJSON,
@@ -288,6 +318,11 @@ import {
     V1RampBankCustomerWithdrawalsPost400ResponseFromJSON,
     V1RampBankCustomerWithdrawalsPost400ResponseToJSON,
 } from '../models/V1RampBankCustomerWithdrawalsPost400Response';
+import {
+    type V1RampBankCustomerWithdrawalsPost403Response,
+    V1RampBankCustomerWithdrawalsPost403ResponseFromJSON,
+    V1RampBankCustomerWithdrawalsPost403ResponseToJSON,
+} from '../models/V1RampBankCustomerWithdrawalsPost403Response';
 import {
     type V1RampBankCustomerWithdrawalsPost404Response,
     V1RampBankCustomerWithdrawalsPost404ResponseFromJSON,

@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { V1SwapGaslessV3PreparePost200ResponseFee } from './V1SwapGaslessV3PreparePost200ResponseFee';
+import {
+    V1SwapGaslessV3PreparePost200ResponseFeeFromJSON,
+    V1SwapGaslessV3PreparePost200ResponseFeeFromJSONTyped,
+    V1SwapGaslessV3PreparePost200ResponseFeeToJSON,
+    V1SwapGaslessV3PreparePost200ResponseFeeToJSONTyped,
+} from './V1SwapGaslessV3PreparePost200ResponseFee';
 import type { V1SwapGaslessV3PreparePost200ResponseOrderIntent } from './V1SwapGaslessV3PreparePost200ResponseOrderIntent';
 import {
     V1SwapGaslessV3PreparePost200ResponseOrderIntentFromJSON,
@@ -49,7 +56,7 @@ export interface V1SwapGaslessV3PreparePost200Response {
     /**
      * 
      */
-    order: { [key: string]: any | null; };
+    order: { [key: string]: any; };
     /**
      * 
      */
@@ -73,6 +80,14 @@ export interface V1SwapGaslessV3PreparePost200Response {
     /**
      * 
      */
+    fee: V1SwapGaslessV3PreparePost200ResponseFee;
+    /**
+     * 
+     */
+    amountInTotal: string | null;
+    /**
+     * 
+     */
     expiresAt: string | null;
 }
 
@@ -89,6 +104,8 @@ export function instanceOfV1SwapGaslessV3PreparePost200Response(value: object): 
     if (!('permitIntent' in value) || value['permitIntent'] === undefined) return false;
     if (!('permitHashToSign' in value) || value['permitHashToSign'] === undefined) return false;
     if (!('quote' in value) || value['quote'] === undefined) return false;
+    if (!('fee' in value) || value['fee'] === undefined) return false;
+    if (!('amountInTotal' in value) || value['amountInTotal'] === undefined) return false;
     if (!('expiresAt' in value) || value['expiresAt'] === undefined) return false;
     return true;
 }
@@ -112,6 +129,8 @@ export function V1SwapGaslessV3PreparePost200ResponseFromJSONTyped(json: any, ig
         'permitIntent': V1SwapGaslessV3PreparePost200ResponseOrderIntentFromJSON(json['permitIntent']),
         'permitHashToSign': json['permitHashToSign'],
         'quote': V1SwapGaslessV3PreparePost200ResponseQuoteFromJSON(json['quote']),
+        'fee': V1SwapGaslessV3PreparePost200ResponseFeeFromJSON(json['fee']),
+        'amountInTotal': json['amountInTotal'],
         'expiresAt': json['expiresAt'],
     };
 }
@@ -136,6 +155,8 @@ export function V1SwapGaslessV3PreparePost200ResponseToJSONTyped(value?: V1SwapG
         'permitIntent': V1SwapGaslessV3PreparePost200ResponseOrderIntentToJSON(value['permitIntent']),
         'permitHashToSign': value['permitHashToSign'],
         'quote': V1SwapGaslessV3PreparePost200ResponseQuoteToJSON(value['quote']),
+        'fee': V1SwapGaslessV3PreparePost200ResponseFeeToJSON(value['fee']),
+        'amountInTotal': value['amountInTotal'],
         'expiresAt': value['expiresAt'],
     };
 }

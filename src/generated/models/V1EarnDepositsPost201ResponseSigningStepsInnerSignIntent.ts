@@ -13,16 +13,37 @@
  */
 
 import { mapValues } from '../runtime';
-import type { V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentTx } from './V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentTx';
+import type { V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentAnyOfTx } from './V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentAnyOfTx';
 import {
-    V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentTxFromJSON,
-    V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentTxFromJSONTyped,
-    V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentTxToJSON,
-    V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentTxToJSONTyped,
-} from './V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentTx';
+    V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentAnyOfTxFromJSON,
+    V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentAnyOfTxFromJSONTyped,
+    V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentAnyOfTxToJSON,
+    V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentAnyOfTxToJSONTyped,
+} from './V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentAnyOfTx';
+import type { V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentAnyOf } from './V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentAnyOf';
+import {
+    V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentAnyOfFromJSON,
+    V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentAnyOfFromJSONTyped,
+    V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentAnyOfToJSON,
+    V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentAnyOfToJSONTyped,
+} from './V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentAnyOf';
+import type { V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentAnyOf1 } from './V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentAnyOf1';
+import {
+    V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentAnyOf1FromJSON,
+    V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentAnyOf1FromJSONTyped,
+    V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentAnyOf1ToJSON,
+    V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentAnyOf1ToJSONTyped,
+} from './V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentAnyOf1';
+import type { V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentAnyOf1TypedData } from './V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentAnyOf1TypedData';
+import {
+    V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentAnyOf1TypedDataFromJSON,
+    V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentAnyOf1TypedDataFromJSONTyped,
+    V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentAnyOf1TypedDataToJSON,
+    V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentAnyOf1TypedDataToJSONTyped,
+} from './V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentAnyOf1TypedData';
 
 /**
- * What is signed, decoded, to pass verbatim as the MPC sign/start `intent`: { v: 1, kind: "eip1559", chainId, tx: { nonce, to, value, data, gas, maxFeePerGas, maxPriorityFeePerGas, accessList } } (numbers as decimal strings), whose digest — keccak256(0x02 ‖ rlp(…)) — is txHashToSign; or { v: 1, kind: "eip191", message } for a personal_sign message.
+ * 
  * @export
  * @interface V1EarnDepositsPost201ResponseSigningStepsInnerSignIntent
  */
@@ -30,7 +51,7 @@ export interface V1EarnDepositsPost201ResponseSigningStepsInnerSignIntent {
     /**
      * The EVM chain id; null on Solana.
      */
-    v: number | null;
+    v: number;
     /**
      * 
      */
@@ -38,11 +59,15 @@ export interface V1EarnDepositsPost201ResponseSigningStepsInnerSignIntent {
     /**
      * 
      */
-    chainId: string | null;
+    chainId: string;
     /**
      * 
      */
-    tx: V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentTx;
+    tx: V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentAnyOfTx;
+    /**
+     * 
+     */
+    typedData: V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentAnyOf1TypedData;
 }
 
 
@@ -51,6 +76,7 @@ export interface V1EarnDepositsPost201ResponseSigningStepsInnerSignIntent {
  */
 export const V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentKindEnum = {
     Eip1559: 'eip1559',
+    Eip712: 'eip712',
 } as const;
 export type V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentKindEnum = typeof V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentKindEnum[keyof typeof V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentKindEnum];
 
@@ -61,10 +87,11 @@ export type V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentKindEnum = t
 export function instanceOfV1EarnDepositsPost201ResponseSigningStepsInnerSignIntent(value: object): value is V1EarnDepositsPost201ResponseSigningStepsInnerSignIntent {
     if (!('v' in value) || value['v'] === undefined) return false;
     if (!('kind' in value) || value['kind'] === undefined) return false;
-    if (value['kind'] !== 'eip1559') return false;
+    if (value['kind'] !== 'eip712') return false;
     
     if (!('chainId' in value) || value['chainId'] === undefined) return false;
     if (!('tx' in value) || value['tx'] === undefined) return false;
+    if (!('typedData' in value) || value['typedData'] === undefined) return false;
     return true;
 }
 
@@ -81,7 +108,8 @@ export function V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentFromJSON
         'v': json['v'],
         'kind': json['kind'],
         'chainId': json['chainId'],
-        'tx': V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentTxFromJSON(json['tx']),
+        'tx': V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentAnyOfTxFromJSON(json['tx']),
+        'typedData': V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentAnyOf1TypedDataFromJSON(json['typedData']),
     };
 }
 
@@ -99,7 +127,8 @@ export function V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentToJSONTy
         'v': value['v'],
         'kind': value['kind'],
         'chainId': value['chainId'],
-        'tx': V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentTxToJSON(value['tx']),
+        'tx': V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentAnyOfTxToJSON(value['tx']),
+        'typedData': V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentAnyOf1TypedDataToJSON(value['typedData']),
     };
 }
 

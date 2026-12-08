@@ -22,15 +22,15 @@ export interface V1AdminTenantsTenantIdTokensPost400Response {
     /**
      * 
      */
-    error: string | null;
+    error: string;
     /**
      * 
      */
-    message: string | null;
+    message: string;
     /**
      * 
      */
-    details?: { [key: string]: any | null; };
+    details?: { [key: string]: any; };
 }
 
 /**

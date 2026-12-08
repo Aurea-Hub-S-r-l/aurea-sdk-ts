@@ -14,6 +14,21 @@
 
 import * as runtime from '../runtime';
 import {
+    type SolanaMpcDkgStart,
+    SolanaMpcDkgStartFromJSON,
+    SolanaMpcDkgStartToJSON,
+} from '../models/SolanaMpcDkgStart';
+import {
+    type SolanaMpcSignStart,
+    SolanaMpcSignStartFromJSON,
+    SolanaMpcSignStartToJSON,
+} from '../models/SolanaMpcSignStart';
+import {
+    type SolanaMpcStatus,
+    SolanaMpcStatusFromJSON,
+    SolanaMpcStatusToJSON,
+} from '../models/SolanaMpcStatus';
+import {
     type V1AdminTenantsIdMpcCreationMetricsGet200Response,
     V1AdminTenantsIdMpcCreationMetricsGet200ResponseFromJSON,
     V1AdminTenantsIdMpcCreationMetricsGet200ResponseToJSON,
@@ -34,45 +49,55 @@ import {
     V1AdminTenantsIdMpcCreationMetricsGet404ResponseToJSON,
 } from '../models/V1AdminTenantsIdMpcCreationMetricsGet404Response';
 import {
-    type V1AuthAdminSendResetPost401Response,
-    V1AuthAdminSendResetPost401ResponseFromJSON,
-    V1AuthAdminSendResetPost401ResponseToJSON,
-} from '../models/V1AuthAdminSendResetPost401Response';
-import {
-    type V1AuthForgotPasswordPost400Response,
-    V1AuthForgotPasswordPost400ResponseFromJSON,
-    V1AuthForgotPasswordPost400ResponseToJSON,
-} from '../models/V1AuthForgotPasswordPost400Response';
-import {
-    type V1AuthForgotPasswordPost401Response,
-    V1AuthForgotPasswordPost401ResponseFromJSON,
-    V1AuthForgotPasswordPost401ResponseToJSON,
-} from '../models/V1AuthForgotPasswordPost401Response';
-import {
     type V1MpcConfigGet200Response,
     V1MpcConfigGet200ResponseFromJSON,
     V1MpcConfigGet200ResponseToJSON,
 } from '../models/V1MpcConfigGet200Response';
+import {
+    type V1MpcConfigGet401Response,
+    V1MpcConfigGet401ResponseFromJSON,
+    V1MpcConfigGet401ResponseToJSON,
+} from '../models/V1MpcConfigGet401Response';
 import {
     type V1MpcConfigGet403Response,
     V1MpcConfigGet403ResponseFromJSON,
     V1MpcConfigGet403ResponseToJSON,
 } from '../models/V1MpcConfigGet403Response';
 import {
+    type V1MpcConfigGet422Response,
+    V1MpcConfigGet422ResponseFromJSON,
+    V1MpcConfigGet422ResponseToJSON,
+} from '../models/V1MpcConfigGet422Response';
+import {
     type V1MpcPreparationsConfigGet200Response,
     V1MpcPreparationsConfigGet200ResponseFromJSON,
     V1MpcPreparationsConfigGet200ResponseToJSON,
 } from '../models/V1MpcPreparationsConfigGet200Response';
+import {
+    type V1MpcPreparationsConfigGet403Response,
+    V1MpcPreparationsConfigGet403ResponseFromJSON,
+    V1MpcPreparationsConfigGet403ResponseToJSON,
+} from '../models/V1MpcPreparationsConfigGet403Response';
 import {
     type V1MpcPreparationsGet200Response,
     V1MpcPreparationsGet200ResponseFromJSON,
     V1MpcPreparationsGet200ResponseToJSON,
 } from '../models/V1MpcPreparationsGet200Response';
 import {
-    type V1MpcPreparationsGet200ResponseDataInner,
-    V1MpcPreparationsGet200ResponseDataInnerFromJSON,
-    V1MpcPreparationsGet200ResponseDataInnerToJSON,
-} from '../models/V1MpcPreparationsGet200ResponseDataInner';
+    type V1MpcPreparationsIdDelete400Response,
+    V1MpcPreparationsIdDelete400ResponseFromJSON,
+    V1MpcPreparationsIdDelete400ResponseToJSON,
+} from '../models/V1MpcPreparationsIdDelete400Response';
+import {
+    type V1MpcPreparationsIdDelete404Response,
+    V1MpcPreparationsIdDelete404ResponseFromJSON,
+    V1MpcPreparationsIdDelete404ResponseToJSON,
+} from '../models/V1MpcPreparationsIdDelete404Response';
+import {
+    type V1MpcPreparationsIdGet200Response,
+    V1MpcPreparationsIdGet200ResponseFromJSON,
+    V1MpcPreparationsIdGet200ResponseToJSON,
+} from '../models/V1MpcPreparationsIdGet200Response';
 import {
     type V1MpcPreparationsIdGet400Response,
     V1MpcPreparationsIdGet400ResponseFromJSON,
@@ -174,6 +199,16 @@ import {
     V1MpcRelaySessionIdJoinPost413ResponseToJSON,
 } from '../models/V1MpcRelaySessionIdJoinPost413Response';
 import {
+    type V1MpcRelaySessionIdMsgPost409Response,
+    V1MpcRelaySessionIdMsgPost409ResponseFromJSON,
+    V1MpcRelaySessionIdMsgPost409ResponseToJSON,
+} from '../models/V1MpcRelaySessionIdMsgPost409Response';
+import {
+    type V1MpcRelaySessionIdMsgPost413Response,
+    V1MpcRelaySessionIdMsgPost413ResponseFromJSON,
+    V1MpcRelaySessionIdMsgPost413ResponseToJSON,
+} from '../models/V1MpcRelaySessionIdMsgPost413Response';
+import {
     type V1MpcRelaySessionIdMsghashGet200Response,
     V1MpcRelaySessionIdMsghashGet200ResponseFromJSON,
     V1MpcRelaySessionIdMsghashGet200ResponseToJSON,
@@ -183,6 +218,31 @@ import {
     V1MpcRelaySessionIdPartiesGet200ResponseFromJSON,
     V1MpcRelaySessionIdPartiesGet200ResponseToJSON,
 } from '../models/V1MpcRelaySessionIdPartiesGet200Response';
+import {
+    type V1MpcRelaySessionIdPartiesGet400Response,
+    V1MpcRelaySessionIdPartiesGet400ResponseFromJSON,
+    V1MpcRelaySessionIdPartiesGet400ResponseToJSON,
+} from '../models/V1MpcRelaySessionIdPartiesGet400Response';
+import {
+    type V1MpcRelaySessionIdPartiesGet401Response,
+    V1MpcRelaySessionIdPartiesGet401ResponseFromJSON,
+    V1MpcRelaySessionIdPartiesGet401ResponseToJSON,
+} from '../models/V1MpcRelaySessionIdPartiesGet401Response';
+import {
+    type V1MpcRelaySessionIdPartiesGet403Response,
+    V1MpcRelaySessionIdPartiesGet403ResponseFromJSON,
+    V1MpcRelaySessionIdPartiesGet403ResponseToJSON,
+} from '../models/V1MpcRelaySessionIdPartiesGet403Response';
+import {
+    type V1MpcRelaySessionIdPartiesGet404Response,
+    V1MpcRelaySessionIdPartiesGet404ResponseFromJSON,
+    V1MpcRelaySessionIdPartiesGet404ResponseToJSON,
+} from '../models/V1MpcRelaySessionIdPartiesGet404Response';
+import {
+    type V1MpcRelaySessionIdPartiesGet410Response,
+    V1MpcRelaySessionIdPartiesGet410ResponseFromJSON,
+    V1MpcRelaySessionIdPartiesGet410ResponseToJSON,
+} from '../models/V1MpcRelaySessionIdPartiesGet410Response';
 import {
     type V1MpcRelaySessionIdResultsGet200Response,
     V1MpcRelaySessionIdResultsGet200ResponseFromJSON,
@@ -199,30 +259,20 @@ import {
     V1MpcServiceTokenPost400ResponseToJSON,
 } from '../models/V1MpcServiceTokenPost400Response';
 import {
+    type V1MpcServiceTokenPost401Response,
+    V1MpcServiceTokenPost401ResponseFromJSON,
+    V1MpcServiceTokenPost401ResponseToJSON,
+} from '../models/V1MpcServiceTokenPost401Response';
+import {
     type V1MpcSessionsSessionIdConfirmationGet404Response,
     V1MpcSessionsSessionIdConfirmationGet404ResponseFromJSON,
     V1MpcSessionsSessionIdConfirmationGet404ResponseToJSON,
 } from '../models/V1MpcSessionsSessionIdConfirmationGet404Response';
 import {
-    type V1MpcSolanaStatusGet200Response,
-    V1MpcSolanaStatusGet200ResponseFromJSON,
-    V1MpcSolanaStatusGet200ResponseToJSON,
-} from '../models/V1MpcSolanaStatusGet200Response';
-import {
-    type V1MpcSolanaWalletsDkgStartPost200Response,
-    V1MpcSolanaWalletsDkgStartPost200ResponseFromJSON,
-    V1MpcSolanaWalletsDkgStartPost200ResponseToJSON,
-} from '../models/V1MpcSolanaWalletsDkgStartPost200Response';
-import {
     type V1MpcSolanaWalletsDkgStartPostRequest,
     V1MpcSolanaWalletsDkgStartPostRequestFromJSON,
     V1MpcSolanaWalletsDkgStartPostRequestToJSON,
 } from '../models/V1MpcSolanaWalletsDkgStartPostRequest';
-import {
-    type V1MpcSolanaWalletsWalletIdSignStartPost200Response,
-    V1MpcSolanaWalletsWalletIdSignStartPost200ResponseFromJSON,
-    V1MpcSolanaWalletsWalletIdSignStartPost200ResponseToJSON,
-} from '../models/V1MpcSolanaWalletsWalletIdSignStartPost200Response';
 import {
     type V1MpcSolanaWalletsWalletIdSignStartPostRequest,
     V1MpcSolanaWalletsWalletIdSignStartPostRequestFromJSON,
@@ -248,6 +298,11 @@ import {
     V1MpcWalletsDkgStartPost400ResponseFromJSON,
     V1MpcWalletsDkgStartPost400ResponseToJSON,
 } from '../models/V1MpcWalletsDkgStartPost400Response';
+import {
+    type V1MpcWalletsDkgStartPost403Response,
+    V1MpcWalletsDkgStartPost403ResponseFromJSON,
+    V1MpcWalletsDkgStartPost403ResponseToJSON,
+} from '../models/V1MpcWalletsDkgStartPost403Response';
 import {
     type V1MpcWalletsDkgStartPost404Response,
     V1MpcWalletsDkgStartPost404ResponseFromJSON,
@@ -299,15 +354,15 @@ import {
     V1MpcWalletsSetupGet200ResponseToJSON,
 } from '../models/V1MpcWalletsSetupGet200Response';
 import {
-    type V1MpcWalletsSetupGet200ResponseDataInner,
-    V1MpcWalletsSetupGet200ResponseDataInnerFromJSON,
-    V1MpcWalletsSetupGet200ResponseDataInnerToJSON,
-} from '../models/V1MpcWalletsSetupGet200ResponseDataInner';
-import {
     type V1MpcWalletsSetupGet403Response,
     V1MpcWalletsSetupGet403ResponseFromJSON,
     V1MpcWalletsSetupGet403ResponseToJSON,
 } from '../models/V1MpcWalletsSetupGet403Response';
+import {
+    type V1MpcWalletsWalletIdApprovalKeyRebindActivatePost200Response,
+    V1MpcWalletsWalletIdApprovalKeyRebindActivatePost200ResponseFromJSON,
+    V1MpcWalletsWalletIdApprovalKeyRebindActivatePost200ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdApprovalKeyRebindActivatePost200Response';
 import {
     type V1MpcWalletsWalletIdApprovalKeyRebindActivatePost404Response,
     V1MpcWalletsWalletIdApprovalKeyRebindActivatePost404ResponseFromJSON,
@@ -343,6 +398,11 @@ import {
     V1MpcWalletsWalletIdApprovalKeyRebindCancelPost404ResponseFromJSON,
     V1MpcWalletsWalletIdApprovalKeyRebindCancelPost404ResponseToJSON,
 } from '../models/V1MpcWalletsWalletIdApprovalKeyRebindCancelPost404Response';
+import {
+    type V1MpcWalletsWalletIdApprovalKeyRebindCancelPost429Response,
+    V1MpcWalletsWalletIdApprovalKeyRebindCancelPost429ResponseFromJSON,
+    V1MpcWalletsWalletIdApprovalKeyRebindCancelPost429ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdApprovalKeyRebindCancelPost429Response';
 import {
     type V1MpcWalletsWalletIdApprovalKeyRebindEmailCodePost200Response,
     V1MpcWalletsWalletIdApprovalKeyRebindEmailCodePost200ResponseFromJSON,
@@ -384,6 +444,16 @@ import {
     V1MpcWalletsWalletIdApprovalKeyRebindPost400ResponseToJSON,
 } from '../models/V1MpcWalletsWalletIdApprovalKeyRebindPost400Response';
 import {
+    type V1MpcWalletsWalletIdApprovalKeyRebindPost403Response,
+    V1MpcWalletsWalletIdApprovalKeyRebindPost403ResponseFromJSON,
+    V1MpcWalletsWalletIdApprovalKeyRebindPost403ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdApprovalKeyRebindPost403Response';
+import {
+    type V1MpcWalletsWalletIdApprovalKeyRebindPost404Response,
+    V1MpcWalletsWalletIdApprovalKeyRebindPost404ResponseFromJSON,
+    V1MpcWalletsWalletIdApprovalKeyRebindPost404ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdApprovalKeyRebindPost404Response';
+import {
     type V1MpcWalletsWalletIdApprovalKeyRebindPost409Response,
     V1MpcWalletsWalletIdApprovalKeyRebindPost409ResponseFromJSON,
     V1MpcWalletsWalletIdApprovalKeyRebindPost409ResponseToJSON,
@@ -414,10 +484,20 @@ import {
     V1MpcWalletsWalletIdAuxStartPost403ResponseToJSON,
 } from '../models/V1MpcWalletsWalletIdAuxStartPost403Response';
 import {
+    type V1MpcWalletsWalletIdAuxStartPost404Response,
+    V1MpcWalletsWalletIdAuxStartPost404ResponseFromJSON,
+    V1MpcWalletsWalletIdAuxStartPost404ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdAuxStartPost404Response';
+import {
     type V1MpcWalletsWalletIdAuxStartPost409Response,
     V1MpcWalletsWalletIdAuxStartPost409ResponseFromJSON,
     V1MpcWalletsWalletIdAuxStartPost409ResponseToJSON,
 } from '../models/V1MpcWalletsWalletIdAuxStartPost409Response';
+import {
+    type V1MpcWalletsWalletIdAuxStartPost423Response,
+    V1MpcWalletsWalletIdAuxStartPost423ResponseFromJSON,
+    V1MpcWalletsWalletIdAuxStartPost423ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdAuxStartPost423Response';
 import {
     type V1MpcWalletsWalletIdAuxStartPost429Response,
     V1MpcWalletsWalletIdAuxStartPost429ResponseFromJSON,
@@ -433,6 +513,16 @@ import {
     V1MpcWalletsWalletIdAuxStartPostRequestFromJSON,
     V1MpcWalletsWalletIdAuxStartPostRequestToJSON,
 } from '../models/V1MpcWalletsWalletIdAuxStartPostRequest';
+import {
+    type V1MpcWalletsWalletIdBackupGet200Response,
+    V1MpcWalletsWalletIdBackupGet200ResponseFromJSON,
+    V1MpcWalletsWalletIdBackupGet200ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdBackupGet200Response';
+import {
+    type V1MpcWalletsWalletIdBackupGet404Response,
+    V1MpcWalletsWalletIdBackupGet404ResponseFromJSON,
+    V1MpcWalletsWalletIdBackupGet404ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdBackupGet404Response';
 import {
     type V1MpcWalletsWalletIdBackupProofCompletePost200Response,
     V1MpcWalletsWalletIdBackupProofCompletePost200ResponseFromJSON,
@@ -509,6 +599,16 @@ import {
     V1MpcWalletsWalletIdBackupProofStartPost200ResponseToJSON,
 } from '../models/V1MpcWalletsWalletIdBackupProofStartPost200Response';
 import {
+    type V1MpcWalletsWalletIdBackupProofStartPost400Response,
+    V1MpcWalletsWalletIdBackupProofStartPost400ResponseFromJSON,
+    V1MpcWalletsWalletIdBackupProofStartPost400ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdBackupProofStartPost400Response';
+import {
+    type V1MpcWalletsWalletIdBackupProofStartPost403Response,
+    V1MpcWalletsWalletIdBackupProofStartPost403ResponseFromJSON,
+    V1MpcWalletsWalletIdBackupProofStartPost403ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdBackupProofStartPost403Response';
+import {
     type V1MpcWalletsWalletIdBackupProofStartPost404Response,
     V1MpcWalletsWalletIdBackupProofStartPost404ResponseFromJSON,
     V1MpcWalletsWalletIdBackupProofStartPost404ResponseToJSON,
@@ -574,6 +674,16 @@ import {
     V1MpcWalletsWalletIdConfirmFactorsTypeBeginPost200ResponseToJSON,
 } from '../models/V1MpcWalletsWalletIdConfirmFactorsTypeBeginPost200Response';
 import {
+    type V1MpcWalletsWalletIdConfirmFactorsTypeBeginPost400Response,
+    V1MpcWalletsWalletIdConfirmFactorsTypeBeginPost400ResponseFromJSON,
+    V1MpcWalletsWalletIdConfirmFactorsTypeBeginPost400ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmFactorsTypeBeginPost400Response';
+import {
+    type V1MpcWalletsWalletIdConfirmFactorsTypeBeginPost404Response,
+    V1MpcWalletsWalletIdConfirmFactorsTypeBeginPost404ResponseFromJSON,
+    V1MpcWalletsWalletIdConfirmFactorsTypeBeginPost404ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmFactorsTypeBeginPost404Response';
+import {
     type V1MpcWalletsWalletIdConfirmFactorsTypeBeginPost409Response,
     V1MpcWalletsWalletIdConfirmFactorsTypeBeginPost409ResponseFromJSON,
     V1MpcWalletsWalletIdConfirmFactorsTypeBeginPost409ResponseToJSON,
@@ -584,10 +694,35 @@ import {
     V1MpcWalletsWalletIdConfirmFactorsTypeBeginPost422ResponseToJSON,
 } from '../models/V1MpcWalletsWalletIdConfirmFactorsTypeBeginPost422Response';
 import {
+    type V1MpcWalletsWalletIdConfirmFactorsTypeBeginPost429Response,
+    V1MpcWalletsWalletIdConfirmFactorsTypeBeginPost429ResponseFromJSON,
+    V1MpcWalletsWalletIdConfirmFactorsTypeBeginPost429ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmFactorsTypeBeginPost429Response';
+import {
+    type V1MpcWalletsWalletIdConfirmFactorsTypeBeginPost503Response,
+    V1MpcWalletsWalletIdConfirmFactorsTypeBeginPost503ResponseFromJSON,
+    V1MpcWalletsWalletIdConfirmFactorsTypeBeginPost503ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmFactorsTypeBeginPost503Response';
+import {
     type V1MpcWalletsWalletIdConfirmFactorsTypeBeginPostRequest,
     V1MpcWalletsWalletIdConfirmFactorsTypeBeginPostRequestFromJSON,
     V1MpcWalletsWalletIdConfirmFactorsTypeBeginPostRequestToJSON,
 } from '../models/V1MpcWalletsWalletIdConfirmFactorsTypeBeginPostRequest';
+import {
+    type V1MpcWalletsWalletIdConfirmFactorsTypeDelete403Response,
+    V1MpcWalletsWalletIdConfirmFactorsTypeDelete403ResponseFromJSON,
+    V1MpcWalletsWalletIdConfirmFactorsTypeDelete403ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmFactorsTypeDelete403Response';
+import {
+    type V1MpcWalletsWalletIdConfirmFactorsTypeDelete410Response,
+    V1MpcWalletsWalletIdConfirmFactorsTypeDelete410ResponseFromJSON,
+    V1MpcWalletsWalletIdConfirmFactorsTypeDelete410ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmFactorsTypeDelete410Response';
+import {
+    type V1MpcWalletsWalletIdConfirmFactorsTypeDelete422Response,
+    V1MpcWalletsWalletIdConfirmFactorsTypeDelete422ResponseFromJSON,
+    V1MpcWalletsWalletIdConfirmFactorsTypeDelete422ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmFactorsTypeDelete422Response';
 import {
     type V1MpcWalletsWalletIdConfirmFactorsTypeDeleteRequest,
     V1MpcWalletsWalletIdConfirmFactorsTypeDeleteRequestFromJSON,
@@ -603,6 +738,11 @@ import {
     V1MpcWalletsWalletIdConfirmFactorsTypePost403ResponseFromJSON,
     V1MpcWalletsWalletIdConfirmFactorsTypePost403ResponseToJSON,
 } from '../models/V1MpcWalletsWalletIdConfirmFactorsTypePost403Response';
+import {
+    type V1MpcWalletsWalletIdConfirmFactorsTypePost409Response,
+    V1MpcWalletsWalletIdConfirmFactorsTypePost409ResponseFromJSON,
+    V1MpcWalletsWalletIdConfirmFactorsTypePost409ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmFactorsTypePost409Response';
 import {
     type V1MpcWalletsWalletIdConfirmFactorsTypePost410Response,
     V1MpcWalletsWalletIdConfirmFactorsTypePost410ResponseFromJSON,
@@ -649,6 +789,31 @@ import {
     V1MpcWalletsWalletIdConfirmationsIdAnswerPost200ResponseToJSON,
 } from '../models/V1MpcWalletsWalletIdConfirmationsIdAnswerPost200Response';
 import {
+    type V1MpcWalletsWalletIdConfirmationsIdAnswerPost403Response,
+    V1MpcWalletsWalletIdConfirmationsIdAnswerPost403ResponseFromJSON,
+    V1MpcWalletsWalletIdConfirmationsIdAnswerPost403ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmationsIdAnswerPost403Response';
+import {
+    type V1MpcWalletsWalletIdConfirmationsIdAnswerPost404Response,
+    V1MpcWalletsWalletIdConfirmationsIdAnswerPost404ResponseFromJSON,
+    V1MpcWalletsWalletIdConfirmationsIdAnswerPost404ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmationsIdAnswerPost404Response';
+import {
+    type V1MpcWalletsWalletIdConfirmationsIdAnswerPost409Response,
+    V1MpcWalletsWalletIdConfirmationsIdAnswerPost409ResponseFromJSON,
+    V1MpcWalletsWalletIdConfirmationsIdAnswerPost409ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmationsIdAnswerPost409Response';
+import {
+    type V1MpcWalletsWalletIdConfirmationsIdAnswerPost410Response,
+    V1MpcWalletsWalletIdConfirmationsIdAnswerPost410ResponseFromJSON,
+    V1MpcWalletsWalletIdConfirmationsIdAnswerPost410ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmationsIdAnswerPost410Response';
+import {
+    type V1MpcWalletsWalletIdConfirmationsIdAnswerPost422Response,
+    V1MpcWalletsWalletIdConfirmationsIdAnswerPost422ResponseFromJSON,
+    V1MpcWalletsWalletIdConfirmationsIdAnswerPost422ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmationsIdAnswerPost422Response';
+import {
     type V1MpcWalletsWalletIdConfirmationsIdAnswerPost429Response,
     V1MpcWalletsWalletIdConfirmationsIdAnswerPost429ResponseFromJSON,
     V1MpcWalletsWalletIdConfirmationsIdAnswerPost429ResponseToJSON,
@@ -663,6 +828,11 @@ import {
     V1MpcWalletsWalletIdConfirmationsIdCancelPost200ResponseFromJSON,
     V1MpcWalletsWalletIdConfirmationsIdCancelPost200ResponseToJSON,
 } from '../models/V1MpcWalletsWalletIdConfirmationsIdCancelPost200Response';
+import {
+    type V1MpcWalletsWalletIdConfirmationsIdCancelPost429Response,
+    V1MpcWalletsWalletIdConfirmationsIdCancelPost429ResponseFromJSON,
+    V1MpcWalletsWalletIdConfirmationsIdCancelPost429ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmationsIdCancelPost429Response';
 import {
     type V1MpcWalletsWalletIdConfirmationsIdEmailCodePost200Response,
     V1MpcWalletsWalletIdConfirmationsIdEmailCodePost200ResponseFromJSON,
@@ -714,6 +884,11 @@ import {
     V1MpcWalletsWalletIdConfirmationsPost200ResponseToJSON,
 } from '../models/V1MpcWalletsWalletIdConfirmationsPost200Response';
 import {
+    type V1MpcWalletsWalletIdConfirmationsPost201Response,
+    V1MpcWalletsWalletIdConfirmationsPost201ResponseFromJSON,
+    V1MpcWalletsWalletIdConfirmationsPost201ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdConfirmationsPost201Response';
+import {
     type V1MpcWalletsWalletIdConfirmationsPost403Response,
     V1MpcWalletsWalletIdConfirmationsPost403ResponseFromJSON,
     V1MpcWalletsWalletIdConfirmationsPost403ResponseToJSON,
@@ -734,6 +909,11 @@ import {
     V1MpcWalletsWalletIdPreparationPost200ResponseToJSON,
 } from '../models/V1MpcWalletsWalletIdPreparationPost200Response';
 import {
+    type V1MpcWalletsWalletIdPreparationPost403Response,
+    V1MpcWalletsWalletIdPreparationPost403ResponseFromJSON,
+    V1MpcWalletsWalletIdPreparationPost403ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdPreparationPost403Response';
+import {
     type V1MpcWalletsWalletIdPreparationPost404Response,
     V1MpcWalletsWalletIdPreparationPost404ResponseFromJSON,
     V1MpcWalletsWalletIdPreparationPost404ResponseToJSON,
@@ -743,6 +923,11 @@ import {
     V1MpcWalletsWalletIdPreparationPost409ResponseFromJSON,
     V1MpcWalletsWalletIdPreparationPost409ResponseToJSON,
 } from '../models/V1MpcWalletsWalletIdPreparationPost409Response';
+import {
+    type V1MpcWalletsWalletIdPreparationPost429Response,
+    V1MpcWalletsWalletIdPreparationPost429ResponseFromJSON,
+    V1MpcWalletsWalletIdPreparationPost429ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdPreparationPost429Response';
 import {
     type V1MpcWalletsWalletIdPreparationPost502Response,
     V1MpcWalletsWalletIdPreparationPost502ResponseFromJSON,
@@ -768,6 +953,11 @@ import {
     V1MpcWalletsWalletIdRecoveryBackupPutRequestFromJSON,
     V1MpcWalletsWalletIdRecoveryBackupPutRequestToJSON,
 } from '../models/V1MpcWalletsWalletIdRecoveryBackupPutRequest';
+import {
+    type V1MpcWalletsWalletIdRecoveryCancelPost200Response,
+    V1MpcWalletsWalletIdRecoveryCancelPost200ResponseFromJSON,
+    V1MpcWalletsWalletIdRecoveryCancelPost200ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdRecoveryCancelPost200Response';
 import {
     type V1MpcWalletsWalletIdRecoveryCancelPost403Response,
     V1MpcWalletsWalletIdRecoveryCancelPost403ResponseFromJSON,
@@ -799,6 +989,11 @@ import {
     V1MpcWalletsWalletIdRecoveryGet200ResponseToJSON,
 } from '../models/V1MpcWalletsWalletIdRecoveryGet200Response';
 import {
+    type V1MpcWalletsWalletIdRecoveryGet404Response,
+    V1MpcWalletsWalletIdRecoveryGet404ResponseFromJSON,
+    V1MpcWalletsWalletIdRecoveryGet404ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdRecoveryGet404Response';
+import {
     type V1MpcWalletsWalletIdRestartPost200Response,
     V1MpcWalletsWalletIdRestartPost200ResponseFromJSON,
     V1MpcWalletsWalletIdRestartPost200ResponseToJSON,
@@ -823,6 +1018,11 @@ import {
     V1MpcWalletsWalletIdRestartPost503ResponseFromJSON,
     V1MpcWalletsWalletIdRestartPost503ResponseToJSON,
 } from '../models/V1MpcWalletsWalletIdRestartPost503Response';
+import {
+    type V1MpcWalletsWalletIdSetupGet200Response,
+    V1MpcWalletsWalletIdSetupGet200ResponseFromJSON,
+    V1MpcWalletsWalletIdSetupGet200ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdSetupGet200Response';
 import {
     type V1MpcWalletsWalletIdSetupPost200Response,
     V1MpcWalletsWalletIdSetupPost200ResponseFromJSON,
@@ -853,6 +1053,11 @@ import {
     V1MpcWalletsWalletIdSignStartPost200ResponseFromJSON,
     V1MpcWalletsWalletIdSignStartPost200ResponseToJSON,
 } from '../models/V1MpcWalletsWalletIdSignStartPost200Response';
+import {
+    type V1MpcWalletsWalletIdSignStartPost400Response,
+    V1MpcWalletsWalletIdSignStartPost400ResponseFromJSON,
+    V1MpcWalletsWalletIdSignStartPost400ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdSignStartPost400Response';
 import {
     type V1MpcWalletsWalletIdSignStartPost403Response,
     V1MpcWalletsWalletIdSignStartPost403ResponseFromJSON,
@@ -934,6 +1139,11 @@ import {
     V1MpcWalletsWalletIdSuccessorPost429ResponseToJSON,
 } from '../models/V1MpcWalletsWalletIdSuccessorPost429Response';
 import {
+    type V1MpcWalletsWalletIdSuccessorPost503Response,
+    V1MpcWalletsWalletIdSuccessorPost503ResponseFromJSON,
+    V1MpcWalletsWalletIdSuccessorPost503ResponseToJSON,
+} from '../models/V1MpcWalletsWalletIdSuccessorPost503Response';
+import {
     type V1MpcWalletsWalletIdSuccessorPostRequest,
     V1MpcWalletsWalletIdSuccessorPostRequestFromJSON,
     V1MpcWalletsWalletIdSuccessorPostRequestToJSON,
@@ -963,6 +1173,11 @@ import {
     V1TenantMpcRecoveryKeyPut202ResponseFromJSON,
     V1TenantMpcRecoveryKeyPut202ResponseToJSON,
 } from '../models/V1TenantMpcRecoveryKeyPut202Response';
+import {
+    type V1TenantMpcRecoveryKeyPut401Response,
+    V1TenantMpcRecoveryKeyPut401ResponseFromJSON,
+    V1TenantMpcRecoveryKeyPut401ResponseToJSON,
+} from '../models/V1TenantMpcRecoveryKeyPut401Response';
 import {
     type V1TenantMpcRecoveryKeyPut403Response,
     V1TenantMpcRecoveryKeyPut403ResponseFromJSON,
@@ -1042,7 +1257,7 @@ export interface V1MpcRelaySessionIdJoinPostRequest {
     /**
      * 
      */
-    id: string | null;
+    id: string;
 }
 
 export interface V1MpcRelaySessionIdMsgPostRequest {
@@ -1084,7 +1299,7 @@ export interface V1MpcSessionsSessionIdConfirmationGetRequest {
     /**
      * 
      */
-    sessionId: string | null;
+    sessionId: string;
 }
 
 export interface V1MpcSolanaStatusGetRequest {
@@ -1098,7 +1313,7 @@ export interface V1MpcSolanaWalletsDkgStartPostOperationRequest {
     /**
      * 
      */
-    v1MpcSolanaWalletsDkgStartPostRequest: V1MpcSolanaWalletsDkgStartPostRequest;
+    v1MpcSolanaWalletsDkgStartPostRequest?: V1MpcSolanaWalletsDkgStartPostRequest;
 }
 
 export interface V1MpcSolanaWalletsWalletIdSignStartPostOperationRequest {
@@ -1109,7 +1324,7 @@ export interface V1MpcSolanaWalletsWalletIdSignStartPostOperationRequest {
     /**
      * 
      */
-    v1MpcSolanaWalletsWalletIdSignStartPostRequest: V1MpcSolanaWalletsWalletIdSignStartPostRequest;
+    v1MpcSolanaWalletsWalletIdSignStartPostRequest?: V1MpcSolanaWalletsWalletIdSignStartPostRequest;
 }
 
 export interface V1MpcWalletsDkgStartPostOperationRequest {
@@ -1236,7 +1451,7 @@ export interface V1MpcWalletsWalletIdConfirmFactorsTypeBeginPostOperationRequest
     /**
      * 
      */
-    type: string | null;
+    type: string;
     /**
      * 
      */
@@ -1423,7 +1638,7 @@ export interface V1MpcWalletsWalletIdSignStartPostOperationRequest {
     /**
      * 
      */
-    walletId: string | null;
+    walletId: string;
     /**
      * 
      */
@@ -1760,17 +1975,17 @@ export class MpcApi extends runtime.BaseAPI {
     /**
      * One of the caller\'s device preparations
      */
-    async v1MpcPreparationsIdGetRaw(requestParameters: V1MpcPreparationsIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1MpcPreparationsGet200ResponseDataInner>> {
+    async v1MpcPreparationsIdGetRaw(requestParameters: V1MpcPreparationsIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1MpcPreparationsIdGet200Response>> {
         const requestOptions = await this.v1MpcPreparationsIdGetRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1MpcPreparationsGet200ResponseDataInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1MpcPreparationsIdGet200ResponseFromJSON(jsonValue));
     }
 
     /**
      * One of the caller\'s device preparations
      */
-    async v1MpcPreparationsIdGet(requestParameters: V1MpcPreparationsIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcPreparationsGet200ResponseDataInner> {
+    async v1MpcPreparationsIdGet(requestParameters: V1MpcPreparationsIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcPreparationsIdGet200Response> {
         const response = await this.v1MpcPreparationsIdGetRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -2293,18 +2508,18 @@ export class MpcApi extends runtime.BaseAPI {
      * When the cosigner asked for a confirmation before joining a signing (or re-bind) session, its relay answers the device 428 and this route the same view, for clients that poll.
      * The confirmation that stopped a signing session
      */
-    async v1MpcSessionsSessionIdConfirmationGetRaw(requestParameters: V1MpcSessionsSessionIdConfirmationGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1MpcWalletsWalletIdConfirmationsPost200Response>> {
+    async v1MpcSessionsSessionIdConfirmationGetRaw(requestParameters: V1MpcSessionsSessionIdConfirmationGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1MpcWalletsWalletIdConfirmationsPost201Response>> {
         const requestOptions = await this.v1MpcSessionsSessionIdConfirmationGetRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1MpcWalletsWalletIdConfirmationsPost200ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1MpcWalletsWalletIdConfirmationsPost201ResponseFromJSON(jsonValue));
     }
 
     /**
      * When the cosigner asked for a confirmation before joining a signing (or re-bind) session, its relay answers the device 428 and this route the same view, for clients that poll.
      * The confirmation that stopped a signing session
      */
-    async v1MpcSessionsSessionIdConfirmationGet(requestParameters: V1MpcSessionsSessionIdConfirmationGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcWalletsWalletIdConfirmationsPost200Response> {
+    async v1MpcSessionsSessionIdConfirmationGet(requestParameters: V1MpcSessionsSessionIdConfirmationGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcWalletsWalletIdConfirmationsPost201Response> {
         const response = await this.v1MpcSessionsSessionIdConfirmationGetRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -2343,17 +2558,17 @@ export class MpcApi extends runtime.BaseAPI {
     /**
      * The user\'s Solana MPC wallet, its backup, the upgrade and the next step
      */
-    async v1MpcSolanaStatusGetRaw(requestParameters: V1MpcSolanaStatusGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1MpcSolanaStatusGet200Response>> {
+    async v1MpcSolanaStatusGetRaw(requestParameters: V1MpcSolanaStatusGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SolanaMpcStatus>> {
         const requestOptions = await this.v1MpcSolanaStatusGetRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1MpcSolanaStatusGet200ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => SolanaMpcStatusFromJSON(jsonValue));
     }
 
     /**
      * The user\'s Solana MPC wallet, its backup, the upgrade and the next step
      */
-    async v1MpcSolanaStatusGet(requestParameters: V1MpcSolanaStatusGetRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcSolanaStatusGet200Response> {
+    async v1MpcSolanaStatusGet(requestParameters: V1MpcSolanaStatusGetRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SolanaMpcStatus> {
         const response = await this.v1MpcSolanaStatusGetRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -2362,13 +2577,6 @@ export class MpcApi extends runtime.BaseAPI {
      * Creates request options for v1MpcSolanaWalletsDkgStartPost without sending the request
      */
     async v1MpcSolanaWalletsDkgStartPostRequestOpts(requestParameters: V1MpcSolanaWalletsDkgStartPostOperationRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['v1MpcSolanaWalletsDkgStartPostRequest'] == null) {
-            throw new runtime.RequiredError(
-                'v1MpcSolanaWalletsDkgStartPostRequest',
-                'Required parameter "v1MpcSolanaWalletsDkgStartPostRequest" was null or undefined when calling v1MpcSolanaWalletsDkgStartPost().'
-            );
-        }
-
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
@@ -2398,17 +2606,17 @@ export class MpcApi extends runtime.BaseAPI {
     /**
      * Start a FROST(Ed25519) 2-of-3 DKG for the user\'s Solana MPC wallet
      */
-    async v1MpcSolanaWalletsDkgStartPostRaw(requestParameters: V1MpcSolanaWalletsDkgStartPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1MpcSolanaWalletsDkgStartPost200Response>> {
+    async v1MpcSolanaWalletsDkgStartPostRaw(requestParameters: V1MpcSolanaWalletsDkgStartPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SolanaMpcDkgStart>> {
         const requestOptions = await this.v1MpcSolanaWalletsDkgStartPostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1MpcSolanaWalletsDkgStartPost200ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => SolanaMpcDkgStartFromJSON(jsonValue));
     }
 
     /**
      * Start a FROST(Ed25519) 2-of-3 DKG for the user\'s Solana MPC wallet
      */
-    async v1MpcSolanaWalletsDkgStartPost(requestParameters: V1MpcSolanaWalletsDkgStartPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcSolanaWalletsDkgStartPost200Response> {
+    async v1MpcSolanaWalletsDkgStartPost(requestParameters: V1MpcSolanaWalletsDkgStartPostOperationRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SolanaMpcDkgStart> {
         const response = await this.v1MpcSolanaWalletsDkgStartPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -2421,13 +2629,6 @@ export class MpcApi extends runtime.BaseAPI {
             throw new runtime.RequiredError(
                 'walletId',
                 'Required parameter "walletId" was null or undefined when calling v1MpcSolanaWalletsWalletIdSignStartPost().'
-            );
-        }
-
-        if (requestParameters['v1MpcSolanaWalletsWalletIdSignStartPostRequest'] == null) {
-            throw new runtime.RequiredError(
-                'v1MpcSolanaWalletsWalletIdSignStartPostRequest',
-                'Required parameter "v1MpcSolanaWalletsWalletIdSignStartPostRequest" was null or undefined when calling v1MpcSolanaWalletsWalletIdSignStartPost().'
             );
         }
 
@@ -2461,17 +2662,17 @@ export class MpcApi extends runtime.BaseAPI {
     /**
      * Start a FROST signature of a Solana message (intent kind solana)
      */
-    async v1MpcSolanaWalletsWalletIdSignStartPostRaw(requestParameters: V1MpcSolanaWalletsWalletIdSignStartPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1MpcSolanaWalletsWalletIdSignStartPost200Response>> {
+    async v1MpcSolanaWalletsWalletIdSignStartPostRaw(requestParameters: V1MpcSolanaWalletsWalletIdSignStartPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SolanaMpcSignStart>> {
         const requestOptions = await this.v1MpcSolanaWalletsWalletIdSignStartPostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1MpcSolanaWalletsWalletIdSignStartPost200ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => SolanaMpcSignStartFromJSON(jsonValue));
     }
 
     /**
      * Start a FROST signature of a Solana message (intent kind solana)
      */
-    async v1MpcSolanaWalletsWalletIdSignStartPost(requestParameters: V1MpcSolanaWalletsWalletIdSignStartPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcSolanaWalletsWalletIdSignStartPost200Response> {
+    async v1MpcSolanaWalletsWalletIdSignStartPost(requestParameters: V1MpcSolanaWalletsWalletIdSignStartPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SolanaMpcSignStart> {
         const response = await this.v1MpcSolanaWalletsWalletIdSignStartPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -2712,18 +2913,18 @@ export class MpcApi extends runtime.BaseAPI {
      * Asks the cosigner to make the pending request\'s key the wallet\'s approval key — only once its `activatesAt` has passed (423 before).
      * Activate a pending approval re-bind whose time has come
      */
-    async v1MpcWalletsWalletIdApprovalKeyRebindActivatePostRaw(requestParameters: V1MpcWalletsWalletIdApprovalKeyRebindActivatePostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1MpcWalletsWalletIdApprovalKeyRebindGet200Response>> {
+    async v1MpcWalletsWalletIdApprovalKeyRebindActivatePostRaw(requestParameters: V1MpcWalletsWalletIdApprovalKeyRebindActivatePostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1MpcWalletsWalletIdApprovalKeyRebindActivatePost200Response>> {
         const requestOptions = await this.v1MpcWalletsWalletIdApprovalKeyRebindActivatePostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1MpcWalletsWalletIdApprovalKeyRebindGet200ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1MpcWalletsWalletIdApprovalKeyRebindActivatePost200ResponseFromJSON(jsonValue));
     }
 
     /**
      * Asks the cosigner to make the pending request\'s key the wallet\'s approval key — only once its `activatesAt` has passed (423 before).
      * Activate a pending approval re-bind whose time has come
      */
-    async v1MpcWalletsWalletIdApprovalKeyRebindActivatePost(requestParameters: V1MpcWalletsWalletIdApprovalKeyRebindActivatePostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcWalletsWalletIdApprovalKeyRebindGet200Response> {
+    async v1MpcWalletsWalletIdApprovalKeyRebindActivatePost(requestParameters: V1MpcWalletsWalletIdApprovalKeyRebindActivatePostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcWalletsWalletIdApprovalKeyRebindActivatePost200Response> {
         const response = await this.v1MpcWalletsWalletIdApprovalKeyRebindActivatePostRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -2762,18 +2963,18 @@ export class MpcApi extends runtime.BaseAPI {
      * Stops the open request to bind a new approval key, at the cosigner: with the owner\'s session (bearer token), or without one with the single-use `token` of the link emailed to the owner.
      * Stop an MPC wallet\'s approval re-bind (\"this was not me\")
      */
-    async v1MpcWalletsWalletIdApprovalKeyRebindCancelPostRaw(requestParameters: V1MpcWalletsWalletIdApprovalKeyRebindCancelPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1MpcWalletsWalletIdApprovalKeyRebindGet200Response>> {
+    async v1MpcWalletsWalletIdApprovalKeyRebindCancelPostRaw(requestParameters: V1MpcWalletsWalletIdApprovalKeyRebindCancelPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1MpcWalletsWalletIdApprovalKeyRebindActivatePost200Response>> {
         const requestOptions = await this.v1MpcWalletsWalletIdApprovalKeyRebindCancelPostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1MpcWalletsWalletIdApprovalKeyRebindGet200ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1MpcWalletsWalletIdApprovalKeyRebindActivatePost200ResponseFromJSON(jsonValue));
     }
 
     /**
      * Stops the open request to bind a new approval key, at the cosigner: with the owner\'s session (bearer token), or without one with the single-use `token` of the link emailed to the owner.
      * Stop an MPC wallet\'s approval re-bind (\"this was not me\")
      */
-    async v1MpcWalletsWalletIdApprovalKeyRebindCancelPost(requestParameters: V1MpcWalletsWalletIdApprovalKeyRebindCancelPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcWalletsWalletIdApprovalKeyRebindGet200Response> {
+    async v1MpcWalletsWalletIdApprovalKeyRebindCancelPost(requestParameters: V1MpcWalletsWalletIdApprovalKeyRebindCancelPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcWalletsWalletIdApprovalKeyRebindActivatePost200Response> {
         const response = await this.v1MpcWalletsWalletIdApprovalKeyRebindCancelPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -3058,18 +3259,18 @@ export class MpcApi extends runtime.BaseAPI {
      * Whether the wallet\'s backup share was proven held, when, and whether to ask for a proof again (`backupReconfirmDue`). Read it when the wallet is opened.
      * Read an MPC wallet\'s backup state
      */
-    async v1MpcWalletsWalletIdBackupGetRaw(requestParameters: V1MpcWalletsWalletIdBackupGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1MpcWalletsWalletIdBackupProofCompletePost200Response>> {
+    async v1MpcWalletsWalletIdBackupGetRaw(requestParameters: V1MpcWalletsWalletIdBackupGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1MpcWalletsWalletIdBackupGet200Response>> {
         const requestOptions = await this.v1MpcWalletsWalletIdBackupGetRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1MpcWalletsWalletIdBackupProofCompletePost200ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1MpcWalletsWalletIdBackupGet200ResponseFromJSON(jsonValue));
     }
 
     /**
      * Whether the wallet\'s backup share was proven held, when, and whether to ask for a proof again (`backupReconfirmDue`). Read it when the wallet is opened.
      * Read an MPC wallet\'s backup state
      */
-    async v1MpcWalletsWalletIdBackupGet(requestParameters: V1MpcWalletsWalletIdBackupGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcWalletsWalletIdBackupProofCompletePost200Response> {
+    async v1MpcWalletsWalletIdBackupGet(requestParameters: V1MpcWalletsWalletIdBackupGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcWalletsWalletIdBackupGet200Response> {
         const response = await this.v1MpcWalletsWalletIdBackupGetRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -3835,17 +4036,17 @@ export class MpcApi extends runtime.BaseAPI {
     /**
      * A confirmation\'s view, as the cosigner holds it now
      */
-    async v1MpcWalletsWalletIdConfirmationsIdGetRaw(requestParameters: V1MpcWalletsWalletIdConfirmationsIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1MpcWalletsWalletIdConfirmationsPost200Response>> {
+    async v1MpcWalletsWalletIdConfirmationsIdGetRaw(requestParameters: V1MpcWalletsWalletIdConfirmationsIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1MpcWalletsWalletIdConfirmationsPost201Response>> {
         const requestOptions = await this.v1MpcWalletsWalletIdConfirmationsIdGetRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1MpcWalletsWalletIdConfirmationsPost200ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1MpcWalletsWalletIdConfirmationsPost201ResponseFromJSON(jsonValue));
     }
 
     /**
      * A confirmation\'s view, as the cosigner holds it now
      */
-    async v1MpcWalletsWalletIdConfirmationsIdGet(requestParameters: V1MpcWalletsWalletIdConfirmationsIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcWalletsWalletIdConfirmationsPost200Response> {
+    async v1MpcWalletsWalletIdConfirmationsIdGet(requestParameters: V1MpcWalletsWalletIdConfirmationsIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcWalletsWalletIdConfirmationsPost201Response> {
         const response = await this.v1MpcWalletsWalletIdConfirmationsIdGetRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -3896,7 +4097,7 @@ export class MpcApi extends runtime.BaseAPI {
     }
 
     /**
-     * Before an operation the client knows will need one: a signature of a wallet that approves with an authenticator app or an email code (`sign`, with its `intent`), a re-bind (`rebind`, with the request\'s `requestId` and new `approvalKey`), or a check that a method works (`probe`, with a `probeNonce`). The same request again finds the same live confirmation (200, no second email); a new one answers 201. Then answer it, and send the operation with its `confirmationId`.
+     * Before an operation the client knows will need one: a signature of a wallet that approves with an authenticator app or an email code (`sign`, with its `intent`), a re-bind (`rebind`, with the request\'s `requestId` and new `approvalKey`), or a check that a method works (`probe`, with a `probeNonce`), or a Solana wallet\'s key repair or refresh (`repair` / `refresh`, with the request\'s `refresh.requestId`, where Aurea turned them on). The same request again finds the same live confirmation (200, no second email); a new one answers 201. Then answer it, and send the operation with its `confirmationId`.
      * Start a confirmation (or find the live one)
      */
     async v1MpcWalletsWalletIdConfirmationsPostRaw(requestParameters: V1MpcWalletsWalletIdConfirmationsPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1MpcWalletsWalletIdConfirmationsPost200Response>> {
@@ -3907,7 +4108,7 @@ export class MpcApi extends runtime.BaseAPI {
     }
 
     /**
-     * Before an operation the client knows will need one: a signature of a wallet that approves with an authenticator app or an email code (`sign`, with its `intent`), a re-bind (`rebind`, with the request\'s `requestId` and new `approvalKey`), or a check that a method works (`probe`, with a `probeNonce`). The same request again finds the same live confirmation (200, no second email); a new one answers 201. Then answer it, and send the operation with its `confirmationId`.
+     * Before an operation the client knows will need one: a signature of a wallet that approves with an authenticator app or an email code (`sign`, with its `intent`), a re-bind (`rebind`, with the request\'s `requestId` and new `approvalKey`), or a check that a method works (`probe`, with a `probeNonce`), or a Solana wallet\'s key repair or refresh (`repair` / `refresh`, with the request\'s `refresh.requestId`, where Aurea turned them on). The same request again finds the same live confirmation (200, no second email); a new one answers 201. Then answer it, and send the operation with its `confirmationId`.
      * Start a confirmation (or find the live one)
      */
     async v1MpcWalletsWalletIdConfirmationsPost(requestParameters: V1MpcWalletsWalletIdConfirmationsPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcWalletsWalletIdConfirmationsPost200Response> {
@@ -4134,18 +4335,18 @@ export class MpcApi extends runtime.BaseAPI {
      * Stops a recovery the cosigner holds back: with the owner\'s session (bearer token), or without one with the single-use `token` of the link emailed to the owner. The cosigner keeps the recovery cancelled until a new request after its window.
      * Cancel an MPC wallet\'s recovery (\"this was not me\")
      */
-    async v1MpcWalletsWalletIdRecoveryCancelPostRaw(requestParameters: V1MpcWalletsWalletIdRecoveryCancelPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1MpcWalletsWalletIdRecoveryGet200Response>> {
+    async v1MpcWalletsWalletIdRecoveryCancelPostRaw(requestParameters: V1MpcWalletsWalletIdRecoveryCancelPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1MpcWalletsWalletIdRecoveryCancelPost200Response>> {
         const requestOptions = await this.v1MpcWalletsWalletIdRecoveryCancelPostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1MpcWalletsWalletIdRecoveryGet200ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1MpcWalletsWalletIdRecoveryCancelPost200ResponseFromJSON(jsonValue));
     }
 
     /**
      * Stops a recovery the cosigner holds back: with the owner\'s session (bearer token), or without one with the single-use `token` of the link emailed to the owner. The cosigner keeps the recovery cancelled until a new request after its window.
      * Cancel an MPC wallet\'s recovery (\"this was not me\")
      */
-    async v1MpcWalletsWalletIdRecoveryCancelPost(requestParameters: V1MpcWalletsWalletIdRecoveryCancelPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcWalletsWalletIdRecoveryGet200Response> {
+    async v1MpcWalletsWalletIdRecoveryCancelPost(requestParameters: V1MpcWalletsWalletIdRecoveryCancelPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcWalletsWalletIdRecoveryCancelPost200Response> {
         const response = await this.v1MpcWalletsWalletIdRecoveryCancelPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -4299,18 +4500,18 @@ export class MpcApi extends runtime.BaseAPI {
      * The setup\'s state (pending, aux_running, ready_for_backup, backup_confirmed, active, retired), its next step and when each step happened.
      * Read an MPC wallet\'s setup
      */
-    async v1MpcWalletsWalletIdSetupGetRaw(requestParameters: V1MpcWalletsWalletIdSetupGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1MpcWalletsSetupGet200ResponseDataInner>> {
+    async v1MpcWalletsWalletIdSetupGetRaw(requestParameters: V1MpcWalletsWalletIdSetupGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1MpcWalletsWalletIdSetupGet200Response>> {
         const requestOptions = await this.v1MpcWalletsWalletIdSetupGetRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1MpcWalletsSetupGet200ResponseDataInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1MpcWalletsWalletIdSetupGet200ResponseFromJSON(jsonValue));
     }
 
     /**
      * The setup\'s state (pending, aux_running, ready_for_backup, backup_confirmed, active, retired), its next step and when each step happened.
      * Read an MPC wallet\'s setup
      */
-    async v1MpcWalletsWalletIdSetupGet(requestParameters: V1MpcWalletsWalletIdSetupGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcWalletsSetupGet200ResponseDataInner> {
+    async v1MpcWalletsWalletIdSetupGet(requestParameters: V1MpcWalletsWalletIdSetupGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcWalletsWalletIdSetupGet200Response> {
         const response = await this.v1MpcWalletsWalletIdSetupGetRaw(requestParameters, initOverrides);
         return await response.value();
     }

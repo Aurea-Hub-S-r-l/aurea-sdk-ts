@@ -20,9 +20,9 @@ import { mapValues } from '../runtime';
  */
 export interface V1MpcWalletsWalletIdApprovalKeyRebindPostRequest {
     /**
-     * Aurea's id of the deposit that paid for it: the deposit the transaction names by the bank ramp's deposit id or, for an on-ramp's on-chain delivery, which names none, the deposit of another transaction of the same rule execution. null when Aurea has none.
+     * 
      */
-    requestId: string | null;
+    requestId: string;
     /**
      * The new key's kind 0x05 message, base64 (aurea-mpc INTENT_APPROVAL.md §1)
      */
@@ -30,7 +30,7 @@ export interface V1MpcWalletsWalletIdApprovalKeyRebindPostRequest {
     /**
      * 
      */
-    approval: { [key: string]: any | null; };
+    approval: { [key: string]: any; };
     /**
      * 
      */
@@ -54,15 +54,19 @@ export interface V1MpcWalletsWalletIdApprovalKeyRebindPostRequest {
     /**
      * 
      */
-    mfaCode?: string | null;
+    mfaCode?: string;
     /**
      * 
      */
-    emailCode?: string | null;
+    emailCode?: string;
     /**
      * A confirmed `rebind` confirmation of this request's digest (POST …/confirmations): the step-up, where the platform takes it (user confirmation on). Elsewhere it is ignored.
      */
     confirmationId?: string;
+    /**
+     * Where Aurea turned the Solana wallets' re-bind on: the `requestId` of the user's other wallet's re-bind (EVM ↔ Solana, the first answer's `siblings`) started with the SAME `approvalKey` at most 30 minutes ago — its step-up stands for this one (422 MPC_APPROVAL_REBIND_PAIR_INVALID when it cannot). Elsewhere it is ignored.
+     */
+    pairedRequestId?: any | null;
 }
 
 
@@ -113,9 +117,10 @@ export function V1MpcWalletsWalletIdApprovalKeyRebindPostRequestFromJSONTyped(js
         'rosterStatement': json['rosterStatement'] == null ? undefined : json['rosterStatement'],
         'stepUpToken': json['stepUpToken'] == null ? undefined : json['stepUpToken'],
         'password': json['password'] == null ? undefined : json['password'],
-        'mfaCode': json['mfaCode'] === undefined ? undefined : json['mfaCode'] === null ? null : json['mfaCode'],
-        'emailCode': json['emailCode'] === undefined ? undefined : json['emailCode'] === null ? null : json['emailCode'],
+        'mfaCode': json['mfaCode'] == null ? undefined : json['mfaCode'],
+        'emailCode': json['emailCode'] == null ? undefined : json['emailCode'],
         'confirmationId': json['confirmationId'] == null ? undefined : json['confirmationId'],
+        'pairedRequestId': json['pairedRequestId'] === undefined ? undefined : json['pairedRequestId'] === null ? null : json['pairedRequestId'],
     };
 }
 
@@ -141,6 +146,7 @@ export function V1MpcWalletsWalletIdApprovalKeyRebindPostRequestToJSONTyped(valu
         'mfaCode': value['mfaCode'],
         'emailCode': value['emailCode'],
         'confirmationId': value['confirmationId'],
+        'pairedRequestId': value['pairedRequestId'],
     };
 }
 

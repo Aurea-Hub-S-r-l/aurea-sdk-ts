@@ -14,10 +14,10 @@
 
 import * as runtime from '../runtime';
 import {
-    type V1AdminTenantsIdRotateSecretPost202Response,
-    V1AdminTenantsIdRotateSecretPost202ResponseFromJSON,
-    V1AdminTenantsIdRotateSecretPost202ResponseToJSON,
-} from '../models/V1AdminTenantsIdRotateSecretPost202Response';
+    type V1AdminTenantsIdRotateKeyPost202Response,
+    V1AdminTenantsIdRotateKeyPost202ResponseFromJSON,
+    V1AdminTenantsIdRotateKeyPost202ResponseToJSON,
+} from '../models/V1AdminTenantsIdRotateKeyPost202Response';
 import {
     type V1AdminTenantsTenantIdTokensGet401Response,
     V1AdminTenantsTenantIdTokensGet401ResponseFromJSON,
@@ -64,11 +64,6 @@ import {
     V1UsersGet200ResponseToJSON,
 } from '../models/V1UsersGet200Response';
 import {
-    type V1UsersIdDelete404Response,
-    V1UsersIdDelete404ResponseFromJSON,
-    V1UsersIdDelete404ResponseToJSON,
-} from '../models/V1UsersIdDelete404Response';
-import {
     type V1UsersIdGet200Response,
     V1UsersIdGet200ResponseFromJSON,
     V1UsersIdGet200ResponseToJSON,
@@ -78,11 +73,6 @@ import {
     V1UsersIdPut200ResponseFromJSON,
     V1UsersIdPut200ResponseToJSON,
 } from '../models/V1UsersIdPut200Response';
-import {
-    type V1UsersIdPut401Response,
-    V1UsersIdPut401ResponseFromJSON,
-    V1UsersIdPut401ResponseToJSON,
-} from '../models/V1UsersIdPut401Response';
 import {
     type V1UsersIdPut404Response,
     V1UsersIdPut404ResponseFromJSON,
@@ -144,11 +134,6 @@ import {
     V1UsersMePatch200ResponseToJSON,
 } from '../models/V1UsersMePatch200Response';
 import {
-    type V1UsersMePatch400Response,
-    V1UsersMePatch400ResponseFromJSON,
-    V1UsersMePatch400ResponseToJSON,
-} from '../models/V1UsersMePatch400Response';
-import {
     type V1UsersMePatch401Response,
     V1UsersMePatch401ResponseFromJSON,
     V1UsersMePatch401ResponseToJSON,
@@ -198,11 +183,11 @@ export interface V1AdminTenantsTenantIdUsersUserIdMfaDeleteRequest {
     /**
      * 
      */
-    tenantId: string | null;
+    tenantId: string;
     /**
      * 
      */
-    userId: string | null;
+    userId: string;
 }
 
 export interface V1AdminTenantsTenantIdUsersUserIdPasskeysDeleteRequest {
@@ -220,7 +205,7 @@ export interface V1UsersAdvancedSearchGetRequest {
     /**
      * Search by wallet ID (exact match)
      */
-    walletId?: string | null;
+    walletId?: string;
     /**
      * Search by wallet address (case-insensitive exact match). Accepts EVM (0x...) or Solana (base58) addresses.
      */
@@ -236,7 +221,7 @@ export interface V1UsersAdvancedSearchGetRequest {
     /**
      * Filter by network type: 'true' for testnet wallets only, 'false' for mainnet wallets only. If omitted, returns users from both networks.
      */
-    isTestnet?: string | null;
+    isTestnet?: string;
     /**
      * Number of users per page (1-100, default: 50)
      */
@@ -251,15 +236,15 @@ export interface V1UsersGetRequest {
     /**
      * Number of users per page (1-100, default: 50)
      */
-    limit?: string | null;
+    limit?: string;
     /**
      * Number of users to skip (default: 0)
      */
-    offset?: string | null;
+    offset?: string;
     /**
      * Filter by network type: 'true' for testnet users only, 'false' for mainnet users only. If omitted, returns all users.
      */
-    isTestnet?: string | null;
+    isTestnet?: string;
     /**
      * Filter by user status. If omitted, returns users of all statuses.
      */
@@ -267,7 +252,7 @@ export interface V1UsersGetRequest {
     /**
      * Required for platform admins (JWT tenantId is null). Ignored for tenantadmin users.
      */
-    tenantId?: string | null;
+    tenantId?: string;
     /**
      * Filter users by referral code (exact match)
      */
@@ -326,7 +311,7 @@ export interface V1UsersIdReleaseUsernamePostRequest {
     /**
      * 
      */
-    tenantId?: string | null;
+    tenantId?: string;
 }
 
 export interface V1UsersIdWalletsGetRequest {
@@ -679,17 +664,17 @@ export class UsersApi extends runtime.BaseAPI {
     /**
      * Delete user (soft delete)
      */
-    async v1UsersIdDeleteRaw(requestParameters: V1UsersIdDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AdminTenantsIdRotateSecretPost202Response>> {
+    async v1UsersIdDeleteRaw(requestParameters: V1UsersIdDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AdminTenantsIdRotateKeyPost202Response>> {
         const requestOptions = await this.v1UsersIdDeleteRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => V1AdminTenantsIdRotateSecretPost202ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => V1AdminTenantsIdRotateKeyPost202ResponseFromJSON(jsonValue));
     }
 
     /**
      * Delete user (soft delete)
      */
-    async v1UsersIdDelete(requestParameters: V1UsersIdDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AdminTenantsIdRotateSecretPost202Response> {
+    async v1UsersIdDelete(requestParameters: V1UsersIdDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AdminTenantsIdRotateKeyPost202Response> {
         const response = await this.v1UsersIdDeleteRaw(requestParameters, initOverrides);
         return await response.value();
     }

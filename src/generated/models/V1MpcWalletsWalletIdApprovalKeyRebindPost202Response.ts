@@ -21,33 +21,33 @@ import { mapValues } from '../runtime';
 export interface V1MpcWalletsWalletIdApprovalKeyRebindPost202Response {
     [key: string]: any | any;
     /**
-     * Aurea's id of the deposit that paid for it: the deposit the transaction names by the bank ramp's deposit id or, for an on-ramp's on-chain delivery, which names none, the deposit of another transaction of the same rule execution. null when Aurea has none.
+     * 
      */
-    requestId?: string | null;
+    requestId?: string;
     /**
      * 
      */
-    sessionId?: string | null;
+    sessionId?: string;
     /**
      * 
      */
     committee?: Array<string>;
     /**
-     * The EVM chain id; null on Solana.
+     * 
      */
-    wireVersion?: number | null;
+    wireVersion?: number;
     /**
      * 
      */
-    msgHashHex?: string | null;
+    msgHashHex?: string;
     /**
      * 
      */
-    fingerprint?: string | null;
+    fingerprint?: string;
     /**
      * 
      */
-    state?: string | null;
+    state?: string;
 }
 
 /**
@@ -68,13 +68,13 @@ export function V1MpcWalletsWalletIdApprovalKeyRebindPost202ResponseFromJSONType
     return {
         
             ...json,
-        'requestId': json['requestId'] === undefined ? undefined : json['requestId'] === null ? null : json['requestId'],
-        'sessionId': json['sessionId'] === undefined ? undefined : json['sessionId'] === null ? null : json['sessionId'],
+        'requestId': json['requestId'] == null ? undefined : json['requestId'],
+        'sessionId': json['sessionId'] == null ? undefined : json['sessionId'],
         'committee': json['committee'] == null ? undefined : json['committee'],
-        'wireVersion': json['wireVersion'] === undefined ? undefined : json['wireVersion'] === null ? null : json['wireVersion'],
-        'msgHashHex': json['msgHashHex'] === undefined ? undefined : json['msgHashHex'] === null ? null : json['msgHashHex'],
-        'fingerprint': json['fingerprint'] === undefined ? undefined : json['fingerprint'] === null ? null : json['fingerprint'],
-        'state': json['state'] === undefined ? undefined : json['state'] === null ? null : json['state'],
+        'wireVersion': json['wireVersion'] == null ? undefined : json['wireVersion'],
+        'msgHashHex': json['msgHashHex'] == null ? undefined : json['msgHashHex'],
+        'fingerprint': json['fingerprint'] == null ? undefined : json['fingerprint'],
+        'state': json['state'] == null ? undefined : json['state'],
     };
 }
 

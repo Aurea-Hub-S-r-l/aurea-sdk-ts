@@ -23,19 +23,19 @@ export interface V1MpcWalletsWalletIdConfirmFactorsTypePost200Response {
     /**
      * 
      */
-    enrolmentId?: string | null;
+    enrolmentId?: string;
     /**
      * 
      */
-    sealedSeed?: { [key: string]: any | null; };
+    sealedSeed?: { [key: string]: any; };
     /**
      * 
      */
-    sentTo?: string | null;
+    sentTo?: string;
     /**
      * 
      */
-    state?: string | null;
+    state?: string;
 }
 
 /**
@@ -56,10 +56,10 @@ export function V1MpcWalletsWalletIdConfirmFactorsTypePost200ResponseFromJSONTyp
     return {
         
             ...json,
-        'enrolmentId': json['enrolmentId'] === undefined ? undefined : json['enrolmentId'] === null ? null : json['enrolmentId'],
+        'enrolmentId': json['enrolmentId'] == null ? undefined : json['enrolmentId'],
         'sealedSeed': json['sealedSeed'] == null ? undefined : json['sealedSeed'],
-        'sentTo': json['sentTo'] === undefined ? undefined : json['sentTo'] === null ? null : json['sentTo'],
-        'state': json['state'] === undefined ? undefined : json['state'] === null ? null : json['state'],
+        'sentTo': json['sentTo'] == null ? undefined : json['sentTo'],
+        'state': json['state'] == null ? undefined : json['state'],
     };
 }
 

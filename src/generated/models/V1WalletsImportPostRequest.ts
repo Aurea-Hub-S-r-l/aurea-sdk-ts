@@ -30,7 +30,7 @@ export interface V1WalletsImportPostRequest {
     /**
      * 
      */
-    mnemonic?: string | null;
+    mnemonic?: string;
     /**
      * 
      */
@@ -50,7 +50,7 @@ export interface V1WalletsImportPostRequest {
     /**
      * 
      */
-    address?: string | null;
+    address?: string;
     /**
      * 
      */
@@ -81,12 +81,12 @@ export function V1WalletsImportPostRequestFromJSONTyped(json: any, ignoreDiscrim
         
         'chain': json['chain'],
         'privateKey': json['privateKey'] == null ? undefined : json['privateKey'],
-        'mnemonic': json['mnemonic'] === undefined ? undefined : json['mnemonic'] === null ? null : json['mnemonic'],
+        'mnemonic': json['mnemonic'] == null ? undefined : json['mnemonic'],
         'derivationPath': json['derivationPath'] == null ? undefined : json['derivationPath'],
         'accountIndex': json['accountIndex'] == null ? undefined : json['accountIndex'],
         'label': json['label'] == null ? undefined : json['label'],
         'watchOnly': json['watchOnly'] == null ? undefined : json['watchOnly'],
-        'address': json['address'] === undefined ? undefined : json['address'] === null ? null : json['address'],
+        'address': json['address'] == null ? undefined : json['address'],
         'isPrimary': json['isPrimary'] == null ? undefined : json['isPrimary'],
         'isTestnet': json['isTestnet'] == null ? undefined : json['isTestnet'],
     };

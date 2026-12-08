@@ -20,6 +20,13 @@ import {
     V1AdminTenantsIdInsightsGet200ResponseUsersCreatedLast7dToJSON,
     V1AdminTenantsIdInsightsGet200ResponseUsersCreatedLast7dToJSONTyped,
 } from './V1AdminTenantsIdInsightsGet200ResponseUsersCreatedLast7d';
+import type { V1AdminTenantsIdInsightsGet200ResponseUsersCreatedLast30d } from './V1AdminTenantsIdInsightsGet200ResponseUsersCreatedLast30d';
+import {
+    V1AdminTenantsIdInsightsGet200ResponseUsersCreatedLast30dFromJSON,
+    V1AdminTenantsIdInsightsGet200ResponseUsersCreatedLast30dFromJSONTyped,
+    V1AdminTenantsIdInsightsGet200ResponseUsersCreatedLast30dToJSON,
+    V1AdminTenantsIdInsightsGet200ResponseUsersCreatedLast30dToJSONTyped,
+} from './V1AdminTenantsIdInsightsGet200ResponseUsersCreatedLast30d';
 
 /**
  * 
@@ -34,7 +41,7 @@ export interface V1AdminTenantsIdInsightsGet200ResponseUsersCreated {
     /**
      * 
      */
-    last30d: V1AdminTenantsIdInsightsGet200ResponseUsersCreatedLast7d;
+    last30d: V1AdminTenantsIdInsightsGet200ResponseUsersCreatedLast30d;
 }
 
 /**
@@ -57,7 +64,7 @@ export function V1AdminTenantsIdInsightsGet200ResponseUsersCreatedFromJSONTyped(
     return {
         
         'last7d': V1AdminTenantsIdInsightsGet200ResponseUsersCreatedLast7dFromJSON(json['last7d']),
-        'last30d': V1AdminTenantsIdInsightsGet200ResponseUsersCreatedLast7dFromJSON(json['last30d']),
+        'last30d': V1AdminTenantsIdInsightsGet200ResponseUsersCreatedLast30dFromJSON(json['last30d']),
     };
 }
 
@@ -73,7 +80,7 @@ export function V1AdminTenantsIdInsightsGet200ResponseUsersCreatedToJSONTyped(va
     return {
         
         'last7d': V1AdminTenantsIdInsightsGet200ResponseUsersCreatedLast7dToJSON(value['last7d']),
-        'last30d': V1AdminTenantsIdInsightsGet200ResponseUsersCreatedLast7dToJSON(value['last30d']),
+        'last30d': V1AdminTenantsIdInsightsGet200ResponseUsersCreatedLast30dToJSON(value['last30d']),
     };
 }
 

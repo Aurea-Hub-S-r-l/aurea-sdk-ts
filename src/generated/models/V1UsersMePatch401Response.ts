@@ -22,11 +22,11 @@ export interface V1UsersMePatch401Response {
     /**
      * 
      */
-    error?: string | null;
+    error?: string;
     /**
      * 
      */
-    message: string | null;
+    message: string;
     /**
      * 
      */
@@ -51,7 +51,7 @@ export function V1UsersMePatch401ResponseFromJSONTyped(json: any, ignoreDiscrimi
     }
     return {
         
-        'error': json['error'] === undefined ? undefined : json['error'] === null ? null : json['error'],
+        'error': json['error'] == null ? undefined : json['error'],
         'message': json['message'],
         'details': json['details'] == null ? undefined : json['details'],
     };

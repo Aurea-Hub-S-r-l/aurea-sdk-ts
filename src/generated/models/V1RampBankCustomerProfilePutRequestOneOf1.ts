@@ -13,6 +13,13 @@
  */
 
 import { mapValues, parseDate, parseDateTime, serializeDate, serializeDateTime } from '../runtime';
+import type { V1RampBankCustomerProfilePutRequestOneOf1TaxId } from './V1RampBankCustomerProfilePutRequestOneOf1TaxId';
+import {
+    V1RampBankCustomerProfilePutRequestOneOf1TaxIdFromJSON,
+    V1RampBankCustomerProfilePutRequestOneOf1TaxIdFromJSONTyped,
+    V1RampBankCustomerProfilePutRequestOneOf1TaxIdToJSON,
+    V1RampBankCustomerProfilePutRequestOneOf1TaxIdToJSONTyped,
+} from './V1RampBankCustomerProfilePutRequestOneOf1TaxId';
 import type { V1RampBankCustomerProfilePutRequestOneOf1PartiesInner } from './V1RampBankCustomerProfilePutRequestOneOf1PartiesInner';
 import {
     V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerFromJSON,
@@ -27,13 +34,6 @@ import {
     V1RampBankCustomerProfilePutRequestOneOf1FinancialProfileToJSON,
     V1RampBankCustomerProfilePutRequestOneOf1FinancialProfileToJSONTyped,
 } from './V1RampBankCustomerProfilePutRequestOneOf1FinancialProfile';
-import type { V1RampBankCustomerProfilePutRequestOneOfConfirmationsTaxId } from './V1RampBankCustomerProfilePutRequestOneOfConfirmationsTaxId';
-import {
-    V1RampBankCustomerProfilePutRequestOneOfConfirmationsTaxIdFromJSON,
-    V1RampBankCustomerProfilePutRequestOneOfConfirmationsTaxIdFromJSONTyped,
-    V1RampBankCustomerProfilePutRequestOneOfConfirmationsTaxIdToJSON,
-    V1RampBankCustomerProfilePutRequestOneOfConfirmationsTaxIdToJSONTyped,
-} from './V1RampBankCustomerProfilePutRequestOneOfConfirmationsTaxId';
 import type { V1RampBankCustomerProfilePutRequestOneOf1Address } from './V1RampBankCustomerProfilePutRequestOneOf1Address';
 import {
     V1RampBankCustomerProfilePutRequestOneOf1AddressFromJSON,
@@ -99,7 +99,7 @@ export interface V1RampBankCustomerProfilePutRequestOneOf1 {
     /**
      * 
      */
-    taxId?: V1RampBankCustomerProfilePutRequestOneOfConfirmationsTaxId;
+    taxId?: V1RampBankCustomerProfilePutRequestOneOf1TaxId;
     /**
      * 
      */
@@ -162,7 +162,7 @@ export function V1RampBankCustomerProfilePutRequestOneOf1FromJSONTyped(json: any
         'industryCodes': json['industryCodes'],
         'industryCategories': json['industryCategories'],
         'websites': json['websites'] == null ? undefined : json['websites'],
-        'taxId': json['taxId'] == null ? undefined : V1RampBankCustomerProfilePutRequestOneOfConfirmationsTaxIdFromJSON(json['taxId']),
+        'taxId': json['taxId'] == null ? undefined : V1RampBankCustomerProfilePutRequestOneOf1TaxIdFromJSON(json['taxId']),
         'financialProfile': V1RampBankCustomerProfilePutRequestOneOf1FinancialProfileFromJSON(json['financialProfile']),
         'parties': ((json['parties'] as Array<any>).map(V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerFromJSON)),
     };
@@ -191,7 +191,7 @@ export function V1RampBankCustomerProfilePutRequestOneOf1ToJSONTyped(value?: V1R
         'industryCodes': value['industryCodes'],
         'industryCategories': value['industryCategories'],
         'websites': value['websites'],
-        'taxId': V1RampBankCustomerProfilePutRequestOneOfConfirmationsTaxIdToJSON(value['taxId']),
+        'taxId': V1RampBankCustomerProfilePutRequestOneOf1TaxIdToJSON(value['taxId']),
         'financialProfile': V1RampBankCustomerProfilePutRequestOneOf1FinancialProfileToJSON(value['financialProfile']),
         'parties': ((value['parties'] as Array<any>).map(V1RampBankCustomerProfilePutRequestOneOf1PartiesInnerToJSON)),
     };

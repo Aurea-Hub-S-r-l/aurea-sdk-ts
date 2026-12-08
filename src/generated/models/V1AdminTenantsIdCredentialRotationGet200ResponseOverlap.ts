@@ -24,9 +24,9 @@ export interface V1AdminTenantsIdCredentialRotationGet200ResponseOverlap {
      */
     mode?: V1AdminTenantsIdCredentialRotationGet200ResponseOverlapModeEnum;
     /**
-     * The EVM chain id; null on Solana.
+     * 
      */
-    minutes?: number | null;
+    minutes?: number;
 }
 
 
@@ -58,7 +58,7 @@ export function V1AdminTenantsIdCredentialRotationGet200ResponseOverlapFromJSONT
     return {
         
         'mode': json['mode'] == null ? undefined : json['mode'],
-        'minutes': json['minutes'] === undefined ? undefined : json['minutes'] === null ? null : json['minutes'],
+        'minutes': json['minutes'] == null ? undefined : json['minutes'],
     };
 }
 

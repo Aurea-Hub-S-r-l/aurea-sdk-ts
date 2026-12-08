@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { V1EarnDepositsPost201Response } from './V1EarnDepositsPost201Response';
+import type { V1EarnWithdrawalsPost201Response } from './V1EarnWithdrawalsPost201Response';
 import {
-    V1EarnDepositsPost201ResponseFromJSON,
-    V1EarnDepositsPost201ResponseFromJSONTyped,
-    V1EarnDepositsPost201ResponseToJSON,
-    V1EarnDepositsPost201ResponseToJSONTyped,
-} from './V1EarnDepositsPost201Response';
+    V1EarnWithdrawalsPost201ResponseFromJSON,
+    V1EarnWithdrawalsPost201ResponseFromJSONTyped,
+    V1EarnWithdrawalsPost201ResponseToJSON,
+    V1EarnWithdrawalsPost201ResponseToJSONTyped,
+} from './V1EarnWithdrawalsPost201Response';
 
 /**
  * 
@@ -34,7 +34,7 @@ export interface V1EarnOperationsGet200Response {
     /**
      * 
      */
-    operations: Array<V1EarnDepositsPost201Response>;
+    operations: Array<V1EarnWithdrawalsPost201Response>;
 }
 
 /**
@@ -57,7 +57,7 @@ export function V1EarnOperationsGet200ResponseFromJSONTyped(json: any, ignoreDis
     return {
         
         'isTestnet': json['isTestnet'],
-        'operations': ((json['operations'] as Array<any>).map(V1EarnDepositsPost201ResponseFromJSON)),
+        'operations': ((json['operations'] as Array<any>).map(V1EarnWithdrawalsPost201ResponseFromJSON)),
     };
 }
 
@@ -73,7 +73,7 @@ export function V1EarnOperationsGet200ResponseToJSONTyped(value?: V1EarnOperatio
     return {
         
         'isTestnet': value['isTestnet'],
-        'operations': ((value['operations'] as Array<any>).map(V1EarnDepositsPost201ResponseToJSON)),
+        'operations': ((value['operations'] as Array<any>).map(V1EarnWithdrawalsPost201ResponseToJSON)),
     };
 }
 

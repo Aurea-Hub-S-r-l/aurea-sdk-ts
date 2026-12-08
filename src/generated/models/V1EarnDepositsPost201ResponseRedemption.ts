@@ -20,6 +20,10 @@ import { mapValues } from '../runtime';
  */
 export interface V1EarnDepositsPost201ResponseRedemption {
     /**
+     * The redemption's id (POST /v1/earn/redemptions/{redemptionId}/cancel).
+     */
+    redemptionId?: string;
+    /**
      * requested (asked of the product) → queued (waiting for the product's liquidity, usually under two days, at most about thirty) → paid; or failed, or cancelled by the product's operator (the shares returned).
      */
     state: V1EarnDepositsPost201ResponseRedemptionStateEnum;
@@ -67,6 +71,8 @@ export const V1EarnDepositsPost201ResponseRedemptionStateEnum = {
     Paid: 'paid',
     Failed: 'failed',
     Cancelled: 'cancelled',
+    Returning: 'returning',
+    Completed: 'completed',
 } as const;
 export type V1EarnDepositsPost201ResponseRedemptionStateEnum = typeof V1EarnDepositsPost201ResponseRedemptionStateEnum[keyof typeof V1EarnDepositsPost201ResponseRedemptionStateEnum];
 
@@ -97,6 +103,7 @@ export function V1EarnDepositsPost201ResponseRedemptionFromJSONTyped(json: any, 
     }
     return {
         
+        'redemptionId': json['redemptionId'] == null ? undefined : json['redemptionId'],
         'state': json['state'],
         'shares': json['shares'],
         'assetsExpected': json['assetsExpected'],
@@ -120,6 +127,7 @@ export function V1EarnDepositsPost201ResponseRedemptionToJSONTyped(value?: V1Ear
 
     return {
         
+        'redemptionId': value['redemptionId'],
         'state': value['state'],
         'shares': value['shares'],
         'assetsExpected': value['assetsExpected'],

@@ -64,6 +64,14 @@ export interface V1TransactionsPostRequest {
      */
     gasless?: boolean;
     /**
+     * true: the client shows and accepts the network fee paid in the token (on top of the amount) when the wallet lacks the chain's coin; without it such a send is answered 400 INSUFFICIENT_GAS_BALANCE with nextStep pay_fee_in_token and the fee
+     */
+    feeInToken?: boolean;
+    /**
+     * The highest network fee in the token the client accepts (smallest unit)
+     */
+    maxFee?: string;
+    /**
      * 
      */
     travelRule?: V1TransactionsPostRequestTravelRule;
@@ -97,6 +105,8 @@ export function V1TransactionsPostRequestFromJSONTyped(json: any, ignoreDiscrimi
         'gasPrice': json['gasPrice'] == null ? undefined : json['gasPrice'],
         'gasLimit': json['gasLimit'] == null ? undefined : json['gasLimit'],
         'gasless': json['gasless'] == null ? undefined : json['gasless'],
+        'feeInToken': json['feeInToken'] == null ? undefined : json['feeInToken'],
+        'maxFee': json['maxFee'] == null ? undefined : json['maxFee'],
         'travelRule': json['travelRule'] == null ? undefined : V1TransactionsPostRequestTravelRuleFromJSON(json['travelRule']),
     };
 }
@@ -121,6 +131,8 @@ export function V1TransactionsPostRequestToJSONTyped(value?: V1TransactionsPostR
         'gasPrice': value['gasPrice'],
         'gasLimit': value['gasLimit'],
         'gasless': value['gasless'],
+        'feeInToken': value['feeInToken'],
+        'maxFee': value['maxFee'],
         'travelRule': V1TransactionsPostRequestTravelRuleToJSON(value['travelRule']),
     };
 }

@@ -20,20 +20,20 @@ import {
     V1RampBankPayoutQuotesQuoteIdStepsPost200ResponseNextStepToJSON,
     V1RampBankPayoutQuotesQuoteIdStepsPost200ResponseNextStepToJSONTyped,
 } from './V1RampBankPayoutQuotesQuoteIdStepsPost200ResponseNextStep';
-import type { V1RampBankPayoutQuotesPost201ResponseQuote } from './V1RampBankPayoutQuotesPost201ResponseQuote';
+import type { V1RampBankPayoutQuotesQuoteIdStepsPost200ResponseBreakdownInner } from './V1RampBankPayoutQuotesQuoteIdStepsPost200ResponseBreakdownInner';
 import {
-    V1RampBankPayoutQuotesPost201ResponseQuoteFromJSON,
-    V1RampBankPayoutQuotesPost201ResponseQuoteFromJSONTyped,
-    V1RampBankPayoutQuotesPost201ResponseQuoteToJSON,
-    V1RampBankPayoutQuotesPost201ResponseQuoteToJSONTyped,
-} from './V1RampBankPayoutQuotesPost201ResponseQuote';
-import type { V1RampBankPayoutQuotesPost201ResponseBreakdownInner } from './V1RampBankPayoutQuotesPost201ResponseBreakdownInner';
+    V1RampBankPayoutQuotesQuoteIdStepsPost200ResponseBreakdownInnerFromJSON,
+    V1RampBankPayoutQuotesQuoteIdStepsPost200ResponseBreakdownInnerFromJSONTyped,
+    V1RampBankPayoutQuotesQuoteIdStepsPost200ResponseBreakdownInnerToJSON,
+    V1RampBankPayoutQuotesQuoteIdStepsPost200ResponseBreakdownInnerToJSONTyped,
+} from './V1RampBankPayoutQuotesQuoteIdStepsPost200ResponseBreakdownInner';
+import type { V1RampBankPayoutQuotesQuoteIdStepsPost200ResponseQuote } from './V1RampBankPayoutQuotesQuoteIdStepsPost200ResponseQuote';
 import {
-    V1RampBankPayoutQuotesPost201ResponseBreakdownInnerFromJSON,
-    V1RampBankPayoutQuotesPost201ResponseBreakdownInnerFromJSONTyped,
-    V1RampBankPayoutQuotesPost201ResponseBreakdownInnerToJSON,
-    V1RampBankPayoutQuotesPost201ResponseBreakdownInnerToJSONTyped,
-} from './V1RampBankPayoutQuotesPost201ResponseBreakdownInner';
+    V1RampBankPayoutQuotesQuoteIdStepsPost200ResponseQuoteFromJSON,
+    V1RampBankPayoutQuotesQuoteIdStepsPost200ResponseQuoteFromJSONTyped,
+    V1RampBankPayoutQuotesQuoteIdStepsPost200ResponseQuoteToJSON,
+    V1RampBankPayoutQuotesQuoteIdStepsPost200ResponseQuoteToJSONTyped,
+} from './V1RampBankPayoutQuotesQuoteIdStepsPost200ResponseQuote';
 
 /**
  * 
@@ -42,9 +42,9 @@ import {
  */
 export interface V1RampBankPayoutQuotesQuoteIdStepsPost200Response {
     /**
-     * Aurea's id of the deposit that paid for it: the deposit the transaction names by the bank ramp's deposit id or, for an on-ramp's on-chain delivery, which names none, the deposit of another transaction of the same rule execution. null when Aurea has none.
+     * 
      */
-    quoteId: string | null;
+    quoteId: string;
     /**
      * The bank ramp environment read: sandbox with isTestnet=true.
      */
@@ -56,7 +56,7 @@ export interface V1RampBankPayoutQuotesQuoteIdStepsPost200Response {
     /**
      * 
      */
-    channelId: string | null;
+    channelId: string;
     /**
      * The channel's, e.g. BankSepa.
      */
@@ -108,19 +108,19 @@ export interface V1RampBankPayoutQuotesQuoteIdStepsPost200Response {
     /**
      * In cryptoCurrency: ChannelFee + BusinessFee + Remaining = cryptoAmountEstimate. Empty when the bank ramp sent none.
      */
-    breakdown: Array<V1RampBankPayoutQuotesPost201ResponseBreakdownInner>;
+    breakdown: Array<V1RampBankPayoutQuotesQuoteIdStepsPost200ResponseBreakdownInner>;
     /**
      * 
      */
-    quote: V1RampBankPayoutQuotesPost201ResponseQuote;
+    quote: V1RampBankPayoutQuotesQuoteIdStepsPost200ResponseQuote;
     /**
      * 
      */
-    createdAt: string | null;
+    createdAt: string;
     /**
      * 
      */
-    updatedAt: string | null;
+    updatedAt: string;
 }
 
 
@@ -196,8 +196,8 @@ export function V1RampBankPayoutQuotesQuoteIdStepsPost200ResponseFromJSONTyped(j
         'cryptoAuthorizedAmount': json['cryptoAuthorizedAmount'],
         'fiatAmount': json['fiatAmount'],
         'rate': json['rate'],
-        'breakdown': ((json['breakdown'] as Array<any>).map(V1RampBankPayoutQuotesPost201ResponseBreakdownInnerFromJSON)),
-        'quote': V1RampBankPayoutQuotesPost201ResponseQuoteFromJSON(json['quote']),
+        'breakdown': ((json['breakdown'] as Array<any>).map(V1RampBankPayoutQuotesQuoteIdStepsPost200ResponseBreakdownInnerFromJSON)),
+        'quote': V1RampBankPayoutQuotesQuoteIdStepsPost200ResponseQuoteFromJSON(json['quote']),
         'createdAt': json['createdAt'],
         'updatedAt': json['updatedAt'],
     };
@@ -230,8 +230,8 @@ export function V1RampBankPayoutQuotesQuoteIdStepsPost200ResponseToJSONTyped(val
         'cryptoAuthorizedAmount': value['cryptoAuthorizedAmount'],
         'fiatAmount': value['fiatAmount'],
         'rate': value['rate'],
-        'breakdown': ((value['breakdown'] as Array<any>).map(V1RampBankPayoutQuotesPost201ResponseBreakdownInnerToJSON)),
-        'quote': V1RampBankPayoutQuotesPost201ResponseQuoteToJSON(value['quote']),
+        'breakdown': ((value['breakdown'] as Array<any>).map(V1RampBankPayoutQuotesQuoteIdStepsPost200ResponseBreakdownInnerToJSON)),
+        'quote': V1RampBankPayoutQuotesQuoteIdStepsPost200ResponseQuoteToJSON(value['quote']),
         'createdAt': value['createdAt'],
         'updatedAt': value['updatedAt'],
     };

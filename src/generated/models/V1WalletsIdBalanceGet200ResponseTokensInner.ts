@@ -30,7 +30,7 @@ export interface V1WalletsIdBalanceGet200ResponseTokensInner {
     /**
      * 
      */
-    address?: string | null;
+    address?: string;
     /**
      * 
      */
@@ -42,11 +42,11 @@ export interface V1WalletsIdBalanceGet200ResponseTokensInner {
     /**
      * 
      */
-    balance?: string | null;
+    balance?: string;
     /**
-     * The EVM chain id; null on Solana.
+     * 
      */
-    decimals?: number | null;
+    decimals?: number;
     /**
      * 
      */
@@ -94,11 +94,11 @@ export function V1WalletsIdBalanceGet200ResponseTokensInnerFromJSONTyped(json: a
     }
     return {
         
-        'address': json['address'] === undefined ? undefined : json['address'] === null ? null : json['address'],
+        'address': json['address'] == null ? undefined : json['address'],
         'symbol': json['symbol'] === undefined ? undefined : json['symbol'] === null ? null : json['symbol'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
-        'balance': json['balance'] === undefined ? undefined : json['balance'] === null ? null : json['balance'],
-        'decimals': json['decimals'] === undefined ? undefined : json['decimals'] === null ? null : json['decimals'],
+        'balance': json['balance'] == null ? undefined : json['balance'],
+        'decimals': json['decimals'] == null ? undefined : json['decimals'],
         'type': json['type'] == null ? undefined : json['type'],
         'rawBalance': json['rawBalance'] == null ? undefined : json['rawBalance'],
         'multiplier': json['multiplier'] == null ? undefined : json['multiplier'],

@@ -22,7 +22,7 @@ export interface V1GasStationFundingWalletsPostRequest {
     /**
      * 
      */
-    chain: string | null;
+    chain: string;
     /**
      * 
      */
