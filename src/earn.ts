@@ -12,6 +12,10 @@
  *   );
  *   if (operation.state === "action_required") … // continue it when the user is ready: earnOperationContinue()
  *
+ *   // A withdrawal is one action of the user: signAndWait() continues the way back to the home currency by itself.
+ *   const out = await user.earn.signAndWait(await user.earn.earnWithdraw({ productId, amount, isTestnet: false }), signer);
+ *   if (out.outcome?.final) … // completed; else out.outcome?.overall says what the user is asked
+ *
  * A savings vault operation is signed in rounds, all inside one tap of the user: sign every step of the round, send the
  * signatures to /broadcast, and while `signing.moreRounds` is true the answer carries the next round. Every step is
  * signed over `digestToSign` (32 bytes, no prefix; it equals `txHashToSign`), typed data too, with v as the y parity.
@@ -150,6 +154,29 @@ export interface EarnSigning {
   round?: number;
   /** A journey: another round follows; the broadcast's answer carries it. */
   moreRounds?: boolean;
+  /**
+   * A round Continue built: true when it completes what the user already confirmed with the operation (a withdrawal's
+   * way back receiving at least the minimum shown then): sign it without asking. False: show the new amounts and ask.
+   */
+  confirmed?: boolean;
+}
+
+/** Where an operation stands, as one value: the savings vault's operations carry it (`outcome`). */
+export type EarnOutcomeOverall = "awaiting_signature" | "in_progress" | "action_required" | "completed" | "failed";
+
+/** A savings vault operation's outcome: reconcile screens on it and stop following the operation once `final`. */
+export interface EarnOutcome {
+  overall: EarnOutcomeOverall;
+  /** True for completed and failed: nothing will change. */
+  final: boolean;
+  /** The client finishes it without asking the user (a paid withdrawal's way back, its confirmed round). */
+  automatic: boolean;
+  /** action_required only: resign_needed or partial_fund. */
+  actionReason: EarnActionReason | null;
+  /** failed only: the operation's failureCode, or signing_expired when its signatures never came. */
+  failureReason: string | null;
+  /** Where the money is now; asset "position" means in the vault. */
+  fundsAt: { asset: string | null; chainId: number | null } | null;
 }
 
 export interface EarnRedemption {
@@ -198,7 +225,13 @@ export interface EarnOperation {
   networkCost?: EarnMoney;
   fees?: EarnFee[];
   fx?: EarnFx | null;
-  actionRequired?: { reason: EarnActionReason; since: string } | null;
+  /**
+   * What the operation waits for. `automatic: true` (return_leg_ready: a paid withdrawal's way back): the user already
+   * confirmed it with the withdrawal, so the client continues it by itself (signAndWait() does).
+   */
+  actionRequired?: { reason: EarnActionReason; since: string; automatic?: boolean } | null;
+  /** The savings vault's operations: where it stands, as one value (other Earn products' operations have none). */
+  outcome?: EarnOutcome;
 }
 
 /** GET /v1/earn/quote's query. With sourceAsset, the quote answers the savings vault's journey. */
@@ -389,8 +422,14 @@ export interface EarnWaitOptions {
   timeoutMs?: number;
   /** The base of the Idempotency-Keys (one per call: `<key>`, `<key>-r1`, `<key>-r2`…). Default: a new UUID. */
   idempotencyKey?: string;
-  /** Called with every new answer (each round, each read). */
+  /** Called with every new answer (each round, each read, each Continue). */
   onUpdate?(operation: EarnOperation): void;
+  /**
+   * Continue by itself an operation waiting with `actionRequired.automatic: true` (a paid withdrawal's way back to
+   * its home currency), and sign the round Continue builds when it is `signing.confirmed`; an unconfirmed round is
+   * answered to the caller, to show the new amounts and ask. Default true; false answers the waiting operation.
+   */
+  autoContinue?: boolean;
   signal?: AbortSignal;
   /** For tests: how to wait. */
   sleep?(ms: number, signal?: AbortSignal): Promise<void>;
@@ -669,8 +708,8 @@ export class EarnClient extends EarnApi {
 
   /**
    * Deposits and follows the deposit to its end: every round signed through `signer` and sent to /broadcast, then
-   * the operation read until it is completed or action_required (answered), or failed or expired (thrown as
-   * EarnOperationFailedError). A custodial wallet's deposit (signer "server") is only followed.
+   * the operation read until it ends (see signAndWait()). A custodial wallet's deposit (signer "server") is only
+   * followed.
    */
   async depositAndWait(body: EarnDepositRequest, signer: EarnSigner, options: EarnWaitOptions = {}): Promise<EarnOperation> {
     const key = baseKey(options.idempotencyKey);
@@ -680,35 +719,91 @@ export class EarnClient extends EarnApi {
 
   /**
    * Signs an operation's rounds and follows it, as depositAndWait() does: for an operation a withdrawal, a cancel or
-   * earnOperationContinue() answered.
+   * earnOperationContinue() answered. A withdrawal is one action of the user: once the vault has paid, the way back
+   * to the home currency (`actionRequired.automatic`) is continued here and its round signed when it is
+   * `signing.confirmed` (option `autoContinue`).
+   *
+   * It answers the operation once it is completed (`outcome.final`, or the state when there is no `outcome`), once
+   * it waits for its user (action_required without `automatic`), or with a round Continue built that is not
+   * confirmed (show the new amounts, then sign it with signAndWait()). Failed or expired: EarnOperationFailedError.
+   * Still under way `timeoutMs` after the last round: EarnOperationTimeoutError (call signAndWait() again later).
    */
   async signAndWait(operation: EarnOperation, signer: EarnSigner, options: EarnWaitOptions = {}): Promise<EarnOperation> {
     const key = baseKey(options.idempotencyKey);
     const sleep = options.sleep ?? defaultSleep;
     const interval = options.pollIntervalMs ?? 3_000;
     const timeout = options.timeoutMs ?? 15 * 60_000;
+    const autoContinue = options.autoContinue ?? true;
     options.onUpdate?.(operation);
-    let signed = 0; // the last round sent
+    let continues = 0; // the Continue calls made here; each starts its rounds again at 1
+    let signed = 0; // the last round sent since then
+    let automatic = false; // the rounds since then were built by a Continue made here: signed only when confirmed
     let deadline: number | null = null;
+    const update = (next: EarnOperation) => {
+      operation = next;
+      options.onUpdate?.(next);
+    };
     for (;;) {
       if (operation.state === "submitted" && operation.signing?.steps?.length && (operation.signing.round ?? 1) > signed) {
+        // A round the user did not confirm goes back to the caller: show the new amounts and ask.
+        if (automatic && operation.signing.confirmed !== true) return operation;
         const round = operation.signing.round ?? 1;
         const signatures = await signEarnRound(operation, signer);
-        operation = await this.earnBroadcast(operation.operationId, signatures, {
-          idempotencyKey: `${key}-r${round}`.slice(0, 255),
-          signal: options.signal,
-        });
+        const prefix = continues ? `${key}-c${continues}` : key;
+        update(
+          await this.earnBroadcast(operation.operationId, signatures, {
+            idempotencyKey: `${prefix}-r${round}`.slice(0, 255),
+            signal: options.signal,
+          }),
+        );
         signed = round;
-        options.onUpdate?.(operation);
+        deadline = null; // followed for timeoutMs after its last round
         continue;
       }
-      if (operation.state === "completed" || operation.state === "action_required") return operation;
-      if (operation.state === "failed" || operation.state === "expired") throw new EarnOperationFailedError(operation);
+      const outcome = operation.outcome;
+      if (outcome) {
+        if (outcome.final) {
+          if (outcome.overall === "failed") throw new EarnOperationFailedError(operation);
+          return operation;
+        }
+      } else {
+        if (operation.state === "completed") return operation;
+        if (operation.state === "failed" || operation.state === "expired") throw new EarnOperationFailedError(operation);
+      }
+      if (operation.state === "action_required") {
+        if (!(autoContinue && operation.actionRequired?.automatic)) return operation;
+        continues += 1;
+        signed = 0;
+        automatic = true;
+        update(await this.#continueOrRead(operation.operationId, `${key}-c${continues}`.slice(0, 255), options.signal));
+        if (operation.state === "action_required") {
+          // Not ready yet (read while it changed): wait before the next Continue.
+          deadline ??= Date.now() + timeout;
+          if (Date.now() >= deadline) throw new EarnOperationTimeoutError(operation);
+          await sleep(interval, options.signal);
+        }
+        continue;
+      }
+      if (outcome?.overall === "action_required") return operation;
       deadline ??= Date.now() + timeout;
       if (Date.now() >= deadline) throw new EarnOperationTimeoutError(operation);
       await sleep(interval, options.signal);
-      operation = await this.earnOperation(operation.operationId, { signal: options.signal });
-      options.onUpdate?.(operation);
+      update(await this.earnOperation(operation.operationId, { signal: options.signal }));
+    }
+  }
+
+  /**
+   * Continue, as the client does by itself for a paid withdrawal's way back. While a round is still open the API
+   * answers 409 EARN_OPERATION_NOT_AWAITING_ACTION: the operation is then read, with the round it carries.
+   */
+  async #continueOrRead(operationId: string, key: string, signal?: AbortSignal): Promise<EarnOperation> {
+    try {
+      return await this.earnOperationContinue(operationId, {}, { idempotencyKey: key, signal });
+    } catch (error) {
+      if (error instanceof AureaApiError && error.status === 409 && error.code === "EARN_OPERATION_NOT_AWAITING_ACTION") {
+        return this.earnOperation(operationId, { signal });
+      }
+      throw error;
     }
   }
 }

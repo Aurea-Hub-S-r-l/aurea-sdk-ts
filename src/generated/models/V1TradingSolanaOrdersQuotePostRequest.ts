@@ -16,13 +16,13 @@ import { mapValues } from '../runtime';
 /**
  * Exactly one of amountIn and amountInDisplay (the latter for a sell only)
  * @export
- * @interface SolanaOrderQuoteRequest
+ * @interface V1TradingSolanaOrdersQuotePostRequest
  */
-export interface SolanaOrderQuoteRequest {
+export interface V1TradingSolanaOrdersQuotePostRequest {
     /**
      * 
      */
-    side: SolanaOrderQuoteRequestSideEnum;
+    side: V1TradingSolanaOrdersQuotePostRequestSideEnum;
     /**
      * The stock's mint (GET /v1/trading/solana/assets); on a sell, the USDC mint sells USDC back to EURe (a refunded sell's `retry`)
      */
@@ -49,27 +49,27 @@ export interface SolanaOrderQuoteRequest {
 /**
  * @export
  */
-export const SolanaOrderQuoteRequestSideEnum = {
+export const V1TradingSolanaOrdersQuotePostRequestSideEnum = {
     Buy: 'buy',
     Sell: 'sell',
 } as const;
-export type SolanaOrderQuoteRequestSideEnum = typeof SolanaOrderQuoteRequestSideEnum[keyof typeof SolanaOrderQuoteRequestSideEnum];
+export type V1TradingSolanaOrdersQuotePostRequestSideEnum = typeof V1TradingSolanaOrdersQuotePostRequestSideEnum[keyof typeof V1TradingSolanaOrdersQuotePostRequestSideEnum];
 
 
 /**
- * Check if a given object implements the SolanaOrderQuoteRequest interface.
+ * Check if a given object implements the V1TradingSolanaOrdersQuotePostRequest interface.
  */
-export function instanceOfSolanaOrderQuoteRequest(value: object): value is SolanaOrderQuoteRequest {
+export function instanceOfV1TradingSolanaOrdersQuotePostRequest(value: object): value is V1TradingSolanaOrdersQuotePostRequest {
     if (!('side' in value) || value['side'] === undefined) return false;
     if (!('asset' in value) || value['asset'] === undefined) return false;
     return true;
 }
 
-export function SolanaOrderQuoteRequestFromJSON(json: any): SolanaOrderQuoteRequest {
-    return SolanaOrderQuoteRequestFromJSONTyped(json, false);
+export function V1TradingSolanaOrdersQuotePostRequestFromJSON(json: any): V1TradingSolanaOrdersQuotePostRequest {
+    return V1TradingSolanaOrdersQuotePostRequestFromJSONTyped(json, false);
 }
 
-export function SolanaOrderQuoteRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SolanaOrderQuoteRequest {
+export function V1TradingSolanaOrdersQuotePostRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): V1TradingSolanaOrdersQuotePostRequest {
     if (json == null) {
         return json;
     }
@@ -84,11 +84,11 @@ export function SolanaOrderQuoteRequestFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function SolanaOrderQuoteRequestToJSON(json: any): SolanaOrderQuoteRequest {
-    return SolanaOrderQuoteRequestToJSONTyped(json, false);
+export function V1TradingSolanaOrdersQuotePostRequestToJSON(json: any): V1TradingSolanaOrdersQuotePostRequest {
+    return V1TradingSolanaOrdersQuotePostRequestToJSONTyped(json, false);
 }
 
-export function SolanaOrderQuoteRequestToJSONTyped(value?: SolanaOrderQuoteRequest | null, ignoreDiscriminator: boolean = false): any {
+export function V1TradingSolanaOrdersQuotePostRequestToJSONTyped(value?: V1TradingSolanaOrdersQuotePostRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

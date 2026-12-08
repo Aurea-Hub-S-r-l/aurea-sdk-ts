@@ -7112,11 +7112,11 @@
       }
      },
      "409": {
-      "description": "Username or email already exists",
+      "description": "Username or email already exists (an email is unique per tenant and per kind of account: an app customer's, role `user`, and an operator's are separate)",
       "content": {
        "application/json": {
         "schema": {
-         "description": "Username or email already exists",
+         "description": "Username or email already exists (an email is unique per tenant and per kind of account: an app customer's, role `user`, and an operator's are separate)",
          "type": "object",
          "properties": {
           "error": {
@@ -28733,6 +28733,15 @@
           "type": "boolean",
           "default": false
          },
+         "feeInToken": {
+          "type": "boolean",
+          "description": "true: the client shows and accepts the network fee paid in the token (on top of the amount) when the wallet lacks the chain's coin; without it such a send is answered 400 INSUFFICIENT_GAS_BALANCE with nextStep pay_fee_in_token and the fee"
+         },
+         "maxFee": {
+          "type": "string",
+          "pattern": "^\\d{1,78}$",
+          "description": "The highest network fee in the token the client accepts (smallest unit)"
+         },
          "travelRule": {
           "type": "object",
           "description": "Optional Travel Rule data (IVMS101): the originator and beneficiary of the transfer and their VASPs. Nothing in it is required; what is given is checked against IVMS101 (422 with the path otherwise), stored with the transfer and returned (GET /v1/transactions/{id}/travel-rule). A legal person's LEI is its nationalIdentification of type LEIX.",
@@ -31238,6 +31247,50 @@
             "null"
            ]
           },
+          "networkFee": {
+           "type": [
+            "object",
+            "null"
+           ],
+           "description": "Gasless path: who pays the network fee. paidBy 'user', paidIn 'token': `amount` of `token` (smallest unit) paid to `recipient` on top of the amount, signed in the TransferAuthorization (the permit is for `total`). paidBy 'aurea', paidIn 'none': sponsored (EURe on Gnosis).",
+           "properties": {
+            "paidBy": {
+             "type": "string",
+             "enum": [
+              "user",
+              "aurea"
+             ]
+            },
+            "paidIn": {
+             "type": "string",
+             "enum": [
+              "token",
+              "none"
+             ]
+            },
+            "amount": {
+             "type": "string"
+            },
+            "token": {
+             "type": "string"
+            },
+            "recipient": {
+             "type": "string"
+            },
+            "amountUsd": {
+             "type": "string"
+            },
+            "gasUnits": {
+             "type": "string"
+            },
+            "gasPriceWei": {
+             "type": "string"
+            },
+            "total": {
+             "type": "string"
+            }
+           }
+          },
           "signIntent": {
            "type": "object",
            "description": "What is signed, decoded, to pass verbatim as the MPC sign/start `intent`: { v: 1, kind: \"eip1559\", chainId, tx: { nonce, to, value, data, gas, maxFeePerGas, maxPriorityFeePerGas, accessList } } (numbers as decimal strings), whose digest — keccak256(0x02 ‖ rlp(…)) — is txHashToSign; or { v: 1, kind: \"eip191\", message } for a personal_sign message.",
@@ -31433,6 +31486,125 @@
           },
           "message": {
            "type": "string"
+          }
+         },
+         "if": {
+          "type": "object",
+          "required": [
+           "details"
+          ],
+          "properties": {
+           "details": {
+            "type": "object",
+            "required": [
+             "code",
+             "nextStep"
+            ],
+            "properties": {
+             "code": {
+              "type": "string",
+              "enum": [
+               "INSUFFICIENT_GAS_BALANCE",
+               "INSUFFICIENT_TOKEN_BALANCE"
+              ]
+             }
+            }
+           }
+          }
+         },
+         "then": {
+          "properties": {
+           "details": {
+            "type": "object",
+            "description": "Only for INSUFFICIENT_GAS_BALANCE and INSUFFICIENT_TOKEN_BALANCE: what is held and needed and the next step.",
+            "properties": {
+             "code": {
+              "type": "string",
+              "enum": [
+               "INSUFFICIENT_GAS_BALANCE",
+               "INSUFFICIENT_TOKEN_BALANCE"
+              ],
+              "description": "The stable error code: match on it, never on the message."
+             },
+             "nextStep": {
+              "type": "string",
+              "enum": [
+               "fund_gas",
+               "pay_fee_in_token",
+               "lower_amount"
+              ]
+             },
+             "chainId": {
+              "type": "number"
+             },
+             "nativeSymbol": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "heldWei": {
+              "type": "string"
+             },
+             "neededWei": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "feeInToken": {
+              "type": [
+               "object",
+               "null"
+              ],
+              "properties": {
+               "amount": {
+                "type": "string"
+               },
+               "token": {
+                "type": "string"
+               },
+               "amountUsd": {
+                "type": "string"
+               }
+              }
+             },
+             "fee": {
+              "type": "string"
+             },
+             "feeUsd": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "feeInTokenUnavailable": {
+              "type": "string",
+              "enum": [
+               "token_without_permit",
+               "token_permit_not_standard",
+               "token_permit_restricted",
+               "network_not_enabled",
+               "fee_not_priced"
+              ]
+             },
+             "maxAmount": {
+              "type": "string"
+             },
+             "held": {
+              "type": "string"
+             },
+             "required": {
+              "type": "string"
+             },
+             "suggestedAction": {
+              "type": "string"
+             },
+             "retryable": {
+              "type": "boolean"
+             }
+            }
+           }
           }
          }
         }
@@ -32321,6 +32493,63 @@
           },
           "estimatedArrival": {
            "type": "string"
+          },
+          "networkFee": {
+           "type": "object",
+           "description": "Present where the platform applies the network-fee rule: who pays this send's network fee and in what, as the send will. paidBy 'aurea' (paidIn 'none'): sponsored, a gasless EURe send on Gnosis. paidBy 'user': paidIn 'native' (amount in wei of the chain's coin; nativeBalanceSufficient false with nextStep fund_gas: the send is refused until the wallet holds it) or paidIn 'token' (amount of `token` in its smallest unit on top of the amount, paid to `recipient`; send feeInToken: true).",
+           "properties": {
+            "paidBy": {
+             "type": "string",
+             "enum": [
+              "user",
+              "aurea"
+             ]
+            },
+            "paidIn": {
+             "type": "string",
+             "enum": [
+              "native",
+              "token",
+              "none"
+             ]
+            },
+            "amount": {
+             "type": "string"
+            },
+            "token": {
+             "type": "string"
+            },
+            "recipient": {
+             "type": "string"
+            },
+            "amountUsd": {
+             "type": "string"
+            },
+            "nativeBalanceSufficient": {
+             "type": [
+              "null",
+              "boolean"
+             ]
+            },
+            "nextStep": {
+             "type": "string",
+             "enum": [
+              "fund_gas",
+              "pay_fee_in_token"
+             ]
+            },
+            "feeInTokenUnavailable": {
+             "type": "string",
+             "enum": [
+              "token_without_permit",
+              "token_permit_not_standard",
+              "token_permit_restricted",
+              "network_not_enabled",
+              "fee_not_priced"
+             ],
+             "description": "With nextStep fund_gas for a token send: why its fee cannot be paid in the token (token_without_permit: e.g. USDT; token_permit_not_standard: e.g. USDC.e on Polygon; token_permit_restricted: e.g. bCSPX on Gnosis; network_not_enabled: the fee-in-token forwarder is not on for this network yet; fee_not_priced: no catalog price for the token or the coin)."
+            }
+           }
           }
          },
          "required": [
@@ -32347,6 +32576,125 @@
           },
           "message": {
            "type": "string"
+          }
+         },
+         "if": {
+          "type": "object",
+          "required": [
+           "details"
+          ],
+          "properties": {
+           "details": {
+            "type": "object",
+            "required": [
+             "code",
+             "nextStep"
+            ],
+            "properties": {
+             "code": {
+              "type": "string",
+              "enum": [
+               "INSUFFICIENT_GAS_BALANCE",
+               "INSUFFICIENT_TOKEN_BALANCE"
+              ]
+             }
+            }
+           }
+          }
+         },
+         "then": {
+          "properties": {
+           "details": {
+            "type": "object",
+            "description": "Only for INSUFFICIENT_GAS_BALANCE and INSUFFICIENT_TOKEN_BALANCE: what is held and needed and the next step.",
+            "properties": {
+             "code": {
+              "type": "string",
+              "enum": [
+               "INSUFFICIENT_GAS_BALANCE",
+               "INSUFFICIENT_TOKEN_BALANCE"
+              ],
+              "description": "The stable error code: match on it, never on the message."
+             },
+             "nextStep": {
+              "type": "string",
+              "enum": [
+               "fund_gas",
+               "pay_fee_in_token",
+               "lower_amount"
+              ]
+             },
+             "chainId": {
+              "type": "number"
+             },
+             "nativeSymbol": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "heldWei": {
+              "type": "string"
+             },
+             "neededWei": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "feeInToken": {
+              "type": [
+               "object",
+               "null"
+              ],
+              "properties": {
+               "amount": {
+                "type": "string"
+               },
+               "token": {
+                "type": "string"
+               },
+               "amountUsd": {
+                "type": "string"
+               }
+              }
+             },
+             "fee": {
+              "type": "string"
+             },
+             "feeUsd": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "feeInTokenUnavailable": {
+              "type": "string",
+              "enum": [
+               "token_without_permit",
+               "token_permit_not_standard",
+               "token_permit_restricted",
+               "network_not_enabled",
+               "fee_not_priced"
+              ]
+             },
+             "maxAmount": {
+              "type": "string"
+             },
+             "held": {
+              "type": "string"
+             },
+             "required": {
+              "type": "string"
+             },
+             "suggestedAction": {
+              "type": "string"
+             },
+             "retryable": {
+              "type": "boolean"
+             }
+            }
+           }
           }
          }
         }
@@ -33579,6 +33927,10 @@
          },
          "isTestnet": {
           "type": "boolean"
+         },
+         "amount": {
+          "type": "string",
+          "pattern": "^[0-9]{1,78}$"
          }
         },
         "required": [
@@ -35987,7 +36339,7 @@
     "tags": [
      "swap"
     ],
-    "description": "For a self-custody or MPC wallet on a network whose GaslessSwapExecutorV3 is configured: quotes the swap on the router the executor allows and answers the SwapOrder (router, calldata, tokenIn, tokenOut, amountIn, minAmountOut, recipient, fee, nonce, deadline) and the permit of tokenIn for the executor, each as EIP-712 typed data with its digest. The client shows and recomputes both, signs both digests, and calls POST /v1/swap/gasless-v3/broadcast.",
+    "description": "For a self-custody or MPC wallet on a network whose GaslessSwapExecutorV3 is configured: quotes the swap on the router the executor allows and answers the SwapOrder (router, calldata, tokenIn, tokenOut, amountIn, minAmountOut, recipient, fee, nonce, deadline) — where the user pays the network fee (every pair except EURe on Gnosis, where the platform applies that rule, and every pair on a network that always charges it) the fee is taken in tokenIn out of amountIn (send feeFromAmount: true, else 400 GASLESS_V3_FEE_REQUIRED; answered in `fee`, signed in the order; 400 GASLESS_V3_PAY_FEE_IN_NATIVE when the wallet holds enough of the chain's coin: use the standard swap) — and the permit of tokenIn for the executor, each as EIP-712 typed data with its digest. The client shows and recomputes both, signs both digests, and calls POST /v1/swap/gasless-v3/broadcast.",
     "requestBody": {
      "content": {
       "application/json": {
@@ -36042,6 +36394,13 @@
          "acceptedMinAmountOut": {
           "type": "string",
           "pattern": "^[1-9]\\d{0,77}$"
+         },
+         "feeFromAmount": {
+          "type": "boolean"
+         },
+         "maxFee": {
+          "type": "string",
+          "pattern": "^\\d{1,78}$"
          }
         },
         "required": [
@@ -36078,6 +36437,8 @@
           "permitIntent",
           "permitHashToSign",
           "quote",
+          "fee",
+          "amountInTotal",
           "expiresAt"
          ],
          "properties": {
@@ -36185,6 +36546,70 @@
              }
             }
            }
+          },
+          "fee": {
+           "type": "object",
+           "description": "The relayer's network fee carried by the order (order.fee, paid in tokenIn to order.feeRecipient). amount '0', the zero address and paidBy 'aurea' where Aurea sponsors it (EURe on Gnosis). Where the user pays it (feeFromAmount, paidBy 'user'), order.amountIn = the amountIn asked - fee and the permit is for amountInTotal. No share-of-amount cap: refused only when the fee is the whole amount or above maxFee.",
+           "required": [
+            "amount",
+            "token",
+            "recipient",
+            "fromAmount"
+           ],
+           "properties": {
+            "amount": {
+             "type": "string"
+            },
+            "token": {
+             "type": "string"
+            },
+            "recipient": {
+             "type": "string"
+            },
+            "fromAmount": {
+             "type": "boolean"
+            },
+            "amountUsd": {
+             "type": [
+              "null",
+              "string"
+             ]
+            },
+            "gasUnits": {
+             "type": [
+              "null",
+              "string"
+             ]
+            },
+            "gasPriceWei": {
+             "type": [
+              "null",
+              "string"
+             ]
+            },
+            "nativeUsd": {
+             "type": [
+              "null",
+              "string"
+             ]
+            },
+            "marginBps": {
+             "type": [
+              "null",
+              "number"
+             ]
+            },
+            "paidBy": {
+             "type": "string",
+             "enum": [
+              "user",
+              "aurea"
+             ]
+            }
+           }
+          },
+          "amountInTotal": {
+           "type": "string"
           },
           "expiresAt": {
            "type": "string"
@@ -136574,7 +136999,7 @@
     "tags": [
      "earn"
     ],
-    "description": "The same checks as the write, then what it would do: the route, who signs, the wallet, the amount expected, the fee, what the wallet or the position holds and the exact approval a deposit needs first. The reading's age and the chain's state are answered, not refused. A savings vault amount below the smallest one the network costs allow for this wallet: 400 `EARN_AMOUNT_OUT_OF_LIMITS` with `reason` `below_network_minimum`, `side`, `limit` (`network_cost` for a deposit, `withdrawal_minimum` for a withdrawal), `minimum` (an amount in the asset named) and `minimumEur` (a decimal in euro, or null). The tenant must offer the product on the network (403 `EARN_PRODUCT_OFF`; an unknown product is 404 `EARN_PRODUCT_NOT_FOUND`). A product the tenant switched off, or that is paused, takes no new deposit; a withdrawal of a position goes on.",
+    "description": "The same checks as the write, then what it would do: the route, who signs, the wallet, the amount expected, the fee, what the wallet or the position holds and the exact approval a deposit needs first. The reading's age and the chain's state are answered, not refused. A savings vault amount below the smallest one the network costs allow for this wallet: 400 `EARN_AMOUNT_OUT_OF_LIMITS` with `reason` `below_network_minimum`, `side`, `limit` (`network_cost` for a deposit, `withdrawal_minimum` for a withdrawal), `minimum` (an amount in the asset named) and `minimumEur` (a decimal in euro, or null). Where `minimum` is a smallest-unit text instead (the network-cost line of a deposit, `limit` `network_cost` with `costBasisPoints`), the same minimum is in `minimumMoney` as Money with `minimumEur`. A route that answers nothing: 503 `EARN_ROUTE_UNAVAILABLE` / `EARN_FUND_ROUTE_UNAVAILABLE` with `reason` and `retryable` (true: the same request can be tried again). The tenant must offer the product on the network (403 `EARN_PRODUCT_OFF`; an unknown product is 404 `EARN_PRODUCT_NOT_FOUND`). A product the tenant switched off, or that is paused, takes no new deposit; a withdrawal of a position goes on.",
     "parameters": [
      {
       "schema": {
@@ -137766,7 +138191,7 @@
     "tags": [
      "earn"
     ],
-    "description": "Deposits `amount` of the product's asset from one of the user's wallets. The approval, when one is needed, is of exactly the amount, never more. The tenant's limits apply (400 `EARN_AMOUNT_OUT_OF_LIMITS`), the product must take deposits (409 `EARN_PRODUCT_PAUSED`) and the wallet hold the amount (400 `EARN_INSUFFICIENT_BALANCE`). The user must have accepted the product's current disclosure: 409 `EARN_DISCLOSURE_NOT_PUBLISHED` while none is published, 409 `EARN_DISCLOSURE_NOT_ACCEPTED` (with its `version`) until then — read it with GET /v1/earn/products/{productId}/disclosure and accept it with POST /v1/earn/products/{productId}/disclosure/acceptances; a withdrawal never waits for it. The tenant must offer the product on the network (403 `EARN_PRODUCT_OFF`; an unknown product is 404 `EARN_PRODUCT_NOT_FOUND`). A product the tenant switched off, or that is paused, takes no new deposit; a withdrawal of a position goes on. A custodial wallet: the Hub signs and sends the steps at once and answers the operation completed, failed, or broadcast when a receipt is late. A client-side or MPC wallet: the operation is answered submitted with `signing.steps`; sign each `txHashToSign` and send the signatures to POST /v1/earn/operations/{operationId}/broadcast. Before anything is built, the product's state and rate are read again: older than the Hub's limit, 503 `EARN_READING_STALE`; not taking the operation on chain, 409 `EARN_PRODUCT_NOT_ACCEPTING`; unreadable, 503 `EARN_READING_FAILED`. A wallet: `walletId`, or the first one somebody can sign for (404 `EARN_WALLET_NOT_FOUND`, 400 `EARN_WALLET_NOT_SIGNABLE` for a watch-only address, 400 `EARN_NO_WALLET`).",
+    "description": "Deposits `amount` of the product's asset from one of the user's wallets. The approval, when one is needed, is of exactly the amount, never more. The tenant's limits apply (400 `EARN_AMOUNT_OUT_OF_LIMITS`), the product must take deposits (409 `EARN_PRODUCT_PAUSED`) and the wallet hold the amount (400 `EARN_INSUFFICIENT_BALANCE` with `available`, `required` and `shortfall` in the smallest unit, `availableMoney` and `requiredMoney` as Money, and `nextStep` `lower_amount` or `add_funds`). The user must have accepted the product's current disclosure: 409 `EARN_DISCLOSURE_NOT_PUBLISHED` while none is published, 409 `EARN_DISCLOSURE_NOT_ACCEPTED` (with its `version`) until then — read it with GET /v1/earn/products/{productId}/disclosure and accept it with POST /v1/earn/products/{productId}/disclosure/acceptances; a withdrawal never waits for it. The tenant must offer the product on the network (403 `EARN_PRODUCT_OFF`; an unknown product is 404 `EARN_PRODUCT_NOT_FOUND`). A product the tenant switched off, or that is paused, takes no new deposit; a withdrawal of a position goes on. A custodial wallet: the Hub signs and sends the steps at once and answers the operation completed, failed, or broadcast when a receipt is late. A client-side or MPC wallet: the operation is answered submitted with `signing.steps`; sign each `txHashToSign` and send the signatures to POST /v1/earn/operations/{operationId}/broadcast. Before anything is built, the product's state and rate are read again: older than the Hub's limit, 503 `EARN_READING_STALE`; not taking the operation on chain, 409 `EARN_PRODUCT_NOT_ACCEPTING`; unreadable, 503 `EARN_READING_FAILED`. A wallet: `walletId`, or the first one somebody can sign for (404 `EARN_WALLET_NOT_FOUND`, 400 `EARN_WALLET_NOT_SIGNABLE` for a watch-only address, 400 `EARN_NO_WALLET`).",
     "requestBody": {
      "content": {
       "application/json": {
@@ -137949,7 +138374,7 @@
             "action_required",
             "waiting_network"
            ],
-           "description": "submitted (built; a client signs it now) → broadcast → bridging (bridge route only) → completed, or failed; expired when a client's signatures never came. A journey may also wait: waiting_network (the network is busy; the money stays in the wallet) or action_required (the user acts: POST /v1/earn/operations/{operationId}/continue)."
+           "description": "submitted (built; a client signs it now; also while a /continue round awaits its signatures) → broadcast → bridging (bridge route only) → completed, or failed; expired when a client's signatures never came. A journey may also wait: waiting_network (the network is busy; the money stays in the wallet) or action_required (the user acts: POST /v1/earn/operations/{operationId}/continue)."
           },
           "isTestnet": {
            "type": "boolean"
@@ -138038,6 +138463,78 @@
             "null",
             "string"
            ]
+          },
+          "outcome": {
+           "type": "object",
+           "properties": {
+            "overall": {
+             "type": "string",
+             "enum": [
+              "awaiting_signature",
+              "in_progress",
+              "action_required",
+              "completed",
+              "failed"
+             ],
+             "description": "The operation as one state to reconcile with: awaiting_signature (sign `signing` now), in_progress (moving on its own; a withdrawal paid out on its way back to the home currency is in_progress), action_required (the user must act: `actionReason`), completed (the money arrived), failed (over; `failureReason`)."
+            },
+            "final": {
+             "type": "boolean",
+             "description": "completed or failed: nothing will change."
+            },
+            "automatic": {
+             "type": "boolean",
+             "description": "The client finishes it without asking the user (a confirmed /continue round, or a withdrawal's way back after the payout)."
+            },
+            "actionReason": {
+             "type": [
+              "null",
+              "string"
+             ],
+             "description": "action_required only: return_leg_ready, resign_needed or partial_fund."
+            },
+            "failureReason": {
+             "type": [
+              "null",
+              "string"
+             ],
+             "description": "failed only: the operation's failureCode (signing_expired when its signatures never came)."
+            },
+            "fundsAt": {
+             "anyOf": [
+              {
+               "type": "object",
+               "properties": {
+                "asset": {
+                 "type": "string"
+                },
+                "chainId": {
+                 "type": "integer"
+                }
+               },
+               "required": [
+                "asset",
+                "chainId"
+               ],
+               "additionalProperties": false
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "Where the money is now (`position` = in the product)."
+            }
+           },
+           "required": [
+            "overall",
+            "final",
+            "automatic",
+            "actionReason",
+            "failureReason",
+            "fundsAt"
+           ],
+           "additionalProperties": false,
+           "description": "A journey (a savings-vault operation): its overall state to reconcile with."
           },
           "signing": {
            "anyOf": [
@@ -138370,6 +138867,10 @@
               "moreRounds": {
                "type": "boolean",
                "description": "A journey: another round follows; the broadcast's answer carries it, sign it without asking the user again."
+              },
+              "confirmed": {
+               "type": "boolean",
+               "description": "A journey: true when this round completes what the user already confirmed when starting the operation (a withdrawal's way back to its home currency, receiving at least the minimum shown then); sign it without asking the user again. False: show the new amounts and ask."
               }
              },
              "required": [
@@ -138925,6 +139426,10 @@
               },
               "since": {
                "type": "string"
+              },
+              "automatic": {
+               "type": "boolean",
+               "description": "true: the user already confirmed this step when starting the operation (return_leg_ready: the paid withdrawal comes back to the home currency); a client calls /continue and signs on its own, without a new tap, when `signing.confirmed` is true."
               }
              },
              "required": [
@@ -139179,7 +139684,7 @@
     "tags": [
      "earn"
     ],
-    "description": "Withdraws `amount` (\"max\": the whole position) to the wallet the position is held by. The position must hold it (400 `EARN_INSUFFICIENT_POSITION`). A paused product, or one the tenant switched off, still pays out. A vault product's `direct` withdrawal asks the product to redeem the shares: the operation completes once asked, and `redemption` follows it until it is paid; `secondary_market` sells the shares at once. The tenant must offer the product on the network (403 `EARN_PRODUCT_OFF`; an unknown product is 404 `EARN_PRODUCT_NOT_FOUND`). A product the tenant switched off, or that is paused, takes no new deposit; a withdrawal of a position goes on. A custodial wallet: the Hub signs and sends the steps at once and answers the operation completed, failed, or broadcast when a receipt is late. A client-side or MPC wallet: the operation is answered submitted with `signing.steps`; sign each `txHashToSign` and send the signatures to POST /v1/earn/operations/{operationId}/broadcast. Before anything is built, the product's state and rate are read again: older than the Hub's limit, 503 `EARN_READING_STALE`; not taking the operation on chain, 409 `EARN_PRODUCT_NOT_ACCEPTING`; unreadable, 503 `EARN_READING_FAILED`. A wallet: `walletId`, or the first one somebody can sign for (404 `EARN_WALLET_NOT_FOUND`, 400 `EARN_WALLET_NOT_SIGNABLE` for a watch-only address, 400 `EARN_NO_WALLET`).",
+    "description": "Withdraws `amount` (\"max\": the whole position) to the wallet the position is held by. The position must hold it (400 `EARN_INSUFFICIENT_POSITION` with `available`, `availableMoney`, `requestedMoney` (null for \"max\") and `nextStep` `lower_amount` or `nothing_to_withdraw`). A paused product, or one the tenant switched off, still pays out. A vault product's `direct` withdrawal asks the product to redeem the shares: the operation completes once asked, and `redemption` follows it until it is paid; `secondary_market` sells the shares at once. The tenant must offer the product on the network (403 `EARN_PRODUCT_OFF`; an unknown product is 404 `EARN_PRODUCT_NOT_FOUND`). A product the tenant switched off, or that is paused, takes no new deposit; a withdrawal of a position goes on. A custodial wallet: the Hub signs and sends the steps at once and answers the operation completed, failed, or broadcast when a receipt is late. A client-side or MPC wallet: the operation is answered submitted with `signing.steps`; sign each `txHashToSign` and send the signatures to POST /v1/earn/operations/{operationId}/broadcast. Before anything is built, the product's state and rate are read again: older than the Hub's limit, 503 `EARN_READING_STALE`; not taking the operation on chain, 409 `EARN_PRODUCT_NOT_ACCEPTING`; unreadable, 503 `EARN_READING_FAILED`. A wallet: `walletId`, or the first one somebody can sign for (404 `EARN_WALLET_NOT_FOUND`, 400 `EARN_WALLET_NOT_SIGNABLE` for a watch-only address, 400 `EARN_NO_WALLET`).",
     "requestBody": {
      "content": {
       "application/json": {
@@ -139365,7 +139870,7 @@
             "action_required",
             "waiting_network"
            ],
-           "description": "submitted (built; a client signs it now) → broadcast → bridging (bridge route only) → completed, or failed; expired when a client's signatures never came. A journey may also wait: waiting_network (the network is busy; the money stays in the wallet) or action_required (the user acts: POST /v1/earn/operations/{operationId}/continue)."
+           "description": "submitted (built; a client signs it now; also while a /continue round awaits its signatures) → broadcast → bridging (bridge route only) → completed, or failed; expired when a client's signatures never came. A journey may also wait: waiting_network (the network is busy; the money stays in the wallet) or action_required (the user acts: POST /v1/earn/operations/{operationId}/continue)."
           },
           "isTestnet": {
            "type": "boolean"
@@ -139454,6 +139959,78 @@
             "null",
             "string"
            ]
+          },
+          "outcome": {
+           "type": "object",
+           "properties": {
+            "overall": {
+             "type": "string",
+             "enum": [
+              "awaiting_signature",
+              "in_progress",
+              "action_required",
+              "completed",
+              "failed"
+             ],
+             "description": "The operation as one state to reconcile with: awaiting_signature (sign `signing` now), in_progress (moving on its own; a withdrawal paid out on its way back to the home currency is in_progress), action_required (the user must act: `actionReason`), completed (the money arrived), failed (over; `failureReason`)."
+            },
+            "final": {
+             "type": "boolean",
+             "description": "completed or failed: nothing will change."
+            },
+            "automatic": {
+             "type": "boolean",
+             "description": "The client finishes it without asking the user (a confirmed /continue round, or a withdrawal's way back after the payout)."
+            },
+            "actionReason": {
+             "type": [
+              "null",
+              "string"
+             ],
+             "description": "action_required only: return_leg_ready, resign_needed or partial_fund."
+            },
+            "failureReason": {
+             "type": [
+              "null",
+              "string"
+             ],
+             "description": "failed only: the operation's failureCode (signing_expired when its signatures never came)."
+            },
+            "fundsAt": {
+             "anyOf": [
+              {
+               "type": "object",
+               "properties": {
+                "asset": {
+                 "type": "string"
+                },
+                "chainId": {
+                 "type": "integer"
+                }
+               },
+               "required": [
+                "asset",
+                "chainId"
+               ],
+               "additionalProperties": false
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "Where the money is now (`position` = in the product)."
+            }
+           },
+           "required": [
+            "overall",
+            "final",
+            "automatic",
+            "actionReason",
+            "failureReason",
+            "fundsAt"
+           ],
+           "additionalProperties": false,
+           "description": "A journey (a savings-vault operation): its overall state to reconcile with."
           },
           "signing": {
            "anyOf": [
@@ -139786,6 +140363,10 @@
               "moreRounds": {
                "type": "boolean",
                "description": "A journey: another round follows; the broadcast's answer carries it, sign it without asking the user again."
+              },
+              "confirmed": {
+               "type": "boolean",
+               "description": "A journey: true when this round completes what the user already confirmed when starting the operation (a withdrawal's way back to its home currency, receiving at least the minimum shown then); sign it without asking the user again. False: show the new amounts and ask."
               }
              },
              "required": [
@@ -140341,6 +140922,10 @@
               },
               "since": {
                "type": "string"
+              },
+              "automatic": {
+               "type": "boolean",
+               "description": "true: the user already confirmed this step when starting the operation (return_leg_ready: the paid withdrawal comes back to the home currency); a client calls /continue and signs on its own, without a new tap, when `signing.confirmed` is true."
               }
              },
              "required": [
@@ -140717,7 +141302,7 @@
             "action_required",
             "waiting_network"
            ],
-           "description": "submitted (built; a client signs it now) → broadcast → bridging (bridge route only) → completed, or failed; expired when a client's signatures never came. A journey may also wait: waiting_network (the network is busy; the money stays in the wallet) or action_required (the user acts: POST /v1/earn/operations/{operationId}/continue)."
+           "description": "submitted (built; a client signs it now; also while a /continue round awaits its signatures) → broadcast → bridging (bridge route only) → completed, or failed; expired when a client's signatures never came. A journey may also wait: waiting_network (the network is busy; the money stays in the wallet) or action_required (the user acts: POST /v1/earn/operations/{operationId}/continue)."
           },
           "isTestnet": {
            "type": "boolean"
@@ -140806,6 +141391,78 @@
             "null",
             "string"
            ]
+          },
+          "outcome": {
+           "type": "object",
+           "properties": {
+            "overall": {
+             "type": "string",
+             "enum": [
+              "awaiting_signature",
+              "in_progress",
+              "action_required",
+              "completed",
+              "failed"
+             ],
+             "description": "The operation as one state to reconcile with: awaiting_signature (sign `signing` now), in_progress (moving on its own; a withdrawal paid out on its way back to the home currency is in_progress), action_required (the user must act: `actionReason`), completed (the money arrived), failed (over; `failureReason`)."
+            },
+            "final": {
+             "type": "boolean",
+             "description": "completed or failed: nothing will change."
+            },
+            "automatic": {
+             "type": "boolean",
+             "description": "The client finishes it without asking the user (a confirmed /continue round, or a withdrawal's way back after the payout)."
+            },
+            "actionReason": {
+             "type": [
+              "null",
+              "string"
+             ],
+             "description": "action_required only: return_leg_ready, resign_needed or partial_fund."
+            },
+            "failureReason": {
+             "type": [
+              "null",
+              "string"
+             ],
+             "description": "failed only: the operation's failureCode (signing_expired when its signatures never came)."
+            },
+            "fundsAt": {
+             "anyOf": [
+              {
+               "type": "object",
+               "properties": {
+                "asset": {
+                 "type": "string"
+                },
+                "chainId": {
+                 "type": "integer"
+                }
+               },
+               "required": [
+                "asset",
+                "chainId"
+               ],
+               "additionalProperties": false
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "Where the money is now (`position` = in the product)."
+            }
+           },
+           "required": [
+            "overall",
+            "final",
+            "automatic",
+            "actionReason",
+            "failureReason",
+            "fundsAt"
+           ],
+           "additionalProperties": false,
+           "description": "A journey (a savings-vault operation): its overall state to reconcile with."
           },
           "signing": {
            "anyOf": [
@@ -141138,6 +141795,10 @@
               "moreRounds": {
                "type": "boolean",
                "description": "A journey: another round follows; the broadcast's answer carries it, sign it without asking the user again."
+              },
+              "confirmed": {
+               "type": "boolean",
+               "description": "A journey: true when this round completes what the user already confirmed when starting the operation (a withdrawal's way back to its home currency, receiving at least the minimum shown then); sign it without asking the user again. False: show the new amounts and ask."
               }
              },
              "required": [
@@ -141693,6 +142354,10 @@
               },
               "since": {
                "type": "string"
+              },
+              "automatic": {
+               "type": "boolean",
+               "description": "true: the user already confirmed this step when starting the operation (return_leg_ready: the paid withdrawal comes back to the home currency); a client calls /continue and signs on its own, without a new tap, when `signing.confirmed` is true."
               }
              },
              "required": [
@@ -142047,7 +142712,7 @@
             "action_required",
             "waiting_network"
            ],
-           "description": "submitted (built; a client signs it now) → broadcast → bridging (bridge route only) → completed, or failed; expired when a client's signatures never came. A journey may also wait: waiting_network (the network is busy; the money stays in the wallet) or action_required (the user acts: POST /v1/earn/operations/{operationId}/continue)."
+           "description": "submitted (built; a client signs it now; also while a /continue round awaits its signatures) → broadcast → bridging (bridge route only) → completed, or failed; expired when a client's signatures never came. A journey may also wait: waiting_network (the network is busy; the money stays in the wallet) or action_required (the user acts: POST /v1/earn/operations/{operationId}/continue)."
           },
           "isTestnet": {
            "type": "boolean"
@@ -142136,6 +142801,78 @@
             "null",
             "string"
            ]
+          },
+          "outcome": {
+           "type": "object",
+           "properties": {
+            "overall": {
+             "type": "string",
+             "enum": [
+              "awaiting_signature",
+              "in_progress",
+              "action_required",
+              "completed",
+              "failed"
+             ],
+             "description": "The operation as one state to reconcile with: awaiting_signature (sign `signing` now), in_progress (moving on its own; a withdrawal paid out on its way back to the home currency is in_progress), action_required (the user must act: `actionReason`), completed (the money arrived), failed (over; `failureReason`)."
+            },
+            "final": {
+             "type": "boolean",
+             "description": "completed or failed: nothing will change."
+            },
+            "automatic": {
+             "type": "boolean",
+             "description": "The client finishes it without asking the user (a confirmed /continue round, or a withdrawal's way back after the payout)."
+            },
+            "actionReason": {
+             "type": [
+              "null",
+              "string"
+             ],
+             "description": "action_required only: return_leg_ready, resign_needed or partial_fund."
+            },
+            "failureReason": {
+             "type": [
+              "null",
+              "string"
+             ],
+             "description": "failed only: the operation's failureCode (signing_expired when its signatures never came)."
+            },
+            "fundsAt": {
+             "anyOf": [
+              {
+               "type": "object",
+               "properties": {
+                "asset": {
+                 "type": "string"
+                },
+                "chainId": {
+                 "type": "integer"
+                }
+               },
+               "required": [
+                "asset",
+                "chainId"
+               ],
+               "additionalProperties": false
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "Where the money is now (`position` = in the product)."
+            }
+           },
+           "required": [
+            "overall",
+            "final",
+            "automatic",
+            "actionReason",
+            "failureReason",
+            "fundsAt"
+           ],
+           "additionalProperties": false,
+           "description": "A journey (a savings-vault operation): its overall state to reconcile with."
           },
           "signing": {
            "anyOf": [
@@ -142468,6 +143205,10 @@
               "moreRounds": {
                "type": "boolean",
                "description": "A journey: another round follows; the broadcast's answer carries it, sign it without asking the user again."
+              },
+              "confirmed": {
+               "type": "boolean",
+               "description": "A journey: true when this round completes what the user already confirmed when starting the operation (a withdrawal's way back to its home currency, receiving at least the minimum shown then); sign it without asking the user again. False: show the new amounts and ask."
               }
              },
              "required": [
@@ -143023,6 +143764,10 @@
               },
               "since": {
                "type": "string"
+              },
+              "automatic": {
+               "type": "boolean",
+               "description": "true: the user already confirmed this step when starting the operation (return_leg_ready: the paid withdrawal comes back to the home currency); a client calls /continue and signs on its own, without a new tap, when `signing.confirmed` is true."
               }
              },
              "required": [
@@ -143344,7 +144089,7 @@
             "action_required",
             "waiting_network"
            ],
-           "description": "submitted (built; a client signs it now) → broadcast → bridging (bridge route only) → completed, or failed; expired when a client's signatures never came. A journey may also wait: waiting_network (the network is busy; the money stays in the wallet) or action_required (the user acts: POST /v1/earn/operations/{operationId}/continue)."
+           "description": "submitted (built; a client signs it now; also while a /continue round awaits its signatures) → broadcast → bridging (bridge route only) → completed, or failed; expired when a client's signatures never came. A journey may also wait: waiting_network (the network is busy; the money stays in the wallet) or action_required (the user acts: POST /v1/earn/operations/{operationId}/continue)."
           },
           "isTestnet": {
            "type": "boolean"
@@ -143433,6 +144178,78 @@
             "null",
             "string"
            ]
+          },
+          "outcome": {
+           "type": "object",
+           "properties": {
+            "overall": {
+             "type": "string",
+             "enum": [
+              "awaiting_signature",
+              "in_progress",
+              "action_required",
+              "completed",
+              "failed"
+             ],
+             "description": "The operation as one state to reconcile with: awaiting_signature (sign `signing` now), in_progress (moving on its own; a withdrawal paid out on its way back to the home currency is in_progress), action_required (the user must act: `actionReason`), completed (the money arrived), failed (over; `failureReason`)."
+            },
+            "final": {
+             "type": "boolean",
+             "description": "completed or failed: nothing will change."
+            },
+            "automatic": {
+             "type": "boolean",
+             "description": "The client finishes it without asking the user (a confirmed /continue round, or a withdrawal's way back after the payout)."
+            },
+            "actionReason": {
+             "type": [
+              "null",
+              "string"
+             ],
+             "description": "action_required only: return_leg_ready, resign_needed or partial_fund."
+            },
+            "failureReason": {
+             "type": [
+              "null",
+              "string"
+             ],
+             "description": "failed only: the operation's failureCode (signing_expired when its signatures never came)."
+            },
+            "fundsAt": {
+             "anyOf": [
+              {
+               "type": "object",
+               "properties": {
+                "asset": {
+                 "type": "string"
+                },
+                "chainId": {
+                 "type": "integer"
+                }
+               },
+               "required": [
+                "asset",
+                "chainId"
+               ],
+               "additionalProperties": false
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "Where the money is now (`position` = in the product)."
+            }
+           },
+           "required": [
+            "overall",
+            "final",
+            "automatic",
+            "actionReason",
+            "failureReason",
+            "fundsAt"
+           ],
+           "additionalProperties": false,
+           "description": "A journey (a savings-vault operation): its overall state to reconcile with."
           },
           "signing": {
            "anyOf": [
@@ -143765,6 +144582,10 @@
               "moreRounds": {
                "type": "boolean",
                "description": "A journey: another round follows; the broadcast's answer carries it, sign it without asking the user again."
+              },
+              "confirmed": {
+               "type": "boolean",
+               "description": "A journey: true when this round completes what the user already confirmed when starting the operation (a withdrawal's way back to its home currency, receiving at least the minimum shown then); sign it without asking the user again. False: show the new amounts and ask."
               }
              },
              "required": [
@@ -144320,6 +145141,10 @@
               },
               "since": {
                "type": "string"
+              },
+              "automatic": {
+               "type": "boolean",
+               "description": "true: the user already confirmed this step when starting the operation (return_leg_ready: the paid withdrawal comes back to the home currency); a client calls /continue and signs on its own, without a new tap, when `signing.confirmed` is true."
               }
              },
              "required": [
@@ -144640,7 +145465,7 @@
                "action_required",
                "waiting_network"
               ],
-              "description": "submitted (built; a client signs it now) → broadcast → bridging (bridge route only) → completed, or failed; expired when a client's signatures never came. A journey may also wait: waiting_network (the network is busy; the money stays in the wallet) or action_required (the user acts: POST /v1/earn/operations/{operationId}/continue)."
+              "description": "submitted (built; a client signs it now; also while a /continue round awaits its signatures) → broadcast → bridging (bridge route only) → completed, or failed; expired when a client's signatures never came. A journey may also wait: waiting_network (the network is busy; the money stays in the wallet) or action_required (the user acts: POST /v1/earn/operations/{operationId}/continue)."
              },
              "isTestnet": {
               "type": "boolean"
@@ -144729,6 +145554,78 @@
                "null",
                "string"
               ]
+             },
+             "outcome": {
+              "type": "object",
+              "properties": {
+               "overall": {
+                "type": "string",
+                "enum": [
+                 "awaiting_signature",
+                 "in_progress",
+                 "action_required",
+                 "completed",
+                 "failed"
+                ],
+                "description": "The operation as one state to reconcile with: awaiting_signature (sign `signing` now), in_progress (moving on its own; a withdrawal paid out on its way back to the home currency is in_progress), action_required (the user must act: `actionReason`), completed (the money arrived), failed (over; `failureReason`)."
+               },
+               "final": {
+                "type": "boolean",
+                "description": "completed or failed: nothing will change."
+               },
+               "automatic": {
+                "type": "boolean",
+                "description": "The client finishes it without asking the user (a confirmed /continue round, or a withdrawal's way back after the payout)."
+               },
+               "actionReason": {
+                "type": [
+                 "null",
+                 "string"
+                ],
+                "description": "action_required only: return_leg_ready, resign_needed or partial_fund."
+               },
+               "failureReason": {
+                "type": [
+                 "null",
+                 "string"
+                ],
+                "description": "failed only: the operation's failureCode (signing_expired when its signatures never came)."
+               },
+               "fundsAt": {
+                "anyOf": [
+                 {
+                  "type": "object",
+                  "properties": {
+                   "asset": {
+                    "type": "string"
+                   },
+                   "chainId": {
+                    "type": "integer"
+                   }
+                  },
+                  "required": [
+                   "asset",
+                   "chainId"
+                  ],
+                  "additionalProperties": false
+                 },
+                 {
+                  "type": "null"
+                 }
+                ],
+                "description": "Where the money is now (`position` = in the product)."
+               }
+              },
+              "required": [
+               "overall",
+               "final",
+               "automatic",
+               "actionReason",
+               "failureReason",
+               "fundsAt"
+              ],
+              "additionalProperties": false,
+              "description": "A journey (a savings-vault operation): its overall state to reconcile with."
              },
              "signing": {
               "anyOf": [
@@ -145061,6 +145958,10 @@
                  "moreRounds": {
                   "type": "boolean",
                   "description": "A journey: another round follows; the broadcast's answer carries it, sign it without asking the user again."
+                 },
+                 "confirmed": {
+                  "type": "boolean",
+                  "description": "A journey: true when this round completes what the user already confirmed when starting the operation (a withdrawal's way back to its home currency, receiving at least the minimum shown then); sign it without asking the user again. False: show the new amounts and ask."
                  }
                 },
                 "required": [
@@ -145616,6 +146517,10 @@
                  },
                  "since": {
                   "type": "string"
+                 },
+                 "automatic": {
+                  "type": "boolean",
+                  "description": "true: the user already confirmed this step when starting the operation (return_leg_ready: the paid withdrawal comes back to the home currency); a client calls /continue and signs on its own, without a new tap, when `signing.confirmed` is true."
                  }
                 },
                 "required": [
@@ -145795,7 +146700,7 @@
             "action_required",
             "waiting_network"
            ],
-           "description": "submitted (built; a client signs it now) → broadcast → bridging (bridge route only) → completed, or failed; expired when a client's signatures never came. A journey may also wait: waiting_network (the network is busy; the money stays in the wallet) or action_required (the user acts: POST /v1/earn/operations/{operationId}/continue)."
+           "description": "submitted (built; a client signs it now; also while a /continue round awaits its signatures) → broadcast → bridging (bridge route only) → completed, or failed; expired when a client's signatures never came. A journey may also wait: waiting_network (the network is busy; the money stays in the wallet) or action_required (the user acts: POST /v1/earn/operations/{operationId}/continue)."
           },
           "isTestnet": {
            "type": "boolean"
@@ -145884,6 +146789,78 @@
             "null",
             "string"
            ]
+          },
+          "outcome": {
+           "type": "object",
+           "properties": {
+            "overall": {
+             "type": "string",
+             "enum": [
+              "awaiting_signature",
+              "in_progress",
+              "action_required",
+              "completed",
+              "failed"
+             ],
+             "description": "The operation as one state to reconcile with: awaiting_signature (sign `signing` now), in_progress (moving on its own; a withdrawal paid out on its way back to the home currency is in_progress), action_required (the user must act: `actionReason`), completed (the money arrived), failed (over; `failureReason`)."
+            },
+            "final": {
+             "type": "boolean",
+             "description": "completed or failed: nothing will change."
+            },
+            "automatic": {
+             "type": "boolean",
+             "description": "The client finishes it without asking the user (a confirmed /continue round, or a withdrawal's way back after the payout)."
+            },
+            "actionReason": {
+             "type": [
+              "null",
+              "string"
+             ],
+             "description": "action_required only: return_leg_ready, resign_needed or partial_fund."
+            },
+            "failureReason": {
+             "type": [
+              "null",
+              "string"
+             ],
+             "description": "failed only: the operation's failureCode (signing_expired when its signatures never came)."
+            },
+            "fundsAt": {
+             "anyOf": [
+              {
+               "type": "object",
+               "properties": {
+                "asset": {
+                 "type": "string"
+                },
+                "chainId": {
+                 "type": "integer"
+                }
+               },
+               "required": [
+                "asset",
+                "chainId"
+               ],
+               "additionalProperties": false
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "Where the money is now (`position` = in the product)."
+            }
+           },
+           "required": [
+            "overall",
+            "final",
+            "automatic",
+            "actionReason",
+            "failureReason",
+            "fundsAt"
+           ],
+           "additionalProperties": false,
+           "description": "A journey (a savings-vault operation): its overall state to reconcile with."
           },
           "signing": {
            "anyOf": [
@@ -146216,6 +147193,10 @@
               "moreRounds": {
                "type": "boolean",
                "description": "A journey: another round follows; the broadcast's answer carries it, sign it without asking the user again."
+              },
+              "confirmed": {
+               "type": "boolean",
+               "description": "A journey: true when this round completes what the user already confirmed when starting the operation (a withdrawal's way back to its home currency, receiving at least the minimum shown then); sign it without asking the user again. False: show the new amounts and ask."
               }
              },
              "required": [
@@ -146771,6 +147752,10 @@
               },
               "since": {
                "type": "string"
+              },
+              "automatic": {
+               "type": "boolean",
+               "description": "true: the user already confirmed this step when starting the operation (return_leg_ready: the paid withdrawal comes back to the home currency); a client calls /continue and signs on its own, without a new tap, when `signing.confirmed` is true."
               }
              },
              "required": [

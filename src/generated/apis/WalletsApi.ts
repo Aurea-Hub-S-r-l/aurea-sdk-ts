@@ -39,11 +39,6 @@ import {
     V1WalletsCancelMigrationPost200ResponseToJSON,
 } from '../models/V1WalletsCancelMigrationPost200Response';
 import {
-    type V1WalletsCancelMigrationPostRequest,
-    V1WalletsCancelMigrationPostRequestFromJSON,
-    V1WalletsCancelMigrationPostRequestToJSON,
-} from '../models/V1WalletsCancelMigrationPostRequest';
-import {
     type V1WalletsClientPost201Response,
     V1WalletsClientPost201ResponseFromJSON,
     V1WalletsClientPost201ResponseToJSON,
@@ -234,11 +229,11 @@ export interface V1WalletsBalancesAggregateGetRequest {
     isTestnet?: boolean;
 }
 
-export interface V1WalletsCancelMigrationPostOperationRequest {
+export interface V1WalletsCancelMigrationPostRequest {
     /**
      * 
      */
-    v1WalletsCancelMigrationPostRequest: V1WalletsCancelMigrationPostRequest;
+    v1WalletsRequestExportTokenPostRequest: V1WalletsRequestExportTokenPostRequest;
 }
 
 export interface V1WalletsClientChallengeGetRequest {
@@ -537,11 +532,11 @@ export class WalletsApi extends runtime.BaseAPI {
     /**
      * Creates request options for v1WalletsCancelMigrationPost without sending the request
      */
-    async v1WalletsCancelMigrationPostRequestOpts(requestParameters: V1WalletsCancelMigrationPostOperationRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['v1WalletsCancelMigrationPostRequest'] == null) {
+    async v1WalletsCancelMigrationPostRequestOpts(requestParameters: V1WalletsCancelMigrationPostRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['v1WalletsRequestExportTokenPostRequest'] == null) {
             throw new runtime.RequiredError(
-                'v1WalletsCancelMigrationPostRequest',
-                'Required parameter "v1WalletsCancelMigrationPostRequest" was null or undefined when calling v1WalletsCancelMigrationPost().'
+                'v1WalletsRequestExportTokenPostRequest',
+                'Required parameter "v1WalletsRequestExportTokenPostRequest" was null or undefined when calling v1WalletsCancelMigrationPost().'
             );
         }
 
@@ -567,7 +562,7 @@ export class WalletsApi extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: V1WalletsCancelMigrationPostRequestToJSON(requestParameters['v1WalletsCancelMigrationPostRequest']),
+            body: V1WalletsRequestExportTokenPostRequestToJSON(requestParameters['v1WalletsRequestExportTokenPostRequest']),
         };
     }
 
@@ -575,7 +570,7 @@ export class WalletsApi extends runtime.BaseAPI {
      * Reverts the wallet from client_side_pending back to server-custodial. Blocked with 409 if the key has already been transmitted (key_exported_at IS NOT NULL).
      * Cancel key migration
      */
-    async v1WalletsCancelMigrationPostRaw(requestParameters: V1WalletsCancelMigrationPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1WalletsCancelMigrationPost200Response>> {
+    async v1WalletsCancelMigrationPostRaw(requestParameters: V1WalletsCancelMigrationPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1WalletsCancelMigrationPost200Response>> {
         const requestOptions = await this.v1WalletsCancelMigrationPostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
@@ -586,7 +581,7 @@ export class WalletsApi extends runtime.BaseAPI {
      * Reverts the wallet from client_side_pending back to server-custodial. Blocked with 409 if the key has already been transmitted (key_exported_at IS NOT NULL).
      * Cancel key migration
      */
-    async v1WalletsCancelMigrationPost(requestParameters: V1WalletsCancelMigrationPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1WalletsCancelMigrationPost200Response> {
+    async v1WalletsCancelMigrationPost(requestParameters: V1WalletsCancelMigrationPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1WalletsCancelMigrationPost200Response> {
         const response = await this.v1WalletsCancelMigrationPostRaw(requestParameters, initOverrides);
         return await response.value();
     }

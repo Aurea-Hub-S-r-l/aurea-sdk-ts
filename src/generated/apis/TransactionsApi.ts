@@ -14,11 +14,6 @@
 
 import * as runtime from '../runtime';
 import {
-    type V1AuthRegisterPost400Response,
-    V1AuthRegisterPost400ResponseFromJSON,
-    V1AuthRegisterPost400ResponseToJSON,
-} from '../models/V1AuthRegisterPost400Response';
-import {
     type V1MpcConfigGet401Response,
     V1MpcConfigGet401ResponseFromJSON,
     V1MpcConfigGet401ResponseToJSON,
@@ -93,6 +88,11 @@ import {
     V1TransactionsPost202ResponseFromJSON,
     V1TransactionsPost202ResponseToJSON,
 } from '../models/V1TransactionsPost202Response';
+import {
+    type V1TransactionsPost400Response,
+    V1TransactionsPost400ResponseFromJSON,
+    V1TransactionsPost400ResponseToJSON,
+} from '../models/V1TransactionsPost400Response';
 import {
     type V1TransactionsPost401Response,
     V1TransactionsPost401ResponseFromJSON,

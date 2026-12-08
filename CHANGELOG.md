@@ -1,9 +1,11 @@
 # Changelog
 
-## 0.6.0 — unreleased — Earn: the savings vault
+## 0.6.0 — 8 December 2026 — Earn: the savings vault
 
-Generated from the production OpenAPI document of 7 December 2026 alone (sha256 `2e1b3aa5…43aa`, `spec/source.sha256`),
-now that the savings vault is live. 648 routes, the operations docs.aureahub.com documents (0.5.0's list plus the six Earn routes below). Nothing is removed.
+Generated from the production OpenAPI document of 8 December 2026 alone (sha256 `1379ca55…d72f`, `spec/source.sha256`),
+with the operations docs.aureahub.com documents on 8 December 2026: 648 routes (0.5.1's 642 plus the six Earn routes
+below). Nothing 0.5.1 exported is removed and no call changes shape: where today's document gives a model another
+name, the 0.5.1 name stays as a deprecated alias (below).
 
 ### Added
 - `aurea.earn` is now `EarnClient`: the generated `EarnApi` (every method kept) plus typed calls —
@@ -15,9 +17,21 @@ now that the savings vault is live. 648 routes, the operations docs.aureahub.com
   (`POST /v1/sandbox/earn/operations/{operationId}/simulate`, test networks only).
 - `earn.depositAndWait(body, signer, options)`: deposits, signs every round through the caller's signer
   (`signDigest()` over `digestToSign`, or `signTypedData()` for a typed-data step), sends each round to `/broadcast`
-  with its own Idempotency-Key (`<key>-r<round>`), then reads the operation until it is `completed` or
-  `action_required`. `earn.signAndWait(operation, signer, options)` does the same for an operation a withdrawal, a
-  cancel or `earnOperationContinue()` answered. It refuses a step whose `digestToSign` differs from `txHashToSign`.
+  with its own Idempotency-Key (`<key>-r<round>`), then reads the operation until it ends or waits for its user.
+  `earn.signAndWait(operation, signer, options)` does the same for an operation a withdrawal, a cancel or
+  `earnOperationContinue()` answered. It refuses a step whose `digestToSign` differs from `txHashToSign`.
+- A withdrawal is one action of the user, as production does it: `signAndWait()` follows a standard withdrawal while
+  it is `broadcast` (until the vault pays), then continues the way back to a non-dollar home by itself
+  (`actionRequired.automatic: true`, `return_leg_ready`: Continue with its own Idempotency-Key `<key>-c<n>`, rounds
+  `<key>-c<n>-r<round>`) and signs the round without asking when it is `signing.confirmed`. A round that is not
+  confirmed is answered to the caller (show the new amounts, then `signAndWait()` it). A Continue answered 409
+  `EARN_OPERATION_NOT_AWAITING_ACTION` while a round is open reads the operation and signs the round it carries.
+  Option `autoContinue: false` answers the waiting operation instead.
+- `outcome` on `EarnOperation` (type `EarnOutcome`: `overall` `awaiting_signature` | `in_progress` | `action_required` |
+  `completed` | `failed`, `final`, `automatic`, `actionReason`, `failureReason`, `fundsAt`), `signing.confirmed` and
+  `actionRequired.automatic`. The wait helpers stop on `outcome.final` when the operation has `outcome` (other Earn
+  products' operations: on the state, as before) and answer the operation with its `outcome`. `timeoutMs` counts from
+  the last round sent.
 - `toEarnSignature()` (a 65-byte hex signature, or `{ r, s, v | yParity }` with v 0, 1, 27 or 28, as the y parity
   `/broadcast` takes) and `signEarnRound()`; errors `EarnOperationFailedError` and `EarnOperationTimeoutError`.
 - Types: `EarnOperation` (legs, `actionRequired`, `homeCurrency`, `networkCost`, `fees`, `fx`, the redemption's
@@ -29,8 +43,13 @@ now that the savings vault is live. 648 routes, the operations docs.aureahub.com
   `v1EarnRedemptionsRedemptionIdCancelPost`, `v1EarnPositionsProductIdHistoryGet`, `v1EarnUsersUserIdEligibilityGet`,
   `v1EarnUsersUserIdEligibilityPut`, `v1SandboxEarnOperationsOperationIdSimulatePost`, and the savings vault's fields on
   the existing Earn models (products, quote, deposits, withdrawals, broadcast, operations, positions).
+- The generated Earn operation models carry `outcome` (`V1EarnDepositsPost201ResponseOutcome`,
+  `V1EarnWithdrawalsPost201ResponseOutcome`; `final` is `_final` in TypeScript, `final` in the JSON),
+  `signing.confirmed` and `actionRequired.automatic`.
 - From today's production document, on routes the SDK already had: `networkCosts` on a Solana order's quote and order;
-  the typed 400 answer of `v1MpcWalletsWalletIdSignStartPost`.
+  the typed 400 answer of `v1MpcWalletsWalletIdSignStartPost`; the named Solana models (`SolanaOrder`,
+  `SolanaOrderAsset`, `SolanaMpcStatus`, `SolanaMpcDkgStart`, `SolanaMpcSignStart`…); the network fee on transfers
+  and their quote, a gasless swap's fee, a typed 400 on `v1TransactionsPost`.
 
 - Earn minimums (savings vault): `limits.minDepositEur`, `limits.minWithdrawEur` and `limits.minimumsBasis`
   (`wallet` | `no_native`) on `GET /v1/earn/products`, and `minDepositAmount` / `minWithdrawAmount` on each
@@ -42,20 +61,29 @@ now that the savings vault is live. 648 routes, the operations docs.aureahub.com
   Exactly `minimum` goes through.
 
 ### Changed
-- Generated model names follow today's production document, which names its Solana schemas: the inline
-  `V1TradingSolana…` and `V1MpcSolana…` models are now `SolanaOrder…` and `SolanaMpc…` (for example
-  `V1TradingSolanaOrdersQuotePost200Response` → `SolanaOrder`); a few other inline answer models were renamed the same
-  way (login, passkeys, MFA, users, tenant secret and credential rotation, email change). The names 0.5.0 pinned
-  (`--inline-schema-name-mappings` in scripts/generate.sh) are kept. The calls, their paths and the JSON are unchanged; only
-  code that imports a generated model by its old name needs the new one.
-- `v1RampBankCustomerAccountsWalletTransfersPost()` takes its body as
-  `v1RampBankCustomerAccountsWalletTransfersPostRequest` (it has its own model now, with `asset`, `network` and
-  `payout`), no longer `v1RampBankCustomerAccountsWalletTransfersQuotePostRequest`.
-- An Earn step's `signIntent` is now `eip1559` or `eip712` (`V1EarnDepositsPost201ResponseSigningStepsInnerSignIntent`
-  is the union); the tokenized-assets steps that shared that model now name the `eip1559` one
-  `V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentAnyOf`. Code that only reads the field is unchanged.
 - `PUT /v1/earn/*` and `POST /v1/sandbox/earn/operations/{operationId}/simulate` are signed like the other Earn
   routes (the user's access token and the tenant's signature, or the server token in `X-Aurea-Server-Token`).
+- An Earn step's `signIntent` is now `eip1559` or `eip712`: `V1EarnDepositsPost201ResponseSigningStepsInnerSignIntent`
+  is the union, its `kind` enum has both values (`Eip1559` kept). A tokenized-assets step's `signIntent` is typed by
+  the `eip1559` variant's model (`V1EarnWithdrawalsPost201ResponseSigningStepsInnerSignIntentAnyOf`, the same JSON).
+- scripts/generate.sh pins the request bodies 0.5.1 shared between operations (lending prepare, quorum reject, swap
+  broadcast-gasless and execute-solana, gas station, tokenized-assets quotes, wallet transfers, approval-key re-bind
+  cancel, migration cancel) and the Solana request bodies to the models 0.5.1 generated, so every call keeps the
+  parameter key it took (`{ v1LendingSupplyPostRequest: … }`, `{ v1TradingSolanaOrdersQuotePostRequest: … }`).
+
+### Fixed
+- A model the generator merges from `anyOf` variants now has every variant's values in its enums
+  (scripts/fix-any-of.mjs, run by scripts/generate.sh): the MPC sign/start intent's `kind` (`eip1559`, `eip712`,
+  `eip191`, `backup_proof`), its approval's `alg` (`webauthn-es256`, `p256-raw`) and the gasless swap's `signingMode`
+  (`client`, `server`) were typed with the last variant's value only.
+
+### Deprecated
+- The generated names 0.5.1 exported that today's document renames, kept as aliases of the new ones (the same JSON;
+  `src/compat/renamed.ts`): the Solana answers (`V1TradingSolanaOrdersQuotePost200Response`,
+  `V1TradingSolanaOrdersIdGet200Response`… → `SolanaOrder`; `V1MpcSolanaStatusGet200Response` → `SolanaMpcStatus`…)
+  with their enums and nested models, and answers the document now folds into another operation's identical one
+  (MFA verify → `V1AuthLoginPost200Response`, passkey, login, users, tenant secret and credential rotation, email
+  change errors). Each alias keeps its FromJSON / ToJSON / instanceOf functions. Use the new names in new code.
 
 ## 0.5.1 — 8 December 2026 — forgot-password's audience
 

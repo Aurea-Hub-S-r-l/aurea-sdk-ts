@@ -24,25 +24,25 @@ import {
 /**
  * 
  * @export
- * @interface SolanaMpcDkgStartRequest
+ * @interface V1MpcSolanaWalletsDkgStartPostRequest
  */
-export interface SolanaMpcDkgStartRequest {
+export interface V1MpcSolanaWalletsDkgStartPostRequest {
     /**
      * 
      */
-    chain?: SolanaMpcDkgStartRequestChainEnum;
+    chain?: V1MpcSolanaWalletsDkgStartPostRequestChainEnum;
     /**
      * 
      */
-    curve?: SolanaMpcDkgStartRequestCurveEnum;
+    curve?: V1MpcSolanaWalletsDkgStartPostRequestCurveEnum;
     /**
      * 
      */
-    scheme?: SolanaMpcDkgStartRequestSchemeEnum;
+    scheme?: V1MpcSolanaWalletsDkgStartPostRequestSchemeEnum;
     /**
      * 
      */
-    cluster?: SolanaMpcDkgStartRequestClusterEnum;
+    cluster?: V1MpcSolanaWalletsDkgStartPostRequestClusterEnum;
     /**
      * Default: from `cluster` (anything but mainnet-beta), else false
      */
@@ -50,11 +50,11 @@ export interface SolanaMpcDkgStartRequest {
     /**
      * Relay version 2 only (else 422 SOLANA_MPC_WIRE_V2_REQUIRED)
      */
-    wireVersion: SolanaMpcDkgStartRequestWireVersionEnum;
+    wireVersion: V1MpcSolanaWalletsDkgStartPostRequestWireVersionEnum;
     /**
      * 
      */
-    rosterStatement: SolanaMpcDkgStartRequestRosterStatementEnum;
+    rosterStatement: V1MpcSolanaWalletsDkgStartPostRequestRosterStatementEnum;
     /**
      * 
      */
@@ -73,58 +73,58 @@ export interface SolanaMpcDkgStartRequest {
 /**
  * @export
  */
-export const SolanaMpcDkgStartRequestChainEnum = {
+export const V1MpcSolanaWalletsDkgStartPostRequestChainEnum = {
     Solana: 'solana',
 } as const;
-export type SolanaMpcDkgStartRequestChainEnum = typeof SolanaMpcDkgStartRequestChainEnum[keyof typeof SolanaMpcDkgStartRequestChainEnum];
+export type V1MpcSolanaWalletsDkgStartPostRequestChainEnum = typeof V1MpcSolanaWalletsDkgStartPostRequestChainEnum[keyof typeof V1MpcSolanaWalletsDkgStartPostRequestChainEnum];
 
 /**
  * @export
  */
-export const SolanaMpcDkgStartRequestCurveEnum = {
+export const V1MpcSolanaWalletsDkgStartPostRequestCurveEnum = {
     Ed25519: 'ed25519',
 } as const;
-export type SolanaMpcDkgStartRequestCurveEnum = typeof SolanaMpcDkgStartRequestCurveEnum[keyof typeof SolanaMpcDkgStartRequestCurveEnum];
+export type V1MpcSolanaWalletsDkgStartPostRequestCurveEnum = typeof V1MpcSolanaWalletsDkgStartPostRequestCurveEnum[keyof typeof V1MpcSolanaWalletsDkgStartPostRequestCurveEnum];
 
 /**
  * @export
  */
-export const SolanaMpcDkgStartRequestSchemeEnum = {
+export const V1MpcSolanaWalletsDkgStartPostRequestSchemeEnum = {
     Frost: 'frost',
 } as const;
-export type SolanaMpcDkgStartRequestSchemeEnum = typeof SolanaMpcDkgStartRequestSchemeEnum[keyof typeof SolanaMpcDkgStartRequestSchemeEnum];
+export type V1MpcSolanaWalletsDkgStartPostRequestSchemeEnum = typeof V1MpcSolanaWalletsDkgStartPostRequestSchemeEnum[keyof typeof V1MpcSolanaWalletsDkgStartPostRequestSchemeEnum];
 
 /**
  * @export
  */
-export const SolanaMpcDkgStartRequestClusterEnum = {
+export const V1MpcSolanaWalletsDkgStartPostRequestClusterEnum = {
     MainnetBeta: 'mainnet-beta',
     Devnet: 'devnet',
     Testnet: 'testnet',
 } as const;
-export type SolanaMpcDkgStartRequestClusterEnum = typeof SolanaMpcDkgStartRequestClusterEnum[keyof typeof SolanaMpcDkgStartRequestClusterEnum];
+export type V1MpcSolanaWalletsDkgStartPostRequestClusterEnum = typeof V1MpcSolanaWalletsDkgStartPostRequestClusterEnum[keyof typeof V1MpcSolanaWalletsDkgStartPostRequestClusterEnum];
 
 /**
  * @export
  */
-export const SolanaMpcDkgStartRequestWireVersionEnum = {
+export const V1MpcSolanaWalletsDkgStartPostRequestWireVersionEnum = {
     NUMBER_2: 2,
 } as const;
-export type SolanaMpcDkgStartRequestWireVersionEnum = typeof SolanaMpcDkgStartRequestWireVersionEnum[keyof typeof SolanaMpcDkgStartRequestWireVersionEnum];
+export type V1MpcSolanaWalletsDkgStartPostRequestWireVersionEnum = typeof V1MpcSolanaWalletsDkgStartPostRequestWireVersionEnum[keyof typeof V1MpcSolanaWalletsDkgStartPostRequestWireVersionEnum];
 
 /**
  * @export
  */
-export const SolanaMpcDkgStartRequestRosterStatementEnum = {
+export const V1MpcSolanaWalletsDkgStartPostRequestRosterStatementEnum = {
     True: true,
 } as const;
-export type SolanaMpcDkgStartRequestRosterStatementEnum = typeof SolanaMpcDkgStartRequestRosterStatementEnum[keyof typeof SolanaMpcDkgStartRequestRosterStatementEnum];
+export type V1MpcSolanaWalletsDkgStartPostRequestRosterStatementEnum = typeof V1MpcSolanaWalletsDkgStartPostRequestRosterStatementEnum[keyof typeof V1MpcSolanaWalletsDkgStartPostRequestRosterStatementEnum];
 
 
 /**
- * Check if a given object implements the SolanaMpcDkgStartRequest interface.
+ * Check if a given object implements the V1MpcSolanaWalletsDkgStartPostRequest interface.
  */
-export function instanceOfSolanaMpcDkgStartRequest(value: object): value is SolanaMpcDkgStartRequest {
+export function instanceOfV1MpcSolanaWalletsDkgStartPostRequest(value: object): value is V1MpcSolanaWalletsDkgStartPostRequest {
     if (!('wireVersion' in value) || value['wireVersion'] === undefined) return false;
     
     if (value['wireVersion'] !== 2) return false;
@@ -134,11 +134,11 @@ export function instanceOfSolanaMpcDkgStartRequest(value: object): value is Sola
     return true;
 }
 
-export function SolanaMpcDkgStartRequestFromJSON(json: any): SolanaMpcDkgStartRequest {
-    return SolanaMpcDkgStartRequestFromJSONTyped(json, false);
+export function V1MpcSolanaWalletsDkgStartPostRequestFromJSON(json: any): V1MpcSolanaWalletsDkgStartPostRequest {
+    return V1MpcSolanaWalletsDkgStartPostRequestFromJSONTyped(json, false);
 }
 
-export function SolanaMpcDkgStartRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SolanaMpcDkgStartRequest {
+export function V1MpcSolanaWalletsDkgStartPostRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): V1MpcSolanaWalletsDkgStartPostRequest {
     if (json == null) {
         return json;
     }
@@ -157,11 +157,11 @@ export function SolanaMpcDkgStartRequestFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function SolanaMpcDkgStartRequestToJSON(json: any): SolanaMpcDkgStartRequest {
-    return SolanaMpcDkgStartRequestToJSONTyped(json, false);
+export function V1MpcSolanaWalletsDkgStartPostRequestToJSON(json: any): V1MpcSolanaWalletsDkgStartPostRequest {
+    return V1MpcSolanaWalletsDkgStartPostRequestToJSONTyped(json, false);
 }
 
-export function SolanaMpcDkgStartRequestToJSONTyped(value?: SolanaMpcDkgStartRequest | null, ignoreDiscriminator: boolean = false): any {
+export function V1MpcSolanaWalletsDkgStartPostRequestToJSONTyped(value?: V1MpcSolanaWalletsDkgStartPostRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

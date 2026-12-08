@@ -31,13 +31,13 @@ import {
 /**
  * 
  * @export
- * @interface SolanaMpcSignStartRequest
+ * @interface V1MpcSolanaWalletsWalletIdSignStartPostRequest
  */
-export interface SolanaMpcSignStartRequest {
+export interface V1MpcSolanaWalletsWalletIdSignStartPostRequest {
     /**
      * ["DEVICE","AUREA"] (the default) or ["BACKUP","AUREA"] (recovery); else 422 SOLANA_MPC_COMMITTEE
      */
-    committee?: Array<SolanaMpcSignStartRequestCommitteeEnum>;
+    committee?: Array<V1MpcSolanaWalletsWalletIdSignStartPostRequestCommitteeEnum>;
     /**
      * The whole message, hex (equal to the intent's message)
      */
@@ -53,11 +53,11 @@ export interface SolanaMpcSignStartRequest {
     /**
      * 
      */
-    wireVersion: SolanaMpcSignStartRequestWireVersionEnum;
+    wireVersion: V1MpcSolanaWalletsWalletIdSignStartPostRequestWireVersionEnum;
     /**
      * 
      */
-    rosterStatement: SolanaMpcSignStartRequestRosterStatementEnum;
+    rosterStatement: V1MpcSolanaWalletsWalletIdSignStartPostRequestRosterStatementEnum;
     /**
      * 
      */
@@ -76,34 +76,34 @@ export interface SolanaMpcSignStartRequest {
 /**
  * @export
  */
-export const SolanaMpcSignStartRequestCommitteeEnum = {
+export const V1MpcSolanaWalletsWalletIdSignStartPostRequestCommitteeEnum = {
     Device: 'DEVICE',
     Backup: 'BACKUP',
     Aurea: 'AUREA',
 } as const;
-export type SolanaMpcSignStartRequestCommitteeEnum = typeof SolanaMpcSignStartRequestCommitteeEnum[keyof typeof SolanaMpcSignStartRequestCommitteeEnum];
+export type V1MpcSolanaWalletsWalletIdSignStartPostRequestCommitteeEnum = typeof V1MpcSolanaWalletsWalletIdSignStartPostRequestCommitteeEnum[keyof typeof V1MpcSolanaWalletsWalletIdSignStartPostRequestCommitteeEnum];
 
 /**
  * @export
  */
-export const SolanaMpcSignStartRequestWireVersionEnum = {
+export const V1MpcSolanaWalletsWalletIdSignStartPostRequestWireVersionEnum = {
     NUMBER_2: 2,
 } as const;
-export type SolanaMpcSignStartRequestWireVersionEnum = typeof SolanaMpcSignStartRequestWireVersionEnum[keyof typeof SolanaMpcSignStartRequestWireVersionEnum];
+export type V1MpcSolanaWalletsWalletIdSignStartPostRequestWireVersionEnum = typeof V1MpcSolanaWalletsWalletIdSignStartPostRequestWireVersionEnum[keyof typeof V1MpcSolanaWalletsWalletIdSignStartPostRequestWireVersionEnum];
 
 /**
  * @export
  */
-export const SolanaMpcSignStartRequestRosterStatementEnum = {
+export const V1MpcSolanaWalletsWalletIdSignStartPostRequestRosterStatementEnum = {
     True: true,
 } as const;
-export type SolanaMpcSignStartRequestRosterStatementEnum = typeof SolanaMpcSignStartRequestRosterStatementEnum[keyof typeof SolanaMpcSignStartRequestRosterStatementEnum];
+export type V1MpcSolanaWalletsWalletIdSignStartPostRequestRosterStatementEnum = typeof V1MpcSolanaWalletsWalletIdSignStartPostRequestRosterStatementEnum[keyof typeof V1MpcSolanaWalletsWalletIdSignStartPostRequestRosterStatementEnum];
 
 
 /**
- * Check if a given object implements the SolanaMpcSignStartRequest interface.
+ * Check if a given object implements the V1MpcSolanaWalletsWalletIdSignStartPostRequest interface.
  */
-export function instanceOfSolanaMpcSignStartRequest(value: object): value is SolanaMpcSignStartRequest {
+export function instanceOfV1MpcSolanaWalletsWalletIdSignStartPostRequest(value: object): value is V1MpcSolanaWalletsWalletIdSignStartPostRequest {
     if (!('msgHashHex' in value) || value['msgHashHex'] === undefined) return false;
     if (!('intent' in value) || value['intent'] === undefined) return false;
     if (!('wireVersion' in value) || value['wireVersion'] === undefined) return false;
@@ -115,11 +115,11 @@ export function instanceOfSolanaMpcSignStartRequest(value: object): value is Sol
     return true;
 }
 
-export function SolanaMpcSignStartRequestFromJSON(json: any): SolanaMpcSignStartRequest {
-    return SolanaMpcSignStartRequestFromJSONTyped(json, false);
+export function V1MpcSolanaWalletsWalletIdSignStartPostRequestFromJSON(json: any): V1MpcSolanaWalletsWalletIdSignStartPostRequest {
+    return V1MpcSolanaWalletsWalletIdSignStartPostRequestFromJSONTyped(json, false);
 }
 
-export function SolanaMpcSignStartRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SolanaMpcSignStartRequest {
+export function V1MpcSolanaWalletsWalletIdSignStartPostRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): V1MpcSolanaWalletsWalletIdSignStartPostRequest {
     if (json == null) {
         return json;
     }
@@ -137,11 +137,11 @@ export function SolanaMpcSignStartRequestFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function SolanaMpcSignStartRequestToJSON(json: any): SolanaMpcSignStartRequest {
-    return SolanaMpcSignStartRequestToJSONTyped(json, false);
+export function V1MpcSolanaWalletsWalletIdSignStartPostRequestToJSON(json: any): V1MpcSolanaWalletsWalletIdSignStartPostRequest {
+    return V1MpcSolanaWalletsWalletIdSignStartPostRequestToJSONTyped(json, false);
 }
 
-export function SolanaMpcSignStartRequestToJSONTyped(value?: SolanaMpcSignStartRequest | null, ignoreDiscriminator: boolean = false): any {
+export function V1MpcSolanaWalletsWalletIdSignStartPostRequestToJSONTyped(value?: V1MpcSolanaWalletsWalletIdSignStartPostRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

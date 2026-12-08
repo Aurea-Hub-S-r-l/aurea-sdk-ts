@@ -122,6 +122,7 @@ export interface V1SwapExecuteGaslessPostRequest {
  * @export
  */
 export const V1SwapExecuteGaslessPostRequestSigningModeEnum = {
+    Client: 'client',
     Server: 'server',
 } as const;
 export type V1SwapExecuteGaslessPostRequestSigningModeEnum = typeof V1SwapExecuteGaslessPostRequestSigningModeEnum[keyof typeof V1SwapExecuteGaslessPostRequestSigningModeEnum];

@@ -379,3 +379,114 @@ describe("earn minimums", () => {
     expect(source.minDepositAmount).toBe("4900000000000000000");
   });
 });
+
+describe("earn.signAndWait(): a withdrawal is one action of the user", () => {
+  const OP = "3f9a0000-0000-4000-8000-000000000001";
+  const outcome = (overall: NonNullable<EarnOperation["outcome"]>["overall"], extra: Partial<NonNullable<EarnOperation["outcome"]>> = {}) => ({
+    overall,
+    final: overall === "completed" || overall === "failed",
+    automatic: false,
+    actionReason: null,
+    failureReason: null,
+    fundsAt: { asset: "position", chainId: 1 },
+    ...extra,
+  });
+  const withdrawal = (state: EarnOperation["state"], extra: Partial<EarnOperation> = {}) =>
+    operation(state, { kind: "withdrawal", route: "secondary_market", ...extra });
+  const broadcasting = withdrawal("broadcast", { outcome: outcome("in_progress") });
+  const paid = withdrawal("action_required", {
+    actionRequired: { reason: "return_leg_ready", since: "2026-12-06T08:00:00.000Z", automatic: true },
+    outcome: outcome("in_progress", { automatic: true, fundsAt: { asset: "USDC", chainId: 1 } }),
+  });
+  const wayBack = (confirmed: boolean) =>
+    withdrawal("submitted", {
+      actionRequired: null,
+      signing: { ...signing(1, false, [step(7, { purpose: "return", round: 1, legSeq: 3 })]), confirmed },
+      outcome: outcome("awaiting_signature", { automatic: confirmed, fundsAt: { asset: "USDC", chainId: 1 } }),
+    });
+  const done = withdrawal("completed", { outcome: outcome("completed", { fundsAt: { asset: "EURe", chainId: 100 } }) });
+  const route = (c: Call) => `${c.method} ${c.path.replace(`/v1/earn/operations/${OP}`, "op")} ${c.headers["idempotency-key"] ?? "-"}`;
+  const wait = { sleep: async () => {}, idempotencyKey: "wd-1" };
+
+  it("continues the paid withdrawal by itself, signs the confirmed round and follows it to completed", async () => {
+    const { user, calls } = fakeApi([
+      [200, paid],
+      [200, wayBack(true)],
+      [200, withdrawal("broadcast", { outcome: outcome("in_progress", { fundsAt: { asset: "USDC", chainId: 1 } }) })],
+      [200, done],
+    ]);
+    const { signer, signed } = recordingSigner();
+    const seen: string[] = [];
+    const result = await user.earn.signAndWait(broadcasting, signer, { ...wait, onUpdate: (op) => seen.push(op.outcome?.overall ?? op.state) });
+
+    expect(result.state).toBe("completed");
+    expect(result.outcome).toEqual(done.outcome);
+    expect(signed).toEqual([digest(8)]);
+    expect(calls.map(route)).toEqual([
+      "GET op -",
+      "POST op/continue wd-1-c1",
+      "POST op/broadcast wd-1-c1-r1",
+      "GET op -",
+    ]);
+    expect(calls[1].body).toEqual({});
+    expect(seen).toEqual(["in_progress", "in_progress", "awaiting_signature", "in_progress", "completed"]);
+  });
+
+  it("answers a round the user did not confirm, then signs it when the caller hands it back", async () => {
+    const { user, calls } = fakeApi([[200, wayBack(false)], [200, done]]);
+    const { signer, signed } = recordingSigner();
+    const round = await user.earn.signAndWait(paid, signer, wait);
+
+    expect(round.state).toBe("submitted");
+    expect(round.signing?.confirmed).toBe(false);
+    expect(round.outcome?.overall).toBe("awaiting_signature");
+    expect(signed).toEqual([]);
+    expect(calls.map(route)).toEqual(["POST op/continue wd-1-c1"]);
+
+    // The user saw the new amounts and agreed: the caller signs that round.
+    const result = await user.earn.signAndWait(round, signer, { ...wait, idempotencyKey: "wd-2" });
+    expect(result.outcome?.final).toBe(true);
+    expect(signed).toEqual([digest(8)]);
+    expect(calls.map(route).slice(1)).toEqual(["POST op/broadcast wd-2-r1"]);
+  });
+
+  it("reads the operation and signs the round it carries when Continue answers 409 while a round is open", async () => {
+    const { user, calls } = fakeApi([
+      [409, { statusCode: 409, error: "ConflictError", message: "This operation does not need anything from you now.", details: { code: "EARN_OPERATION_NOT_AWAITING_ACTION", state: "submitted" } }],
+      [200, wayBack(true)],
+      [200, done],
+    ]);
+    const { signer, signed } = recordingSigner();
+    const result = await user.earn.signAndWait(paid, signer, wait);
+
+    expect(result.state).toBe("completed");
+    expect(signed).toEqual([digest(8)]);
+    expect(calls.map(route)).toEqual(["POST op/continue wd-1-c1", "GET op -", "POST op/broadcast wd-1-c1-r1"]);
+  });
+
+  it("does not continue with autoContinue: false, nor an operation that waits for its user", async () => {
+    const { user, calls } = fakeApi([]);
+    const { signer } = recordingSigner();
+    expect(await user.earn.signAndWait(paid, signer, { ...wait, autoContinue: false })).toBe(paid);
+    const resign = withdrawal("action_required", {
+      actionRequired: { reason: "resign_needed", since: "2026-12-06T08:00:00.000Z", automatic: false },
+      outcome: outcome("action_required", { actionReason: "resign_needed" }),
+    });
+    expect(await user.earn.signAndWait(resign, signer, wait)).toBe(resign);
+    expect(calls).toEqual([]);
+  });
+
+  it("keeps following a standard withdrawal while it is broadcast, and stops on outcome.final", async () => {
+    const failed = withdrawal("failed", { failureCode: "EARN_REDEMPTION_FAILED", outcome: outcome("failed", { failureReason: "EARN_REDEMPTION_FAILED" }) });
+    const { user, calls } = fakeApi([[200, broadcasting], [200, broadcasting], [200, failed]]);
+    const { signer } = recordingSigner();
+    await expect(user.earn.signAndWait(broadcasting, signer, wait)).rejects.toBeInstanceOf(EarnOperationFailedError);
+    expect(calls.map(route)).toEqual(["GET op -", "GET op -", "GET op -"]);
+  });
+
+  it("lets a non-409 Continue refusal through", async () => {
+    const { user } = fakeApi([[409, { statusCode: 409, error: "ConflictError", message: "x", details: { code: "EARN_OPERATION_ACTION_REQUIRED" } }]]);
+    const { signer } = recordingSigner();
+    await expect(user.earn.signAndWait(paid, signer, wait)).rejects.toBeInstanceOf(AureaConflictError);
+  });
+});

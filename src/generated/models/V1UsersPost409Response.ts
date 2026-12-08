@@ -14,7 +14,7 @@
 
 import { mapValues } from '../runtime';
 /**
- * Username or email already exists
+ * Username or email already exists (an email is unique per tenant and per kind of account: an app customer's, role `user`, and an operator's are separate)
  * @export
  * @interface V1UsersPost409Response
  */

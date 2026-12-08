@@ -27,6 +27,10 @@ export interface V1EarnDepositsPost201ResponseActionRequired {
      * 
      */
     since: string | null;
+    /**
+     * true: the user already confirmed this step when starting the operation (return_leg_ready: the paid withdrawal comes back to the home currency); a client calls /continue and signs on its own, without a new tap, when `signing.confirmed` is true.
+     */
+    automatic?: boolean;
 }
 
 
@@ -62,6 +66,7 @@ export function V1EarnDepositsPost201ResponseActionRequiredFromJSONTyped(json: a
         
         'reason': json['reason'],
         'since': json['since'],
+        'automatic': json['automatic'] == null ? undefined : json['automatic'],
     };
 }
 
@@ -78,6 +83,7 @@ export function V1EarnDepositsPost201ResponseActionRequiredToJSONTyped(value?: V
         
         'reason': value['reason'],
         'since': value['since'],
+        'automatic': value['automatic'],
     };
 }
 

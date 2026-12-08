@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { V1RampBankCustomerAccountsWalletTransfersQuotePostRequestPayout } from './V1RampBankCustomerAccountsWalletTransfersQuotePostRequestPayout';
+import type { V1RampBankCustomerAccountsWalletTransfersPostRequestPayout } from './V1RampBankCustomerAccountsWalletTransfersPostRequestPayout';
 import {
-    V1RampBankCustomerAccountsWalletTransfersQuotePostRequestPayoutFromJSON,
-    V1RampBankCustomerAccountsWalletTransfersQuotePostRequestPayoutFromJSONTyped,
-    V1RampBankCustomerAccountsWalletTransfersQuotePostRequestPayoutToJSON,
-    V1RampBankCustomerAccountsWalletTransfersQuotePostRequestPayoutToJSONTyped,
-} from './V1RampBankCustomerAccountsWalletTransfersQuotePostRequestPayout';
+    V1RampBankCustomerAccountsWalletTransfersPostRequestPayoutFromJSON,
+    V1RampBankCustomerAccountsWalletTransfersPostRequestPayoutFromJSONTyped,
+    V1RampBankCustomerAccountsWalletTransfersPostRequestPayoutToJSON,
+    V1RampBankCustomerAccountsWalletTransfersPostRequestPayoutToJSONTyped,
+} from './V1RampBankCustomerAccountsWalletTransfersPostRequestPayout';
 
 /**
  * 
@@ -50,7 +50,7 @@ export interface V1RampBankCustomerAccountsWalletTransfersQuotePostRequest {
     /**
      * 
      */
-    payout?: V1RampBankCustomerAccountsWalletTransfersQuotePostRequestPayout;
+    payout?: V1RampBankCustomerAccountsWalletTransfersPostRequestPayout;
 }
 
 
@@ -87,7 +87,7 @@ export function V1RampBankCustomerAccountsWalletTransfersQuotePostRequestFromJSO
         'amount': json['amount'] == null ? undefined : json['amount'],
         'asset': json['asset'] == null ? undefined : json['asset'],
         'network': json['network'] == null ? undefined : json['network'],
-        'payout': json['payout'] == null ? undefined : V1RampBankCustomerAccountsWalletTransfersQuotePostRequestPayoutFromJSON(json['payout']),
+        'payout': json['payout'] == null ? undefined : V1RampBankCustomerAccountsWalletTransfersPostRequestPayoutFromJSON(json['payout']),
     };
 }
 
@@ -107,7 +107,7 @@ export function V1RampBankCustomerAccountsWalletTransfersQuotePostRequestToJSONT
         'amount': value['amount'],
         'asset': value['asset'],
         'network': value['network'],
-        'payout': V1RampBankCustomerAccountsWalletTransfersQuotePostRequestPayoutToJSON(value['payout']),
+        'payout': V1RampBankCustomerAccountsWalletTransfersPostRequestPayoutToJSON(value['payout']),
     };
 }
 

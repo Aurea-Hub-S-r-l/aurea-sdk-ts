@@ -44,11 +44,6 @@ import {
     V1QuorumRequestsIdGet200ResponseToJSON,
 } from '../models/V1QuorumRequestsIdGet200Response';
 import {
-    type V1QuorumRequestsIdRejectPostRequest,
-    V1QuorumRequestsIdRejectPostRequestFromJSON,
-    V1QuorumRequestsIdRejectPostRequestToJSON,
-} from '../models/V1QuorumRequestsIdRejectPostRequest';
-import {
     type V1QuorumRequestsIdResultPost200Response,
     V1QuorumRequestsIdResultPost200ResponseFromJSON,
     V1QuorumRequestsIdResultPost200ResponseToJSON,
@@ -156,7 +151,7 @@ export interface V1QuorumRequestsIdGetRequest {
     id: string;
 }
 
-export interface V1QuorumRequestsIdRejectPostOperationRequest {
+export interface V1QuorumRequestsIdRejectPostRequest {
     /**
      * 
      */
@@ -164,7 +159,7 @@ export interface V1QuorumRequestsIdRejectPostOperationRequest {
     /**
      * 
      */
-    v1QuorumRequestsIdRejectPostRequest?: V1QuorumRequestsIdRejectPostRequest | null;
+    v1QuorumRequestsIdApprovePostRequest?: V1QuorumRequestsIdApprovePostRequest | null;
 }
 
 export interface V1QuorumRequestsIdResultPostRequest {
@@ -404,7 +399,7 @@ export class QuorumApi extends runtime.BaseAPI {
     /**
      * Creates request options for v1QuorumRequestsIdRejectPost without sending the request
      */
-    async v1QuorumRequestsIdRejectPostRequestOpts(requestParameters: V1QuorumRequestsIdRejectPostOperationRequest): Promise<runtime.RequestOpts> {
+    async v1QuorumRequestsIdRejectPostRequestOpts(requestParameters: V1QuorumRequestsIdRejectPostRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['id'] == null) {
             throw new runtime.RequiredError(
                 'id',
@@ -427,7 +422,7 @@ export class QuorumApi extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: V1QuorumRequestsIdRejectPostRequestToJSON(requestParameters['v1QuorumRequestsIdRejectPostRequest']),
+            body: V1QuorumRequestsIdApprovePostRequestToJSON(requestParameters['v1QuorumRequestsIdApprovePostRequest']),
         };
     }
 
@@ -435,7 +430,7 @@ export class QuorumApi extends runtime.BaseAPI {
      * With the rejecting administrator\'s passkey step-up for this decision (`stepUpToken`) or password. Nothing runs; the held input is deleted.
      * Reject another administrator\'s request
      */
-    async v1QuorumRequestsIdRejectPostRaw(requestParameters: V1QuorumRequestsIdRejectPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1QuorumRequestsIdGet200Response>> {
+    async v1QuorumRequestsIdRejectPostRaw(requestParameters: V1QuorumRequestsIdRejectPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1QuorumRequestsIdGet200Response>> {
         const requestOptions = await this.v1QuorumRequestsIdRejectPostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
@@ -446,7 +441,7 @@ export class QuorumApi extends runtime.BaseAPI {
      * With the rejecting administrator\'s passkey step-up for this decision (`stepUpToken`) or password. Nothing runs; the held input is deleted.
      * Reject another administrator\'s request
      */
-    async v1QuorumRequestsIdRejectPost(requestParameters: V1QuorumRequestsIdRejectPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1QuorumRequestsIdGet200Response> {
+    async v1QuorumRequestsIdRejectPost(requestParameters: V1QuorumRequestsIdRejectPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1QuorumRequestsIdGet200Response> {
         const response = await this.v1QuorumRequestsIdRejectPostRaw(requestParameters, initOverrides);
         return await response.value();
     }

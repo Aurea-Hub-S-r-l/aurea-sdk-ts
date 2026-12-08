@@ -16,9 +16,9 @@ import { mapValues } from '../runtime';
 /**
  * Exactly one of the two
  * @export
- * @interface SolanaOrderSubmitRequest
+ * @interface V1TradingSolanaOrdersIdSubmitPostRequest
  */
-export interface SolanaOrderSubmitRequest {
+export interface V1TradingSolanaOrdersIdSubmitPostRequest {
     /**
      * A sell: the wallet's FROST signature of the message, hex or base64
      */
@@ -30,17 +30,17 @@ export interface SolanaOrderSubmitRequest {
 }
 
 /**
- * Check if a given object implements the SolanaOrderSubmitRequest interface.
+ * Check if a given object implements the V1TradingSolanaOrdersIdSubmitPostRequest interface.
  */
-export function instanceOfSolanaOrderSubmitRequest(value: object): value is SolanaOrderSubmitRequest {
+export function instanceOfV1TradingSolanaOrdersIdSubmitPostRequest(value: object): value is V1TradingSolanaOrdersIdSubmitPostRequest {
     return true;
 }
 
-export function SolanaOrderSubmitRequestFromJSON(json: any): SolanaOrderSubmitRequest {
-    return SolanaOrderSubmitRequestFromJSONTyped(json, false);
+export function V1TradingSolanaOrdersIdSubmitPostRequestFromJSON(json: any): V1TradingSolanaOrdersIdSubmitPostRequest {
+    return V1TradingSolanaOrdersIdSubmitPostRequestFromJSONTyped(json, false);
 }
 
-export function SolanaOrderSubmitRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SolanaOrderSubmitRequest {
+export function V1TradingSolanaOrdersIdSubmitPostRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): V1TradingSolanaOrdersIdSubmitPostRequest {
     if (json == null) {
         return json;
     }
@@ -51,11 +51,11 @@ export function SolanaOrderSubmitRequestFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function SolanaOrderSubmitRequestToJSON(json: any): SolanaOrderSubmitRequest {
-    return SolanaOrderSubmitRequestToJSONTyped(json, false);
+export function V1TradingSolanaOrdersIdSubmitPostRequestToJSON(json: any): V1TradingSolanaOrdersIdSubmitPostRequest {
+    return V1TradingSolanaOrdersIdSubmitPostRequestToJSONTyped(json, false);
 }
 
-export function SolanaOrderSubmitRequestToJSONTyped(value?: SolanaOrderSubmitRequest | null, ignoreDiscriminator: boolean = false): any {
+export function V1TradingSolanaOrdersIdSubmitPostRequestToJSONTyped(value?: V1TradingSolanaOrdersIdSubmitPostRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

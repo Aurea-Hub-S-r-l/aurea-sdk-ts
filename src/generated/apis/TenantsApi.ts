@@ -74,25 +74,10 @@ import {
     V1AdminTenantsIdGasStationFundingWalletsGet200ResponseToJSON,
 } from '../models/V1AdminTenantsIdGasStationFundingWalletsGet200Response';
 import {
-    type V1AdminTenantsIdGasStationFundingWalletsPostRequest,
-    V1AdminTenantsIdGasStationFundingWalletsPostRequestFromJSON,
-    V1AdminTenantsIdGasStationFundingWalletsPostRequestToJSON,
-} from '../models/V1AdminTenantsIdGasStationFundingWalletsPostRequest';
-import {
     type V1AdminTenantsIdGasStationPoliciesGet200Response,
     V1AdminTenantsIdGasStationPoliciesGet200ResponseFromJSON,
     V1AdminTenantsIdGasStationPoliciesGet200ResponseToJSON,
 } from '../models/V1AdminTenantsIdGasStationPoliciesGet200Response';
-import {
-    type V1AdminTenantsIdGasStationPoliciesPolicyIdPatchRequest,
-    V1AdminTenantsIdGasStationPoliciesPolicyIdPatchRequestFromJSON,
-    V1AdminTenantsIdGasStationPoliciesPolicyIdPatchRequestToJSON,
-} from '../models/V1AdminTenantsIdGasStationPoliciesPolicyIdPatchRequest';
-import {
-    type V1AdminTenantsIdGasStationPoliciesPostRequest,
-    V1AdminTenantsIdGasStationPoliciesPostRequestFromJSON,
-    V1AdminTenantsIdGasStationPoliciesPostRequestToJSON,
-} from '../models/V1AdminTenantsIdGasStationPoliciesPostRequest';
 import {
     type V1AdminTenantsIdGasStationTopUpsGet200Response,
     V1AdminTenantsIdGasStationTopUpsGet200ResponseFromJSON,
@@ -314,10 +299,25 @@ import {
     V1GasStationFundingWalletsPost201ResponseToJSON,
 } from '../models/V1GasStationFundingWalletsPost201Response';
 import {
+    type V1GasStationFundingWalletsPostRequest,
+    V1GasStationFundingWalletsPostRequestFromJSON,
+    V1GasStationFundingWalletsPostRequestToJSON,
+} from '../models/V1GasStationFundingWalletsPostRequest';
+import {
     type V1GasStationPoliciesGet200ResponsePlatformDefaultsInner,
     V1GasStationPoliciesGet200ResponsePlatformDefaultsInnerFromJSON,
     V1GasStationPoliciesGet200ResponsePlatformDefaultsInnerToJSON,
 } from '../models/V1GasStationPoliciesGet200ResponsePlatformDefaultsInner';
+import {
+    type V1GasStationPoliciesPolicyIdPatchRequest,
+    V1GasStationPoliciesPolicyIdPatchRequestFromJSON,
+    V1GasStationPoliciesPolicyIdPatchRequestToJSON,
+} from '../models/V1GasStationPoliciesPolicyIdPatchRequest';
+import {
+    type V1GasStationPoliciesPostRequest,
+    V1GasStationPoliciesPostRequestFromJSON,
+    V1GasStationPoliciesPostRequestToJSON,
+} from '../models/V1GasStationPoliciesPostRequest';
 import {
     type V1GasStationSettingsGet200Response,
     V1GasStationSettingsGet200ResponseFromJSON,
@@ -441,7 +441,7 @@ export interface V1AdminTenantsIdGasStationFundingWalletsGetRequest {
     id: string;
 }
 
-export interface V1AdminTenantsIdGasStationFundingWalletsPostOperationRequest {
+export interface V1AdminTenantsIdGasStationFundingWalletsPostRequest {
     /**
      * 
      */
@@ -449,7 +449,7 @@ export interface V1AdminTenantsIdGasStationFundingWalletsPostOperationRequest {
     /**
      * 
      */
-    v1AdminTenantsIdGasStationFundingWalletsPostRequest: V1AdminTenantsIdGasStationFundingWalletsPostRequest;
+    v1GasStationFundingWalletsPostRequest: V1GasStationFundingWalletsPostRequest;
 }
 
 export interface V1AdminTenantsIdGasStationPoliciesGetRequest {
@@ -459,7 +459,7 @@ export interface V1AdminTenantsIdGasStationPoliciesGetRequest {
     id: string;
 }
 
-export interface V1AdminTenantsIdGasStationPoliciesPolicyIdPatchOperationRequest {
+export interface V1AdminTenantsIdGasStationPoliciesPolicyIdPatchRequest {
     /**
      * 
      */
@@ -471,10 +471,10 @@ export interface V1AdminTenantsIdGasStationPoliciesPolicyIdPatchOperationRequest
     /**
      * 
      */
-    v1AdminTenantsIdGasStationPoliciesPolicyIdPatchRequest?: V1AdminTenantsIdGasStationPoliciesPolicyIdPatchRequest;
+    v1GasStationPoliciesPolicyIdPatchRequest?: V1GasStationPoliciesPolicyIdPatchRequest;
 }
 
-export interface V1AdminTenantsIdGasStationPoliciesPostOperationRequest {
+export interface V1AdminTenantsIdGasStationPoliciesPostRequest {
     /**
      * 
      */
@@ -482,7 +482,7 @@ export interface V1AdminTenantsIdGasStationPoliciesPostOperationRequest {
     /**
      * 
      */
-    v1AdminTenantsIdGasStationPoliciesPostRequest: V1AdminTenantsIdGasStationPoliciesPostRequest;
+    v1GasStationPoliciesPostRequest: V1GasStationPoliciesPostRequest;
 }
 
 export interface V1AdminTenantsIdGasStationSettingsGetRequest {
@@ -1330,7 +1330,7 @@ export class TenantsApi extends runtime.BaseAPI {
     /**
      * Creates request options for v1AdminTenantsIdGasStationFundingWalletsPost without sending the request
      */
-    async v1AdminTenantsIdGasStationFundingWalletsPostRequestOpts(requestParameters: V1AdminTenantsIdGasStationFundingWalletsPostOperationRequest): Promise<runtime.RequestOpts> {
+    async v1AdminTenantsIdGasStationFundingWalletsPostRequestOpts(requestParameters: V1AdminTenantsIdGasStationFundingWalletsPostRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['id'] == null) {
             throw new runtime.RequiredError(
                 'id',
@@ -1338,10 +1338,10 @@ export class TenantsApi extends runtime.BaseAPI {
             );
         }
 
-        if (requestParameters['v1AdminTenantsIdGasStationFundingWalletsPostRequest'] == null) {
+        if (requestParameters['v1GasStationFundingWalletsPostRequest'] == null) {
             throw new runtime.RequiredError(
-                'v1AdminTenantsIdGasStationFundingWalletsPostRequest',
-                'Required parameter "v1AdminTenantsIdGasStationFundingWalletsPostRequest" was null or undefined when calling v1AdminTenantsIdGasStationFundingWalletsPost().'
+                'v1GasStationFundingWalletsPostRequest',
+                'Required parameter "v1GasStationFundingWalletsPostRequest" was null or undefined when calling v1AdminTenantsIdGasStationFundingWalletsPost().'
             );
         }
 
@@ -1368,7 +1368,7 @@ export class TenantsApi extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: V1AdminTenantsIdGasStationFundingWalletsPostRequestToJSON(requestParameters['v1AdminTenantsIdGasStationFundingWalletsPostRequest']),
+            body: V1GasStationFundingWalletsPostRequestToJSON(requestParameters['v1GasStationFundingWalletsPostRequest']),
         };
     }
 
@@ -1376,7 +1376,7 @@ export class TenantsApi extends runtime.BaseAPI {
      * A funding wallet on one chain: its key is made in a hardware security module and never exported. Made under the tenant\'s quorum (202 while another administrator approves it). 409 GAS_STATION_FUNDING_WALLET_EXISTS when the tenant has one on the chain; 503 WALLET_KEY_STORE_NOT_CONFIGURED or WALLET_KEY_STORE_UNAVAILABLE when the key store cannot make it. The tenant\'s administrators on their own tenant, Aurea\'s on any.
      * Make a Gas Station funding wallet
      */
-    async v1AdminTenantsIdGasStationFundingWalletsPostRaw(requestParameters: V1AdminTenantsIdGasStationFundingWalletsPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1GasStationFundingWalletsPost201Response>> {
+    async v1AdminTenantsIdGasStationFundingWalletsPostRaw(requestParameters: V1AdminTenantsIdGasStationFundingWalletsPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1GasStationFundingWalletsPost201Response>> {
         const requestOptions = await this.v1AdminTenantsIdGasStationFundingWalletsPostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
@@ -1387,7 +1387,7 @@ export class TenantsApi extends runtime.BaseAPI {
      * A funding wallet on one chain: its key is made in a hardware security module and never exported. Made under the tenant\'s quorum (202 while another administrator approves it). 409 GAS_STATION_FUNDING_WALLET_EXISTS when the tenant has one on the chain; 503 WALLET_KEY_STORE_NOT_CONFIGURED or WALLET_KEY_STORE_UNAVAILABLE when the key store cannot make it. The tenant\'s administrators on their own tenant, Aurea\'s on any.
      * Make a Gas Station funding wallet
      */
-    async v1AdminTenantsIdGasStationFundingWalletsPost(requestParameters: V1AdminTenantsIdGasStationFundingWalletsPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1GasStationFundingWalletsPost201Response> {
+    async v1AdminTenantsIdGasStationFundingWalletsPost(requestParameters: V1AdminTenantsIdGasStationFundingWalletsPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1GasStationFundingWalletsPost201Response> {
         const response = await this.v1AdminTenantsIdGasStationFundingWalletsPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -1450,7 +1450,7 @@ export class TenantsApi extends runtime.BaseAPI {
     /**
      * Creates request options for v1AdminTenantsIdGasStationPoliciesPolicyIdPatch without sending the request
      */
-    async v1AdminTenantsIdGasStationPoliciesPolicyIdPatchRequestOpts(requestParameters: V1AdminTenantsIdGasStationPoliciesPolicyIdPatchOperationRequest): Promise<runtime.RequestOpts> {
+    async v1AdminTenantsIdGasStationPoliciesPolicyIdPatchRequestOpts(requestParameters: V1AdminTenantsIdGasStationPoliciesPolicyIdPatchRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['id'] == null) {
             throw new runtime.RequiredError(
                 'id',
@@ -1489,7 +1489,7 @@ export class TenantsApi extends runtime.BaseAPI {
             method: 'PATCH',
             headers: headerParameters,
             query: queryParameters,
-            body: V1AdminTenantsIdGasStationPoliciesPolicyIdPatchRequestToJSON(requestParameters['v1AdminTenantsIdGasStationPoliciesPolicyIdPatchRequest']),
+            body: V1GasStationPoliciesPolicyIdPatchRequestToJSON(requestParameters['v1GasStationPoliciesPolicyIdPatchRequest']),
         };
     }
 
@@ -1497,7 +1497,7 @@ export class TenantsApi extends runtime.BaseAPI {
      * Its limits, coverage or switch (its chain and asset never change); the same rules as when it was added. The tenant\'s administrators on their own tenant, Aurea\'s on any.
      * Change a Gas Station policy
      */
-    async v1AdminTenantsIdGasStationPoliciesPolicyIdPatchRaw(requestParameters: V1AdminTenantsIdGasStationPoliciesPolicyIdPatchOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1GasStationPoliciesGet200ResponsePlatformDefaultsInner>> {
+    async v1AdminTenantsIdGasStationPoliciesPolicyIdPatchRaw(requestParameters: V1AdminTenantsIdGasStationPoliciesPolicyIdPatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1GasStationPoliciesGet200ResponsePlatformDefaultsInner>> {
         const requestOptions = await this.v1AdminTenantsIdGasStationPoliciesPolicyIdPatchRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
@@ -1508,7 +1508,7 @@ export class TenantsApi extends runtime.BaseAPI {
      * Its limits, coverage or switch (its chain and asset never change); the same rules as when it was added. The tenant\'s administrators on their own tenant, Aurea\'s on any.
      * Change a Gas Station policy
      */
-    async v1AdminTenantsIdGasStationPoliciesPolicyIdPatch(requestParameters: V1AdminTenantsIdGasStationPoliciesPolicyIdPatchOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1GasStationPoliciesGet200ResponsePlatformDefaultsInner> {
+    async v1AdminTenantsIdGasStationPoliciesPolicyIdPatch(requestParameters: V1AdminTenantsIdGasStationPoliciesPolicyIdPatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1GasStationPoliciesGet200ResponsePlatformDefaultsInner> {
         const response = await this.v1AdminTenantsIdGasStationPoliciesPolicyIdPatchRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -1516,7 +1516,7 @@ export class TenantsApi extends runtime.BaseAPI {
     /**
      * Creates request options for v1AdminTenantsIdGasStationPoliciesPost without sending the request
      */
-    async v1AdminTenantsIdGasStationPoliciesPostRequestOpts(requestParameters: V1AdminTenantsIdGasStationPoliciesPostOperationRequest): Promise<runtime.RequestOpts> {
+    async v1AdminTenantsIdGasStationPoliciesPostRequestOpts(requestParameters: V1AdminTenantsIdGasStationPoliciesPostRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['id'] == null) {
             throw new runtime.RequiredError(
                 'id',
@@ -1524,10 +1524,10 @@ export class TenantsApi extends runtime.BaseAPI {
             );
         }
 
-        if (requestParameters['v1AdminTenantsIdGasStationPoliciesPostRequest'] == null) {
+        if (requestParameters['v1GasStationPoliciesPostRequest'] == null) {
             throw new runtime.RequiredError(
-                'v1AdminTenantsIdGasStationPoliciesPostRequest',
-                'Required parameter "v1AdminTenantsIdGasStationPoliciesPostRequest" was null or undefined when calling v1AdminTenantsIdGasStationPoliciesPost().'
+                'v1GasStationPoliciesPostRequest',
+                'Required parameter "v1GasStationPoliciesPostRequest" was null or undefined when calling v1AdminTenantsIdGasStationPoliciesPost().'
             );
         }
 
@@ -1554,7 +1554,7 @@ export class TenantsApi extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: V1AdminTenantsIdGasStationPoliciesPostRequestToJSON(requestParameters['v1AdminTenantsIdGasStationPoliciesPostRequest']),
+            body: V1GasStationPoliciesPostRequestToJSON(requestParameters['v1GasStationPoliciesPostRequest']),
         };
     }
 
@@ -1562,7 +1562,7 @@ export class TenantsApi extends runtime.BaseAPI {
      * A policy for one chain and asset: a covered wallet below `threshold` is topped up to `target`, at most `capPerTopUp` each time and `capPerWalletDay` in 24 hours, never while the network\'s gas price is above `maxGasPriceWei`, from the tenant\'s funding wallet on that chain. `target` above `threshold`, `capPerWalletDay` at least `capPerTopUp` (400 GAS_STATION_INVALID); an EVM chain the Hub supports (400 GAS_STATION_CHAIN_NOT_SUPPORTED); a token must hold a token contract (422 GAS_STATION_ASSET_NOT_A_TOKEN, 503 GAS_STATION_CHAIN_UNAVAILABLE when the chain cannot be read); one policy per chain and asset (409 GAS_STATION_POLICY_EXISTS). The tenant\'s administrators on their own tenant, Aurea\'s on any.
      * Add a Gas Station policy
      */
-    async v1AdminTenantsIdGasStationPoliciesPostRaw(requestParameters: V1AdminTenantsIdGasStationPoliciesPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1GasStationPoliciesGet200ResponsePlatformDefaultsInner>> {
+    async v1AdminTenantsIdGasStationPoliciesPostRaw(requestParameters: V1AdminTenantsIdGasStationPoliciesPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1GasStationPoliciesGet200ResponsePlatformDefaultsInner>> {
         const requestOptions = await this.v1AdminTenantsIdGasStationPoliciesPostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
@@ -1573,7 +1573,7 @@ export class TenantsApi extends runtime.BaseAPI {
      * A policy for one chain and asset: a covered wallet below `threshold` is topped up to `target`, at most `capPerTopUp` each time and `capPerWalletDay` in 24 hours, never while the network\'s gas price is above `maxGasPriceWei`, from the tenant\'s funding wallet on that chain. `target` above `threshold`, `capPerWalletDay` at least `capPerTopUp` (400 GAS_STATION_INVALID); an EVM chain the Hub supports (400 GAS_STATION_CHAIN_NOT_SUPPORTED); a token must hold a token contract (422 GAS_STATION_ASSET_NOT_A_TOKEN, 503 GAS_STATION_CHAIN_UNAVAILABLE when the chain cannot be read); one policy per chain and asset (409 GAS_STATION_POLICY_EXISTS). The tenant\'s administrators on their own tenant, Aurea\'s on any.
      * Add a Gas Station policy
      */
-    async v1AdminTenantsIdGasStationPoliciesPost(requestParameters: V1AdminTenantsIdGasStationPoliciesPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1GasStationPoliciesGet200ResponsePlatformDefaultsInner> {
+    async v1AdminTenantsIdGasStationPoliciesPost(requestParameters: V1AdminTenantsIdGasStationPoliciesPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1GasStationPoliciesGet200ResponsePlatformDefaultsInner> {
         const response = await this.v1AdminTenantsIdGasStationPoliciesPostRaw(requestParameters, initOverrides);
         return await response.value();
     }

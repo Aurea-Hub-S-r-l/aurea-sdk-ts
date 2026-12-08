@@ -19,20 +19,10 @@ import {
     SolanaMpcDkgStartToJSON,
 } from '../models/SolanaMpcDkgStart';
 import {
-    type SolanaMpcDkgStartRequest,
-    SolanaMpcDkgStartRequestFromJSON,
-    SolanaMpcDkgStartRequestToJSON,
-} from '../models/SolanaMpcDkgStartRequest';
-import {
     type SolanaMpcSignStart,
     SolanaMpcSignStartFromJSON,
     SolanaMpcSignStartToJSON,
 } from '../models/SolanaMpcSignStart';
-import {
-    type SolanaMpcSignStartRequest,
-    SolanaMpcSignStartRequestFromJSON,
-    SolanaMpcSignStartRequestToJSON,
-} from '../models/SolanaMpcSignStartRequest';
 import {
     type SolanaMpcStatus,
     SolanaMpcStatusFromJSON,
@@ -279,6 +269,16 @@ import {
     V1MpcSessionsSessionIdConfirmationGet404ResponseToJSON,
 } from '../models/V1MpcSessionsSessionIdConfirmationGet404Response';
 import {
+    type V1MpcSolanaWalletsDkgStartPostRequest,
+    V1MpcSolanaWalletsDkgStartPostRequestFromJSON,
+    V1MpcSolanaWalletsDkgStartPostRequestToJSON,
+} from '../models/V1MpcSolanaWalletsDkgStartPostRequest';
+import {
+    type V1MpcSolanaWalletsWalletIdSignStartPostRequest,
+    V1MpcSolanaWalletsWalletIdSignStartPostRequestFromJSON,
+    V1MpcSolanaWalletsWalletIdSignStartPostRequestToJSON,
+} from '../models/V1MpcSolanaWalletsWalletIdSignStartPostRequest';
+import {
     type V1MpcStepUpPost200Response,
     V1MpcStepUpPost200ResponseFromJSON,
     V1MpcStepUpPost200ResponseToJSON,
@@ -403,11 +403,6 @@ import {
     V1MpcWalletsWalletIdApprovalKeyRebindCancelPost429ResponseFromJSON,
     V1MpcWalletsWalletIdApprovalKeyRebindCancelPost429ResponseToJSON,
 } from '../models/V1MpcWalletsWalletIdApprovalKeyRebindCancelPost429Response';
-import {
-    type V1MpcWalletsWalletIdApprovalKeyRebindCancelPostRequest,
-    V1MpcWalletsWalletIdApprovalKeyRebindCancelPostRequestFromJSON,
-    V1MpcWalletsWalletIdApprovalKeyRebindCancelPostRequestToJSON,
-} from '../models/V1MpcWalletsWalletIdApprovalKeyRebindCancelPostRequest';
 import {
     type V1MpcWalletsWalletIdApprovalKeyRebindEmailCodePost200Response,
     V1MpcWalletsWalletIdApprovalKeyRebindEmailCodePost200ResponseFromJSON,
@@ -1314,14 +1309,14 @@ export interface V1MpcSolanaStatusGetRequest {
     isTestnet?: V1MpcSolanaStatusGetIsTestnetEnum;
 }
 
-export interface V1MpcSolanaWalletsDkgStartPostRequest {
+export interface V1MpcSolanaWalletsDkgStartPostOperationRequest {
     /**
      * 
      */
-    solanaMpcDkgStartRequest?: SolanaMpcDkgStartRequest;
+    v1MpcSolanaWalletsDkgStartPostRequest?: V1MpcSolanaWalletsDkgStartPostRequest;
 }
 
-export interface V1MpcSolanaWalletsWalletIdSignStartPostRequest {
+export interface V1MpcSolanaWalletsWalletIdSignStartPostOperationRequest {
     /**
      * 
      */
@@ -1329,7 +1324,7 @@ export interface V1MpcSolanaWalletsWalletIdSignStartPostRequest {
     /**
      * 
      */
-    solanaMpcSignStartRequest?: SolanaMpcSignStartRequest;
+    v1MpcSolanaWalletsWalletIdSignStartPostRequest?: V1MpcSolanaWalletsWalletIdSignStartPostRequest;
 }
 
 export interface V1MpcWalletsDkgStartPostOperationRequest {
@@ -1350,7 +1345,7 @@ export interface V1MpcWalletsWalletIdApprovalKeyRebindActivatePostOperationReque
     v1MpcWalletsWalletIdApprovalKeyRebindActivatePostRequest?: V1MpcWalletsWalletIdApprovalKeyRebindActivatePostRequest;
 }
 
-export interface V1MpcWalletsWalletIdApprovalKeyRebindCancelPostOperationRequest {
+export interface V1MpcWalletsWalletIdApprovalKeyRebindCancelPostRequest {
     /**
      * 
      */
@@ -1358,7 +1353,7 @@ export interface V1MpcWalletsWalletIdApprovalKeyRebindCancelPostOperationRequest
     /**
      * 
      */
-    v1MpcWalletsWalletIdApprovalKeyRebindCancelPostRequest?: V1MpcWalletsWalletIdApprovalKeyRebindCancelPostRequest;
+    v1MpcWalletsWalletIdRecoveryCancelPostRequest?: V1MpcWalletsWalletIdRecoveryCancelPostRequest;
 }
 
 export interface V1MpcWalletsWalletIdApprovalKeyRebindEmailCodePostOperationRequest {
@@ -2581,7 +2576,7 @@ export class MpcApi extends runtime.BaseAPI {
     /**
      * Creates request options for v1MpcSolanaWalletsDkgStartPost without sending the request
      */
-    async v1MpcSolanaWalletsDkgStartPostRequestOpts(requestParameters: V1MpcSolanaWalletsDkgStartPostRequest): Promise<runtime.RequestOpts> {
+    async v1MpcSolanaWalletsDkgStartPostRequestOpts(requestParameters: V1MpcSolanaWalletsDkgStartPostOperationRequest): Promise<runtime.RequestOpts> {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
@@ -2604,14 +2599,14 @@ export class MpcApi extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: SolanaMpcDkgStartRequestToJSON(requestParameters['solanaMpcDkgStartRequest']),
+            body: V1MpcSolanaWalletsDkgStartPostRequestToJSON(requestParameters['v1MpcSolanaWalletsDkgStartPostRequest']),
         };
     }
 
     /**
      * Start a FROST(Ed25519) 2-of-3 DKG for the user\'s Solana MPC wallet
      */
-    async v1MpcSolanaWalletsDkgStartPostRaw(requestParameters: V1MpcSolanaWalletsDkgStartPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SolanaMpcDkgStart>> {
+    async v1MpcSolanaWalletsDkgStartPostRaw(requestParameters: V1MpcSolanaWalletsDkgStartPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SolanaMpcDkgStart>> {
         const requestOptions = await this.v1MpcSolanaWalletsDkgStartPostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
@@ -2621,7 +2616,7 @@ export class MpcApi extends runtime.BaseAPI {
     /**
      * Start a FROST(Ed25519) 2-of-3 DKG for the user\'s Solana MPC wallet
      */
-    async v1MpcSolanaWalletsDkgStartPost(requestParameters: V1MpcSolanaWalletsDkgStartPostRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SolanaMpcDkgStart> {
+    async v1MpcSolanaWalletsDkgStartPost(requestParameters: V1MpcSolanaWalletsDkgStartPostOperationRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SolanaMpcDkgStart> {
         const response = await this.v1MpcSolanaWalletsDkgStartPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -2629,7 +2624,7 @@ export class MpcApi extends runtime.BaseAPI {
     /**
      * Creates request options for v1MpcSolanaWalletsWalletIdSignStartPost without sending the request
      */
-    async v1MpcSolanaWalletsWalletIdSignStartPostRequestOpts(requestParameters: V1MpcSolanaWalletsWalletIdSignStartPostRequest): Promise<runtime.RequestOpts> {
+    async v1MpcSolanaWalletsWalletIdSignStartPostRequestOpts(requestParameters: V1MpcSolanaWalletsWalletIdSignStartPostOperationRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['walletId'] == null) {
             throw new runtime.RequiredError(
                 'walletId',
@@ -2660,14 +2655,14 @@ export class MpcApi extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: SolanaMpcSignStartRequestToJSON(requestParameters['solanaMpcSignStartRequest']),
+            body: V1MpcSolanaWalletsWalletIdSignStartPostRequestToJSON(requestParameters['v1MpcSolanaWalletsWalletIdSignStartPostRequest']),
         };
     }
 
     /**
      * Start a FROST signature of a Solana message (intent kind solana)
      */
-    async v1MpcSolanaWalletsWalletIdSignStartPostRaw(requestParameters: V1MpcSolanaWalletsWalletIdSignStartPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SolanaMpcSignStart>> {
+    async v1MpcSolanaWalletsWalletIdSignStartPostRaw(requestParameters: V1MpcSolanaWalletsWalletIdSignStartPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SolanaMpcSignStart>> {
         const requestOptions = await this.v1MpcSolanaWalletsWalletIdSignStartPostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
@@ -2677,7 +2672,7 @@ export class MpcApi extends runtime.BaseAPI {
     /**
      * Start a FROST signature of a Solana message (intent kind solana)
      */
-    async v1MpcSolanaWalletsWalletIdSignStartPost(requestParameters: V1MpcSolanaWalletsWalletIdSignStartPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SolanaMpcSignStart> {
+    async v1MpcSolanaWalletsWalletIdSignStartPost(requestParameters: V1MpcSolanaWalletsWalletIdSignStartPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SolanaMpcSignStart> {
         const response = await this.v1MpcSolanaWalletsWalletIdSignStartPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -2937,7 +2932,7 @@ export class MpcApi extends runtime.BaseAPI {
     /**
      * Creates request options for v1MpcWalletsWalletIdApprovalKeyRebindCancelPost without sending the request
      */
-    async v1MpcWalletsWalletIdApprovalKeyRebindCancelPostRequestOpts(requestParameters: V1MpcWalletsWalletIdApprovalKeyRebindCancelPostOperationRequest): Promise<runtime.RequestOpts> {
+    async v1MpcWalletsWalletIdApprovalKeyRebindCancelPostRequestOpts(requestParameters: V1MpcWalletsWalletIdApprovalKeyRebindCancelPostRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['walletId'] == null) {
             throw new runtime.RequiredError(
                 'walletId',
@@ -2960,7 +2955,7 @@ export class MpcApi extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: V1MpcWalletsWalletIdApprovalKeyRebindCancelPostRequestToJSON(requestParameters['v1MpcWalletsWalletIdApprovalKeyRebindCancelPostRequest']),
+            body: V1MpcWalletsWalletIdRecoveryCancelPostRequestToJSON(requestParameters['v1MpcWalletsWalletIdRecoveryCancelPostRequest']),
         };
     }
 
@@ -2968,7 +2963,7 @@ export class MpcApi extends runtime.BaseAPI {
      * Stops the open request to bind a new approval key, at the cosigner: with the owner\'s session (bearer token), or without one with the single-use `token` of the link emailed to the owner.
      * Stop an MPC wallet\'s approval re-bind (\"this was not me\")
      */
-    async v1MpcWalletsWalletIdApprovalKeyRebindCancelPostRaw(requestParameters: V1MpcWalletsWalletIdApprovalKeyRebindCancelPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1MpcWalletsWalletIdApprovalKeyRebindActivatePost200Response>> {
+    async v1MpcWalletsWalletIdApprovalKeyRebindCancelPostRaw(requestParameters: V1MpcWalletsWalletIdApprovalKeyRebindCancelPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1MpcWalletsWalletIdApprovalKeyRebindActivatePost200Response>> {
         const requestOptions = await this.v1MpcWalletsWalletIdApprovalKeyRebindCancelPostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
@@ -2979,7 +2974,7 @@ export class MpcApi extends runtime.BaseAPI {
      * Stops the open request to bind a new approval key, at the cosigner: with the owner\'s session (bearer token), or without one with the single-use `token` of the link emailed to the owner.
      * Stop an MPC wallet\'s approval re-bind (\"this was not me\")
      */
-    async v1MpcWalletsWalletIdApprovalKeyRebindCancelPost(requestParameters: V1MpcWalletsWalletIdApprovalKeyRebindCancelPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcWalletsWalletIdApprovalKeyRebindActivatePost200Response> {
+    async v1MpcWalletsWalletIdApprovalKeyRebindCancelPost(requestParameters: V1MpcWalletsWalletIdApprovalKeyRebindCancelPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1MpcWalletsWalletIdApprovalKeyRebindActivatePost200Response> {
         const response = await this.v1MpcWalletsWalletIdApprovalKeyRebindCancelPostRaw(requestParameters, initOverrides);
         return await response.value();
     }

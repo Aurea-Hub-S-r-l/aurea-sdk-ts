@@ -76,7 +76,7 @@ describe("USD accounts", () => {
     expect(quoted.quote.processingFee).toBeNull();
     const moved = await user.bankRampUsdAccounts.v1RampBankCustomerAccountsWalletTransfersPost({
       idempotencyKey: "EXAMPLE-key-2",
-      v1RampBankCustomerAccountsWalletTransfersPostRequest: { direction: "to_wallet", amount: "500", isTestnet: true },
+      v1RampBankCustomerAccountsWalletTransfersQuotePostRequest: { direction: "to_wallet", amount: "500", isTestnet: true },
     });
     expect(seen[1]).toMatchObject({ method: "POST", path: "/v1/ramp/bank/customer/accounts/wallet-transfers" });
     expect(seen[1].headers.get("idempotency-key")).toBe("EXAMPLE-key-2");

@@ -39,16 +39,6 @@ import {
     V1LendingPrepareSupplyPost200ResponseToJSON,
 } from '../models/V1LendingPrepareSupplyPost200Response';
 import {
-    type V1LendingPrepareSupplyPostRequest,
-    V1LendingPrepareSupplyPostRequestFromJSON,
-    V1LendingPrepareSupplyPostRequestToJSON,
-} from '../models/V1LendingPrepareSupplyPostRequest';
-import {
-    type V1LendingPrepareWithdrawPostRequest,
-    V1LendingPrepareWithdrawPostRequestFromJSON,
-    V1LendingPrepareWithdrawPostRequestToJSON,
-} from '../models/V1LendingPrepareWithdrawPostRequest';
-import {
     type V1LendingRateHistoryGet200Response,
     V1LendingRateHistoryGet200ResponseFromJSON,
     V1LendingRateHistoryGet200ResponseToJSON,
@@ -96,18 +86,18 @@ export interface V1LendingPositionsGetRequest {
     isTestnet?: string | null;
 }
 
-export interface V1LendingPrepareSupplyPostOperationRequest {
+export interface V1LendingPrepareSupplyPostRequest {
     /**
      * 
      */
-    v1LendingPrepareSupplyPostRequest: V1LendingPrepareSupplyPostRequest;
+    v1LendingSupplyPostRequest: V1LendingSupplyPostRequest;
 }
 
-export interface V1LendingPrepareWithdrawPostOperationRequest {
+export interface V1LendingPrepareWithdrawPostRequest {
     /**
      * 
      */
-    v1LendingPrepareWithdrawPostRequest: V1LendingPrepareWithdrawPostRequest;
+    v1LendingWithdrawPostRequest: V1LendingWithdrawPostRequest;
 }
 
 export interface V1LendingRateHistoryGetRequest {
@@ -271,11 +261,11 @@ export class LendingApi extends runtime.BaseAPI {
     /**
      * Creates request options for v1LendingPrepareSupplyPost without sending the request
      */
-    async v1LendingPrepareSupplyPostRequestOpts(requestParameters: V1LendingPrepareSupplyPostOperationRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['v1LendingPrepareSupplyPostRequest'] == null) {
+    async v1LendingPrepareSupplyPostRequestOpts(requestParameters: V1LendingPrepareSupplyPostRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['v1LendingSupplyPostRequest'] == null) {
             throw new runtime.RequiredError(
-                'v1LendingPrepareSupplyPostRequest',
-                'Required parameter "v1LendingPrepareSupplyPostRequest" was null or undefined when calling v1LendingPrepareSupplyPost().'
+                'v1LendingSupplyPostRequest',
+                'Required parameter "v1LendingSupplyPostRequest" was null or undefined when calling v1LendingPrepareSupplyPost().'
             );
         }
 
@@ -301,7 +291,7 @@ export class LendingApi extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: V1LendingPrepareSupplyPostRequestToJSON(requestParameters['v1LendingPrepareSupplyPostRequest']),
+            body: V1LendingSupplyPostRequestToJSON(requestParameters['v1LendingSupplyPostRequest']),
         };
     }
 
@@ -309,7 +299,7 @@ export class LendingApi extends runtime.BaseAPI {
      * Builds the unsigned EIP-1559 transactions of a EUR.e supply and the address to sign from; each step\'s txHashToSign is signed with the wallet\'s key and the steps and signatures go to POST /v1/lending/broadcast. Amounts in wei (18 decimals). Requires lending to be on for the tenant.
      * Prepare a lending supply for the user\'s device to sign
      */
-    async v1LendingPrepareSupplyPostRaw(requestParameters: V1LendingPrepareSupplyPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1LendingPrepareSupplyPost200Response>> {
+    async v1LendingPrepareSupplyPostRaw(requestParameters: V1LendingPrepareSupplyPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1LendingPrepareSupplyPost200Response>> {
         const requestOptions = await this.v1LendingPrepareSupplyPostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
@@ -320,7 +310,7 @@ export class LendingApi extends runtime.BaseAPI {
      * Builds the unsigned EIP-1559 transactions of a EUR.e supply and the address to sign from; each step\'s txHashToSign is signed with the wallet\'s key and the steps and signatures go to POST /v1/lending/broadcast. Amounts in wei (18 decimals). Requires lending to be on for the tenant.
      * Prepare a lending supply for the user\'s device to sign
      */
-    async v1LendingPrepareSupplyPost(requestParameters: V1LendingPrepareSupplyPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1LendingPrepareSupplyPost200Response> {
+    async v1LendingPrepareSupplyPost(requestParameters: V1LendingPrepareSupplyPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1LendingPrepareSupplyPost200Response> {
         const response = await this.v1LendingPrepareSupplyPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -328,11 +318,11 @@ export class LendingApi extends runtime.BaseAPI {
     /**
      * Creates request options for v1LendingPrepareWithdrawPost without sending the request
      */
-    async v1LendingPrepareWithdrawPostRequestOpts(requestParameters: V1LendingPrepareWithdrawPostOperationRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['v1LendingPrepareWithdrawPostRequest'] == null) {
+    async v1LendingPrepareWithdrawPostRequestOpts(requestParameters: V1LendingPrepareWithdrawPostRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['v1LendingWithdrawPostRequest'] == null) {
             throw new runtime.RequiredError(
-                'v1LendingPrepareWithdrawPostRequest',
-                'Required parameter "v1LendingPrepareWithdrawPostRequest" was null or undefined when calling v1LendingPrepareWithdrawPost().'
+                'v1LendingWithdrawPostRequest',
+                'Required parameter "v1LendingWithdrawPostRequest" was null or undefined when calling v1LendingPrepareWithdrawPost().'
             );
         }
 
@@ -358,7 +348,7 @@ export class LendingApi extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: V1LendingPrepareWithdrawPostRequestToJSON(requestParameters['v1LendingPrepareWithdrawPostRequest']),
+            body: V1LendingWithdrawPostRequestToJSON(requestParameters['v1LendingWithdrawPostRequest']),
         };
     }
 
@@ -366,7 +356,7 @@ export class LendingApi extends runtime.BaseAPI {
      * Builds the unsigned EIP-1559 transactions of a EUR.e withdrawal (a wei amount, or \"max\") and the address to sign from; the steps and signatures go to POST /v1/lending/broadcast. Requires lending to be on for the tenant.
      * Prepare a lending withdrawal for the user\'s device to sign
      */
-    async v1LendingPrepareWithdrawPostRaw(requestParameters: V1LendingPrepareWithdrawPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1LendingPrepareSupplyPost200Response>> {
+    async v1LendingPrepareWithdrawPostRaw(requestParameters: V1LendingPrepareWithdrawPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1LendingPrepareSupplyPost200Response>> {
         const requestOptions = await this.v1LendingPrepareWithdrawPostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
@@ -377,7 +367,7 @@ export class LendingApi extends runtime.BaseAPI {
      * Builds the unsigned EIP-1559 transactions of a EUR.e withdrawal (a wei amount, or \"max\") and the address to sign from; the steps and signatures go to POST /v1/lending/broadcast. Requires lending to be on for the tenant.
      * Prepare a lending withdrawal for the user\'s device to sign
      */
-    async v1LendingPrepareWithdrawPost(requestParameters: V1LendingPrepareWithdrawPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1LendingPrepareSupplyPost200Response> {
+    async v1LendingPrepareWithdrawPost(requestParameters: V1LendingPrepareWithdrawPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1LendingPrepareSupplyPost200Response> {
         const response = await this.v1LendingPrepareWithdrawPostRaw(requestParameters, initOverrides);
         return await response.value();
     }

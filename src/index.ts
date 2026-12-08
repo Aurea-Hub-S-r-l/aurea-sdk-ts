@@ -117,6 +117,8 @@ export type {
   EarnStepPurpose,
   EarnSigningStep,
   EarnSigning,
+  EarnOutcome,
+  EarnOutcomeOverall,
   EarnRedemption,
   EarnOperation,
   EarnQuoteQuery,
@@ -184,6 +186,8 @@ export * from "./compat/models/V1CardProgramEurAccountLinkSafePost200Response";
 export * from "./compat/models/V1CardProgramSafeDeployPostRequest";
 export * from "./compat/models/V1CardProgramAuthNonceGet400Response";
 export * from "./compat/models/V1CardProgramAuthNonceGet403Response";
+// The generated names 0.5.x exported that today's document renames (same JSON, deprecated).
+export * from "./compat/renamed";
 export { Configuration, BASE_PATH, RequiredError } from "./generated/runtime";
 export type { ConfigurationParameters, Middleware, InitOverrideFunction, ApiResponse } from "./generated/runtime";
 export const VERSION = "0.6.0";

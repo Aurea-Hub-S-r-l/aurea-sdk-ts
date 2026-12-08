@@ -55,6 +55,13 @@ import {
     V1EarnDepositsPost201ResponseFxToJSON,
     V1EarnDepositsPost201ResponseFxToJSONTyped,
 } from './V1EarnDepositsPost201ResponseFx';
+import type { V1EarnWithdrawalsPost201ResponseOutcome } from './V1EarnWithdrawalsPost201ResponseOutcome';
+import {
+    V1EarnWithdrawalsPost201ResponseOutcomeFromJSON,
+    V1EarnWithdrawalsPost201ResponseOutcomeFromJSONTyped,
+    V1EarnWithdrawalsPost201ResponseOutcomeToJSON,
+    V1EarnWithdrawalsPost201ResponseOutcomeToJSONTyped,
+} from './V1EarnWithdrawalsPost201ResponseOutcome';
 import type { V1EarnPositionsGet200ResponsePositionsInnerHomePrincipal } from './V1EarnPositionsGet200ResponsePositionsInnerHomePrincipal';
 import {
     V1EarnPositionsGet200ResponsePositionsInnerHomePrincipalFromJSON,
@@ -104,7 +111,7 @@ export interface V1EarnWithdrawalsPost201Response {
      */
     signer: V1EarnWithdrawalsPost201ResponseSignerEnum;
     /**
-     * submitted (built; a client signs it now) → broadcast → bridging (bridge route only) → completed, or failed; expired when a client's signatures never came. A journey may also wait: waiting_network (the network is busy; the money stays in the wallet) or action_required (the user acts: POST /v1/earn/operations/{operationId}/continue).
+     * submitted (built; a client signs it now; also while a /continue round awaits its signatures) → broadcast → bridging (bridge route only) → completed, or failed; expired when a client's signatures never came. A journey may also wait: waiting_network (the network is busy; the money stays in the wallet) or action_required (the user acts: POST /v1/earn/operations/{operationId}/continue).
      */
     state: V1EarnWithdrawalsPost201ResponseStateEnum;
     /**
@@ -151,6 +158,10 @@ export interface V1EarnWithdrawalsPost201Response {
      * 
      */
     failureCode: string | null;
+    /**
+     * 
+     */
+    outcome?: V1EarnWithdrawalsPost201ResponseOutcome;
     /**
      * 
      */
@@ -325,6 +336,7 @@ export function V1EarnWithdrawalsPost201ResponseFromJSONTyped(json: any, ignoreD
         'quote': V1EarnWithdrawalsPost201ResponseQuoteFromJSON(json['quote']),
         'txHashes': json['txHashes'],
         'failureCode': json['failureCode'],
+        'outcome': json['outcome'] == null ? undefined : V1EarnWithdrawalsPost201ResponseOutcomeFromJSON(json['outcome']),
         'signing': V1EarnWithdrawalsPost201ResponseSigningFromJSON(json['signing']),
         'createdAt': json['createdAt'],
         'updatedAt': json['updatedAt'],
@@ -371,6 +383,7 @@ export function V1EarnWithdrawalsPost201ResponseToJSONTyped(value?: V1EarnWithdr
         'quote': V1EarnWithdrawalsPost201ResponseQuoteToJSON(value['quote']),
         'txHashes': value['txHashes'],
         'failureCode': value['failureCode'],
+        'outcome': V1EarnWithdrawalsPost201ResponseOutcomeToJSON(value['outcome']),
         'signing': V1EarnWithdrawalsPost201ResponseSigningToJSON(value['signing']),
         'createdAt': value['createdAt'],
         'updatedAt': value['updatedAt'],

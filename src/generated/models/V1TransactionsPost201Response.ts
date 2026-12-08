@@ -48,6 +48,13 @@ import {
     V1TransactionsPost201ResponseGaslessContractToJSON,
     V1TransactionsPost201ResponseGaslessContractToJSONTyped,
 } from './V1TransactionsPost201ResponseGaslessContract';
+import type { V1TransactionsPost201ResponseNetworkFee } from './V1TransactionsPost201ResponseNetworkFee';
+import {
+    V1TransactionsPost201ResponseNetworkFeeFromJSON,
+    V1TransactionsPost201ResponseNetworkFeeFromJSONTyped,
+    V1TransactionsPost201ResponseNetworkFeeToJSON,
+    V1TransactionsPost201ResponseNetworkFeeToJSONTyped,
+} from './V1TransactionsPost201ResponseNetworkFee';
 import type { V1TransactionsPost201ResponseTravelRule } from './V1TransactionsPost201ResponseTravelRule';
 import {
     V1TransactionsPost201ResponseTravelRuleFromJSON,
@@ -197,6 +204,10 @@ export interface V1TransactionsPost201Response {
     /**
      * 
      */
+    networkFee?: V1TransactionsPost201ResponseNetworkFee | null;
+    /**
+     * 
+     */
     signIntent?: V1TransactionsPost201ResponseSignIntent;
     /**
      * 
@@ -254,6 +265,7 @@ export function V1TransactionsPost201ResponseFromJSONTyped(json: any, ignoreDisc
         'permitIntent': json['permitIntent'] === undefined ? undefined : json['permitIntent'] === null ? null : V1TransactionsPost201ResponsePermitIntentFromJSON(json['permitIntent']),
         'authorizationIntent': json['authorizationIntent'] === undefined ? undefined : json['authorizationIntent'] === null ? null : V1TransactionsPost201ResponsePermitIntentFromJSON(json['authorizationIntent']),
         'authorizationHashToSign': json['authorizationHashToSign'] === undefined ? undefined : json['authorizationHashToSign'] === null ? null : json['authorizationHashToSign'],
+        'networkFee': json['networkFee'] === undefined ? undefined : json['networkFee'] === null ? null : V1TransactionsPost201ResponseNetworkFeeFromJSON(json['networkFee']),
         'signIntent': json['signIntent'] == null ? undefined : V1TransactionsPost201ResponseSignIntentFromJSON(json['signIntent']),
         'travelRule': json['travelRule'] == null ? undefined : V1TransactionsPost201ResponseTravelRuleFromJSON(json['travelRule']),
     };
@@ -303,6 +315,7 @@ export function V1TransactionsPost201ResponseToJSONTyped(value?: V1TransactionsP
         'permitIntent': V1TransactionsPost201ResponsePermitIntentToJSON(value['permitIntent']),
         'authorizationIntent': V1TransactionsPost201ResponsePermitIntentToJSON(value['authorizationIntent']),
         'authorizationHashToSign': value['authorizationHashToSign'],
+        'networkFee': V1TransactionsPost201ResponseNetworkFeeToJSON(value['networkFee']),
         'signIntent': V1TransactionsPost201ResponseSignIntentToJSON(value['signIntent']),
         'travelRule': V1TransactionsPost201ResponseTravelRuleToJSON(value['travelRule']),
     };

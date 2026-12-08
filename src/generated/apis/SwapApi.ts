@@ -44,11 +44,6 @@ import {
     V1SwapBroadcastGaslessPost200ResponseToJSON,
 } from '../models/V1SwapBroadcastGaslessPost200Response';
 import {
-    type V1SwapBroadcastGaslessPostRequest,
-    V1SwapBroadcastGaslessPostRequestFromJSON,
-    V1SwapBroadcastGaslessPostRequestToJSON,
-} from '../models/V1SwapBroadcastGaslessPostRequest';
-import {
     type V1SwapBroadcastPost200Response,
     V1SwapBroadcastPost200ResponseFromJSON,
     V1SwapBroadcastPost200ResponseToJSON,
@@ -103,11 +98,6 @@ import {
     V1SwapExecuteSolanaPost200ResponseFromJSON,
     V1SwapExecuteSolanaPost200ResponseToJSON,
 } from '../models/V1SwapExecuteSolanaPost200Response';
-import {
-    type V1SwapExecuteSolanaPostRequest,
-    V1SwapExecuteSolanaPostRequestFromJSON,
-    V1SwapExecuteSolanaPostRequestToJSON,
-} from '../models/V1SwapExecuteSolanaPostRequest';
 import {
     type V1SwapGaslessV3BroadcastPost200Response,
     V1SwapGaslessV3BroadcastPost200ResponseFromJSON,
@@ -185,11 +175,11 @@ export interface V1SwapBroadcastApprovePostOperationRequest {
     idempotencyKey?: string;
 }
 
-export interface V1SwapBroadcastGaslessPostOperationRequest {
+export interface V1SwapBroadcastGaslessPostRequest {
     /**
      * 
      */
-    v1SwapBroadcastGaslessPostRequest: V1SwapBroadcastGaslessPostRequest;
+    v1SwapBroadcastApprovePostRequest: V1SwapBroadcastApprovePostRequest;
     /**
      * Optional (required for institutional tenants). Up to 255 letters, digits, - or _. Sending the same key again with the same request answers with the first answer instead of running it again, and the response carries idempotency-replayed: true. The same key with a different request, or while the first call is still running, answers 409 with details.code IDEMPOTENCY_KEY_REUSED or IDEMPOTENCY_IN_PROGRESS; after a first call that may have taken effect without answering, 409 IDEMPOTENCY_OUTCOME_UNKNOWN (it is never run again: check the operation, then use a new key). A key that is not one answers 400 IDEMPOTENCY_KEY_INVALID. A request without the header behaves as it always has. Keys last 24 hours.
      */
@@ -255,11 +245,11 @@ export interface V1SwapExecutePostOperationRequest {
     xExternalTxId?: string;
 }
 
-export interface V1SwapExecuteSolanaPostOperationRequest {
+export interface V1SwapExecuteSolanaPostRequest {
     /**
      * 
      */
-    v1SwapExecuteSolanaPostRequest: V1SwapExecuteSolanaPostRequest;
+    v1SwapExecutePostRequest: V1SwapExecutePostRequest;
     /**
      * Optional (required for institutional tenants). Up to 255 letters, digits, - or _. Sending the same key again with the same request answers with the first answer instead of running it again, and the response carries idempotency-replayed: true. The same key with a different request, or while the first call is still running, answers 409 with details.code IDEMPOTENCY_KEY_REUSED or IDEMPOTENCY_IN_PROGRESS; after a first call that may have taken effect without answering, 409 IDEMPOTENCY_OUTCOME_UNKNOWN (it is never run again: check the operation, then use a new key). A key that is not one answers 400 IDEMPOTENCY_KEY_INVALID. A request without the header behaves as it always has. Keys last 24 hours.
      */
@@ -443,11 +433,11 @@ export class SwapApi extends runtime.BaseAPI {
     /**
      * Creates request options for v1SwapBroadcastGaslessPost without sending the request
      */
-    async v1SwapBroadcastGaslessPostRequestOpts(requestParameters: V1SwapBroadcastGaslessPostOperationRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['v1SwapBroadcastGaslessPostRequest'] == null) {
+    async v1SwapBroadcastGaslessPostRequestOpts(requestParameters: V1SwapBroadcastGaslessPostRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['v1SwapBroadcastApprovePostRequest'] == null) {
             throw new runtime.RequiredError(
-                'v1SwapBroadcastGaslessPostRequest',
-                'Required parameter "v1SwapBroadcastGaslessPostRequest" was null or undefined when calling v1SwapBroadcastGaslessPost().'
+                'v1SwapBroadcastApprovePostRequest',
+                'Required parameter "v1SwapBroadcastApprovePostRequest" was null or undefined when calling v1SwapBroadcastGaslessPost().'
             );
         }
 
@@ -477,7 +467,7 @@ export class SwapApi extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: V1SwapBroadcastGaslessPostRequestToJSON(requestParameters['v1SwapBroadcastGaslessPostRequest']),
+            body: V1SwapBroadcastApprovePostRequestToJSON(requestParameters['v1SwapBroadcastApprovePostRequest']),
         };
     }
 
@@ -485,7 +475,7 @@ export class SwapApi extends runtime.BaseAPI {
      * For non-custodial wallets: accepts the {v,r,s} signature produced by the client for the txHashToSign returned by POST /v1/swap/execute-gasless. Validates and broadcasts the signed swap transaction to the network.
      * Broadcast client-signed gasless swap transaction
      */
-    async v1SwapBroadcastGaslessPostRaw(requestParameters: V1SwapBroadcastGaslessPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1SwapBroadcastGaslessPost200Response>> {
+    async v1SwapBroadcastGaslessPostRaw(requestParameters: V1SwapBroadcastGaslessPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1SwapBroadcastGaslessPost200Response>> {
         const requestOptions = await this.v1SwapBroadcastGaslessPostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
@@ -496,7 +486,7 @@ export class SwapApi extends runtime.BaseAPI {
      * For non-custodial wallets: accepts the {v,r,s} signature produced by the client for the txHashToSign returned by POST /v1/swap/execute-gasless. Validates and broadcasts the signed swap transaction to the network.
      * Broadcast client-signed gasless swap transaction
      */
-    async v1SwapBroadcastGaslessPost(requestParameters: V1SwapBroadcastGaslessPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1SwapBroadcastGaslessPost200Response> {
+    async v1SwapBroadcastGaslessPost(requestParameters: V1SwapBroadcastGaslessPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1SwapBroadcastGaslessPost200Response> {
         const response = await this.v1SwapBroadcastGaslessPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -806,11 +796,11 @@ export class SwapApi extends runtime.BaseAPI {
     /**
      * Creates request options for v1SwapExecuteSolanaPost without sending the request
      */
-    async v1SwapExecuteSolanaPostRequestOpts(requestParameters: V1SwapExecuteSolanaPostOperationRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['v1SwapExecuteSolanaPostRequest'] == null) {
+    async v1SwapExecuteSolanaPostRequestOpts(requestParameters: V1SwapExecuteSolanaPostRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['v1SwapExecutePostRequest'] == null) {
             throw new runtime.RequiredError(
-                'v1SwapExecuteSolanaPostRequest',
-                'Required parameter "v1SwapExecuteSolanaPostRequest" was null or undefined when calling v1SwapExecuteSolanaPost().'
+                'v1SwapExecutePostRequest',
+                'Required parameter "v1SwapExecutePostRequest" was null or undefined when calling v1SwapExecuteSolanaPost().'
             );
         }
 
@@ -844,7 +834,7 @@ export class SwapApi extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: V1SwapExecuteSolanaPostRequestToJSON(requestParameters['v1SwapExecuteSolanaPostRequest']),
+            body: V1SwapExecutePostRequestToJSON(requestParameters['v1SwapExecutePostRequest']),
         };
     }
 
@@ -852,7 +842,7 @@ export class SwapApi extends runtime.BaseAPI {
      * Execute a token swap from its quote. Supports both mainnet (default) and testnet operations via the isTestnet parameter. For non-custodial wallets, returns requiresClientSigning=true with preparedTxId and txHashToSign. Client must sign txHashToSign and call POST /v1/swap/broadcast.
      * Execute token swap
      */
-    async v1SwapExecuteSolanaPostRaw(requestParameters: V1SwapExecuteSolanaPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1SwapExecuteSolanaPost200Response>> {
+    async v1SwapExecuteSolanaPostRaw(requestParameters: V1SwapExecuteSolanaPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1SwapExecuteSolanaPost200Response>> {
         const requestOptions = await this.v1SwapExecuteSolanaPostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
@@ -863,7 +853,7 @@ export class SwapApi extends runtime.BaseAPI {
      * Execute a token swap from its quote. Supports both mainnet (default) and testnet operations via the isTestnet parameter. For non-custodial wallets, returns requiresClientSigning=true with preparedTxId and txHashToSign. Client must sign txHashToSign and call POST /v1/swap/broadcast.
      * Execute token swap
      */
-    async v1SwapExecuteSolanaPost(requestParameters: V1SwapExecuteSolanaPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1SwapExecuteSolanaPost200Response> {
+    async v1SwapExecuteSolanaPost(requestParameters: V1SwapExecuteSolanaPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1SwapExecuteSolanaPost200Response> {
         const response = await this.v1SwapExecuteSolanaPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -967,7 +957,7 @@ export class SwapApi extends runtime.BaseAPI {
     }
 
     /**
-     * For a self-custody or MPC wallet on a network whose GaslessSwapExecutorV3 is configured: quotes the swap on the router the executor allows and answers the SwapOrder (router, calldata, tokenIn, tokenOut, amountIn, minAmountOut, recipient, fee, nonce, deadline) and the permit of tokenIn for the executor, each as EIP-712 typed data with its digest. The client shows and recomputes both, signs both digests, and calls POST /v1/swap/gasless-v3/broadcast.
+     * For a self-custody or MPC wallet on a network whose GaslessSwapExecutorV3 is configured: quotes the swap on the router the executor allows and answers the SwapOrder (router, calldata, tokenIn, tokenOut, amountIn, minAmountOut, recipient, fee, nonce, deadline) — where the user pays the network fee (every pair except EURe on Gnosis, where the platform applies that rule, and every pair on a network that always charges it) the fee is taken in tokenIn out of amountIn (send feeFromAmount: true, else 400 GASLESS_V3_FEE_REQUIRED; answered in `fee`, signed in the order; 400 GASLESS_V3_PAY_FEE_IN_NATIVE when the wallet holds enough of the chain\'s coin: use the standard swap) — and the permit of tokenIn for the executor, each as EIP-712 typed data with its digest. The client shows and recomputes both, signs both digests, and calls POST /v1/swap/gasless-v3/broadcast.
      * Prepare a gasless swap the user signs as an order (executor V3)
      */
     async v1SwapGaslessV3PreparePostRaw(requestParameters: V1SwapGaslessV3PreparePostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1SwapGaslessV3PreparePost200Response>> {
@@ -978,7 +968,7 @@ export class SwapApi extends runtime.BaseAPI {
     }
 
     /**
-     * For a self-custody or MPC wallet on a network whose GaslessSwapExecutorV3 is configured: quotes the swap on the router the executor allows and answers the SwapOrder (router, calldata, tokenIn, tokenOut, amountIn, minAmountOut, recipient, fee, nonce, deadline) and the permit of tokenIn for the executor, each as EIP-712 typed data with its digest. The client shows and recomputes both, signs both digests, and calls POST /v1/swap/gasless-v3/broadcast.
+     * For a self-custody or MPC wallet on a network whose GaslessSwapExecutorV3 is configured: quotes the swap on the router the executor allows and answers the SwapOrder (router, calldata, tokenIn, tokenOut, amountIn, minAmountOut, recipient, fee, nonce, deadline) — where the user pays the network fee (every pair except EURe on Gnosis, where the platform applies that rule, and every pair on a network that always charges it) the fee is taken in tokenIn out of amountIn (send feeFromAmount: true, else 400 GASLESS_V3_FEE_REQUIRED; answered in `fee`, signed in the order; 400 GASLESS_V3_PAY_FEE_IN_NATIVE when the wallet holds enough of the chain\'s coin: use the standard swap) — and the permit of tokenIn for the executor, each as EIP-712 typed data with its digest. The client shows and recomputes both, signs both digests, and calls POST /v1/swap/gasless-v3/broadcast.
      * Prepare a gasless swap the user signs as an order (executor V3)
      */
     async v1SwapGaslessV3PreparePost(requestParameters: V1SwapGaslessV3PreparePostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1SwapGaslessV3PreparePost200Response> {

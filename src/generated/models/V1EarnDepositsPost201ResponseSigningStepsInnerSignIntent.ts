@@ -75,6 +75,7 @@ export interface V1EarnDepositsPost201ResponseSigningStepsInnerSignIntent {
  * @export
  */
 export const V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentKindEnum = {
+    Eip1559: 'eip1559',
     Eip712: 'eip712',
 } as const;
 export type V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentKindEnum = typeof V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentKindEnum[keyof typeof V1EarnDepositsPost201ResponseSigningStepsInnerSignIntentKindEnum];
