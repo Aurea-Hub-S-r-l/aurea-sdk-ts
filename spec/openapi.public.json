@@ -3249,7 +3249,7 @@
     "tags": [
      "auth"
     ],
-    "description": "Sends a password-reset link to the email if an eligible account exists. Always returns the same response (anti-enumeration). Requires tenant HMAC headers. No-op unless the tenant has passwordReset.enabled = true.",
+    "description": "Sends a password-reset link to the email if an eligible account exists. The address is matched letter case aside. Always returns the same response (anti-enumeration). Requires tenant HMAC headers. No-op unless the tenant has passwordReset.enabled = true. An address may have two accounts in a tenant, an app customer's and an operator's: `audience` says which one the link is for.",
     "requestBody": {
      "content": {
       "application/json": {
@@ -3269,6 +3269,14 @@
            "en",
            "it"
           ]
+         },
+         "audience": {
+          "type": "string",
+          "enum": [
+           "app",
+           "console"
+          ],
+          "description": "Which account of the address the link is for, when one person has both in the tenant: `app` the app customer's (End User), `console` the operator's. Without it the address's only account gets the link, whatever its kind, and the app customer's when both exist (the answer before this field). The rate limit counts each audience apart."
          }
         }
        }

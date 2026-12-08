@@ -736,7 +736,7 @@ export class AuthApi extends runtime.BaseAPI {
     }
 
     /**
-     * Sends a password-reset link to the email if an eligible account exists. Always returns the same response (anti-enumeration). Requires tenant HMAC headers. No-op unless the tenant has passwordReset.enabled = true.
+     * Sends a password-reset link to the email if an eligible account exists. The address is matched letter case aside. Always returns the same response (anti-enumeration). Requires tenant HMAC headers. No-op unless the tenant has passwordReset.enabled = true. An address may have two accounts in a tenant, an app customer\'s and an operator\'s: `audience` says which one the link is for.
      * Request a password-reset email
      */
     async v1AuthForgotPasswordPostRaw(requestParameters: V1AuthForgotPasswordPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V1AuthForgotPasswordPost200Response>> {
@@ -747,7 +747,7 @@ export class AuthApi extends runtime.BaseAPI {
     }
 
     /**
-     * Sends a password-reset link to the email if an eligible account exists. Always returns the same response (anti-enumeration). Requires tenant HMAC headers. No-op unless the tenant has passwordReset.enabled = true.
+     * Sends a password-reset link to the email if an eligible account exists. The address is matched letter case aside. Always returns the same response (anti-enumeration). Requires tenant HMAC headers. No-op unless the tenant has passwordReset.enabled = true. An address may have two accounts in a tenant, an app customer\'s and an operator\'s: `audience` says which one the link is for.
      * Request a password-reset email
      */
     async v1AuthForgotPasswordPost(requestParameters: V1AuthForgotPasswordPostOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V1AuthForgotPasswordPost200Response> {

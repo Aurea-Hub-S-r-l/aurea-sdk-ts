@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.5.1 — 8 December 2026 — forgot-password's audience
+
+The forgot-password call's schema as the production API declares it (live since 7 December 2026), written as the
+generator writes it; the rest of the document is 0.5.0's. Nothing is removed and no call changes shape.
+
+### Added
+- `audience` on `v1AuthForgotPasswordPost` (`V1AuthForgotPasswordPostRequest.audience`, optional): `"app"` sends the
+  link to the user's account in your app, `"console"` to an administrator's account of the same address. One email may
+  have both accounts in a tenant; they stay separate. Left out, the call answers as before: the address's only account,
+  or the user's when both exist. The email is matched letter case aside, and the rate limit counts each audience apart.
+  `V1AuthForgotPasswordPostRequestAudienceEnum` (`App`, `Console`).
+
 ## 0.5.0 — 8 December 2026 — Solana MPC wallets and stock orders
 
 Generated from the production OpenAPI document of 3 December 2026 (sha256 `77a50129…09e0`), which now types the Solana

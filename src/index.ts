@@ -138,4 +138,4 @@ export * from "./compat/models/V1CardProgramAuthNonceGet400Response";
 export * from "./compat/models/V1CardProgramAuthNonceGet403Response";
 export { Configuration, BASE_PATH, RequiredError } from "./generated/runtime";
 export type { ConfigurationParameters, Middleware, InitOverrideFunction, ApiResponse } from "./generated/runtime";
-export const VERSION = "0.5.0";
+export const VERSION = "0.5.1";
